@@ -1,0 +1,548 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu espacio de trabajo — Editorial Sand (Modo oscuro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar Principal -->
+    <aside class="w-[260px] shrink-0 min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Identity -->
+        <div class="h-[52px] px-lg border-b border-light-border dark:border-dark-border flex items-center gap-md">
+          <div class="w-7 h-7 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+            <i class="ri-book-open-line text-sm" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate" data-design-text-token="title-md">Editorial Sand</div>
+            <div class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Content Studio</div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Navegación principal" class="p-md flex flex-col gap-xl">
+          <div class="flex flex-col gap-xs">
+            <div class="px-md py-xs font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Espacio de trabajo</div>
+            <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-sm bg-light-primary-soft dark:bg-dark-primary-soft text-light-on-primary-soft dark:text-dark-on-primary-soft font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-dashboard-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-building-2-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Clientes</span>
+            </a>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-folder-3-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Proyectos</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="px-md py-xs font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Producción</div>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-file-text-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Documentos</span>
+            </a>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-palette-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Biblioteca de temas</span>
+            </a>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-hammer-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Construcciones y exportaciones</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="px-md py-xs font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Administración</div>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-shield-user-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Usuarios y roles</span>
+            </a>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-settings-3-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Configuración</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Theme Switch + User Profile -->
+      <div class="p-md border-t border-light-border dark:border-dark-border flex flex-col gap-md">
+        <div class="grid grid-cols-2 gap-xs p-xs rounded-sm bg-light-surface-secondary dark:bg-dark-surface-secondary" role="group" aria-label="Selector de modo visual">
+          <button type="button" aria-pressed="false" class="flex items-center justify-center gap-xs py-xs px-sm rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+            <i class="ri-sun-line text-sm" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Claro</span>
+          </button>
+          <button type="button" aria-pressed="true" class="flex items-center justify-center gap-xs py-xs px-sm rounded-xs bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border font-label text-label-md">
+            <i class="ri-moon-line text-sm" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Oscuro</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-md px-xs py-xs">
+          <div class="w-8 h-8 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border flex items-center justify-center font-label text-label-md text-light-on-surface dark:text-dark-on-surface shrink-0">
+            <span data-design-text-token="label-md">EV</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Elena Vance</div>
+            <div class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate" data-design-text-token="body-sm">Directora editorial</div>
+          </div>
+          <button type="button" aria-label="Opciones de perfil" class="w-7 h-7 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+            <i class="ri-more-2-fill text-base" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-[52px] shrink-0 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border px-xl flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md min-w-0">
+          <button type="button" aria-label="Plegar barra lateral" class="w-8 h-8 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center transition-colors duration-state-change">
+            <i class="ri-sidebar-fold-line text-base" aria-hidden="true"></i>
+          </button>
+          <div class="h-4 w-px bg-light-border dark:bg-dark-border"></div>
+          <nav aria-label="Ruta de navegación" class="flex items-center gap-sm font-label text-label-lg">
+            <span class="text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-lg">Espacio de trabajo</span>
+            <i class="ri-arrow-right-s-line text-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+            <span class="text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Dashboard</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="relative w-64">
+            <span class="absolute left-md top-1/2 -translate-y-1/2 text-light-on-surface-muted dark:text-dark-on-surface-muted pointer-events-none" aria-hidden="true">
+              <i class="ri-search-line text-sm"></i>
+            </span>
+            <input type="search" placeholder="Buscar documentación..." class="w-full rounded-sm border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background pl-2xl pr-xl py-xs font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+            <span class="absolute right-sm top-1/2 -translate-y-1/2 font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="mono-sm">⌘K</span>
+          </div>
+          <button type="button" aria-label="Notificaciones de compilación" class="w-8 h-8 rounded-sm border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center justify-center relative transition-colors duration-state-change">
+            <i class="ri-notification-3-line text-base" aria-hidden="true"></i>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary absolute top-1.5 right-1.5"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 p-xl lg:p-2xl max-w-[1440px] w-full mx-auto flex flex-col gap-2xl">
+        <!-- Editorial Header -->
+        <section class="flex flex-wrap items-end justify-between gap-lg border-b border-light-border dark:border-dark-border pb-xl">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">Tu espacio de trabajo</h1>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty" data-design-text-token="body-md">Crea, organiza y publica documentación.</p>
+          </div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <i class="ri-add-line text-base" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Nuevo proyecto</span>
+          </button>
+        </section>
+
+        <!-- 4 Compact KPI Indicators -->
+        <section aria-label="Indicadores del estudio" class="grid grid-cols-2 lg:grid-cols-4 gap-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-lg flex flex-col gap-sm">
+            <header class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-md">Clientes</span>
+              <i class="ri-building-2-line text-base text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">08</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Organizaciones</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-lg flex flex-col gap-sm">
+            <header class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-md">Proyectos</span>
+              <i class="ri-folder-3-line text-base text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">24</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">En producción</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-lg flex flex-col gap-sm">
+            <header class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-md">Documentos</span>
+              <i class="ri-file-text-line text-base text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">86</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Capítulos activos</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-lg flex flex-col gap-sm">
+            <header class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-md">Publicaciones</span>
+              <i class="ri-upload-cloud-2-line text-base text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">18</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">HTML autónomos</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Proyectos recientes -->
+        <section class="flex flex-col gap-lg">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Proyectos recientes</h2>
+            <a href="#" class="inline-flex items-center gap-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+              <span data-design-text-token="label-lg">Ver todos los proyectos</span>
+              <i class="ri-arrow-right-line text-sm" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <!-- Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded overflow-hidden flex flex-col justify-between">
+              <div class="bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-border dark:border-dark-border p-lg">
+                <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xs p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">DOC-104 · v2.4</span>
+                    <span class="w-2 h-2 rounded-full bg-light-success dark:bg-dark-success"></span>
+                  </div>
+                  <div class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">1. Administración Zoom Phone</div>
+                  <div class="flex flex-col gap-xs">
+                    <div class="h-1.5 w-full rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary"></div>
+                    <div class="h-1.5 w-4/5 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary"></div>
+                    <div class="h-1.5 w-3/5 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-lg flex flex-col gap-xs flex-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Manual de administración de telefonía</h3>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Grupo Norte Telecom · Manual técnico</p>
+              </div>
+              <footer class="px-lg py-md border-t border-light-border dark:border-dark-border flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">Hace 2 h</span>
+                <div class="flex items-center gap-xs">
+                  <button type="button" class="px-md py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary hover:bg-light-primary-soft dark:hover:bg-dark-primary-soft text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Abrir proyecto</span>
+                  </button>
+                  <button type="button" aria-label="Menú del proyecto" class="w-7 h-7 rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+                    <i class="ri-more-2-fill text-sm" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded overflow-hidden flex flex-col justify-between">
+              <div class="bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-border dark:border-dark-border p-lg">
+                <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xs p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">INF-088 · v1.9</span>
+                    <span class="w-2 h-2 rounded-full bg-light-info dark:bg-dark-info"></span>
+                  </div>
+                  <div class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Topología VLAN y Enrutamiento</div>
+                  <div class="grid grid-cols-3 gap-xs">
+                    <div class="h-6 rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border"></div>
+                    <div class="h-6 rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border"></div>
+                    <div class="h-6 rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-lg flex flex-col gap-xs flex-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Guía de infraestructura de red</h3>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Andes Cloud Systems · Infraestructura</p>
+              </div>
+              <footer class="px-lg py-md border-t border-light-border dark:border-dark-border flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">Ayer, 17:40</span>
+                <div class="flex items-center gap-xs">
+                  <button type="button" class="px-md py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary hover:bg-light-primary-soft dark:hover:bg-dark-primary-soft text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Abrir proyecto</span>
+                  </button>
+                  <button type="button" aria-label="Menú del proyecto" class="w-7 h-7 rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+                    <i class="ri-more-2-fill text-sm" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded overflow-hidden flex flex-col justify-between">
+              <div class="bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-border dark:border-dark-border p-lg">
+                <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xs p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">SOP-042 · v3.1</span>
+                    <span class="w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning"></span>
+                  </div>
+                  <div class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Protocolo de respuesta N2</div>
+                  <div class="flex flex-col gap-xs">
+                    <div class="h-1.5 w-11/12 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary"></div>
+                    <div class="h-1.5 w-3/4 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary"></div>
+                    <div class="h-1.5 w-2/3 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-lg flex flex-col gap-xs flex-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Manual de soporte operativo</h3>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Banca Austral · Procedimiento operativo</p>
+              </div>
+              <footer class="px-lg py-md border-t border-light-border dark:border-dark-border flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">24 nov 2026</span>
+                <div class="flex items-center gap-xs">
+                  <button type="button" class="px-md py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary hover:bg-light-primary-soft dark:hover:bg-dark-primary-soft text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Abrir proyecto</span>
+                  </button>
+                  <button type="button" aria-label="Menú del proyecto" class="w-7 h-7 rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+                    <i class="ri-more-2-fill text-sm" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Bottom Split: Actividad reciente + Acciones rápidas -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-start">
+          <div class="lg:col-span-2 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded overflow-hidden">
+            <div class="px-lg py-md border-b border-light-border dark:border-dark-border flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Actividad reciente</h2>
+              <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-md">Últimas 24 horas</span>
+            </div>
+            <ul class="divide-y divide-light-border dark:divide-dark-border">
+              <li class="px-lg py-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <span class="w-8 h-8 rounded-sm bg-light-success-soft dark:bg-dark-success-soft text-light-on-success-soft dark:text-dark-on-success-soft flex items-center justify-center shrink-0">
+                    <i class="ri-hammer-line text-base" aria-hidden="true"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">Construcción HTML generada para <strong class="font-semibold">Manual de administración de telefonía</strong></p>
+                    <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Tema OpenDocs · Exportación lista para cliente</p>
+                  </div>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums shrink-0" data-design-text-token="body-sm">10:24</span>
+              </li>
+              <li class="px-lg py-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <span class="w-8 h-8 rounded-sm bg-light-primary-soft dark:bg-dark-primary-soft text-light-on-primary-soft dark:text-dark-on-primary-soft flex items-center justify-center shrink-0">
+                    <i class="ri-edit-2-line text-base" aria-hidden="true"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">Documento actualizado: <strong class="font-semibold">Dar de alta un usuario</strong></p>
+                    <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Carlos Mendoza · Añadidas capturas y pasos de verificación</p>
+                  </div>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums shrink-0" data-design-text-token="body-sm">09:15</span>
+              </li>
+              <li class="px-lg py-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <span class="w-8 h-8 rounded-sm bg-light-info-soft dark:bg-dark-info-soft text-light-on-info-soft dark:text-dark-on-info-soft flex items-center justify-center shrink-0">
+                    <i class="ri-folder-add-line text-base" aria-hidden="true"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">Nuevo proyecto creado: <strong class="font-semibold">Guía de despliegue Kubernetes</strong></p>
+                    <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Andes Cloud Systems · 6 secciones iniciales</p>
+                  </div>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums shrink-0" data-design-text-token="body-sm">Ayer</span>
+              </li>
+              <li class="px-lg py-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <span class="w-8 h-8 rounded-sm bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface-muted dark:text-dark-on-surface-muted flex items-center justify-center shrink-0">
+                    <i class="ri-palette-line text-base" aria-hidden="true"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">Tema asignado <strong class="font-semibold">Blueprint Engineering</strong> a Banca Austral</p>
+                    <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Elena Vance · Configuración de publicación</p>
+                  </div>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums shrink-0" data-design-text-token="body-sm">Ayer</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Acciones rápidas</h2>
+            <div class="flex flex-col gap-sm">
+              <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded p-md flex items-center justify-between gap-md transition-colors duration-state-change">
+                <div class="flex items-center gap-md">
+                  <span class="w-8 h-8 rounded-sm bg-light-primary-soft dark:bg-dark-primary-soft text-light-on-primary-soft dark:text-dark-on-primary-soft flex items-center justify-center shrink-0">
+                    <i class="ri-file-add-line text-base" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <div class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Crear documento</div>
+                    <div class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Abrir editor en blanco</div>
+                  </div>
+                </div>
+                <i class="ri-arrow-right-line text-base text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+              </a>
+
+              <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded p-md flex items-center justify-between gap-md transition-colors duration-state-change">
+                <div class="flex items-center gap-md">
+                  <span class="w-8 h-8 rounded-sm bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+                    <i class="ri-user-add-line text-base" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <div class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Registrar cliente</div>
+                    <div class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Alta de organización e identidad</div>
+                  </div>
+                </div>
+                <i class="ri-arrow-right-line text-base text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+              </a>
+
+              <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded p-md flex items-center justify-between gap-md transition-colors duration-state-change">
+                <div class="flex items-center gap-md">
+                  <span class="w-8 h-8 rounded-sm bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+                    <i class="ri-palette-line text-base" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <div class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Explorar temas</div>
+                    <div class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Catálogo de estilos finales</div>
+                  </div>
+                </div>
+                <i class="ri-arrow-right-line text-base text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+              </a>
+
+              <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded p-md flex items-center justify-between gap-md transition-colors duration-state-change">
+                <div class="flex items-center gap-md">
+                  <span class="w-8 h-8 rounded-sm bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+                    <i class="ri-download-2-line text-base" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <div class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Generar exportación</div>
+                    <div class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Compilar HTML autónomo</div>
+                  </div>
+                </div>
+                <i class="ri-arrow-right-line text-base text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="es" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creador-Contenido · Modal Nueva sección (Modo claro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex bg-light-background dark:bg-dark-background relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fondo: App Shell -->
+    <aside aria-hidden="true" class="w-[260px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-border flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-[52px] px-lg border-b border-light-border flex items-center gap-sm">
+        <div class="w-7 h-7 rounded-xs border border-dashed border-light-border bg-light-surface-secondary flex items-center justify-center"><span class="font-mono text-mono-sm text-light-on-surface-muted">N</span></div>
+        <span class="font-title text-title-sm text-light-on-surface">Creador-Contenido</span>
+      </div>
+      <nav class="p-md flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs"><a href="#" class="flex items-center gap-sm px-md py-sm rounded-sm bg-light-primary-soft text-light-on-primary-soft"><i class="ri-book-2-line text-base"></i><span class="font-label text-label-lg">Proyectos</span></a></div>
+      </nav>
+    </aside>
+    <div aria-hidden="true" class="flex-1 min-w-0 flex flex-col">
+      <header class="h-[52px] px-xl bg-light-surface border-b border-light-border"></header>
+      <main class="flex-1 p-xl"></main>
+    </div>
+
+    <!-- Modal: Nueva sección -->
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-nueva-seccion-title" class="fixed inset-0 z-40 flex items-center justify-center p-lg bg-light-on-background/45 dark:bg-dark-background/75">
+      <div class="w-full max-w-[680px] bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg shadow-lg flex flex-col overflow-hidden">
+
+        <!-- Cabecera -->
+        <div class="px-xl py-lg border-b border-light-border dark:border-dark-border flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 id="modal-nueva-seccion-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Nueva sección</h2>
+            <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Cada sección es un botón del menú del documento, como Zoom Phone o Uso de teléfonos.</p>
+          </div>
+          <button type="button" title="Cerrar" class="w-8 h-8 rounded-sm flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary"><i class="ri-close-line text-lg"></i></button>
+        </div>
+
+        <!-- Cuerpo -->
+        <div class="p-xl flex flex-col gap-xl">
+
+          <!-- A. La sección -->
+          <section class="flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 h-6 rounded-xs bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">A</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">La sección</h3>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="sec-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nombre <span class="text-light-error">*</span></label>
+              <input id="sec-name" type="text" placeholder="Ej. Zoom Phone" class="h-10 px-md rounded-sm bg-light-background border border-light-border text-light-on-surface placeholder:text-light-on-surface-muted font-body text-body-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Corto, porque sale en el menú de arriba.</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="sec-desc" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Descripción</label>
+              <textarea id="sec-desc" rows="2" placeholder="Ej. Administración diaria de la telefonía en el portal web de Zoom." class="p-md rounded-sm bg-light-background border border-light-border text-light-on-surface placeholder:text-light-on-surface-muted font-body text-body-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"></textarea>
+              <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Aparece en la tarjeta de la sección en el inicio.</span>
+            </div>
+          </section>
+
+          <!-- B. En el documento -->
+          <section class="flex flex-col gap-md pt-md border-t border-light-border">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 h-6 rounded-xs bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">B</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">En el documento</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Estado</span>
+                <div role="radiogroup" aria-label="Estado de la sección" class="h-10 p-xs rounded-sm bg-light-surface-secondary border border-light-border grid grid-cols-2 gap-xs">
+                  <button type="button" role="radio" aria-checked="true" class="rounded-xs bg-light-surface text-light-on-surface flex items-center justify-center gap-xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-success"></span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Activa</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" class="rounded-xs text-light-on-surface-muted flex items-center justify-center gap-xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-warning"></span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">En preparación</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="sec-slug" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Identificador</label>
+                <div class="h-10 rounded-sm bg-light-background border border-light-border flex items-center overflow-hidden">
+                  <span class="h-full px-sm bg-light-surface-secondary border-r border-light-border flex items-center font-mono text-mono-sm text-light-on-surface-muted shrink-0" data-design-text-token="mono-sm">/</span>
+                  <input id="sec-slug" type="text" placeholder="se-genera-del-nombre" class="flex-1 min-w-0 h-full px-sm bg-transparent border-0 text-light-on-surface placeholder:text-light-on-surface-muted font-mono text-mono-sm focus:outline-none focus:ring-0">
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Se usa en enlaces internos y en el buscador: <span class="font-mono text-mono-sm">#zoom-phone</span>.</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Pie -->
+        <div class="px-xl py-md border-t border-light-border bg-light-background flex items-center justify-end gap-sm">
+          <button type="button" class="px-md py-sm rounded-sm bg-light-surface border border-light-border text-light-on-surface hover:bg-light-surface-secondary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancelar</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-hover">
+            <i class="ri-check-line text-base"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Crear sección</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

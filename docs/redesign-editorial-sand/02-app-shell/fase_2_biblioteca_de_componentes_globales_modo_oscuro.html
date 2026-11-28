@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca de componentes globales — Editorial Sand (Modo oscuro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Reference Header -->
+    <header class="h-[52px] shrink-0 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border px-2xl flex items-center justify-between">
+      <div class="flex items-center gap-md">
+        <div class="w-7 h-7 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+          <i class="ri-book-open-line text-sm" aria-hidden="true"></i>
+        </div>
+        <span class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Editorial Sand</span>
+        <span class="text-light-border dark:text-dark-border">/</span>
+        <span class="font-label text-label-lg text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-lg">Biblioteca de componentes globales</span>
+      </div>
+      <div class="flex items-center gap-sm">
+        <span class="px-sm py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">FASE 2 · MODO OSCURO</span>
+      </div>
+    </header>
+
+    <main class="flex-1 p-2xl max-w-[1440px] w-full mx-auto flex flex-col gap-2xl">
+      <!-- Intro -->
+      <section class="border-b border-light-border dark:border-dark-border pb-xl flex flex-wrap items-end justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">Componentes globales</h1>
+          <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Referencia visual unificada de acciones, formularios, navegación, retroalimentación, tablas y superposiciones.</p>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="mono-sm">Inter · Playfair Display · JetBrains Mono · Remix Icon</span>
+      </section>
+
+      <!-- 01. Botones y acciones -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">01 · Botones y acciones</h2>
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-xl grid grid-cols-1 lg:grid-cols-2 gap-xl">
+          <div class="flex flex-col gap-md">
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Jerarquía de variantes</span>
+            <div class="flex flex-wrap items-center gap-md">
+              <button type="button" class="px-lg py-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Primario</button>
+              <button type="button" class="px-lg py-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Secundario</button>
+              <button type="button" class="px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg">Terciario</button>
+              <button type="button" class="px-lg py-sm rounded-sm bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-label text-label-lg">Destructivo</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-md">
+              <button type="button" class="inline-flex items-center gap-xs px-lg py-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+                <i class="ri-add-line text-base" aria-hidden="true"></i>
+                <span>Con icono</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+                <i class="ri-download-2-line text-base" aria-hidden="true"></i>
+                <span>Exportar</span>
+              </button>
+              <button type="button" aria-label="Editar elemento" class="w-9 h-9 rounded-sm border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+                <i class="ri-edit-line text-base" aria-hidden="true"></i>
+              </button>
+              <button type="button" aria-label="Más opciones" class="w-9 h-9 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+                <i class="ri-more-2-fill text-base" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Estados de interacción</span>
+            <div class="flex flex-wrap items-center gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Normal</span>
+                <button type="button" class="px-lg py-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Guardar</button>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Hover</span>
+                <button type="button" class="px-lg py-sm rounded-sm bg-light-primary-hover dark:bg-dark-primary-hover text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Guardar</button>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Focus</span>
+                <button type="button" class="px-lg py-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary ring-2 ring-light-primary dark:ring-dark-primary ring-offset-2 ring-offset-light-surface dark:ring-offset-dark-surface font-label text-label-lg">Guardar</button>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Deshabilitado</span>
+                <button type="button" disabled class="px-lg py-sm rounded-sm bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface-muted dark:text-dark-on-surface-muted border border-light-border dark:border-dark-border font-label text-label-lg cursor-not-allowed">Guardar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Entradas y controles de formulario -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">02 · Campos de formulario y selección</h2>
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Campo de texto (Normal)</span>
+            <input type="text" value="Manual de telefonía" class="rounded-sm border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface px-md py-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Campo de texto (Focus)</span>
+            <input type="text" value="Guía de infraestructura" class="rounded-sm border-2 border-light-primary dark:border-dark-primary bg-light-surface dark:bg-dark-surface px-md py-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-error dark:text-dark-error">Campo con error</span>
+            <input type="text" value="CLI-??" aria-invalid="true" class="rounded-sm border border-light-error dark:border-dark-error bg-light-surface dark:bg-dark-surface px-md py-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            <span class="font-body text-body-sm text-light-error dark:text-dark-error">El código debe ser alfanumérico.</span>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Campo deshabilitado</span>
+            <input type="text" value="Solo lectura" disabled class="rounded-sm border border-light-border dark:border-dark-border bg-light-surface-secondary dark:bg-dark-surface-secondary px-md py-sm font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Buscador</span>
+            <div class="relative">
+              <span class="absolute left-md top-1/2 -translate-y-1/2 text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true">
+                <i class="ri-search-line text-sm"></i>
+              </span>
+              <input type="search" placeholder="Buscar..." class="w-full rounded-sm border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background pl-2xl pr-xl py-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <span class="absolute right-sm top-1/2 -translate-y-1/2 font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">⌘K</span>
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Selector</span>
+            <select class="rounded-sm border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface px-md py-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <option>Tema: OpenDocs</option>
+              <option>Tema: Blueprint Engineering</option>
+              <option>Tema: Knowledge Studio</option>
+            </select>
+          </label>
+
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Checkboxes y Radios</span>
+            <div class="flex items-center gap-lg">
+              <label class="inline-flex items-center gap-xs font-body text-body-sm">
+                <input type="checkbox" checked class="rounded-xs border-light-border dark:border-dark-border text-light-primary dark:text-dark-primary bg-light-surface dark:bg-dark-surface">
+                <span>Activo</span>
+              </label>
+              <label class="inline-flex items-center gap-xs font-body text-body-sm">
+                <input type="checkbox" class="rounded-xs border-light-border dark:border-dark-border text-light-primary dark:text-dark-primary bg-light-surface dark:bg-dark-surface">
+                <span>Borrador</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-lg">
+              <label class="inline-flex items-center gap-xs font-body text-body-sm">
+                <input type="radio" name="vis" checked class="border-light-border dark:border-dark-border text-light-primary dark:text-dark-primary bg-light-surface dark:bg-dark-surface">
+                <span>Público</span>
+              </label>
+              <label class="inline-flex items-center gap-xs font-body text-body-sm">
+                <input type="radio" name="vis" class="border-light-border dark:border-dark-border text-light-primary dark:text-dark-primary bg-light-surface dark:bg-dark-surface">
+                <span>Privado</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Interruptores (Toggles)</span>
+            <div class="flex items-center gap-lg">
+              <button type="button" role="switch" aria-checked="true" aria-label="Publicación automática" class="w-10 h-6 rounded-full bg-light-primary dark:bg-dark-primary p-xs flex justify-end items-center">
+                <span class="w-4 h-4 rounded-full bg-light-on-primary dark:bg-dark-on-primary"></span>
+              </button>
+              <button type="button" role="switch" aria-checked="false" aria-label="Modo estricto" class="w-10 h-6 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border p-xs flex justify-start items-center">
+                <span class="w-4 h-4 rounded-full bg-light-on-surface-muted dark:bg-dark-on-surface-muted"></span>
+              </button>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Compilación automática</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Navegación, menús y tooltips -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">03 · Navegación, menús desplegables y tooltips</h2>
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-xl grid grid-cols-1 lg:grid-cols-3 gap-xl items-start">
+          <div class="lg:col-span-2 flex flex-col gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider">Pestañas</span>
+              <div class="flex items-center gap-lg border-b border-light-border dark:border-dark-border" role="tablist">
+                <button type="button" role="tab" aria-selected="true" class="pb-sm border-b-2 border-light-primary dark:border-dark-primary font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">General</button>
+                <button type="button" role="tab" aria-selected="false" class="pb-sm font-label text-label-lg text-light-on-surface-muted dark:text-dark-on-surface-muted">Estructura</button>
+                <button type="button" role="tab" aria-selected="false" class="pb-sm font-label text-label-lg text-light-on-surface-muted dark:text-dark-on-surface-muted">Exportaciones</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-lg">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider">Control segmentado</span>
+                <div class="inline-flex items-center p-xs rounded-sm bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border">
+                  <button type="button" class="px-md py-xs rounded-xs font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Edición</button>
+                  <button type="button" class="px-md py-xs rounded-xs bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Dividido</button>
+                  <button type="button" class="px-md py-xs rounded-xs font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Vista previa</button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider">Breadcrumbs</span>
+                <nav aria-label="Ruta" class="flex items-center gap-xs font-label text-label-md">
+                  <span class="text-light-on-surface-muted dark:text-dark-on-surface-muted">Proyectos</span>
+                  <i class="ri-arrow-right-s-line text-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+                  <span class="text-light-on-surface-muted dark:text-dark-on-surface-muted">Telefonía IP</span>
+                  <i class="ri-arrow-right-s-line text-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+                  <span class="text-light-on-surface dark:text-dark-on-surface">Dar de alta</span>
+                </nav>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-md pt-xs">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider">Tooltip:</span>
+              <span role="tooltip" class="px-md py-xs rounded-xs bg-dark-surface dark:bg-light-surface text-dark-on-surface dark:text-light-on-surface font-label text-label-md">
+                Exportar paquete HTML autónomo (⌘E)
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider">Menú desplegable</span>
+            <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-xs flex flex-col gap-xs shadow-sm w-56">
+              <button type="button" class="flex items-center gap-sm px-md py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary font-label text-label-md text-light-on-surface dark:text-dark-on-surface text-left">
+                <i class="ri-edit-line text-sm" aria-hidden="true"></i>
+                <span>Editar documento</span>
+              </button>
+              <button type="button" class="flex items-center gap-sm px-md py-xs rounded-xs hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-md text-light-on-surface dark:text-dark-on-surface text-left">
+                <i class="ri-file-copy-line text-sm" aria-hidden="true"></i>
+                <span>Duplicar sección</span>
+              </button>
+              <div class="h-px bg-light-border dark:bg-dark-border my-xs"></div>
+              <button type="button" class="flex items-center gap-sm px-md py-xs rounded-xs hover:bg-light-error-soft dark:hover:bg-dark-error-soft font-label text-label-md text-light-error dark:text-dark-error text-left">
+                <i class="ri-delete-bin-line text-sm" aria-hidden="true"></i>
+                <span>Archivar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Badges, alertas, notificaciones, progreso y estados -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">04 · Badges, alertas, progreso y estados del sistema</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-xl flex flex-col gap-lg">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-xs bg-light-success-soft dark:bg-dark-success-soft text-light-on-success-soft dark:text-dark-on-success-soft font-label text-label-md">Activo</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-xs bg-light-warning-soft dark:bg-dark-warning-soft text-light-on-warning-soft dark:text-dark-on-warning-soft font-label text-label-md">En revisión</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-xs bg-light-error-soft dark:bg-dark-error-soft text-light-on-error-soft dark:text-dark-on-error-soft font-label text-label-md">Error</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-xs bg-light-info-soft dark:bg-dark-info-soft text-light-on-info-soft dark:text-dark-on-info-soft font-label text-label-md">Borrador</span>
+              <span class="px-sm py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">24</span>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <div class="p-md rounded-sm bg-light-info-soft dark:bg-dark-info-soft text-light-on-info-soft dark:text-dark-on-info-soft flex items-center gap-sm font-body text-body-sm">
+                <i class="ri-information-line text-base shrink-0" aria-hidden="true"></i>
+                <span>La compilación HTML conserva el tema asignado al cliente.</span>
+              </div>
+              <div class="p-md rounded-sm bg-light-success-soft dark:bg-dark-success-soft text-light-on-success-soft dark:text-dark-on-success-soft flex items-center gap-sm font-body text-body-sm">
+                <i class="ri-checkbox-circle-line text-base shrink-0" aria-hidden="true"></i>
+                <span>Exportación completada sin enlaces rotos.</span>
+              </div>
+              <div class="p-md rounded-sm bg-light-error-soft dark:bg-dark-error-soft text-light-on-error-soft dark:text-dark-on-error-soft flex items-center justify-between gap-sm font-body text-body-sm">
+                <span class="flex items-center gap-sm">
+                  <i class="ri-error-warning-line text-base shrink-0" aria-hidden="true"></i>
+                  <span>Falta asignar un tema visual al proyecto.</span>
+                </span>
+                <button type="button" class="font-label text-label-md underline shrink-0">Resolver</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-xl flex flex-col gap-lg">
+            <div class="p-md rounded-sm border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <i class="ri-check-line text-base text-light-success dark:text-dark-success" aria-hidden="true"></i>
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Notificación: Cambios guardados en el borrador</span>
+              </div>
+              <button type="button" aria-label="Cerrar notificación" class="text-light-on-surface-muted dark:text-dark-on-surface-muted"><i class="ri-close-line text-base" aria-hidden="true"></i></button>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between font-label text-label-md">
+                <span class="text-light-on-surface dark:text-dark-on-surface">Generando paquete HTML autónomo...</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">68%</span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary overflow-hidden">
+                <div class="h-full w-2/3 rounded-full bg-light-primary dark:bg-dark-primary"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-md">
+              <div class="p-md rounded-sm border border-dashed border-light-border dark:border-dark-border flex flex-col items-center text-center gap-xs">
+                <i class="ri-folder-open-line text-lg text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Sin documentos</span>
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Crea el primer capítulo.</span>
+              </div>
+              <div class="p-md rounded-sm border border-light-border dark:border-dark-border flex flex-col justify-center gap-sm">
+                <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase">Cargando</span>
+                <div class="h-3 w-3/4 rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary"></div>
+                <div class="h-2.5 w-full rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary"></div>
+                <div class="h-2.5 w-2/3 rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. Tarjetas, filtros, tabla administrativa y paginación -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">05 · Tarjetas, tabla administrativa y paginación</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg items-start">
+          <div class="flex flex-col gap-md">
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-primary-soft dark:text-dark-primary">DOC-104</span>
+                <span class="px-sm py-xs rounded-xs bg-light-success-soft dark:bg-dark-success-soft text-light-on-success-soft dark:text-dark-on-success-soft font-label text-label-md">Activo</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Manual de telefonía</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Grupo Norte Telecom · 14 documentos</p>
+            </article>
+
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <span class="w-8 h-8 rounded-sm bg-light-primary-soft dark:bg-dark-primary-soft text-light-on-primary-soft dark:text-dark-on-primary-soft flex items-center justify-center">
+                  <i class="ri-file-text-line text-base" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <div class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Dar de alta un usuario</div>
+                  <div class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Actualizado hace 2 h</div>
+                </div>
+              </div>
+              <i class="ri-arrow-right-line text-base text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+            </article>
+          </div>
+
+          <div class="lg:col-span-2 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded overflow-hidden">
+            <div class="px-lg py-md border-b border-light-border dark:border-dark-border flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-xs bg-light-primary-soft dark:bg-dark-primary-soft text-light-on-primary-soft dark:text-dark-on-primary-soft font-label text-label-md">Estado: Activo</span>
+                <span class="px-sm py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Tema: OpenDocs</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">2 seleccionados</span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-border dark:border-dark-border">
+                <tr>
+                  <th scope="col" class="w-10 px-md py-sm"><input type="checkbox" aria-label="Seleccionar todos" class="rounded-xs border-light-border dark:border-dark-border text-light-primary dark:text-dark-primary"></th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted whitespace-nowrap">Cliente</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted whitespace-nowrap">Proyectos</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted whitespace-nowrap">Estado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-border dark:divide-dark-border">
+                <tr>
+                  <td class="px-md py-sm"><input type="checkbox" checked aria-label="Seleccionar Grupo Norte" class="rounded-xs border-light-border dark:border-dark-border text-light-primary dark:text-dark-primary"></td>
+                  <td class="px-md py-sm font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Grupo Norte Telecom</td>
+                  <td class="px-md py-sm font-mono text-mono-sm tabular-nums">06</td>
+                  <td class="px-md py-sm"><span class="px-sm py-xs rounded-xs bg-light-success-soft dark:bg-dark-success-soft text-light-on-success-soft dark:text-dark-on-success-soft font-label text-label-md">Activo</span></td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm"><input type="checkbox" aria-label="Seleccionar Banca Austral" class="rounded-xs border-light-border dark:border-dark-border text-light-primary dark:text-dark-primary"></td>
+                  <td class="px-md py-sm font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Banca Austral</td>
+                  <td class="px-md py-sm font-mono text-mono-sm tabular-nums">04</td>
+                  <td class="px-md py-sm"><span class="px-sm py-xs rounded-xs bg-light-warning-soft dark:bg-dark-warning-soft text-light-on-warning-soft dark:text-dark-on-warning-soft font-label text-label-md">En revisión</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="px-lg py-sm border-t border-light-border dark:border-dark-border flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">1–2 de 8</span>
+              <div class="flex items-center gap-xs">
+                <button type="button" class="px-sm py-xs rounded-xs border border-light-border dark:border-dark-border font-label text-label-md">Anterior</button>
+                <button type="button" class="w-7 h-7 rounded-xs bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">1</button>
+                <button type="button" class="px-sm py-xs rounded-xs border border-light-border dark:border-dark-border font-label text-label-md">Siguiente</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. Diálogos modales y paneles laterales -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">06 · Diálogos modales y paneles laterales</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+          <div class="bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border rounded p-xl flex items-center justify-center">
+            <div role="dialog" aria-label="Confirmar exportación" class="w-full max-w-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-xl flex flex-col gap-md shadow-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Publicar exportación HTML</h3>
+                <button type="button" aria-label="Cerrar modal" class="text-light-on-surface-muted dark:text-dark-on-surface-muted"><i class="ri-close-line text-lg" aria-hidden="true"></i></button>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Se generará un paquete autónomo con el tema OpenDocs para Grupo Norte Telecom.</p>
+              <div class="flex items-center justify-end gap-sm pt-sm">
+                <button type="button" class="px-md py-xs rounded-sm border border-light-border dark:border-dark-border font-label text-label-md">Cancelar</button>
+                <button type="button" class="px-lg py-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Publicar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border rounded flex justify-end overflow-hidden">
+            <aside aria-label="Panel lateral de propiedades" class="w-80 bg-light-surface dark:bg-dark-surface border-l border-light-border dark:border-dark-border p-lg flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-sm">
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Propiedades del documento</span>
+                  <button type="button" aria-label="Cerrar panel" class="text-light-on-surface-muted dark:text-dark-on-surface-muted"><i class="ri-close-line text-base" aria-hidden="true"></i></button>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase">Identificador</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">DOC-104-USR</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase">Autor responsable</span>
+                  <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Elena Vance</span>
+                </div>
+              </div>
+              <button type="button" class="w-full py-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Aplicar cambios</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

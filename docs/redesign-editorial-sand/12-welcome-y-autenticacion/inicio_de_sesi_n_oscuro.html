@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creador-Contenido · Iniciar sesión (Modo oscuro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-dark-background text-dark-on-background font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-dark-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Panel izquierdo (45% identidad visual) -->
+    <aside class="hidden lg:flex lg:w-[45%] min-h-[1024px] bg-dark-surface-secondary border-r border-dark-border p-2xl flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center gap-sm">
+        <div class="w-9 h-9 rounded-sm border border-dark-border bg-dark-surface flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true">
+            <path d="M14 3L6 23h3.2l4.8-12 4.8 12H22L14 3z" fill="currentColor" class="text-dark-warning"></path>
+            <circle cx="14" cy="14" r="2.2" fill="currentColor" class="text-dark-warning"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Creador-Contenido</span>
+          <span class="font-label text-label-sm uppercase text-dark-on-surface-muted" data-design-text-token="label-sm">Documentación técnica</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-xl my-auto py-xl">
+        <div class="flex flex-col gap-md">
+          <h1 class="font-display text-display-lg text-dark-on-background text-balance" data-design-text-token="display-lg">Tu espacio de trabajo para crear documentación profesional.</h1>
+          <p class="font-body text-body-md text-dark-on-surface-muted text-pretty" data-design-text-token="body-md">Organiza manuales, redacta con vista previa en tiempo real y construye documentos autónomos para cada cliente desde un solo lugar.</p>
+        </div>
+
+        <div class="rounded-lg border border-dark-border bg-dark-surface p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-dark-border pb-sm">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-muted" data-design-text-token="label-sm">Vista de estudio · Ejemplo</span>
+            <span class="px-xs py-0 rounded-xs bg-dark-primary-soft text-dark-on-primary-soft font-mono text-mono-sm" data-design-text-token="mono-sm">Markdown</span>
+          </div>
+          <div class="grid grid-cols-2 gap-md">
+            <div class="rounded-sm border border-dark-border bg-dark-background p-sm flex flex-col gap-xs">
+              <span class="font-mono text-mono-sm text-dark-on-surface" data-design-text-token="mono-sm">## 1. Requisitos</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-muted" data-design-text-token="mono-sm">1. Verificar acceso</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-muted" data-design-text-token="mono-sm">2. Adjuntar captura</span>
+            </div>
+            <div class="rounded-sm border border-dark-border bg-dark-surface p-sm flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Manual técnico</span>
+              <span class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Vista previa lista para entrega al cliente.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-dark-on-surface-muted">
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">© 2026 Netjer Networks México</span>
+        <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Sistema interno</span>
+      </div>
+    </aside>
+
+    <!-- Panel derecho (55% acceso) -->
+    <main class="flex-1 lg:w-[55%] min-h-[1024px] bg-dark-surface flex flex-col justify-between p-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex lg:hidden items-center gap-sm">
+        <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Creador-Contenido</span>
+        <span class="font-label text-label-sm uppercase text-dark-on-surface-muted" data-design-text-token="label-sm">Netjer Networks</span>
+      </div>
+
+      <div class="w-full max-w-[420px] mx-auto my-auto py-xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Bienvenido de nuevo</h2>
+          <p class="font-body text-body-md text-dark-on-surface-muted" data-design-text-token="body-md">Inicia sesión para continuar con tus proyectos de documentación.</p>
+        </div>
+
+        <form class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="login-email-dark" class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Correo electrónico</label>
+            <div class="relative">
+              <i class="ri-at-line text-sm text-dark-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="login-email-dark" type="email" placeholder="nombre@empresa.com" class="w-full h-10 pl-2xl pr-md rounded-sm bg-dark-background border border-dark-border font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-muted focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="login-password-dark" class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Contraseña</label>
+              <a href="#" class="font-label text-label-sm text-dark-primary hover:underline" data-design-text-token="label-sm">¿Olvidaste tu contraseña?</a>
+            </div>
+            <div class="relative">
+              <i class="ri-lock-line text-sm text-dark-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="login-password-dark" type="password" placeholder="Ingresa tu contraseña" class="w-full h-10 pl-2xl pr-2xl rounded-sm bg-dark-background border border-dark-border font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-muted focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <button type="button" title="Mostrar u ocultar contraseña" class="absolute right-sm top-1/2 -translate-y-1/2 w-7 h-7 rounded-xs text-dark-on-surface-muted hover:text-dark-on-surface flex items-center justify-center">
+                <i class="ri-eye-line text-base"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm py-xs">
+            <input id="login-remember-dark" type="checkbox" class="w-4 h-4 rounded-xs border-dark-border bg-dark-background text-dark-primary focus:ring-dark-primary">
+            <label for="login-remember-dark" class="font-body text-body-sm text-dark-on-surface cursor-pointer" data-design-text-token="body-sm">Mantener la sesión iniciada</label>
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full h-9 px-md rounded-sm bg-dark-primary hover:bg-dark-primary-hover text-dark-on-primary inline-flex items-center justify-center gap-xs transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Iniciar sesión</span>
+            <i class="ri-arrow-right-line text-base"></i>
+          </button>
+        </form>
+
+        <div class="pt-md border-t border-dark-border text-center">
+          <p class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Las cuentas son creadas por el administrador del sistema.</p>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="#" class="inline-flex items-center gap-xs font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface" data-design-text-token="label-md">
+          <i class="ri-arrow-left-line text-sm"></i>
+          <span>Volver al inicio</span>
+        </a>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

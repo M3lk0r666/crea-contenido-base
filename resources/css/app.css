@@ -4,6 +4,10 @@
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
 
+/* Editorial Sand: titulares editoriales y datos técnicos (solo latín, el peso que se usa) */
+@import "@fontsource/playfair-display/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+
 /* Estilos del documento entregado: vista previa y archivo final */
 @import "../deliverable/contenido.css";
 
@@ -13,6 +17,103 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Editorial Sand: tokens del portal (fase 6.2).
+ *
+ * Cada token es un trío RGB para que Tailwind admita opacidad:
+ * «bg-ui-primary/40». En tailwind.config.js se exponen con el prefijo «ui-»
+ * (bg-ui-surface, text-ui-on-surface, border-ui-border…). El modo oscuro solo
+ * redefine las variables: una vista migrada no necesita clases «dark:» de color.
+ *
+ * Fuente: docs/redesign-editorial-sand/DESIGN_SYSTEM.md §2. Los 58 valores de
+ * Stitch van tal cual; los que agrega este archivo para accesibilidad están
+ * marcados y documentados ahí (§12).
+ *
+ * Nada aquí alcanza a .documento: son variables con nombre propio (--ui-*) y
+ * las utilidades solo existen donde una vista las use.
+ */
+@layer base {
+    :root {
+        --ui-background: 243 240 234;          /* #F3F0EA */
+        --ui-on-background: 41 40 36;          /* #292824 */
+        --ui-surface: 255 254 252;             /* #FFFEFC */
+        --ui-on-surface: 41 40 36;             /* #292824 */
+        --ui-on-surface-muted: 99 93 82;       /* #635D52 */
+        --ui-surface-secondary: 234 230 222;   /* #EAE6DE */
+        --ui-on-surface-secondary: 41 40 36;   /* #292824 */
+        --ui-border: 220 214 204;              /* #DCD6CC */
+        --ui-primary: 130 115 79;              /* #82734F */
+        --ui-on-primary: 255 255 255;          /* #FFFFFF */
+        --ui-primary-hover: 107 93 59;         /* #6B5D3B */
+        --ui-primary-soft: 237 232 220;        /* #EDE8DC */
+        --ui-on-primary-soft: 82 69 37;        /* #524525 */
+        --ui-success: 46 111 78;               /* #2E6F4E */
+        --ui-on-success: 255 255 255;
+        --ui-success-soft: 228 241 234;        /* #E4F1EA */
+        --ui-on-success-soft: 30 77 53;        /* #1E4D35 */
+        --ui-warning: 154 91 19;               /* #9A5B13 */
+        --ui-on-warning: 255 255 255;
+        --ui-warning-soft: 247 235 221;        /* #F7EBDD */
+        --ui-on-warning-soft: 110 63 11;       /* #6E3F0B */
+        --ui-error: 186 26 26;                 /* #BA1A1A */
+        --ui-on-error: 255 255 255;
+        --ui-error-soft: 249 227 226;          /* #F9E3E2 */
+        --ui-on-error-soft: 126 16 16;         /* #7E1010 */
+        --ui-info: 58 95 130;                  /* #3A5F82 */
+        --ui-on-info: 255 255 255;
+        --ui-info-soft: 230 238 245;           /* #E6EEF5 */
+        --ui-on-info-soft: 38 64 89;           /* #264059 */
+
+        /* Agregados por accesibilidad (no vienen de Stitch) */
+        --ui-border-strong: 143 135 120;       /* #8F8778 · contorno de controles, 3.5:1 (WCAG 1.4.11) */
+        --ui-primary-text: 107 93 59;          /* #6B5D3B · texto de marca sobre background o soft, 5.2:1+ */
+
+        /* Profundidad */
+        --ui-shadow-card: 0 1px 2px rgba(41, 40, 36, 0.04);
+        --ui-shadow-overlay: 0 8px 24px rgba(41, 40, 36, 0.12);
+        --ui-overlay: 41 40 36;                /* velo de modales, se usa al 40 % */
+    }
+
+    .dark {
+        --ui-background: 23 22 20;             /* #171614 */
+        --ui-on-background: 240 237 230;       /* #F0EDE6 */
+        --ui-surface: 33 31 28;                /* #211F1C */
+        --ui-on-surface: 240 237 230;          /* #F0EDE6 */
+        --ui-on-surface-muted: 180 171 156;    /* #B4AB9C */
+        --ui-surface-secondary: 43 40 35;      /* #2B2823 */
+        --ui-on-surface-secondary: 240 237 230;
+        --ui-border: 59 55 48;                 /* #3B3730 */
+        --ui-primary: 199 181 138;             /* #C7B58A */
+        --ui-on-primary: 23 22 20;             /* #171614 */
+        --ui-primary-hover: 215 197 155;       /* #D7C59B */
+        --ui-primary-soft: 51 46 36;           /* #332E24 */
+        --ui-on-primary-soft: 229 215 179;     /* #E5D7B3 */
+        --ui-success: 111 194 151;             /* #6FC297 */
+        --ui-on-success: 16 40 27;             /* #10281B */
+        --ui-success-soft: 29 51 39;           /* #1D3327 */
+        --ui-on-success-soft: 149 217 181;     /* #95D9B5 */
+        --ui-warning: 224 164 88;              /* #E0A458 */
+        --ui-on-warning: 43 25 4;              /* #2B1904 */
+        --ui-warning-soft: 54 41 26;           /* #36291A */
+        --ui-on-warning-soft: 236 192 130;     /* #ECC082 */
+        --ui-error: 242 139 130;               /* #F28B82 */
+        --ui-on-error: 59 7 7;                 /* #3B0707 */
+        --ui-error-soft: 58 30 30;             /* #3A1E1E */
+        --ui-on-error-soft: 248 180 174;       /* #F8B4AE */
+        --ui-info: 134 176 217;                /* #86B0D9 */
+        --ui-on-info: 16 33 48;                /* #102130 */
+        --ui-info-soft: 30 43 56;              /* #1E2B38 */
+        --ui-on-info-soft: 172 203 232;        /* #ACCBE8 */
+
+        --ui-border-strong: 115 107 94;        /* #736B5E · 3.1:1 sobre surface */
+        --ui-primary-text: 199 181 138;        /* #C7B58A · ya cumple: 7.3:1+ */
+
+        --ui-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --ui-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.4);
+        --ui-overlay: 0 0 0;
+    }
+}
 
 @layer components {
     /*

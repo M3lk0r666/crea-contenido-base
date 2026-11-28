@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="es" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creador-Contenido · Selector de proyecto desplegado (Modo claro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-light-background text-light-on-background font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar Expandido (260px) -->
+    <aside class="w-[260px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-border flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-[52px] px-lg border-b border-light-border flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-7 h-7 shrink-0 rounded-xs border border-dashed border-light-border bg-light-surface-secondary flex items-center justify-center"><span class="font-mono text-mono-sm text-light-on-surface-muted" data-design-text-token="mono-sm">N</span></div>
+            <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Creador-Contenido</span>
+          </div>
+        </div>
+        <nav aria-label="Navegación principal" class="p-md flex flex-col gap-lg">
+          <div class="flex flex-col gap-xs"><a href="#" class="flex items-center gap-sm px-md py-sm rounded-sm text-light-on-surface-muted"><i class="ri-layout-grid-line text-base"></i><span class="font-label text-label-lg" data-design-text-token="label-lg">Panel</span></a></div>
+          <div class="flex flex-col gap-xs">
+            <div class="px-md pb-xs"><span class="font-label text-label-sm uppercase text-light-on-surface-muted" data-design-text-token="label-sm">CONTENIDO</span></div>
+            <a href="#" class="flex items-center gap-sm px-md py-sm rounded-sm text-light-on-surface-muted"><i class="ri-building-line text-base"></i><span class="font-label text-label-lg" data-design-text-token="label-lg">Clientes</span></a>
+            <a href="#" class="flex items-center gap-sm px-md py-sm rounded-sm text-light-on-surface-muted"><i class="ri-book-2-line text-base"></i><span class="font-label text-label-lg" data-design-text-token="label-lg">Proyectos</span></a>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="px-md pb-xs"><span class="font-label text-label-sm uppercase text-light-on-surface-muted" data-design-text-token="label-sm">ENTREGA</span></div>
+            <a href="#" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-sm bg-light-primary-soft text-light-on-primary-soft"><i class="ri-inbox-archive-line text-base"></i><span class="font-label text-label-lg" data-design-text-token="label-lg">Construcciones</span></a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Columna principal -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-[52px] px-xl bg-light-surface border-b border-light-border flex items-center justify-between gap-lg">
+        <nav aria-label="Ruta de navegación" class="flex items-center gap-sm min-w-0">
+          <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Creador-Contenido</span>
+          <i class="ri-arrow-right-s-line text-sm text-light-on-surface-muted"></i>
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Construcciones</span>
+        </nav>
+      </header>
+
+      <main class="flex-1 p-xl max-w-[1600px] w-full mx-auto flex flex-col gap-lg">
+
+        <!-- Encabezado con Selector de proyecto anclado -->
+        <section class="flex flex-wrap items-end justify-between gap-lg relative">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <h1 class="font-display text-display-lg text-light-on-background" data-design-text-token="display-lg">Construcciones</h1>
+              <span class="px-sm py-xs rounded-full bg-light-surface border border-light-border font-mono text-mono-sm text-light-on-surface-muted tabular-nums" data-design-text-token="mono-sm">45 entregables</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">Los documentos generados y listos para entregar al cliente. Se construyen desde la ficha de cada proyecto.</p>
+          </div>
+
+          <div class="relative">
+            <button type="button" aria-haspopup="menu" aria-expanded="true" class="inline-flex items-center gap-sm px-md py-sm rounded-sm bg-light-primary-hover text-light-on-primary shadow-sm">
+              <i class="ri-rocket-line text-base"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Nueva construcción</span>
+              <i class="ri-arrow-up-s-line text-base"></i>
+            </button>
+
+            <!-- Menú contextual anclado -->
+            <div role="menu" aria-label="Seleccionar proyecto" class="absolute right-0 top-12 z-30 w-[350px] rounded-lg border border-light-border bg-light-surface shadow-xl overflow-hidden flex flex-col">
+              <div class="p-md border-b border-light-border flex flex-col gap-sm bg-light-background/50">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">¿De qué proyecto?</span>
+                <div class="relative">
+                  <i class="ri-search-line text-sm text-light-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input type="search" placeholder="Buscar proyecto..." class="w-full h-9 pl-2xl pr-md rounded-sm bg-light-surface border border-light-primary ring-2 ring-light-primary/20 text-light-on-surface placeholder:text-light-on-surface-muted font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+              </div>
+
+              <div class="max-h-[320px] overflow-y-auto p-xs flex flex-col gap-0.5">
+                <button type="button" role="menuitem" class="w-full px-md py-sm rounded-sm hover:bg-light-primary-soft/60 flex items-start gap-md text-left">
+                  <i class="ri-folder-3-line text-base text-light-primary shrink-0 mt-0.5"></i>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Guía de Administración de Telefonía...</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted truncate" data-design-text-token="body-sm">Universidad Autónoma de la Ciudad de México</span>
+                  </div>
+                </button>
+                <button type="button" role="menuitem" class="w-full px-md py-sm rounded-sm hover:bg-light-primary-soft/60 flex items-start gap-md text-left">
+                  <i class="ri-folder-3-line text-base text-light-on-surface-muted shrink-0 mt-0.5"></i>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Guia – Conexión a switches vía con...</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted truncate" data-design-text-token="body-sm">Universidad Autónoma de la Ciudad de México</span>
+                  </div>
+                </button>
+                <button type="button" role="menuitem" class="w-full px-md py-sm rounded-sm hover:bg-light-primary-soft/60 flex items-start gap-md text-left">
+                  <i class="ri-folder-3-line text-base text-light-on-surface-muted shrink-0 mt-0.5"></i>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">OneDrive 365</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted truncate" data-design-text-token="body-sm">Demo S.A. de C.V.</span>
+                  </div>
+                </button>
+                <button type="button" role="menuitem" class="w-full px-md py-sm rounded-sm hover:bg-light-primary-soft/60 flex items-start gap-md text-left">
+                  <i class="ri-folder-3-line text-base text-light-on-surface-muted shrink-0 mt-0.5"></i>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Guía de Administración de Telefonía...</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted truncate" data-design-text-token="body-sm">Universidad Autónoma de la Ciudad de México</span>
+                  </div>
+                </button>
+                <button type="button" role="menuitem" class="w-full px-md py-sm rounded-sm hover:bg-light-primary-soft/60 flex items-start gap-md text-left">
+                  <i class="ri-folder-3-line text-base text-light-on-surface-muted shrink-0 mt-0.5"></i>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Guía de Administración de Telefonía</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted truncate" data-design-text-token="body-sm">Universidad Autónoma de la Ciudad de México</span>
+                  </div>
+                </button>
+                <button type="button" role="menuitem" class="w-full px-md py-sm rounded-sm hover:bg-light-primary-soft/60 flex items-start gap-md text-left">
+                  <i class="ri-folder-3-line text-base text-light-on-surface-muted shrink-0 mt-0.5"></i>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Manual de la PBX Grandstream</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted truncate" data-design-text-token="body-sm">Demo S.A. de C.V.</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Indicadores y tabla detrás -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <div class="rounded-lg border border-light-border bg-light-surface p-lg flex items-start justify-between">
+            <div class="flex flex-col gap-xs"><span class="font-label text-label-sm uppercase text-light-on-surface-muted" data-design-text-token="label-sm">Construcciones</span><span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">45 archivos</span></div>
+          </div>
+          <div class="rounded-lg border border-light-border bg-light-surface p-lg flex items-start justify-between">
+            <div class="flex flex-col gap-xs"><span class="font-label text-label-sm uppercase text-light-on-surface-muted" data-design-text-token="label-sm">Espacio ocupado</span><span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">347.4 MB</span></div>
+          </div>
+          <div class="rounded-lg border border-light-border bg-light-surface p-lg flex items-start justify-between">
+            <div class="flex flex-col gap-xs"><span class="font-label text-label-sm uppercase text-light-on-surface-muted" data-design-text-token="label-sm">Proyectos con entregable</span><span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">5 proyectos</span></div>
+          </div>
+        </section>
+
+        <section class="rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between py-sm border-b border-light-border">
+            <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">guia-de-administracion-de-telefonia-zoom-copia.html</span>
+            <span class="px-sm py-xs rounded-full bg-light-warning-soft text-light-on-warning-soft font-label text-label-sm" data-design-text-token="label-sm">16 avisos</span>
+          </div>
+          <div class="flex items-center justify-between py-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">guia-de-administracion-de-telefonia-zoom-copia.html</span>
+            <span class="px-sm py-xs rounded-full bg-light-warning-soft text-light-on-warning-soft font-label text-label-sm" data-design-text-token="label-sm">16 avisos</span>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>

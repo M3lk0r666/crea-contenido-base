@@ -1,0 +1,551 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca de temas — Editorial Sand</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar Principal -->
+    <aside class="w-[260px] shrink-0 min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-[52px] px-lg border-b border-light-border dark:border-dark-border flex items-center gap-md">
+          <div class="w-7 h-7 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+            <i class="ri-book-open-line text-sm" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate" data-design-text-token="title-md">Editorial Sand</div>
+            <div class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Content Studio</div>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación principal" class="p-md flex flex-col gap-xl">
+          <div class="flex flex-col gap-xs">
+            <div class="px-md py-xs font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Espacio de trabajo</div>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-dashboard-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-building-2-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Clientes</span>
+            </a>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-folder-3-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Proyectos</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="px-md py-xs font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Producción</div>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-file-text-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Documentos</span>
+            </a>
+            <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-sm bg-light-primary-soft dark:bg-dark-primary-soft text-light-on-primary-soft dark:text-dark-on-primary-soft font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-palette-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Biblioteca de temas</span>
+            </a>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-hammer-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Construcciones y exportaciones</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="px-md py-xs font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Administración</div>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-shield-user-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Usuarios y roles</span>
+            </a>
+            <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg transition-colors duration-state-change">
+              <i class="ri-settings-3-line text-base" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Configuración</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-light-border dark:border-dark-border flex flex-col gap-md">
+        <div class="grid grid-cols-2 gap-xs p-xs rounded-sm bg-light-surface-secondary dark:bg-dark-surface-secondary" role="group" aria-label="Selector de modo visual">
+          <button type="button" aria-pressed="true" class="flex items-center justify-center gap-xs py-xs px-sm rounded-xs bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border font-label text-label-md">
+            <i class="ri-sun-line text-sm" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Claro</span>
+          </button>
+          <button type="button" aria-pressed="false" class="flex items-center justify-center gap-xs py-xs px-sm rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+            <i class="ri-moon-line text-sm" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Oscuro</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-md px-xs py-xs">
+          <div class="w-8 h-8 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border flex items-center justify-center font-label text-label-md text-light-on-surface dark:text-dark-on-surface shrink-0">
+            <span data-design-text-token="label-md">EV</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Elena Vance</div>
+            <div class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate" data-design-text-token="body-sm">Directora editorial</div>
+          </div>
+          <button type="button" aria-label="Opciones de perfil" class="w-7 h-7 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+            <i class="ri-more-2-fill text-base" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-[52px] shrink-0 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border px-xl flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md min-w-0">
+          <button type="button" aria-label="Plegar barra lateral" class="w-8 h-8 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center transition-colors duration-state-change">
+            <i class="ri-sidebar-fold-line text-base" aria-hidden="true"></i>
+          </button>
+          <div class="h-4 w-px bg-light-border dark:bg-dark-border"></div>
+          <nav aria-label="Ruta de navegación" class="flex items-center gap-sm font-label text-label-lg">
+            <span class="text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-lg">Producción</span>
+            <i class="ri-arrow-right-s-line text-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+            <span class="text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Biblioteca de temas</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="relative w-64">
+            <span class="absolute left-md top-1/2 -translate-y-1/2 text-light-on-surface-muted dark:text-dark-on-surface-muted pointer-events-none" aria-hidden="true">
+              <i class="ri-search-line text-sm"></i>
+            </span>
+            <input type="search" placeholder="Buscar documentación..." class="w-full rounded-sm border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background pl-2xl pr-xl py-xs font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+            <span class="absolute right-sm top-1/2 -translate-y-1/2 font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="mono-sm">⌘K</span>
+          </div>
+          <button type="button" aria-label="Notificaciones de compilación" class="w-8 h-8 rounded-sm border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center justify-center relative transition-colors duration-state-change">
+            <i class="ri-notification-3-line text-base" aria-hidden="true"></i>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary absolute top-1.5 right-1.5"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 p-xl lg:p-2xl max-w-[1440px] w-full mx-auto flex flex-col gap-xl">
+        <!-- Editorial Header -->
+        <section class="flex flex-wrap items-end justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">Biblioteca de temas</h1>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Explora y selecciona la identidad visual de tus documentos.</p>
+          </div>
+          <button type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded-sm border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">
+            <i class="ri-upload-2-line text-base" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Importar tema</span>
+          </button>
+        </section>
+
+        <!-- Compact Filter & Category Bar -->
+        <section aria-label="Filtros de temas" class="flex flex-wrap items-center justify-between gap-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded p-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <div class="relative w-64">
+              <span class="absolute left-md top-1/2 -translate-y-1/2 text-light-on-surface-muted dark:text-dark-on-surface-muted pointer-events-none" aria-hidden="true">
+                <i class="ri-search-line text-sm"></i>
+              </span>
+              <input type="search" placeholder="Buscar tema visual..." class="w-full rounded-sm border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background pl-2xl pr-md py-xs font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="Categorías de temas">
+              <button type="button" role="tab" aria-selected="true" class="px-md py-xs rounded-xs bg-light-primary-soft dark:bg-dark-primary-soft text-light-on-primary-soft dark:text-dark-on-primary-soft font-label text-label-md">Todos</button>
+              <button type="button" role="tab" aria-selected="false" class="px-md py-xs rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-md">Técnico</button>
+              <button type="button" role="tab" aria-selected="false" class="px-md py-xs rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-md">Editorial</button>
+              <button type="button" role="tab" aria-selected="false" class="px-md py-xs rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-md">Operativo</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-sm border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+              <i class="ri-filter-3-line text-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Modo: Claro y oscuro</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Theme Gallery Grid (3 cols, each thumbnail preserves its OWN final document theme palette!) -->
+        <section aria-label="Catálogo de temas visuales" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl items-stretch">
+          <!-- 1. OpenDocs (Selected) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border-2 border-light-primary dark:border-dark-primary rounded overflow-hidden flex flex-col justify-between">
+            <div class="p-lg border-b border-light-border dark:border-dark-border" style="background-color: #F8FAFC;">
+              <div class="rounded-sm overflow-hidden border" style="background-color: #FFFFFF; border-color: #E2E8F0;">
+                <div class="px-md py-xs border-b flex items-center justify-between" style="background-color: #F1F5F9; border-color: #E2E8F0;">
+                  <span class="font-mono text-mono-sm" style="color: #0F172A;">OpenDocs</span>
+                  <span class="w-12 h-2 rounded-full" style="background-color: #2563EB;"></span>
+                </div>
+                <div class="p-md grid grid-cols-3 gap-sm">
+                  <div class="col-span-1 flex flex-col gap-xs pr-sm border-r" style="border-color: #E2E8F0;">
+                    <div class="h-2 w-full rounded-xs" style="background-color: #DBEAFE;"></div>
+                    <div class="h-2 w-4/5 rounded-xs" style="background-color: #E2E8F0;"></div>
+                    <div class="h-2 w-3/4 rounded-xs" style="background-color: #E2E8F0;"></div>
+                  </div>
+                  <div class="col-span-2 flex flex-col gap-xs">
+                    <div class="h-3 w-3/4 rounded-xs" style="background-color: #0F172A;"></div>
+                    <div class="h-1.5 w-full rounded-xs" style="background-color: #CBD5E1;"></div>
+                    <div class="h-1.5 w-5/6 rounded-xs" style="background-color: #CBD5E1;"></div>
+                    <div class="h-8 w-full rounded-xs mt-xs" style="background-color: #EFF6FF; border: 1px solid #BFDBFE;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-lg flex flex-col gap-sm flex-1">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">OpenDocs</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Documentación técnica limpia con navegación lateral fija y acento azul.</p>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 inline-flex items-center gap-xs px-sm py-xs rounded-xs bg-light-success-soft dark:bg-dark-success-soft text-light-on-success-soft dark:text-dark-on-success-soft font-label text-label-md" data-design-text-token="label-md">Seleccionado</span>
+              </div>
+              <div class="flex items-center gap-xs pt-xs">
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #FFFFFF;" title="Fondo"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #0F172A;" title="Texto"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #2563EB;" title="Acento"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #EFF6FF;" title="Secundario"></span>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-light-border dark:border-dark-border flex items-center justify-between">
+              <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary hover:bg-light-primary-soft dark:hover:bg-dark-primary-soft font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                <i class="ri-eye-line text-sm" aria-hidden="true"></i>
+                <span data-design-text-token="label-md">Previsualizar</span>
+              </button>
+              <button type="button" aria-label="Opciones del tema OpenDocs" class="w-7 h-7 rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+                <i class="ri-more-2-fill text-sm" aria-hidden="true"></i>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2. Knowledge Studio -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded overflow-hidden flex flex-col justify-between">
+            <div class="p-lg border-b border-light-border dark:border-dark-border" style="background-color: #FDF8F3;">
+              <div class="rounded-sm overflow-hidden border" style="background-color: #FFFDFB; border-color: #F2E4D8;">
+                <div class="px-md py-xs border-b flex items-center justify-between" style="background-color: #FAF0E6; border-color: #F2E4D8;">
+                  <span class="font-display text-label-md" style="color: #7C2D12;">Knowledge Studio</span>
+                  <span class="w-10 h-2 rounded-full" style="background-color: #C2410C;"></span>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <div class="h-3 w-2/3 rounded-xs" style="background-color: #431407;"></div>
+                  <div class="h-1.5 w-full rounded-xs" style="background-color: #E7D5C5;"></div>
+                  <div class="h-1.5 w-4/5 rounded-xs" style="background-color: #E7D5C5;"></div>
+                  <div class="grid grid-cols-2 gap-xs mt-xs">
+                    <div class="h-8 rounded-xs" style="background-color: #FFEDD5;"></div>
+                    <div class="h-8 rounded-xs" style="background-color: #FFEDD5;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-lg flex flex-col gap-sm flex-1">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Knowledge Studio</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Base de conocimiento editorial cálida orientada a guías de producto y onboarding.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-xs pt-xs">
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #FFFDFB;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #431407;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #C2410C;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #FFEDD5;"></span>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-light-border dark:border-dark-border flex items-center justify-between">
+              <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary hover:bg-light-primary-soft dark:hover:bg-dark-primary-soft font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                <i class="ri-eye-line text-sm" aria-hidden="true"></i>
+                <span data-design-text-token="label-md">Previsualizar</span>
+              </button>
+              <button type="button" aria-label="Opciones del tema Knowledge Studio" class="w-7 h-7 rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+                <i class="ri-more-2-fill text-sm" aria-hidden="true"></i>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 3. Blueprint Engineering -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded overflow-hidden flex flex-col justify-between">
+            <div class="p-lg border-b border-light-border dark:border-dark-border" style="background-color: #0B1120;">
+              <div class="rounded-sm overflow-hidden border" style="background-color: #0F172A; border-color: #1E293B;">
+                <div class="px-md py-xs border-b flex items-center justify-between" style="background-color: #1E293B; border-color: #334155;">
+                  <span class="font-mono text-mono-sm" style="color: #38BDF8;">Blueprint</span>
+                  <span class="w-10 h-2 rounded-full" style="background-color: #0284C7;"></span>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <div class="h-3 w-3/4 rounded-xs" style="background-color: #F8FAFC;"></div>
+                  <div class="h-1.5 w-full rounded-xs" style="background-color: #475569;"></div>
+                  <div class="h-1.5 w-5/6 rounded-xs" style="background-color: #475569;"></div>
+                  <div class="h-8 w-full rounded-xs mt-xs" style="background-color: #082F49; border: 1px solid #0369A1;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-lg flex flex-col gap-sm flex-1">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Blueprint Engineering</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Estética técnica de alta precisión en azul profundo para arquitectura e infraestructura.</p>
+              </div>
+              <div class="flex items-center gap-xs pt-xs">
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #0F172A;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #F8FAFC;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #38BDF8;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #1E293B;"></span>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-light-border dark:border-dark-border flex items-center justify-between">
+              <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary hover:bg-light-primary-soft dark:hover:bg-dark-primary-soft font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                <i class="ri-eye-line text-sm" aria-hidden="true"></i>
+                <span data-design-text-token="label-md">Previsualizar</span>
+              </button>
+              <button type="button" aria-label="Opciones del tema Blueprint Engineering" class="w-7 h-7 rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+                <i class="ri-more-2-fill text-sm" aria-hidden="true"></i>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 4. Operational Classic -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded overflow-hidden flex flex-col justify-between">
+            <div class="p-lg border-b border-light-border dark:border-dark-border" style="background-color: #F3F4F6;">
+              <div class="rounded-sm overflow-hidden border" style="background-color: #FFFFFF; border-color: #D1D5DB;">
+                <div class="px-md py-xs border-b flex items-center justify-between" style="background-color: #065F46; border-color: #064E3B;">
+                  <span class="font-label text-label-md" style="color: #FFFFFF;">Operational Classic</span>
+                  <span class="w-8 h-2 rounded-full" style="background-color: #A7F3D0;"></span>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <div class="h-3 w-3/4 rounded-xs" style="background-color: #111827;"></div>
+                  <div class="h-1.5 w-full rounded-xs" style="background-color: #D1D5DB;"></div>
+                  <div class="h-1.5 w-4/5 rounded-xs" style="background-color: #D1D5DB;"></div>
+                  <div class="h-8 w-full rounded-xs mt-xs" style="background-color: #ECFDF5; border-left: 3px solid #059669;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-lg flex flex-col gap-sm flex-1">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Operational Classic</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Estructura clásica y sobria para procedimientos operativos y normativas internas.</p>
+              </div>
+              <div class="flex items-center gap-xs pt-xs">
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #FFFFFF;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #111827;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #065F46;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #ECFDF5;"></span>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-light-border dark:border-dark-border flex items-center justify-between">
+              <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary hover:bg-light-primary-soft dark:hover:bg-dark-primary-soft font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                <i class="ri-eye-line text-sm" aria-hidden="true"></i>
+                <span data-design-text-token="label-md">Previsualizar</span>
+              </button>
+              <button type="button" aria-label="Opciones del tema Operational Classic" class="w-7 h-7 rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+                <i class="ri-more-2-fill text-sm" aria-hidden="true"></i>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 5. Manual técnico ilustrado -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded overflow-hidden flex flex-col justify-between">
+            <div class="p-lg border-b border-light-border dark:border-dark-border" style="background-color: #F4F4F5;">
+              <div class="rounded-sm overflow-hidden border" style="background-color: #FFFFFF; border-color: #E4E4E7;">
+                <div class="px-md py-xs border-b flex items-center justify-between" style="background-color: #18181B; border-color: #27272A;">
+                  <span class="font-label text-label-md" style="color: #F59E0B;">Manual ilustrado</span>
+                  <span class="w-6 h-2 rounded-full" style="background-color: #F59E0B;"></span>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <div class="h-3 w-3/5 rounded-xs" style="background-color: #18181B;"></div>
+                  <div class="h-9 w-full rounded-xs flex items-center justify-center gap-sm" style="background-color: #FEF3C7; border: 1px dashed #B45309;">
+                    <span class="w-4 h-4 rounded-full font-mono text-label-sm flex items-center justify-center" style="background-color: #B45309; color: #FFFFFF;">1</span>
+                    <span class="w-4 h-4 rounded-full font-mono text-label-sm flex items-center justify-center" style="background-color: #B45309; color: #FFFFFF;">2</span>
+                  </div>
+                  <div class="h-1.5 w-5/6 rounded-xs" style="background-color: #D4D4D8;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-lg flex flex-col gap-sm flex-1">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Manual técnico ilustrado</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Diseñado para tutoriales visuales con capturas anotadas y pasos numerados.</p>
+              </div>
+              <div class="flex items-center gap-xs pt-xs">
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #FFFFFF;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #18181B;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #F59E0B;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #FEF3C7;"></span>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-light-border dark:border-dark-border flex items-center justify-between">
+              <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary hover:bg-light-primary-soft dark:hover:bg-dark-primary-soft font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                <i class="ri-eye-line text-sm" aria-hidden="true"></i>
+                <span data-design-text-token="label-md">Previsualizar</span>
+              </button>
+              <button type="button" aria-label="Opciones del tema Manual técnico ilustrado" class="w-7 h-7 rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+                <i class="ri-more-2-fill text-sm" aria-hidden="true"></i>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 6. GitManual -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded overflow-hidden flex flex-col justify-between">
+            <div class="p-lg border-b border-light-border dark:border-dark-border" style="background-color: #18181B;">
+              <div class="rounded-sm overflow-hidden border" style="background-color: #09090B; border-color: #27272A;">
+                <div class="px-md py-xs border-b flex items-center justify-between" style="background-color: #18181B; border-color: #27272A;">
+                  <span class="font-mono text-mono-sm" style="color: #A78BFA;">GitManual</span>
+                  <span class="w-8 h-2 rounded-full" style="background-color: #7C3AED;"></span>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <div class="h-3 w-1/2 rounded-xs" style="background-color: #F4F4F5;"></div>
+                  <div class="h-1.5 w-full rounded-xs" style="background-color: #3F3F46;"></div>
+                  <div class="h-9 w-full rounded-xs p-xs flex flex-col gap-xs" style="background-color: #18181B; border: 1px solid #3F3F46;">
+                    <div class="h-1.5 w-2/3 rounded-xs" style="background-color: #A78BFA;"></div>
+                    <div class="h-1.5 w-1/2 rounded-xs" style="background-color: #71717A;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-lg flex flex-col gap-sm flex-1">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">GitManual</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Referencia técnica oscura orientada a APIs, comandos CLI y repositorios.</p>
+              </div>
+              <div class="flex items-center gap-xs pt-xs">
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #09090B;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #F4F4F5;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #A78BFA;"></span>
+                <span class="w-4 h-4 rounded-full border border-light-border dark:border-dark-border" style="background-color: #27272A;"></span>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-light-border dark:border-dark-border flex items-center justify-between">
+              <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-xs bg-light-surface-secondary dark:bg-dark-surface-secondary hover:bg-light-primary-soft dark:hover:bg-dark-primary-soft font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                <i class="ri-eye-line text-sm" aria-hidden="true"></i>
+                <span data-design-text-token="label-md">Previsualizar</span>
+              </button>
+              <button type="button" aria-label="Opciones del tema GitManual" class="w-7 h-7 rounded-xs text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary flex items-center justify-center">
+                <i class="ri-more-2-fill text-sm" aria-hidden="true"></i>
+              </button>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

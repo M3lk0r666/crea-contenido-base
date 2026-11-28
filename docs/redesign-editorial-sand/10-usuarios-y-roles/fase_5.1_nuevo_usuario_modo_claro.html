@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="es" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creador-Contenido · Nuevo usuario (Modo claro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-light-background text-light-on-background font-body text-body-md antialiased">
+  <div class="relative min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fondo del listado de Usuarios detrás del modal -->
+    <aside class="w-[260px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-border p-lg flex flex-col gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Creador-Contenido</span>
+    </aside>
+    <div class="flex-1 min-w-0 p-xl">
+      <h1 class="font-display text-display-lg text-light-on-background" data-design-text-token="display-lg">Usuarios</h1>
+    </div>
+
+    <!-- Overlay y modal Nuevo usuario -->
+    <div class="fixed inset-0 z-30 bg-light-on-background/45 flex items-center justify-center p-lg">
+      <section role="dialog" aria-modal="true" aria-labelledby="new-user-title" class="w-full max-w-[700px] max-h-[942px] rounded-lg border border-light-border bg-light-surface shadow-2xl overflow-hidden flex flex-col" data-stitch-vh="max-h-[942px]===max-h-[92vh]">
+
+        <!-- Cabecera fija -->
+        <div class="px-xl py-lg border-b border-light-border flex items-start justify-between gap-md shrink-0">
+          <div class="flex flex-col gap-xs">
+            <h2 id="new-user-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Nuevo usuario</h2>
+            <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Quién entra al portal y qué puede ver. El registro público está cerrado: las cuentas se crean aquí.</p>
+          </div>
+          <button type="button" title="Cerrar" class="w-8 h-8 rounded-sm text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface flex items-center justify-center shrink-0">
+            <i class="ri-close-line text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Cuerpo desplazable -->
+        <div class="flex-1 overflow-y-auto px-xl py-lg flex flex-col gap-xl">
+
+          <!-- Sección A: La cuenta -->
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 h-6 rounded-xs bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0" data-design-text-token="label-md">A</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">La cuenta</span>
+                <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Con estos datos inicia sesión.</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="user-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nombre <span class="text-light-error">*</span></label>
+                <div class="relative">
+                  <i class="ri-user-line text-sm text-light-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input id="user-name" type="text" placeholder="Ej. Ana López" class="w-full h-9 pl-2xl pr-md rounded-sm bg-light-surface border border-light-border text-light-on-surface placeholder:text-light-on-surface-muted font-body text-body-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="user-email" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Correo <span class="text-light-error">*</span></label>
+                <div class="relative">
+                  <i class="ri-mail-line text-sm text-light-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input id="user-email" type="email" placeholder="nombre@empresa.com" class="w-full h-9 pl-2xl pr-md rounded-sm bg-light-surface border border-light-border text-light-on-surface placeholder:text-light-on-surface-muted font-body text-body-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+              </div>
+            </div>
+
+            <label class="p-md rounded-md border border-light-border bg-light-background/50 flex items-start gap-sm cursor-pointer">
+              <input type="checkbox" checked class="mt-0.5 w-4 h-4 rounded-xs border-light-border text-light-primary focus:ring-light-primary">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Enviar invitación por correo</span>
+                <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Recibe un enlace para elegir su contraseña. Nadie más la conoce, ni siquiera tú.</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Sección B: Qué puede hacer -->
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 h-6 rounded-xs bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0" data-design-text-token="label-md">B</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Qué puede hacer</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-md items-stretch">
+              <!-- Tarjeta Administrador (no seleccionada) -->
+              <div role="radio" aria-checked="false" tabindex="0" class="cursor-pointer h-full p-md rounded-md border border-light-border bg-light-surface hover:bg-light-background/60 flex items-start gap-md">
+                <div class="w-9 h-9 rounded-sm bg-light-surface-secondary text-light-on-surface-muted flex items-center justify-center shrink-0">
+                  <i class="ri-shield-user-line text-lg"></i>
+                </div>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Administrador</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Acceso total: clientes, proyectos, temas y usuarios.</span>
+                </div>
+              </div>
+
+              <!-- Tarjeta Creador de contenido (seleccionada) -->
+              <div role="radio" aria-checked="true" tabindex="0" class="cursor-pointer h-full p-md rounded-md border-2 border-light-primary bg-light-primary-soft/60 flex items-start gap-md">
+                <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                  <i class="ri-quill-pen-line text-lg"></i>
+                </div>
+                <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Creador de contenido</span>
+                    <i class="ri-checkbox-circle-fill text-base text-light-primary shrink-0"></i>
+                  </div>
+                  <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Edita y construye el contenido de los proyectos que se le asignen.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sección C: Proyectos asignados -->
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 h-6 rounded-xs bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0" data-design-text-token="label-md">C</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Proyectos asignados</span>
+                <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Solo verá y editará el contenido de los proyectos que marques.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div class="relative flex-1 min-w-[220px] max-w-[320px]">
+                <i class="ri-search-line text-sm text-light-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="search" placeholder="Buscar proyecto o cliente..." class="w-full h-9 pl-2xl pr-md rounded-sm bg-light-background border border-light-border text-light-on-surface placeholder:text-light-on-surface-muted font-body text-body-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+              </div>
+              <span class="px-md py-xs rounded-full bg-light-surface-secondary border border-light-border font-mono text-mono-sm text-light-on-surface-muted tabular-nums" data-design-text-token="mono-sm">0 de 7 elegidos</span>
+            </div>
+
+            <!-- Listado con desplazamiento independiente -->
+            <div class="rounded-md border border-light-border divide-y divide-light-border max-h-[210px] overflow-y-auto bg-light-surface">
+              <label class="px-md py-sm flex items-center gap-md hover:bg-light-background/60 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded-xs border-light-border text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Guía – Conexión a switches vía consola</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Universidad Autónoma de la Ciudad de México</span>
+                </div>
+              </label>
+              <label class="px-md py-sm flex items-center gap-md hover:bg-light-background/60 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded-xs border-light-border text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Guía de Administración de Telefonía</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Universidad Autónoma de la Ciudad de México</span>
+                </div>
+              </label>
+              <label class="px-md py-sm flex items-center gap-md hover:bg-light-background/60 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded-xs border-light-border text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Guía de Administración de Telefonía Zoom</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Universidad Autónoma de la Ciudad de México</span>
+                </div>
+              </label>
+              <label class="px-md py-sm flex items-center gap-md hover:bg-light-background/60 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded-xs border-light-border text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Guía de Administración de Telefonía Zoom del Valle</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Universidad Autónoma de la Ciudad de México</span>
+                </div>
+              </label>
+              <label class="px-md py-sm flex items-center gap-md hover:bg-light-background/60 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded-xs border-light-border text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Manual de la PBX Grandstream</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Universidad Autónoma de la Ciudad de México</span>
+                </div>
+              </label>
+              <label class="px-md py-sm flex items-center gap-md hover:bg-light-background/60 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded-xs border-light-border text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">OneDrive 365</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Demo S.A. de C.V.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pie fijo -->
+        <div class="px-xl py-md border-t border-light-border bg-light-background/50 flex items-center justify-end gap-sm shrink-0">
+          <button type="button" class="h-9 px-lg rounded-sm border border-light-border bg-light-surface hover:bg-light-surface-secondary text-light-on-surface font-label text-label-lg" data-design-text-token="label-lg">Cancelar</button>
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="h-9 px-lg rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary inline-flex items-center gap-xs transition-colors duration-state-change">
+            <i class="ri-check-line text-base"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Crear usuario</span>
+          </button>
+        </div>
+
+      </section>
+    </div>
+
+  </div>
+
+
+</body></html>

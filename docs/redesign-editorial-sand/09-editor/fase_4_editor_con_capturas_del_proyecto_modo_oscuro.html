@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Sand · Writing Studio — Capturas del proyecto (Modo oscuro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-dark-background text-dark-on-background font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex bg-dark-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar Administrativo Contraído -->
+    <aside aria-label="Navegación global" class="w-[68px] shrink-0 min-h-[1024px] bg-dark-surface border-r border-dark-border flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center">
+        <div class="w-full h-[48px] border-b border-dark-border flex items-center justify-center">
+          <button type="button" title="Expandir barra lateral" class="w-8 h-8 rounded-sm flex items-center justify-center text-dark-on-surface-muted hover:bg-dark-surface-secondary"><i class="ri-arrow-right-double-line text-base"></i></button>
+        </div>
+        <nav aria-label="Navegación principal" class="w-full p-sm flex flex-col items-center gap-sm">
+          <a href="#" title="Panel" class="w-10 h-10 rounded-sm text-dark-on-surface-muted flex items-center justify-center"><i class="ri-layout-grid-line text-lg"></i></a>
+          <div class="w-7 border-t border-dark-border"></div>
+          <a href="#" title="Clientes" class="w-10 h-10 rounded-sm text-dark-on-surface-muted flex items-center justify-center"><i class="ri-building-line text-lg"></i></a>
+          <a href="#" aria-current="page" title="Proyectos" class="w-10 h-10 rounded-sm bg-dark-primary-soft text-dark-on-primary-soft flex items-center justify-center"><i class="ri-book-2-line text-lg"></i></a>
+          <div class="w-7 border-t border-dark-border"></div>
+          <a href="#" title="Construcciones" class="w-10 h-10 rounded-sm text-dark-on-surface-muted flex items-center justify-center"><i class="ri-inbox-archive-line text-lg"></i></a>
+        </nav>
+      </div>
+      <div class="p-sm border-t border-dark-border flex flex-col items-center gap-sm">
+        <button type="button" class="w-9 h-9 rounded-full bg-dark-primary-soft text-dark-on-primary-soft flex items-center justify-center"><span class="font-label text-label-md" data-design-text-token="label-md">A</span></button>
+      </div>
+    </aside>
+
+    <!-- Editor detrás del panel lateral derecho -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-dark-surface border-b border-dark-border px-lg py-sm flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <h1 class="font-headline text-headline-md text-dark-on-surface truncate" data-design-text-token="headline-md">Entrar al portal de administración</h1>
+          <span class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Zoom Phone · Acceso al portal · v1.0</span>
+        </div>
+        <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="h-9 px-md rounded-sm bg-dark-primary text-dark-on-primary inline-flex items-center gap-xs shrink-0">
+          <i class="ri-save-line text-sm"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Guardar</span>
+        </button>
+      </header>
+
+      <div class="flex-1 min-h-0 flex">
+        <aside class="w-[210px] shrink-0 bg-dark-surface border-r border-dark-border p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-dark-on-surface-muted" data-design-text-token="label-sm">Estructura</span>
+          <div class="px-sm py-xs rounded-xs bg-dark-primary-soft text-dark-on-primary-soft font-label text-label-md truncate" data-design-text-token="label-md">1.1.1 Entrar al portal</div>
+          <div class="px-sm py-xs text-dark-on-surface-muted font-body text-body-sm truncate" data-design-text-token="body-sm">1.1.2 Usuarios</div>
+          <div class="px-sm py-xs text-dark-on-surface-muted font-body text-body-sm truncate" data-design-text-token="body-sm">1.1.3 Áreas comunes</div>
+        </aside>
+
+        <section aria-label="Editor Markdown" class="flex-1 min-w-0 bg-dark-surface p-lg flex flex-col gap-md">
+          <pre class="font-mono text-body-sm text-dark-on-surface whitespace-pre-wrap leading-relaxed">Esta guía corresponde a la sede {{sede}}.
+
+## Antes de empezar
+
+- Cuenta de Zoom con rol de administrador.
+- Navegador actualizado.
+
+## Pasos
+
+1. Abrir el navegador.
+2. Iniciar sesión con la cuenta de administrador.
+3. Abrir Administración de usuario.
+<span class="inline-block w-0.5 h-4 bg-dark-primary align-middle"></span></pre>
+        </section>
+      </div>
+    </div>
+
+    <!-- Panel lateral derecho: Capturas del proyecto (420px) -->
+    <aside aria-label="Capturas del proyecto" class="w-[420px] shrink-0 min-h-[1024px] bg-dark-surface border-l border-dark-border shadow-xl flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-lg border-b border-dark-border flex flex-col gap-md shrink-0">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Capturas del proyecto</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Da clic en una para insertarla donde está el cursor.</p>
+          </div>
+          <button type="button" title="Cerrar" class="w-8 h-8 rounded-sm text-dark-on-surface-muted hover:bg-dark-surface-secondary hover:text-dark-on-surface flex items-center justify-center shrink-0">
+            <i class="ri-close-line text-lg"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <div class="relative flex-1">
+            <i class="ri-search-line text-sm text-dark-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="search" placeholder="Buscar por nombre..." class="w-full h-9 pl-2xl pr-md rounded-sm bg-dark-background border border-dark-border text-dark-on-surface placeholder:text-dark-on-surface-muted font-body text-body-sm focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
+          </div>
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="h-9 px-md rounded-sm bg-dark-primary hover:bg-dark-primary-hover text-dark-on-primary inline-flex items-center gap-xs shrink-0">
+            <i class="ri-upload-2-line text-sm"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Subir</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-lg">
+        <div class="grid grid-cols-2 gap-md">
+          <div role="button" tabindex="0" class="cursor-pointer text-left rounded-md border border-dark-border bg-dark-background hover:border-dark-primary overflow-hidden flex flex-col">
+            <div class="h-24 w-full bg-dark-surface border-b border-dark-border p-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="w-16 h-2 rounded-full bg-dark-info-soft"></span>
+                <span class="w-6 h-2 rounded-full bg-dark-primary-soft"></span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="w-full h-2 rounded-xs bg-dark-surface-secondary"></span>
+                <span class="w-4/5 h-2 rounded-xs bg-dark-surface-secondary"></span>
+                <span class="w-3/5 h-2 rounded-xs bg-dark-surface-secondary"></span>
+              </div>
+            </div>
+            <div class="p-sm flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">usuario-buscar.png</span>
+              <span class="font-body text-body-sm text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">67 KB · 1861px</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" class="cursor-pointer text-left rounded-md border border-dark-border bg-dark-background hover:border-dark-primary overflow-hidden flex flex-col">
+            <div class="h-24 w-full bg-dark-surface-secondary/70 border-b border-dark-border flex items-center justify-center">
+              <div class="w-10 h-10 rounded-sm bg-dark-surface border border-dark-border flex items-center justify-center text-dark-on-surface-muted">
+                <i class="ri-file-pdf-2-line text-xl"></i>
+              </div>
+            </div>
+            <div class="p-sm flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">UACM_GXV3470.pdf</span>
+              <span class="font-body text-body-sm text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">1.5 MB</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" class="cursor-pointer text-left rounded-md border border-dark-border bg-dark-background hover:border-dark-primary overflow-hidden flex flex-col">
+            <div class="h-24 w-full bg-dark-surface border-b border-dark-border p-sm flex flex-col justify-between">
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-xs bg-dark-warning-soft"></span>
+                <span class="w-20 h-2 rounded-full bg-dark-surface-secondary"></span>
+              </div>
+              <div class="p-xs rounded-xs border border-dark-warning/40 bg-dark-warning-soft/40 flex flex-col gap-1">
+                <span class="w-full h-1.5 rounded-xs bg-dark-surface-secondary"></span>
+                <span class="w-2/3 h-1.5 rounded-xs bg-dark-surface-secondary"></span>
+              </div>
+            </div>
+            <div class="p-sm flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">licencias-1.png</span>
+              <span class="font-body text-body-sm text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">122 KB · 1913px</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" class="cursor-pointer text-left rounded-md border border-dark-border bg-dark-background hover:border-dark-primary overflow-hidden flex flex-col">
+            <div class="h-24 w-full bg-dark-surface-secondary/70 border-b border-dark-border flex items-center justify-center">
+              <div class="w-10 h-10 rounded-sm bg-dark-surface border border-dark-border flex items-center justify-center text-dark-on-surface-muted">
+                <i class="ri-file-pdf-2-line text-xl"></i>
+              </div>
+            </div>
+            <div class="p-sm flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">UACM_GRP2670.pdf</span>
+              <span class="font-body text-body-sm text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">1.4 MB</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" class="cursor-pointer text-left rounded-md border border-dark-border bg-dark-background hover:border-dark-primary overflow-hidden flex flex-col">
+            <div class="h-24 w-full bg-dark-surface border-b border-dark-border p-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="w-12 h-2 rounded-full bg-dark-info-soft"></span>
+                <span class="w-8 h-3 rounded-xs bg-dark-info-soft"></span>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
+                <span class="h-6 rounded-xs bg-dark-surface-secondary"></span>
+                <span class="h-6 rounded-xs bg-dark-surface-secondary"></span>
+                <span class="h-6 rounded-xs bg-dark-surface-secondary"></span>
+              </div>
+            </div>
+            <div class="p-sm flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">plantilla-provision-1.png</span>
+              <span class="font-body text-body-sm text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">69 KB · 1850px</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" class="cursor-pointer text-left rounded-md border border-dark-border bg-dark-background hover:border-dark-primary overflow-hidden flex flex-col">
+            <div class="h-24 w-full bg-dark-surface border-b border-dark-border p-sm flex flex-col justify-between">
+              <div class="flex items-center gap-xs">
+                <span class="w-10 h-2 rounded-full bg-dark-surface-secondary"></span>
+                <span class="w-10 h-2 rounded-full bg-dark-surface-secondary"></span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="w-full h-2 rounded-xs bg-dark-surface-secondary"></span>
+                <span class="w-full h-2 rounded-xs bg-dark-surface-secondary"></span>
+                <span class="w-4/5 h-2 rounded-xs bg-dark-surface-secondary"></span>
+              </div>
+            </div>
+            <div class="p-sm flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">listar-telefonos-1.png</span>
+              <span class="font-body text-body-sm text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">86 KB · 1907px</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-lg py-md border-t border-dark-border bg-dark-background/50">
+        <span class="font-body text-body-sm text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">118 capturas en el proyecto.</span>
+      </div>
+    </aside>
+
+  </div>
+
+
+</body></html>

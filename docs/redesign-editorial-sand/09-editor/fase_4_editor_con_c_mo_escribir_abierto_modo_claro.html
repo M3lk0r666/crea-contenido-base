@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="es" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Sand · Writing Studio — Cómo escribir abierto (Modo claro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-light-background text-light-on-background font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar Administrativo Contraído -->
+    <aside aria-label="Navegación global" class="w-[68px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-border flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center">
+        <div class="w-full h-[48px] border-b border-light-border flex items-center justify-center">
+          <button type="button" title="Expandir barra lateral" class="w-8 h-8 rounded-sm flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary"><i class="ri-arrow-right-double-line text-base"></i></button>
+        </div>
+        <nav aria-label="Navegación principal" class="w-full p-sm flex flex-col items-center gap-sm">
+          <a href="#" title="Panel" class="w-10 h-10 rounded-sm text-light-on-surface-muted flex items-center justify-center"><i class="ri-layout-grid-line text-lg"></i></a>
+          <div class="w-7 border-t border-light-border"></div>
+          <a href="#" title="Clientes" class="w-10 h-10 rounded-sm text-light-on-surface-muted flex items-center justify-center"><i class="ri-building-line text-lg"></i></a>
+          <a href="#" title="Proyectos" class="w-10 h-10 rounded-sm text-light-on-surface-muted flex items-center justify-center"><i class="ri-book-2-line text-lg"></i></a>
+          <div class="w-7 border-t border-light-border"></div>
+          <a href="#" title="Construcciones" class="w-10 h-10 rounded-sm text-light-on-surface-muted flex items-center justify-center"><i class="ri-inbox-archive-line text-lg"></i></a>
+          <div class="w-7 border-t border-light-border"></div>
+          <a href="#" aria-current="page" title="Cómo escribir (Alt + H)" class="w-10 h-10 rounded-sm bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center"><i class="ri-book-open-line text-lg"></i></a>
+        </nav>
+      </div>
+      <div class="p-sm border-t border-light-border flex flex-col items-center gap-sm">
+        <button type="button" class="w-9 h-9 rounded-full bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center"><span class="font-label text-label-md" data-design-text-token="label-md">A</span></button>
+      </div>
+    </aside>
+
+    <!-- Panel lateral izquierdo de ayuda: Cómo escribir (440px, Fase 3.5) -->
+    <aside aria-label="Cómo escribir contenido" class="w-[440px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-border shadow-xl flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-lg border-b border-light-border flex flex-col gap-md shrink-0">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-9 h-9 rounded-sm bg-light-primary-soft text-light-primary flex items-center justify-center shrink-0">
+              <i class="ri-book-open-line text-lg"></i>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Cómo escribir contenido</h2>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Consulta rápida, sin salir del editor.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-xs shrink-0">
+            <button type="button" title="Abrir guía completa" class="w-8 h-8 rounded-sm flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface"><i class="ri-external-link-line text-base"></i></button>
+            <button type="button" title="Cerrar panel" class="w-8 h-8 rounded-sm flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface"><i class="ri-close-line text-lg"></i></button>
+          </div>
+        </div>
+
+        <!-- Buscador -->
+        <div class="relative">
+          <i class="ri-search-line text-sm text-light-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input type="search" placeholder="Buscar en la guía: capturas, tabla, enlace..." class="w-full h-9 pl-2xl pr-md rounded-sm bg-light-background border border-light-border text-light-on-surface placeholder:text-light-on-surface-muted font-body text-body-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+
+        <!-- Selector de capítulos + anterior / siguiente -->
+        <div class="flex items-center gap-xs">
+          <button type="button" aria-expanded="false" class="flex-1 min-w-0 h-9 px-md rounded-sm bg-light-background border border-light-border hover:bg-light-surface-secondary flex items-center justify-between gap-sm">
+            <span class="flex items-center gap-sm min-w-0">
+              <i class="ri-compass-3-line text-base text-light-primary shrink-0"></i>
+              <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Sintaxis rápida</span>
+            </span>
+            <span class="flex items-center gap-xs shrink-0">
+              <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums" data-design-text-token="mono-sm">4 de 11</span>
+              <i class="ri-arrow-down-s-line text-base text-light-on-surface-muted"></i>
+            </span>
+          </button>
+          <button type="button" title="Apartado anterior" class="w-9 h-9 rounded-sm bg-light-background border border-light-border text-light-on-surface hover:bg-light-surface-secondary flex items-center justify-center shrink-0"><i class="ri-arrow-left-s-line text-base"></i></button>
+          <button type="button" title="Siguiente apartado" class="w-9 h-9 rounded-sm bg-light-background border border-light-border text-light-on-surface hover:bg-light-surface-secondary flex items-center justify-center shrink-0"><i class="ri-arrow-right-s-line text-base"></i></button>
+        </div>
+      </div>
+
+      <!-- Área de lectura: Sintaxis rápida y ejemplos copiables -->
+      <div class="flex-1 overflow-y-auto p-lg flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="w-1 h-5 rounded-full bg-light-primary shrink-0"></span>
+          <h3 class="font-display text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sintaxis rápida</h3>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Copia cualquier bloque y pégalo directo en el editor Markdown.</p>
+
+        <!-- Ejemplo copiable 1: Pasos numerados -->
+        <div class="rounded-md border border-light-border bg-light-background p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Pasos numerados</span>
+            <button type="button" class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-primary-soft hover:underline" data-design-text-token="label-sm"><i class="ri-file-copy-line text-xs"></i> Copiar</button>
+          </div>
+          <pre class="font-mono text-mono-sm text-light-on-surface whitespace-pre-wrap">1. Abrir el navegador.
+2. Iniciar sesión con la cuenta.
+3. Abrir Administración de usuario.</pre>
+        </div>
+
+        <!-- Ejemplo copiable 2: Notas semánticas -->
+        <div class="rounded-md border border-light-border bg-light-background p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Notas semánticas</span>
+            <button type="button" class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-primary-soft hover:underline" data-design-text-token="label-sm"><i class="ri-file-copy-line text-xs"></i> Copiar</button>
+          </div>
+          <pre class="font-mono text-mono-sm text-light-on-surface whitespace-pre-wrap">&gt; **Consejo:** un atajo útil.
+&gt; **Advertencia:** revisar antes de guardar.</pre>
+        </div>
+
+        <!-- Ejemplo copiable 3: Tabla -->
+        <div class="rounded-md border border-light-border bg-light-background p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tabla comparativa</span>
+            <button type="button" class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-primary-soft hover:underline" data-design-text-token="label-sm"><i class="ri-file-copy-line text-xs"></i> Copiar</button>
+          </div>
+          <pre class="font-mono text-mono-sm text-light-on-surface whitespace-pre-wrap">| Necesito... | Ir a |
+| --- | --- |
+| Dar de alta | Usuarios |</pre>
+        </div>
+      </div>
+
+      <!-- Pie del panel -->
+      <div class="px-lg py-md border-t border-light-border bg-light-background/50 flex items-center justify-between gap-md">
+        <span class="font-mono text-mono-sm text-light-on-surface-muted" data-design-text-token="mono-sm">Atajo: Alt + H</span>
+        <a href="#" class="inline-flex items-center gap-xs font-label text-label-md text-light-on-primary-soft hover:underline" data-design-text-token="label-md">
+          <span>Abrir guía completa</span>
+          <i class="ri-external-link-line text-sm"></i>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Contexto del editor visible detrás/al lado -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-light-surface border-b border-light-border px-lg py-sm flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <h1 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Entrar al portal de administración</h1>
+          <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Zoom Phone · Acceso al portal · v1.0</span>
+        </div>
+        <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="h-8 px-md rounded-sm bg-light-primary text-light-on-primary inline-flex items-center gap-xs shrink-0">
+          <i class="ri-save-line text-sm"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Guardar</span>
+        </button>
+      </header>
+
+      <div class="flex-1 min-h-0 flex">
+        <section aria-label="Editor Markdown" class="flex-1 min-w-0 bg-light-surface border-r border-light-border p-lg flex flex-col justify-between">
+          <pre class="font-mono text-body-sm text-light-on-surface whitespace-pre-wrap leading-relaxed">Esta guía corresponde a la sede {{sede}}.
+
+## Antes de empezar
+
+- Cuenta de Zoom con rol de administrador.
+- Navegador actualizado.
+
+## Pasos
+
+1. Abrir el navegador.
+2. Iniciar sesión con la cuenta de administrador.
+3. Abrir Administración de usuario.
+
+&gt; **Pendiente:** completar las capturas del inicio de sesión.</pre>
+          <div class="pt-md border-t border-light-border flex items-center justify-between font-mono text-mono-sm text-light-on-surface-muted">
+            <span data-design-text-token="mono-sm">29 líneas · 118 palabras</span>
+            <span data-design-text-token="mono-sm">Ctrl + S para guardar</span>
+          </div>
+        </section>
+
+        <section aria-label="Vista previa" class="w-[340px] shrink-0 bg-light-background p-lg overflow-y-auto">
+          <article class="rounded-md border border-light-border p-lg flex flex-col gap-sm" style="background-color: #FFFFFF; color: #1F2937;">
+            <span class="font-label text-label-sm uppercase" style="color: #C2410C;" data-design-text-token="label-sm">Así lo verá el cliente</span>
+            <h3 class="font-headline text-headline-md" style="color: #111827;" data-design-text-token="headline-md">Entrar al portal de administración</h3>
+            <p class="font-body text-body-sm" style="color: #374151;" data-design-text-token="body-sm">Esta guía corresponde a la sede <strong>Del Valle</strong>.</p>
+          </article>
+        </section>
+      </div>
+    </div>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="es" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Sand · Biblioteca de notificaciones toast (Modo claro y oscuro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-light-background text-light-on-background font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Cabecera de hoja de sistema -->
+    <header class="bg-light-surface border-b border-light-border px-2xl py-lg flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-md">
+        <div class="w-8 h-8 rounded-xs border border-light-border bg-light-primary-soft flex items-center justify-center">
+          <i class="ri-notification-3-line text-base text-light-primary"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-muted" data-design-text-token="label-sm">Editorial Sand · Design System</span>
+          <h1 class="font-display text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Notificaciones globales (Toast)</h1>
+        </div>
+      </div>
+      <span class="px-md py-xs rounded-full bg-light-surface-secondary border border-light-border font-mono text-mono-sm text-light-on-surface-muted" data-design-text-token="mono-sm">top-right · auto-dismiss 4.5s</span>
+    </header>
+
+    <main class="flex-1 p-2xl max-w-[1360px] w-full mx-auto flex flex-col gap-2xl">
+
+      <!-- Sección 1: Variantes en Modo claro y Modo oscuro -->
+      <section class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Estados semánticos · Modo claro y oscuro</h2>
+          <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Superficie elevada con borde discreto, barra superior de duración, icono semántico, título breve, descripción secundaria y botón de cierre.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+
+          <!-- Columna: Modo claro -->
+          <div class="rounded-lg border border-light-border bg-light-background p-xl flex flex-col gap-lg">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Modo claro</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted" data-design-text-token="mono-sm">#FFFEFC · #DCD6CC</span>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <!-- Toast Éxito (Claro) -->
+              <div role="status" class="w-full max-w-[420px] bg-light-surface border border-light-border rounded-md shadow-md overflow-hidden">
+                <div class="h-1 w-full bg-light-surface-secondary">
+                  <div class="h-full w-3/4 bg-light-success"></div>
+                </div>
+                <div class="p-md flex items-start gap-md">
+                  <span class="w-7 h-7 rounded-sm bg-light-success-soft text-light-success flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="ri-checkbox-circle-fill text-base"></i>
+                  </span>
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Página eliminada</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Entrar al portal de administración (copia)</span>
+                  </div>
+                  <button type="button" title="Cerrar notificación" class="w-6 h-6 rounded-xs flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary shrink-0">
+                    <i class="ri-close-line text-base"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Toast Información (Claro) -->
+              <div role="status" class="w-full max-w-[420px] bg-light-surface border border-light-border rounded-md shadow-md overflow-hidden">
+                <div class="h-1 w-full bg-light-surface-secondary">
+                  <div class="h-full w-2/3 bg-light-info"></div>
+                </div>
+                <div class="p-md flex items-start gap-md">
+                  <span class="w-7 h-7 rounded-sm bg-light-info-soft text-light-info flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="ri-information-fill text-base"></i>
+                  </span>
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Orden actualizado</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Se guardó el orden del contenido</span>
+                  </div>
+                  <button type="button" title="Cerrar notificación" class="w-6 h-6 rounded-xs flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary shrink-0">
+                    <i class="ri-close-line text-base"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Toast Advertencia (Claro) -->
+              <div role="status" class="w-full max-w-[420px] bg-light-surface border border-light-border rounded-md shadow-md overflow-hidden">
+                <div class="h-1 w-full bg-light-surface-secondary">
+                  <div class="h-full w-1/2 bg-light-warning"></div>
+                </div>
+                <div class="p-md flex items-start gap-md">
+                  <span class="w-7 h-7 rounded-sm bg-light-warning-soft text-light-warning flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="ri-alert-fill text-base"></i>
+                  </span>
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Página sin capturas</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Revisa si el procedimiento necesita imágenes</span>
+                  </div>
+                  <button type="button" title="Cerrar notificación" class="w-6 h-6 rounded-xs flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary shrink-0">
+                    <i class="ri-close-line text-base"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Toast Error (Claro) -->
+              <div role="alert" class="w-full max-w-[420px] bg-light-surface border border-light-border rounded-md shadow-md overflow-hidden">
+                <div class="h-1 w-full bg-light-surface-secondary">
+                  <div class="h-full w-4/5 bg-light-error"></div>
+                </div>
+                <div class="p-md flex items-start gap-md">
+                  <span class="w-7 h-7 rounded-sm bg-light-error-soft text-light-error flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="ri-error-warning-fill text-base"></i>
+                  </span>
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">No se guardaron los cambios</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Revisa los datos e inténtalo nuevamente</span>
+                  </div>
+                  <button type="button" title="Cerrar notificación" class="w-6 h-6 rounded-xs flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary shrink-0">
+                    <i class="ri-close-line text-base"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna: Modo oscuro -->
+          <div class="rounded-lg border border-dark-border bg-dark-background p-xl flex flex-col gap-lg">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Modo oscuro</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-muted" data-design-text-token="mono-sm">#211F1C · #3B3730</span>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <!-- Toast Éxito (Oscuro) -->
+              <div role="status" class="w-full max-w-[420px] bg-dark-surface border border-dark-border rounded-md shadow-md overflow-hidden">
+                <div class="h-1 w-full bg-dark-surface-secondary">
+                  <div class="h-full w-3/4 bg-dark-success"></div>
+                </div>
+                <div class="p-md flex items-start gap-md">
+                  <span class="w-7 h-7 rounded-sm bg-dark-success-soft text-dark-success flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="ri-checkbox-circle-fill text-base"></i>
+                  </span>
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Página eliminada</span>
+                    <span class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Entrar al portal de administración (copia)</span>
+                  </div>
+                  <button type="button" title="Cerrar notificación" class="w-6 h-6 rounded-xs flex items-center justify-center text-dark-on-surface-muted hover:bg-dark-surface-secondary shrink-0">
+                    <i class="ri-close-line text-base"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Toast Información (Oscuro) -->
+              <div role="status" class="w-full max-w-[420px] bg-dark-surface border border-dark-border rounded-md shadow-md overflow-hidden">
+                <div class="h-1 w-full bg-dark-surface-secondary">
+                  <div class="h-full w-2/3 bg-dark-info"></div>
+                </div>
+                <div class="p-md flex items-start gap-md">
+                  <span class="w-7 h-7 rounded-sm bg-dark-info-soft text-dark-info flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="ri-information-fill text-base"></i>
+                  </span>
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Orden actualizado</span>
+                    <span class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Se guardó el orden del contenido</span>
+                  </div>
+                  <button type="button" title="Cerrar notificación" class="w-6 h-6 rounded-xs flex items-center justify-center text-dark-on-surface-muted hover:bg-dark-surface-secondary shrink-0">
+                    <i class="ri-close-line text-base"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Toast Advertencia (Oscuro) -->
+              <div role="status" class="w-full max-w-[420px] bg-dark-surface border border-dark-border rounded-md shadow-md overflow-hidden">
+                <div class="h-1 w-full bg-dark-surface-secondary">
+                  <div class="h-full w-1/2 bg-dark-warning"></div>
+                </div>
+                <div class="p-md flex items-start gap-md">
+                  <span class="w-7 h-7 rounded-sm bg-dark-warning-soft text-dark-warning flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="ri-alert-fill text-base"></i>
+                  </span>
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Página sin capturas</span>
+                    <span class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Revisa si el procedimiento necesita imágenes</span>
+                  </div>
+                  <button type="button" title="Cerrar notificación" class="w-6 h-6 rounded-xs flex items-center justify-center text-dark-on-surface-muted hover:bg-dark-surface-secondary shrink-0">
+                    <i class="ri-close-line text-base"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Toast Error (Oscuro) -->
+              <div role="alert" class="w-full max-w-[420px] bg-dark-surface border border-dark-border rounded-md shadow-md overflow-hidden">
+                <div class="h-1 w-full bg-dark-surface-secondary">
+                  <div class="h-full w-4/5 bg-dark-error"></div>
+                </div>
+                <div class="p-md flex items-start gap-md">
+                  <span class="w-7 h-7 rounded-sm bg-dark-error-soft text-dark-error flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="ri-error-warning-fill text-base"></i>
+                  </span>
+                  <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">No se guardaron los cambios</span>
+                    <span class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Revisa los datos e inténtalo nuevamente</span>
+                  </div>
+                  <button type="button" title="Cerrar notificación" class="w-6 h-6 rounded-xs flex items-center justify-center text-dark-on-surface-muted hover:bg-dark-surface-secondary shrink-0">
+                    <i class="ri-close-line text-base"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Sección 2: Vista en contexto -->
+      <section class="flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ubicación en contexto (esquina superior derecha)</h2>
+          <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Las notificaciones flotan sobre la esquina superior derecha del espacio de trabajo sin desplazar la cabecera ni el árbol documental.</p>
+        </div>
+
+        <div class="relative rounded-lg border border-light-border bg-light-background overflow-hidden shadow-sm">
+          <!-- Mini App Shell de referencia -->
+          <div class="flex min-h-[260px]">
+            <aside class="w-[210px] shrink-0 bg-light-surface border-r border-light-border p-md flex flex-col gap-md">
+              <div class="flex items-center gap-sm pb-sm border-b border-light-border">
+                <div class="w-6 h-6 rounded-xs bg-light-surface-secondary border border-light-border flex items-center justify-center font-mono text-mono-sm text-light-on-surface-muted">N</div>
+                <span class="font-title text-title-sm text-light-on-surface">Creador-Contenido</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="px-sm py-xs rounded-sm bg-light-primary-soft text-light-on-primary-soft font-label text-label-md flex items-center gap-xs">
+                  <i class="ri-book-2-line text-sm"></i> Proyectos
+                </div>
+                <div class="px-sm py-xs rounded-sm text-light-on-surface-muted font-label text-label-md flex items-center gap-xs">
+                  <i class="ri-building-2-line text-sm"></i> Clientes
+                </div>
+              </div>
+            </aside>
+
+            <div class="flex-1 min-w-0 flex flex-col">
+              <div class="h-12 px-lg bg-light-surface border-b border-light-border flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-muted">Proyectos / Manual de Administración de Zoom / Contenido</span>
+              </div>
+              <div class="p-lg flex flex-col gap-md">
+                <div class="flex items-center justify-between">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface">Estructura del documento</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted">2 secciones · 21 páginas</span>
+                  </div>
+                </div>
+                <div class="rounded-md border border-light-border bg-light-surface p-md flex items-center justify-between">
+                  <div class="flex items-center gap-sm">
+                    <i class="ri-folder-3-line text-light-primary"></i>
+                    <span class="font-title text-title-sm text-light-on-surface">Zoom Phone</span>
+                    <span class="px-sm py-0.5 rounded-full bg-light-surface-secondary font-label text-label-sm text-light-on-surface-muted">12 páginas</span>
+                  </div>
+                </div>
+                <div class="rounded-md border border-light-border bg-light-surface p-md flex items-center justify-between opacity-80">
+                  <div class="flex items-center gap-sm">
+                    <i class="ri-file-text-line text-light-on-surface-muted"></i>
+                    <span class="font-body text-body-sm text-light-on-surface">Entrar al portal de administración</span>
+                  </div>
+                  <span class="px-sm py-0.5 rounded-full bg-light-success-soft text-light-on-success-soft font-label text-label-sm">Publicada</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toast flotante en esquina superior derecha -->
+          <div role="status" class="absolute top-lg right-lg w-[380px] max-w-[calc(100%-32px)] bg-light-surface border border-light-border rounded-md shadow-lg overflow-hidden">
+            <div class="h-1 w-full bg-light-surface-secondary">
+              <div class="h-full w-3/4 bg-light-success"></div>
+            </div>
+            <div class="p-md flex items-start gap-md">
+              <span class="w-7 h-7 rounded-sm bg-light-success-soft text-light-success flex items-center justify-center shrink-0 mt-0.5">
+                <i class="ri-checkbox-circle-fill text-base"></i>
+              </span>
+              <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Página eliminada</span>
+                <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Entrar al portal de administración (copia)</span>
+              </div>
+              <button type="button" title="Cerrar notificación" class="w-6 h-6 rounded-xs flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary shrink-0">
+                <i class="ri-close-line text-base"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

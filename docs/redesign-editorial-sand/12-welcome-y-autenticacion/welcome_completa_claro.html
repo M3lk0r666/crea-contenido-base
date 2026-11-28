@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="es" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creador-Contenido · Documentación técnica — Netjer Networks México</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-light-background text-light-on-background font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra de anuncio existente -->
+    <div class="bg-light-surface-secondary border-b border-light-border px-lg py-xs">
+      <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-center gap-sm text-center">
+        <span class="px-xs py-0 rounded-xs bg-light-primary-soft text-light-on-primary-soft font-label text-label-sm uppercase" data-design-text-token="label-sm">Nuevo</span>
+        <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Entrega en PDF y exportación del contenido en Markdown, desde el mismo botón de Construir.</span>
+        <a href="#entregable" class="font-label text-label-md text-light-on-primary-soft hover:underline whitespace-nowrap" data-design-text-token="label-md">Conocer más →</a>
+      </div>
+    </div>
+
+    <!-- Encabezado principal -->
+    <header class="bg-light-surface border-b border-light-border px-xl py-md">
+      <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex items-center gap-sm">
+          <div class="w-9 h-9 rounded-sm border border-light-border bg-light-background flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 28 28" class="w-5 h-5" aria-hidden="true">
+              <path d="M14 3L6 23h3.2l4.8-12 4.8 12H22L14 3z" fill="currentColor" class="text-light-warning"></path>
+              <circle cx="14" cy="14" r="2.2" fill="currentColor" class="text-light-warning"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Creador-Contenido</span>
+            <span class="font-label text-label-sm uppercase text-light-on-surface-muted" data-design-text-token="label-sm">Documentación técnica</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación de bienvenida" class="hidden md:flex items-center gap-xl">
+          <a href="#que-hace" class="font-label text-label-lg text-light-on-surface-muted hover:text-light-on-surface whitespace-nowrap" data-design-text-token="label-lg">Qué hace</a>
+          <a href="#como-funciona" class="font-label text-label-lg text-light-on-surface-muted hover:text-light-on-surface whitespace-nowrap" data-design-text-token="label-lg">Cómo funciona</a>
+          <a href="#entregable" class="font-label text-label-lg text-light-on-surface-muted hover:text-light-on-surface whitespace-nowrap" data-design-text-token="label-lg">Lo que recibe el cliente</a>
+        </nav>
+
+        <a href="#" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="h-9 px-md rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary inline-flex items-center gap-xs shrink-0 transition-colors duration-state-change">
+          <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Entrar al portal</span>
+          <i class="ri-arrow-right-line text-base"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero principal -->
+    <main class="flex-1">
+      <section class="px-xl pt-2xl pb-xl">
+        <div class="max-w-[1200px] mx-auto flex flex-col items-center text-center gap-lg">
+          <span class="px-md py-xs rounded-full bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Sistema interno de Netjer Networks México</span>
+
+          <h1 class="max-w-[780px] font-display text-display-lg text-light-on-background text-balance" data-design-text-token="display-lg">Crea documentación profesional, de principio a fin.</h1>
+
+          <p class="max-w-[660px] font-body text-body-md text-light-on-surface-muted text-pretty" data-design-text-token="body-md">Una plataforma para diseñar, organizar y publicar manuales, guías y tutoriales. Cada cambio se ve al momento y lo que se entrega es un archivo que el cliente abre sin instalar nada.</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-sm">
+            <a href="#" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="h-9 px-lg rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Entrar al portal</span>
+              <i class="ri-arrow-right-line text-base"></i>
+            </a>
+            <a href="#como-funciona" class="h-9 px-lg rounded-sm border border-light-border bg-light-surface hover:bg-light-surface-secondary text-light-on-surface inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Ver cómo funciona</span>
+              <i class="ri-arrow-down-s-line text-base text-light-on-surface-muted"></i>
+            </a>
+          </div>
+
+          <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">El acceso es para el equipo interno. Los clientes reciben el documento terminado.</p>
+
+          <!-- Representación visual del nuevo editor Editorial Sand (datos demostrativos) -->
+          <div class="w-full max-w-[1040px] mt-md rounded-lg border border-light-border bg-light-surface overflow-hidden text-left shadow-sm">
+            <!-- Barra superior del estudio demostrativo -->
+            <div class="px-lg py-sm border-b border-light-border bg-light-surface-secondary/70 flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Manual de Operación · Ejemplo</span>
+                <span class="px-xs py-0 rounded-xs bg-light-primary-soft text-light-on-primary-soft font-mono text-mono-sm" data-design-text-token="mono-sm">v1.0</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-light-success-soft text-light-on-success-soft font-label text-label-sm" data-design-text-token="label-sm"><i class="ri-check-line text-xs"></i> Guardado</span>
+                <span class="h-7 px-sm rounded-sm border border-light-border bg-light-surface font-label text-label-sm text-light-on-surface inline-flex items-center" data-design-text-token="label-sm">Vista previa</span>
+                <span class="h-7 px-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center" data-design-text-token="label-sm">Construir</span>
+              </div>
+            </div>
+
+            <!-- 3 paneles: Estructura + Editor Markdown + Vista previa -->
+            <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-light-border">
+              <!-- Estructura documental -->
+              <div class="md:col-span-3 p-md bg-light-background/40 flex flex-col gap-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-muted pb-xs" data-design-text-token="label-sm">Estructura</span>
+                <div class="px-sm py-xs rounded-xs font-label text-label-md text-light-on-surface" data-design-text-token="label-md">1. Primeros pasos</div>
+                <div class="px-sm py-xs rounded-xs bg-light-primary-soft text-light-on-primary-soft font-label text-label-md" data-design-text-token="label-md">Alta de usuario</div>
+                <div class="px-sm py-xs rounded-xs font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Acceso y permisos</div>
+                <div class="px-sm py-xs rounded-xs font-label text-label-md text-light-on-surface mt-xs" data-design-text-token="label-md">2. Operación diaria</div>
+              </div>
+
+              <!-- Editor Markdown -->
+              <div class="md:col-span-5 p-md flex flex-col gap-sm">
+                <div class="flex items-center justify-between border-b border-light-border pb-xs">
+                  <span class="font-label text-label-sm uppercase text-light-on-surface-muted" data-design-text-token="label-sm">Editor Markdown</span>
+                  <div class="flex items-center gap-xs text-light-on-surface-muted">
+                    <i class="ri-bold text-sm"></i>
+                    <i class="ri-list-ordered text-sm"></i>
+                    <i class="ri-image-add-line text-sm"></i>
+                  </div>
+                </div>
+                <div class="font-mono text-mono-sm text-light-on-surface flex flex-col gap-xs" data-design-text-token="mono-sm">
+                  <span># Alta de usuario</span>
+                  <span class="text-light-on-surface-muted">1. Abre el panel de administración.</span>
+                  <span class="text-light-on-surface-muted">2. Captura nombre y correo corporativo.</span>
+                  <span class="text-light-on-surface-muted">3. Asigna el rol correspondiente.</span>
+                </div>
+                <div class="mt-xs p-sm rounded-sm border border-dashed border-light-border bg-light-background flex items-center gap-xs text-light-on-surface-muted">
+                  <i class="ri-image-line text-sm"></i>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">![Paso 2](captura-alta.png)</span>
+                </div>
+              </div>
+
+              <!-- Vista previa del documento -->
+              <div class="md:col-span-4 p-md bg-light-background/30 flex flex-col gap-sm">
+                <div class="flex items-center justify-between border-b border-light-border pb-xs">
+                  <span class="font-label text-label-sm uppercase text-light-on-surface-muted" data-design-text-token="label-sm">Vista previa del cliente</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Tema editorial</span>
+                </div>
+                <div class="rounded-sm border border-light-border bg-light-surface p-sm flex flex-col gap-xs">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Alta de usuario</span>
+                  <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Sigue estos pasos para registrar una cuenta nueva con sus permisos.</p>
+                  <div class="h-12 rounded-xs bg-light-surface-secondary border border-light-border flex items-center justify-center">
+                    <span class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Captura anotada · Paso 2</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección Qué hace (6 funcionalidades) -->
+      <section id="que-hace" class="px-xl py-2xl border-t border-light-border bg-light-surface/60">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-xl">
+          <div class="flex flex-col items-center text-center gap-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-primary-soft" data-design-text-token="label-sm">Qué hace</span>
+            <h2 class="font-headline text-headline-lg text-light-on-background" data-design-text-token="headline-lg">Todo lo que hace falta para documentar y entregar</h2>
+            <p class="max-w-[640px] font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">Pensado para quien escribe manuales técnicos de verdad: procedimientos con capturas, varios clientes a la vez y entregas autónomas.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+            <article class="h-full rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+              <div class="w-9 h-9 rounded-sm bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center"><i class="ri-building-line text-lg"></i></div>
+              <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Clientes y proyectos</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Cada cliente con sus documentos, su marca institucional y las personas asignadas para trabajarlos.</p>
+            </article>
+
+            <article class="h-full rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+              <div class="w-9 h-9 rounded-sm bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center"><i class="ri-edit-box-line text-lg"></i></div>
+              <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Editor con vista previa</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Redacción en Markdown con barra de herramientas: capturas, pasos, notas y tablas con vista previa inmediata.</p>
+            </article>
+
+            <article class="h-full rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+              <div class="w-9 h-9 rounded-sm bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center"><i class="ri-palette-line text-lg"></i></div>
+              <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Temas por documento</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Colores, logotipos, tipografía y pie de página independientes para adaptar cada entrega sin tocar el contenido.</p>
+            </article>
+
+            <article class="h-full rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+              <div class="w-9 h-9 rounded-sm bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center"><i class="ri-inbox-archive-line text-lg"></i></div>
+              <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Construir y entregar</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Validación previa del documento, generación del paquete final y registro completo de cada construcción.</p>
+            </article>
+
+            <article class="h-full rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+              <div class="w-9 h-9 rounded-sm bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center"><i class="ri-stack-line text-lg"></i></div>
+              <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Un archivo para todo el cliente</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Reúne múltiples manuales de un mismo cliente en un archivo unificado con buscador transversal.</p>
+            </article>
+
+            <article class="h-full rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+              <div class="w-9 h-9 rounded-sm bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center"><i class="ri-history-line text-lg"></i></div>
+              <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Historial y revisión</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Versiones por página con comparativa de diferencias, notas de revisión y control de borrador o publicado.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección Cómo funciona (4 pasos) -->
+      <section id="como-funciona" class="px-xl py-2xl border-t border-light-border">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-xl">
+          <div class="flex flex-col items-center text-center gap-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-primary-soft" data-design-text-token="label-sm">Cómo funciona</span>
+            <h2 class="font-headline text-headline-lg text-light-on-background" data-design-text-token="headline-lg">Del contenido a la entrega, en cuatro pasos</h2>
+            <p class="font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">El flujo siempre es claro y ordenado, para cualquier cliente y cualquier documento.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-md items-stretch">
+            <div class="h-full rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+              <span class="font-mono text-mono-sm text-light-on-primary-soft tabular-nums" data-design-text-token="mono-sm">01</span>
+              <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Dar de alta al cliente</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Sus datos, logotipo y tema visual para dar identidad a cada manual que reciba.</p>
+            </div>
+
+            <div class="h-full rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+              <span class="font-mono text-mono-sm text-light-on-primary-soft tabular-nums" data-design-text-token="mono-sm">02</span>
+              <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Crear el proyecto</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Título, versión, nombre del archivo entregable y equipo asignado.</p>
+            </div>
+
+            <div class="h-full rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+              <span class="font-mono text-mono-sm text-light-on-primary-soft tabular-nums" data-design-text-token="mono-sm">03</span>
+              <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Escribir el contenido</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Secciones, categorías y páginas con capturas y pasos en vista previa.</p>
+            </div>
+
+            <div class="h-full rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+              <span class="font-mono text-mono-sm text-light-on-primary-soft tabular-nums" data-design-text-token="mono-sm">04</span>
+              <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Construir y entregar</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Se valida, se compila y se descarga para que el cliente lo abra al instante.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección Lo que recibe el cliente -->
+      <section id="entregable" class="px-xl py-2xl border-t border-light-border bg-light-surface/60">
+        <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-md">
+            <span class="font-label text-label-sm uppercase text-light-on-primary-soft" data-design-text-token="label-sm">El entregable</span>
+            <h2 class="font-headline text-headline-lg text-light-on-background" data-design-text-token="headline-lg">Lo que recibe el cliente</h2>
+            <p class="font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">Un archivo autónomo que abre en cualquier navegador con menú lateral, buscador y capturas integradas. También puedes generar la misma entrega en carpeta ZIP con imágenes, PDF para imprimir o contenido en Markdown.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm pt-xs">
+              <div class="px-md py-sm rounded-sm border border-light-border bg-light-surface flex items-center gap-sm">
+                <i class="ri-wifi-off-line text-base text-light-on-primary-soft shrink-0"></i>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Funciona sin internet</span>
+              </div>
+              <div class="px-md py-sm rounded-sm border border-light-border bg-light-surface flex items-center gap-sm">
+                <i class="ri-download-cloud-line text-base text-light-on-primary-soft shrink-0"></i>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Sin instalar aplicaciones</span>
+              </div>
+              <div class="px-md py-sm rounded-sm border border-light-border bg-light-surface flex items-center gap-sm">
+                <i class="ri-search-line text-base text-light-on-primary-soft shrink-0"></i>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Buscador integrado</span>
+              </div>
+              <div class="px-md py-sm rounded-sm border border-light-border bg-light-surface flex items-center gap-sm">
+                <i class="ri-smartphone-line text-base text-light-on-primary-soft shrink-0"></i>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Compatible con móviles</span>
+              </div>
+              <div class="px-md py-sm rounded-sm border border-light-border bg-light-surface flex items-center gap-sm">
+                <i class="ri-image-line text-base text-light-on-primary-soft shrink-0"></i>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Capturas incluidas</span>
+              </div>
+              <div class="px-md py-sm rounded-sm border border-light-border bg-light-surface flex items-center gap-sm">
+                <i class="ri-file-pdf-2-line text-base text-light-on-primary-soft shrink-0"></i>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Exportación PDF</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Representación visual del documento terminado (independiente de la identidad administrativa) -->
+          <div class="lg:col-span-6">
+            <div class="rounded-lg border border-light-border bg-light-surface overflow-hidden shadow-sm">
+              <div class="px-lg py-sm bg-light-on-background text-light-surface flex items-center justify-between">
+                <span class="font-title text-title-sm" data-design-text-token="title-sm">Manual de Infraestructura · Cliente</span>
+                <span class="font-mono text-mono-sm opacity-80" data-design-text-token="mono-sm">HTML · Offline</span>
+              </div>
+              <div class="grid grid-cols-12 min-h-[240px]">
+                <div class="col-span-4 border-r border-light-border bg-light-background p-md flex flex-col gap-xs">
+                  <div class="px-sm py-xs rounded-xs border border-light-border bg-light-surface font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Buscar en manual…</div>
+                  <span class="font-label text-label-sm uppercase text-light-on-surface-muted pt-xs" data-design-text-token="label-sm">Contenido</span>
+                  <span class="font-label text-label-md text-light-on-primary-soft" data-design-text-token="label-md">1. Arquitectura general</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">2. Acceso remoto</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">3. Respaldo y soporte</span>
+                </div>
+                <div class="col-span-8 p-lg flex flex-col gap-sm">
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">1. Arquitectura general</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">El cliente navega el manual completo desde su navegador local, con índice lateral y búsqueda instantánea.</p>
+                  <div class="h-20 rounded-sm border border-light-border bg-light-background flex items-center justify-center">
+                    <span class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Diagrama técnico incrustado</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cierre CTA -->
+      <section class="px-xl py-2xl border-t border-light-border">
+        <div class="max-w-[1000px] mx-auto rounded-lg border border-light-border bg-light-surface p-xl flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Los manuales de cada cliente, en un solo lugar.</h2>
+            <p class="font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">Entra con la cuenta que te dio el administrador y continúa donde te quedaste.</p>
+          </div>
+          <a href="#" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="h-9 px-lg rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary inline-flex items-center gap-xs shrink-0 transition-colors duration-state-change">
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Entrar al portal</span>
+            <i class="ri-arrow-right-line text-base"></i>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie institucional discreto -->
+    <footer class="bg-light-surface border-t border-light-border px-xl py-lg">
+      <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Creador-Contenido</span>
+          <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">· Sistema interno de Netjer Networks México</span>
+        </div>
+        <div class="flex items-center gap-lg">
+          <a href="#" class="font-label text-label-md text-light-on-primary-soft hover:underline" data-design-text-token="label-md">Entrar al portal</a>
+          <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">© 2026 Netjer Networks México</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

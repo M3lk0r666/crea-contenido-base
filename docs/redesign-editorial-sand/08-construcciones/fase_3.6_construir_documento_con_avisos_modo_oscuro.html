@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creador-Contenido · Construir el documento con avisos (Modo oscuro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-dark-background text-dark-on-background font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex bg-dark-background relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fondo: App Shell -->
+    <aside aria-hidden="true" class="w-[260px] shrink-0 min-h-[1024px] bg-dark-surface border-r border-dark-border flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-[52px] px-lg border-b border-dark-border flex items-center gap-sm">
+        <div class="w-7 h-7 rounded-xs border border-dashed border-dark-border bg-dark-surface-secondary flex items-center justify-center"><span class="font-mono text-mono-sm text-dark-on-surface-muted">N</span></div>
+        <span class="font-title text-title-sm text-dark-on-surface">Creador-Contenido</span>
+      </div>
+    </aside>
+    <div aria-hidden="true" class="flex-1 min-w-0 flex flex-col">
+      <header class="h-[52px] px-xl bg-dark-surface border-b border-dark-border"></header>
+      <main class="flex-1 p-xl"></main>
+    </div>
+
+    <!-- Modal: Construir el documento (Modo oscuro) -->
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-construir-dark-title" class="fixed inset-0 z-40 flex items-center justify-center p-lg bg-dark-background/75">
+      <div class="w-full max-w-[820px] max-h-[942px] bg-dark-surface border border-dark-border rounded-lg shadow-xl flex flex-col overflow-hidden" data-stitch-vh="max-h-[942px]===max-h-[92vh]">
+
+        <div class="px-xl py-lg border-b border-dark-border flex items-center justify-between gap-md shrink-0">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-sm bg-dark-primary-soft text-dark-primary flex items-center justify-center shrink-0"><i class="ri-box-3-line text-lg"></i></span>
+            <h2 id="modal-construir-dark-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Construir el documento</h2>
+          </div>
+          <button type="button" title="Cerrar" class="w-8 h-8 rounded-sm flex items-center justify-center text-dark-on-surface-muted hover:bg-dark-surface-secondary"><i class="ri-close-line text-lg"></i></button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-xl flex flex-col gap-lg">
+
+          <section class="rounded-lg border border-dark-border bg-dark-background p-lg flex flex-col gap-md">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-md tabular-nums">
+              <div class="flex flex-col gap-0.5"><span class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">3</span><span class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Secciones</span></div>
+              <div class="flex flex-col gap-0.5"><span class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">52</span><span class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Páginas</span></div>
+              <div class="flex flex-col gap-0.5"><span class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">125</span><span class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Imágenes</span></div>
+              <div class="flex flex-col gap-0.5"><span class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">0</span><span class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Adjuntos</span></div>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-muted pt-sm border-t border-dark-border" data-design-text-token="body-sm">Solo se incluye lo publicado. Los borradores se quedan fuera.</p>
+          </section>
+
+          <section class="rounded-lg border border-dark-warning/35 bg-dark-warning-soft p-lg flex flex-col gap-sm">
+            <div class="flex items-center gap-sm">
+              <i class="ri-alert-fill text-base text-dark-warning shrink-0"></i>
+              <h3 class="font-title text-title-sm text-dark-on-warning-soft" data-design-text-token="title-sm">Conviene revisar estos 16 puntos</h3>
+            </div>
+            <ul class="max-h-[140px] overflow-y-auto pl-lg list-disc flex flex-col gap-xs font-body text-body-sm text-dark-on-warning-soft pr-sm">
+              <li>El enlace «<code class="font-mono text-mono-sm">#zoom/licencias</code>» no lleva a ninguna página publicada; lo usan 2 páginas: Dar de alta un usuario (correo), Dar de alta Areas Comunes.</li>
+              <li>El enlace «<code class="font-mono text-mono-sm">#zoom/asignar-telefono-usuario</code>» no lleva a ninguna página publicada; lo usan 3 páginas: Dar de alta un usuario (correo), Dar de alta Areas Comunes, Agregar (aprovisionar) un teléfono.</li>
+              <li>El enlace «<code class="font-mono text-mono-sm">#zoom/asignar-telefono-area</code>» no lleva a ninguna página publicada; lo usan 3 páginas: Dar de alta un usuario (correo), Dar de alta Areas Comunes, Agregar (aprovisionar) un teléfono.</li>
+            </ul>
+            <p class="font-body text-body-sm text-dark-on-warning-soft pt-xs border-t border-dark-warning/25" data-design-text-token="body-sm">Se puede construir de todos modos; el cliente verá el documento tal como está.</p>
+          </section>
+
+          <section class="flex flex-col gap-sm">
+            <h3 class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Lo que recibe el cliente</h3>
+            <div role="radiogroup" aria-label="Formato para el cliente" class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <button type="button" role="radio" aria-checked="true" class="text-left p-md rounded-md border border-dark-primary bg-dark-primary-soft/60 ring-1 ring-dark-primary flex items-center gap-md">
+                <span class="w-4 h-4 rounded-full border-4 border-dark-primary bg-dark-surface shrink-0 mt-1"></span>
+                <div class="flex flex-col gap-xs min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Archivo único (autocontenido)</span>
+                    <span class="px-xs py-0 rounded-xs bg-dark-info-soft text-dark-on-info-soft font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">HTML</span>
+                  </div>
+                  <p class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Todo dentro de un .html: se manda por correo o USB sin perder archivos.</p>
+                </div>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" class="text-left p-md rounded-md border border-dark-border bg-dark-background hover:bg-dark-surface-secondary/50 flex items-center gap-md">
+                <span class="w-4 h-4 rounded-full border border-dark-border bg-dark-surface shrink-0 mt-1"></span>
+                <div class="flex flex-col gap-xs min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">HTML + carpeta de imágenes</span>
+                    <span class="px-xs py-0 rounded-xs bg-dark-surface-secondary text-dark-on-surface-muted font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">ZIP</span>
+                  </div>
+                  <p class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">ZIP con index.html, imagenes/ y documentos/. Mejor para documentos grandes.</p>
+                </div>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" class="text-left p-md rounded-md border border-dark-border bg-dark-background hover:bg-dark-surface-secondary/50 flex items-center gap-md">
+                <span class="w-4 h-4 rounded-full border border-dark-border bg-dark-surface shrink-0 mt-1"></span>
+                <div class="flex flex-col gap-xs min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">PDF para imprimir</span>
+                    <span class="px-xs py-0 rounded-xs bg-dark-error-soft text-dark-on-error-soft font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">PDF</span>
+                  </div>
+                  <p class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">Lineal, para papel o expediente. No lleva menú ni buscador.</p>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <section class="flex flex-col gap-sm">
+            <h3 class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Para nosotros</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <button type="button" role="radio" aria-checked="false" class="text-left p-md rounded-md border border-dark-border bg-dark-background hover:bg-dark-surface-secondary/50 flex items-center gap-md">
+                <span class="w-4 h-4 rounded-full border border-dark-border bg-dark-surface shrink-0 mt-1"></span>
+                <div class="flex flex-col gap-xs min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Contenido en Markdown (ZIP)</span>
+                    <span class="px-xs py-0 rounded-xs bg-dark-surface-secondary text-dark-on-surface-muted font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">MD / ZIP</span>
+                  </div>
+                  <p class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">El texto y las imágenes en archivos sueltos, para quien quiera mantenerlo por su cuenta.</p>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <div class="flex items-center gap-md pt-xs">
+            <button type="button" role="switch" aria-checked="false" aria-label="Reducir las capturas grandes" class="w-10 h-6 rounded-full bg-dark-surface-secondary border border-dark-border p-0.5 flex items-center">
+              <span class="w-4 h-4 rounded-full bg-dark-surface border border-dark-border shadow-sm"></span>
+            </button>
+            <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Reducir las capturas grandes</span>
+          </div>
+
+          <section class="flex flex-col gap-xs pt-md border-t border-dark-border">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-muted" data-design-text-token="label-sm">Construcciones recientes</span>
+            <div class="flex flex-col divide-y divide-dark-border">
+              <div class="py-xs flex items-center justify-between gap-md">
+                <span class="font-body text-body-sm text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">27/11/2026 11:48 · 8.5 MB · Administrador</span>
+                <a href="#" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">Descargar</a>
+              </div>
+              <div class="py-xs flex items-center justify-between gap-md">
+                <span class="font-body text-body-sm text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">26/11/2026 20:23 · 8.6 MB · Administrador</span>
+                <a href="#" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">Descargar</a>
+              </div>
+              <div class="py-xs flex items-center justify-between gap-md">
+                <span class="font-body text-body-sm text-dark-on-surface-muted tabular-nums" data-design-text-token="body-sm">26/11/2026 20:22 · 8.6 MB · Administrador</span>
+                <a href="#" class="font-label text-label-md text-dark-primary hover:underline" data-design-text-token="label-md">Descargar</a>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <div class="px-xl py-md border-t border-dark-border bg-dark-background flex items-center justify-between gap-md shrink-0">
+          <a href="#" class="font-body text-body-sm text-dark-on-surface-muted hover:text-dark-on-surface" data-design-text-token="body-sm">Ver todas las construcciones</a>
+          <div class="flex items-center gap-sm">
+            <button type="button" class="px-md py-sm rounded-sm bg-dark-surface border border-dark-border text-dark-on-surface hover:bg-dark-surface-secondary">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Cerrar</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-sm bg-dark-primary text-dark-on-primary hover:bg-dark-primary-hover">
+              <i class="ri-box-3-line text-base"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Construir ahora</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

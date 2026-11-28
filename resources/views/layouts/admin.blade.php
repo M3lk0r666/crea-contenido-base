@@ -34,8 +34,7 @@
     <!-- Scripts y estilos (todo local, empaquetado con Vite) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Iconos -->
-    <link rel="stylesheet" href="{{ asset('assets/lineawesome/css/line-awesome.min.css') }}">
+    {{-- Iconos (Remix, local). Line Awesome se dejó de cargar en la fase 6.2: ninguna vista lo usaba. --}}
     <link rel="stylesheet" href="{{ asset('assets/remix-icon/remixicon.css') }}">
 
     @livewireStyles

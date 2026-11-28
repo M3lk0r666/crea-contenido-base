@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="es" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creador-Contenido · Panel lateral Capturas y pasos (Modo claro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-light-background text-light-on-background font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Espacio de trabajo visible junto al panel lateral -->
+    <div class="flex-1 min-w-0 flex">
+      <aside class="w-[240px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-border flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col">
+          <div class="h-[52px] px-lg border-b border-light-border flex items-center gap-sm">
+            <div class="w-7 h-7 shrink-0 rounded-xs border border-dashed border-light-border bg-light-surface-secondary flex items-center justify-center"><span class="font-mono text-mono-sm text-light-on-surface-muted" data-design-text-token="mono-sm">N</span></div>
+            <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Creador-Contenido</span>
+          </div>
+          <nav aria-label="Navegación principal" class="p-md flex flex-col gap-lg">
+            <div class="flex flex-col gap-xs"><a href="#" class="flex items-center gap-sm px-md py-sm rounded-sm text-light-on-surface-muted"><i class="ri-layout-grid-line text-base"></i><span class="font-label text-label-lg" data-design-text-token="label-lg">Panel</span></a></div>
+            <div class="flex flex-col gap-xs">
+              <div class="px-md pb-xs"><span class="font-label text-label-sm uppercase text-light-on-surface-muted" data-design-text-token="label-sm">CONTENIDO</span></div>
+              <a href="#" class="flex items-center gap-sm px-md py-sm rounded-sm text-light-on-surface-muted"><i class="ri-building-line text-base"></i><span class="font-label text-label-lg" data-design-text-token="label-lg">Clientes</span></a>
+              <a href="#" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-sm bg-light-primary-soft text-light-on-primary-soft"><i class="ri-book-2-line text-base"></i><span class="font-label text-label-lg" data-design-text-token="label-lg">Proyectos</span></a>
+            </div>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="flex-1 min-w-0 flex flex-col">
+        <header class="h-[52px] px-xl bg-light-surface border-b border-light-border flex items-center justify-between gap-md">
+          <nav aria-label="Ruta de navegación" class="flex items-center gap-sm min-w-0">
+            <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Proyectos</span>
+            <i class="ri-arrow-right-s-line text-sm text-light-on-surface-muted"></i>
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Contenido</span>
+          </nav>
+        </header>
+        <main class="flex-1 p-xl flex flex-col gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-display text-display-lg text-light-on-background" data-design-text-token="display-lg">Contenido</h1>
+            <p class="font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">Organiza las secciones, categorías y páginas en el orden en que las leerá el cliente.</p>
+          </div>
+          <section class="rounded-lg border border-light-border bg-light-surface p-lg flex flex-col gap-sm">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">1. Zoom Phone</span>
+            <div class="px-md py-sm rounded-sm border border-light-border bg-light-background flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Dar de alta un usuario</span>
+              <span class="px-sm py-0.5 rounded-full bg-light-warning-soft text-light-on-warning-soft font-label text-label-sm" data-design-text-token="label-sm">Borrador</span>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Panel lateral derecho: Capturas y pasos -->
+    <aside aria-label="Cómo escribir contenido" class="w-full max-w-[460px] shrink-0 min-h-[1024px] bg-light-surface border-l border-light-border shadow-xl flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Cabecera fija del drawer -->
+      <div class="p-lg border-b border-light-border flex flex-col gap-md shrink-0">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-9 h-9 rounded-sm bg-light-primary-soft text-light-primary flex items-center justify-center shrink-0">
+              <i class="ri-book-open-line text-lg"></i>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Cómo escribir contenido</h2>
+              <p class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Consulta rápida, sin salir de la página.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-xs shrink-0">
+            <button type="button" title="Abrir guía completa" class="w-8 h-8 rounded-sm flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary"><i class="ri-external-link-line text-base"></i></button>
+            <button type="button" title="Cerrar panel" class="w-8 h-8 rounded-sm flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary"><i class="ri-close-line text-lg"></i></button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <i class="ri-search-line text-sm text-light-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input type="search" placeholder="Buscar en la guía: capturas, tabla, enlace..." class="w-full h-9 pl-2xl pr-md rounded-sm bg-light-background border border-light-border text-light-on-surface placeholder:text-light-on-surface-muted font-body text-body-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+
+        <div class="flex items-center gap-xs">
+          <button type="button" aria-expanded="false" class="flex-1 min-w-0 h-9 px-md rounded-sm bg-light-background border border-light-border hover:bg-light-surface-secondary flex items-center justify-between gap-sm">
+            <span class="flex items-center gap-sm min-w-0">
+              <i class="ri-camera-line text-base text-light-primary shrink-0"></i>
+              <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Capturas y pasos</span>
+            </span>
+            <span class="flex items-center gap-xs shrink-0">
+              <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums" data-design-text-token="mono-sm">4 de 11</span>
+              <i class="ri-arrow-down-s-line text-base text-light-on-surface-muted"></i>
+            </span>
+          </button>
+          <button type="button" title="Apartado anterior" class="w-9 h-9 rounded-sm bg-light-background border border-light-border text-light-on-surface hover:bg-light-surface-secondary flex items-center justify-center shrink-0"><i class="ri-arrow-left-s-line text-base"></i></button>
+          <button type="button" title="Siguiente apartado" class="w-9 h-9 rounded-sm bg-light-background border border-light-border text-light-on-surface hover:bg-light-surface-secondary flex items-center justify-center shrink-0"><i class="ri-arrow-right-s-line text-base"></i></button>
+        </div>
+      </div>
+
+      <!-- Área de lectura -->
+      <div class="flex-1 overflow-y-auto p-lg flex flex-col gap-lg">
+        <div class="flex items-center gap-sm">
+          <span class="w-1 h-5 rounded-full bg-light-primary shrink-0"></span>
+          <h3 class="font-display text-headline-md text-light-on-surface" data-design-text-token="headline-md">Capturas y pasos</h3>
+        </div>
+
+        <div class="flex flex-col gap-sm text-pretty">
+          <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Es la regla más importante de todas.</p>
+          <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Una captura sola en su línea y los <strong class="font-semibold">pasos numerados inmediatamente debajo</strong> se presentan juntos en una misma tarjeta:</p>
+        </div>
+
+        <!-- Bloque de ejemplo -->
+        <pre class="p-md rounded-md bg-light-background border border-light-border font-mono text-mono-sm text-light-on-surface overflow-x-auto leading-relaxed" data-design-text-token="mono-sm">![Agregar usuarios](imagenes/zoom/alta-usuario-1.png)
+
+1. Abrir **Administración de usuario** y entrar a Usuarios.
+2. Dar clic en **Agregar usuarios**.
+3. Escribir el correo del usuario.</pre>
+
+        <!-- Reglas -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Reglas:</span>
+          <ul class="flex flex-col gap-xs pl-md list-disc font-body text-body-sm text-light-on-surface">
+            <li data-design-text-token="body-sm">La captura va <strong class="font-semibold">sola en su línea</strong>, sin texto antes ni después.</li>
+            <li data-design-text-token="body-sm"><strong class="font-semibold">Cada captura reinicia la numeración en 1</strong>, igual que los marcadores que dibujaste encima de la imagen. Si necesitas continuar, escribe el número que toca: <code class="px-xs py-0.5 rounded-xs bg-light-surface-secondary font-mono text-mono-sm">4.</code></li>
+            <li data-design-text-token="body-sm">Una nueva captura, un título, una nota o una tabla cierra la tarjeta anterior.</li>
+            <li data-design-text-token="body-sm">Las capturas verticales, como las fotos de un teléfono, se acomodan solas a la derecha de los pasos.</li>
+          </ul>
+        </div>
+
+        <!-- Preparar las capturas -->
+        <div class="flex flex-col gap-sm pt-sm border-t border-light-border">
+          <h4 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Preparar las capturas</h4>
+          <ol class="flex flex-col gap-sm">
+            <li class="flex items-start gap-sm">
+              <span class="w-5 h-5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5 tabular-nums" data-design-text-token="label-sm">1</span>
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm"><strong class="font-semibold">Marca los clics con números (1, 2, 3...)</strong> sobre la imagen. Los pasos escritos van a coincidir con esos números.</span>
+            </li>
+            <li class="flex items-start gap-sm">
+              <span class="w-5 h-5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5 tabular-nums" data-design-text-token="label-sm">2</span>
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Recorta elementos que no aportan información: barras del navegador, espacios vacíos.</span>
+            </li>
+            <li class="flex items-start gap-sm">
+              <span class="w-5 h-5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5 tabular-nums" data-design-text-token="label-sm">3</span>
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Utiliza <strong class="font-semibold">PNG</strong> para capturas de pantalla y <strong class="font-semibold">JPG</strong> para fotografías. Ancho recomendado: hasta <span class="font-mono text-mono-sm">1900 px</span>.</span>
+            </li>
+            <li class="flex items-start gap-sm">
+              <span class="w-5 h-5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5 tabular-nums" data-design-text-token="label-sm">4</span>
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm"><strong class="font-semibold">Una captura por pantalla del proceso.</strong> Si se abre una ventana o cambia la página, es otra captura.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Insertarlas -->
+        <div class="flex flex-col gap-xs pt-sm border-t border-light-border">
+          <h4 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Insertarlas</h4>
+          <p class="font-body text-body-sm text-light-on-surface text-pretty" data-design-text-token="body-sm">En el editor, el botón de imagen de la barra de herramientas abre <strong class="font-semibold">Capturas del proyecto</strong> a la derecha. Sube los archivos con el botón «Subir» y luego da clic en la miniatura: se inserta donde tengas el cursor.</p>
+          <p class="font-body text-body-sm text-light-on-surface text-pretty" data-design-text-token="body-sm">Si dos archivos se llaman igual, el segundo se guarda como <code class="px-xs py-0.5 rounded-xs bg-light-surface-secondary font-mono text-mono-sm">nombre-2.png</code> en vez de pisar al primero.</p>
+        </div>
+
+        <!-- Siguiente apartado -->
+        <div class="pt-md border-t border-light-border">
+          <a href="#" class="p-md rounded-md border border-light-border bg-light-background hover:bg-light-surface-secondary flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Siguiente</span>
+              <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Qué puedes escribir</span>
+            </div>
+            <i class="ri-arrow-right-line text-base text-light-primary shrink-0"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Pie fijo -->
+      <footer class="px-lg py-md border-t border-light-border bg-light-background flex items-center justify-between gap-md shrink-0">
+        <div class="flex items-center gap-xs">
+          <span class="w-2 h-2 rounded-full bg-light-success shrink-0"></span>
+          <span class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Atajo para abrirla:</span>
+          <kbd class="px-sm py-0.5 rounded-xs bg-light-surface border border-light-border font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Alt + H</kbd>
+        </div>
+        <a href="#" class="inline-flex items-center gap-xs font-label text-label-md text-light-primary-hover hover:text-light-on-primary-soft shrink-0" data-design-text-token="label-md">
+          <span>Guía completa</span>
+          <i class="ri-arrow-right-up-line text-sm"></i>
+        </a>
+      </footer>
+
+    </aside>
+
+  </div>
+
+
+</body></html>

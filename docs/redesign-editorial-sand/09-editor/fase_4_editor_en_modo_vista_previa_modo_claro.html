@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="es" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Sand · Writing Studio — Modo Vista previa (Modo claro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F3F0EA',
+        'light-on-background': '#292824',
+        'light-surface': '#FFFEFC',
+        'light-on-surface': '#292824',
+        'light-on-surface-muted': '#635D52',
+        'light-surface-secondary': '#EAE6DE',
+        'light-on-surface-secondary': '#292824',
+        'light-border': '#DCD6CC',
+        'light-primary': '#82734F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#6B5D3B',
+        'light-primary-soft': '#EDE8DC',
+        'light-on-primary-soft': '#524525',
+        'light-success': '#2E6F4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-soft': '#E4F1EA',
+        'light-on-success-soft': '#1E4D35',
+        'light-warning': '#9A5B13',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-soft': '#F7EBDD',
+        'light-on-warning-soft': '#6E3F0B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-soft': '#F9E3E2',
+        'light-on-error-soft': '#7E1010',
+        'light-info': '#3A5F82',
+        'light-on-info': '#FFFFFF',
+        'light-info-soft': '#E6EEF5',
+        'light-on-info-soft': '#264059',
+        'dark-background': '#171614',
+        'dark-on-background': '#F0EDE6',
+        'dark-surface': '#211F1C',
+        'dark-on-surface': '#F0EDE6',
+        'dark-on-surface-muted': '#B4AB9C',
+        'dark-surface-secondary': '#2B2823',
+        'dark-on-surface-secondary': '#F0EDE6',
+        'dark-border': '#3B3730',
+        'dark-primary': '#C7B58A',
+        'dark-on-primary': '#171614',
+        'dark-primary-hover': '#D7C59B',
+        'dark-primary-soft': '#332E24',
+        'dark-on-primary-soft': '#E5D7B3',
+        'dark-success': '#6FC297',
+        'dark-on-success': '#10281B',
+        'dark-success-soft': '#1D3327',
+        'dark-on-success-soft': '#95D9B5',
+        'dark-warning': '#E0A458',
+        'dark-on-warning': '#2B1904',
+        'dark-warning-soft': '#36291A',
+        'dark-on-warning-soft': '#ECC082',
+        'dark-error': '#F28B82',
+        'dark-on-error': '#3B0707',
+        'dark-error-soft': '#3A1E1E',
+        'dark-on-error-soft': '#F8B4AE',
+        'dark-info': '#86B0D9',
+        'dark-on-info': '#102130',
+        'dark-info-soft': '#1E2B38',
+        'dark-on-info-soft': '#ACCBE8',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-light-background text-light-on-background font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar Administrativo Global Contraído (68px) -->
+    <aside aria-label="Navegación global" class="w-[68px] shrink-0 min-h-[1024px] bg-light-surface border-r border-light-border flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center">
+        <div class="w-full h-[48px] border-b border-light-border flex items-center justify-center">
+          <button type="button" title="Expandir barra lateral" class="w-8 h-8 rounded-sm flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface">
+            <i class="ri-arrow-right-double-line text-base"></i>
+          </button>
+        </div>
+        <nav aria-label="Navegación principal" class="w-full p-sm flex flex-col items-center gap-sm">
+          <a href="#" title="Panel" class="w-10 h-10 rounded-sm text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><i class="ri-layout-grid-line text-lg"></i></a>
+          <div class="w-7 border-t border-light-border"></div>
+          <a href="#" title="Clientes" class="w-10 h-10 rounded-sm text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><i class="ri-building-line text-lg"></i></a>
+          <a href="#" aria-current="page" title="Proyectos" class="w-10 h-10 rounded-sm bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center"><i class="ri-book-2-line text-lg"></i></a>
+          <div class="w-7 border-t border-light-border"></div>
+          <a href="#" title="Construcciones" class="w-10 h-10 rounded-sm text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><i class="ri-inbox-archive-line text-lg"></i></a>
+          <div class="w-7 border-t border-light-border"></div>
+          <a href="#" title="Cómo escribir (Alt + H)" class="w-10 h-10 rounded-sm text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><i class="ri-book-open-line text-lg"></i></a>
+          <div class="w-7 border-t border-light-border"></div>
+          <a href="#" title="Usuarios" class="w-10 h-10 rounded-sm text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><i class="ri-group-line text-lg"></i></a>
+          <a href="#" title="Roles y permisos" class="w-10 h-10 rounded-sm text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><i class="ri-shield-user-line text-lg"></i></a>
+          <a href="#" title="Configuración" class="w-10 h-10 rounded-sm text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><i class="ri-settings-3-line text-lg"></i></a>
+        </nav>
+      </div>
+      <div class="p-sm border-t border-light-border flex flex-col items-center gap-sm">
+        <button type="button" title="Administrador (ADMIN)" class="w-9 h-9 rounded-full bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center">
+          <span class="font-label text-label-md" data-design-text-token="label-md">A</span>
+        </button>
+        <button type="button" title="Cerrar sesión" class="w-10 h-10 rounded-sm text-light-error hover:bg-light-error-soft flex items-center justify-center">
+          <i class="ri-logout-box-r-line text-lg"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Columna principal -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Encabezado con modo Vista previa activo -->
+      <header class="bg-light-surface border-b border-light-border flex flex-col">
+        <div class="h-[48px] px-lg border-b border-light-border flex items-center justify-between gap-md">
+          <nav aria-label="Ruta de navegación" class="flex items-center gap-xs min-w-0">
+            <a href="#" class="font-body text-body-sm text-light-on-surface-muted hover:text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Proyectos</a>
+            <i class="ri-arrow-right-s-line text-sm text-light-on-surface-muted shrink-0"></i>
+            <a href="#" class="font-body text-body-sm text-light-on-surface-muted hover:text-light-on-surface truncate" data-design-text-token="body-sm">Guía de Administración de Telefonía Zoom</a>
+            <i class="ri-arrow-right-s-line text-sm text-light-on-surface-muted shrink-0"></i>
+            <a href="#" class="font-body text-body-sm text-light-on-surface-muted hover:text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Contenido</a>
+            <i class="ri-arrow-right-s-line text-sm text-light-on-surface-muted shrink-0"></i>
+            <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Entrar al portal de administración</span>
+          </nav>
+
+          <div role="group" aria-label="Modo de trabajo" class="inline-flex items-center p-xs rounded-sm bg-light-surface-secondary border border-light-border shrink-0">
+            <button type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-sm py-xs rounded-xs text-light-on-surface-muted hover:text-light-on-surface font-label text-label-md">
+              <i class="ri-edit-line text-sm"></i>
+              <span data-design-text-token="label-md">Edición</span>
+            </button>
+            <button type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-sm py-xs rounded-xs text-light-on-surface-muted hover:text-light-on-surface font-label text-label-md">
+              <i class="ri-layout-column-line text-sm"></i>
+              <span data-design-text-token="label-md">Dividido</span>
+            </button>
+            <button type="button" aria-pressed="true" class="inline-flex items-center gap-xs px-sm py-xs rounded-xs bg-light-surface text-light-on-surface border border-light-border font-label text-label-md">
+              <i class="ri-eye-line text-sm"></i>
+              <span data-design-text-token="label-md">Vista previa</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="px-lg py-sm flex flex-wrap items-center justify-between gap-md bg-light-surface">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex items-center gap-sm flex-wrap">
+              <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Entrar al portal de administración</h1>
+              <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-light-success-soft text-light-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-success"></span> Publicada
+              </span>
+              <span class="inline-flex items-center gap-xs font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">
+                <i class="ri-check-line text-sm text-light-success"></i> Guardado
+              </span>
+            </div>
+            <div class="flex items-center gap-sm font-body text-body-sm text-light-on-surface-muted">
+              <span data-design-text-token="body-sm">Zoom Phone · Acceso al portal</span>
+              <span>·</span>
+              <span class="font-mono text-mono-sm px-xs py-0.5 rounded-xs bg-light-surface-secondary text-light-on-surface" data-design-text-token="mono-sm">v1.0</span>
+              <span>·</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted" data-design-text-token="mono-sm">entrar-al-portal-de-administracion</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm shrink-0">
+            <button type="button" class="h-8 px-md rounded-sm border border-light-border bg-light-surface hover:bg-light-surface-secondary text-light-on-surface inline-flex items-center gap-xs">
+              <i class="ri-edit-line text-sm"></i>
+              <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Volver a edición</span>
+            </button>
+            <button type="button" class="h-8 px-md rounded-sm border border-light-border bg-light-surface hover:bg-light-surface-secondary text-light-on-surface inline-flex items-center gap-xs">
+              <i class="ri-external-link-line text-sm"></i>
+              <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Ver en el documento</span>
+            </button>
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="h-8 px-md rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary inline-flex items-center gap-xs">
+              <i class="ri-save-line text-sm"></i>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Guardar</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Barra de herramientas de Vista Previa -->
+      <div class="px-xl py-sm border-b border-light-border bg-light-surface flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Así lo verá el cliente</span>
+          <span class="px-sm py-0.5 rounded-full bg-light-success-soft text-light-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Con variables aplicadas</span>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <div class="inline-flex items-center rounded-sm border border-light-border bg-light-background">
+            <button type="button" title="Disminuir zoom" class="w-7 h-7 text-light-on-surface-muted hover:text-light-on-surface flex items-center justify-center"><i class="ri-subtract-line text-sm"></i></button>
+            <button type="button" class="px-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Auto · 100%</button>
+            <button type="button" title="Aumentar zoom" class="w-7 h-7 text-light-on-surface-muted hover:text-light-on-surface flex items-center justify-center"><i class="ri-add-line text-sm"></i></button>
+          </div>
+          <div class="inline-flex items-center rounded-sm border border-light-border bg-light-background p-0.5">
+            <button type="button" class="h-6 px-sm rounded-xs bg-light-surface text-light-on-surface inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm"><i class="ri-computer-line text-xs"></i> Escritorio</button>
+            <button type="button" class="h-6 px-sm rounded-xs text-light-on-surface-muted hover:text-light-on-surface inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm"><i class="ri-smartphone-line text-xs"></i> Móvil</button>
+          </div>
+          <button type="button" class="h-7 px-md rounded-sm border border-light-border bg-light-surface hover:bg-light-surface-secondary text-light-on-surface inline-flex items-center gap-xs">
+            <i class="ri-external-link-line text-sm"></i>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Abrir vista previa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Área centrada del documento del cliente -->
+      <main class="flex-1 p-2xl overflow-y-auto flex justify-center bg-light-background">
+        <article class="w-full max-w-[820px] rounded-md border border-light-border p-2xl flex flex-col gap-lg shadow-sm" style="background-color: #FFFFFF; color: #1F2937;">
+          <div class="flex items-center justify-between pb-md" style="border-bottom: 2px solid #F97316;">
+            <span class="font-label text-label-sm uppercase tracking-wider" style="color: #C2410C;" data-design-text-token="label-sm">Zoom Phone · Acceso al portal</span>
+            <span class="font-mono text-mono-sm" style="color: #6B7280;" data-design-text-token="mono-sm">UACM · Del Valle</span>
+          </div>
+
+          <h2 class="font-headline text-headline-lg" style="color: #111827;" data-design-text-token="headline-lg">Entrar al portal de administración</h2>
+          <p class="font-body text-body-md" style="color: #374151;" data-design-text-token="body-md">Esta guía corresponde a la sede <strong>Del Valle</strong>.</p>
+
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-title text-title-md" style="color: #111827;" data-design-text-token="title-md">Antes de empezar</h3>
+            <ul class="list-disc pl-lg flex flex-col gap-xs font-body text-body-md" style="color: #374151;">
+              <li data-design-text-token="body-md">Cuenta de Zoom con rol de administrador.</li>
+              <li data-design-text-token="body-md">Navegador actualizado.</li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-title text-title-md" style="color: #111827;" data-design-text-token="title-md">Pasos</h3>
+            <ol class="list-decimal pl-lg flex flex-col gap-xs font-body text-body-md" style="color: #374151;">
+              <li data-design-text-token="body-md">Abrir el navegador.</li>
+              <li data-design-text-token="body-md">Iniciar sesión con la cuenta de administrador.</li>
+              <li data-design-text-token="body-md">Abrir Administración de usuario.</li>
+            </ol>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-title text-title-md" style="color: #111827;" data-design-text-token="title-md">Menús que más se usan</h3>
+            <table class="w-full text-left border-collapse rounded-sm overflow-hidden" style="border: 1px solid #E5E7EB;">
+              <thead>
+                <tr style="background-color: #FFF7ED; border-bottom: 1px solid #FED7AA;">
+                  <th class="px-md py-sm font-label text-label-sm uppercase" style="color: #9A3412;" data-design-text-token="label-sm">Necesito...</th>
+                  <th class="px-md py-sm font-label text-label-sm uppercase" style="color: #9A3412;" data-design-text-token="label-sm">Ir a</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid #E5E7EB;">
+                  <td class="px-md py-sm font-body text-body-sm" data-design-text-token="body-sm">Dar de alta un usuario</td>
+                  <td class="px-md py-sm font-body text-body-sm" data-design-text-token="body-sm">Usuarios</td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-body text-body-sm" data-design-text-token="body-sm">Cambiar una extensión</td>
+                  <td class="px-md py-sm font-body text-body-sm" data-design-text-token="body-sm">Usuarios y salas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-col gap-sm pt-xs">
+            <div class="px-md py-sm rounded-sm font-body text-body-sm" style="background-color: #FEF3C7; border-left: 3px solid #D97706; color: #78350F;" data-design-text-token="body-sm"><strong>Pendiente:</strong> completar las capturas del inicio de sesión.</div>
+            <div class="px-md py-sm rounded-sm font-body text-body-sm" style="background-color: #ECFDF5; border-left: 3px solid #059669; color: #064E3B;" data-design-text-token="body-sm"><strong>Consejo:</strong> un atajo o una buena práctica.</div>
+            <div class="px-md py-sm rounded-sm font-body text-body-sm" style="background-color: #EFF6FF; border-left: 3px solid #2563EB; color: #1E3A8A;" data-design-text-token="body-sm"><strong>Recuerda:</strong> algo que conviene tener presente.</div>
+            <div class="px-md py-sm rounded-sm font-body text-body-sm" style="background-color: #FEF2F2; border-left: 3px solid #DC2626; color: #7F1D1D;" data-design-text-token="body-sm"><strong>Advertencia:</strong> revisar los cambios antes de continuar.</div>
+            <div class="px-md py-sm rounded-sm font-body text-body-sm" style="background-color: #F3F4F6; border-left: 3px solid #6B7280; color: #374151;" data-design-text-token="body-sm"><strong>Detalle técnico:</strong> información complementaria.</div>
+          </div>
+        </article>
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>
