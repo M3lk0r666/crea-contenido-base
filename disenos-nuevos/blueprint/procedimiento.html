@@ -1,0 +1,593 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dar de alta un usuario en Zoom Phone — Blueprint Engineering | Netjer Networks · UACM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#12304A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE6F0',
+        'on-primary-container': '#12304A',
+        'secondary': '#007EA7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EAF3F8',
+        'on-secondary-container': '#004D67',
+        'background': '#F7F9FC',
+        'on-background': '#17232E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17232E',
+        'surface-tech': '#EAF3F8',
+        'on-surface-tech': '#12304A',
+        'surface-variant': '#E6EEF5',
+        'on-surface-variant': '#435364',
+        'outline': '#7A8FA3',
+        'outline-variant': '#C7D5E0',
+        'success': '#157347',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F6EE',
+        'on-success-container': '#0F5132',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF5E7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEECEC',
+        'on-error-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-tech': ['11px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-toggle': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bp-primary: #12304A;
+      --bp-secondary: #007EA7;
+    }
+    .bg-blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(18, 48, 74, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 48, 74, 0.055) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    @media print {
+      aside, header button, .no-print { display: none !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- GLOBAL TOP BAR (IDENTICAL SHELL) -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant h-14 px-4 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="sidebar-toggle" type="button" aria-label="Alternar menú lateral" aria-expanded="true" class="inline-flex items-center justify-center w-8 h-8 bg-surface text-primary border border-outline-variant rounded hover:border-secondary hover:bg-surface-tech transition-colors duration-state-change shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+          <path d="M3 5h14M3 10h14M3 15h10"></path>
+        </svg>
+      </button>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 bg-primary text-on-primary rounded flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+            <rect x="3" y="3" width="18" height="18"></rect>
+            <path d="M8 16V8l8 8V8"></path>
+          </svg>
+        </div>
+        <div class="min-w-0 leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="font-headline text-label-md font-semibold text-primary truncate">Netjer Networks</span>
+            <span class="hidden sm:inline-block font-mono text-mono-sm text-on-secondary-container bg-surface-tech border border-outline-variant px-1.5 py-0.5 rounded-sm tabular-nums">3 docs · 103 págs</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant truncate">Universidad Autónoma de la Ciudad de México</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden md:flex flex-1 max-w-md">
+      <label class="w-full relative flex items-center bg-background border border-outline-variant rounded px-3 py-1.5 focus-within:border-secondary focus-within:bg-surface transition-colors duration-state-change">
+        <svg class="w-4 h-4 text-on-surface-variant mr-2 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5"></circle>
+          <path d="M12.5 12.5L17 17"></path>
+        </svg>
+        <input id="global-search" type="search" placeholder="Buscar procedimientos, códigos, IP o configuración..." class="w-full bg-transparent border-none p-0 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        <kbd class="ml-2 px-1.5 py-0.5 bg-surface border border-outline-variant rounded-sm font-mono text-mono-sm text-on-surface-variant shrink-0">Ctrl + K</kbd>
+      </label>
+    </div>
+
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div class="flex items-center bg-background border border-outline-variant rounded p-0.5" role="group" aria-label="Controles de escala de lectura">
+        <button type="button" data-zoom-action="dec" class="px-2 py-1 font-mono text-mono-sm text-primary hover:bg-surface rounded-sm">A−</button>
+        <span id="zoom-indicator" class="px-2 py-1 font-mono text-mono-sm text-primary bg-surface border border-outline-variant rounded-sm tabular-nums">100%</span>
+        <button type="button" data-zoom-action="inc" class="px-2 py-1 font-mono text-mono-sm text-primary hover:bg-surface rounded-sm">A+</button>
+        <button type="button" data-zoom-action="auto" class="px-2 py-1 font-label text-label-tech uppercase text-on-secondary-container hover:bg-surface rounded-sm">Auto</button>
+      </div>
+      <div class="hidden sm:flex items-center gap-1.5 pl-2 border-l border-outline-variant">
+        <span class="px-2.5 py-1 bg-primary-container text-on-primary-container border border-outline-variant rounded font-label text-label-tech uppercase tracking-wider">UACM</span>
+        <div class="w-7 h-7 bg-primary text-on-primary rounded flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+            <path d="M4 17V7l6-4 6 4v10M8 17v-5h4v5"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE SHELL -->
+  <div class="flex-1 flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- COLLAPSIBLE LEFT SIDEBAR -->
+    <aside id="doc-sidebar" class="w-64 shrink-0 bg-surface border-r border-outline-variant min-h-[1024px] flex flex-col justify-between transition-all duration-panel-toggle" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <nav class="p-3 space-y-5" aria-label="Navegación de documentación">
+        <div class="flex items-center justify-between px-2 pt-1 pb-2 border-b border-outline-variant">
+          <span class="font-label text-label-tech uppercase text-on-surface-variant">ESTRUCTURA DE GUÍA</span>
+          <span class="font-mono text-mono-sm text-on-secondary-container bg-surface-tech border border-outline-variant px-1.5 py-0.5 rounded-sm">v2.4</span>
+        </div>
+
+        <div>
+          <p class="px-2 mb-1.5 font-label text-label-tech uppercase text-on-surface-variant">VISTA GENERAL</p>
+          <ul class="space-y-1">
+            <li>
+              <a href="../01-inicio-catalogo/InicioYCatalogo.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-tech hover:text-primary font-body text-body-sm">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                  <rect x="3" y="3" width="6" height="6"></rect><rect x="11" y="3" width="6" height="6"></rect>
+                  <rect x="3" y="11" width="6" height="6"></rect><rect x="11" y="11" width="6" height="6"></rect>
+                </svg>
+                <span>Inicio y Catálogo</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <button type="button" data-nav-toggle="nav-zoom" aria-expanded="true" class="w-full flex items-center justify-between px-2 mb-1.5 font-label text-label-tech uppercase text-primary">
+            <span>01 · GUÍA ZOOM PHONE</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 8l5 5 5-5"></path></svg>
+          </button>
+          <ul id="nav-zoom" class="space-y-0.5">
+            <li>
+              <a href="#" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-tech hover:text-primary font-body text-body-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1.1</span>
+                <span>Acceso al portal</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-current="page" class="flex items-center gap-2 px-2.5 py-1.5 rounded bg-primary text-on-primary font-body text-body-sm font-medium">
+                <span class="font-mono text-mono-sm tabular-nums">1.2</span>
+                <span>Usuarios y licencias</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-tech hover:text-primary font-body text-body-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1.3</span>
+                <span>Áreas comunes</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-tech hover:text-primary font-body text-body-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1.4</span>
+                <span>Aprovisionamiento IP</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <button type="button" data-nav-toggle="nav-pbx" aria-expanded="true" class="w-full flex items-center justify-between px-2 mb-1.5 font-label text-label-tech uppercase text-primary">
+            <span>02 · MANUAL PBX GRANDSTREAM</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 8l5 5 5-5"></path></svg>
+          </button>
+          <ul id="nav-pbx" class="space-y-0.5">
+            <li><a href="#" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-tech hover:text-primary font-body text-body-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2.1</span><span>Despliegue e IP</span></a></li>
+            <li><a href="../04-procedimiento-avanzado/ConfiguracionTroncalSipTls.html" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-tech hover:text-primary font-body text-body-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2.2</span><span>Sincronización troncal SIP</span></a></li>
+            <li><a href="#" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-tech hover:text-primary font-body text-body-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2.3</span><span>Extensiones y códecs</span></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="p-3 m-3 bg-surface-tech border border-outline-variant rounded">
+        <p class="font-label text-label-tech uppercase text-primary mb-1">Soporte Netjer</p>
+        <p class="font-body text-body-sm text-on-surface-variant mb-2">Mesa técnica autorizada UACM.</p>
+        <div class="font-mono text-mono-sm text-primary bg-surface border border-outline-variant px-2 py-1 rounded-sm text-center">NOC EXT. *8900</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT + CONTEXTUAL INDEX -->
+    <main id="readable-canvas" class="flex-1 min-w-0 flex flex-col justify-between">
+      <div class="max-w-6xl w-full mx-auto px-6 py-6 grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+
+        <!-- LEFT/CENTER PROCEDURE COLUMN (8/12) -->
+        <div class="xl:col-span-8 space-y-6">
+
+          <!-- Breadcrumb & Doc ID bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+            <nav aria-label="Ruta de navegación" class="flex flex-wrap items-center gap-1.5 font-body text-body-sm text-on-surface-variant">
+              <a href="../01-inicio-catalogo/InicioYCatalogo.html" class="hover:text-on-secondary-container">Inicio</a>
+              <span>/</span>
+              <span>Guía Zoom Phone</span>
+              <span>/</span>
+              <span>1.2 Usuarios y licencias</span>
+              <span>/</span>
+              <span class="text-primary font-medium">1.2.1 Alta de usuario</span>
+            </nav>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-mono-sm text-primary bg-surface-tech border border-outline-variant px-2 py-0.5 rounded-sm">ID: DOC-ZP-USR-02</span>
+              <span class="font-mono text-mono-sm text-on-secondary-container bg-surface border border-outline-variant px-2 py-0.5 rounded-sm">REV. 1.4</span>
+            </div>
+          </div>
+
+          <!-- Procedure Header -->
+          <section class="bg-surface border border-outline-variant rounded overflow-hidden">
+            <div class="bg-blueprint-grid px-6 py-5 border-b border-outline-variant">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-label text-label-tech uppercase text-on-secondary-container">PROCEDIMIENTO ESTÁNDAR · SECCIÓN 1.2.1</span>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-success-container text-on-success-container border border-success rounded-sm font-label text-label-tech uppercase">VERIFICADO v1.4</span>
+              </div>
+              <h1 class="font-headline text-headline-lg text-primary text-balance mb-2" data-design-text-token="headline-lg">
+                1.2.1 Dar de alta un usuario en Zoom Phone
+              </h1>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Procedimiento operativo para asignar licencia de telefonía IP, número de extensión institucional y perfil de llamadas a un usuario de la Universidad Autónoma de la Ciudad de México.
+              </p>
+            </div>
+            <!-- Metadata & Portal Path strip -->
+            <div class="px-6 py-3 bg-surface flex flex-wrap items-center justify-between gap-4 text-body-sm">
+              <div class="flex flex-wrap items-center gap-4">
+                <span class="font-mono text-mono-sm text-on-surface-variant">TIEMPO: <strong class="text-primary">6 min</strong></span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">ROL: <strong class="text-primary">PBX-Admin-L2</strong></span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">SEDE: <strong class="text-primary">Del Valle / Tezonco</strong></span>
+              </div>
+              <div class="font-mono text-mono-sm text-on-secondary-container bg-surface-tech border border-outline-variant px-2.5 py-1 rounded-sm">
+                Ruta: Administración de telefonía &gt; Usuarios y salas &gt; Añadir
+              </div>
+            </div>
+          </section>
+
+          <!-- Prerequisites -->
+          <section id="prerrequisitos" class="bg-surface-tech border border-outline-variant rounded p-5 space-y-3">
+            <div class="flex items-center gap-2 text-primary">
+              <svg class="w-5 h-5 text-on-secondary-container shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                <rect x="3" y="3" width="14" height="14"></rect>
+                <path d="M6.5 10l2.5 2.5 4.5-5"></path>
+              </svg>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Prerrequisitos (Antes de empezar)</h2>
+            </div>
+            <ul class="space-y-2 font-body text-body-md text-on-surface">
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-mono-sm text-on-secondary-container mt-0.5">[01]</span>
+                <span>Cuenta institucional del usuario previamente sincronizada vía SSO SAML (<code class="font-mono text-mono-sm bg-surface border border-outline-variant px-1.5 py-0.5 rounded-sm">@uacm.edu.mx</code>).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-mono-sm text-on-secondary-container mt-0.5">[02]</span>
+                <span>Disponibilidad de licencia <strong class="font-semibold text-primary">Zoom Phone Pro UACM</strong> en el pool de la sede destino.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-mono-sm text-on-secondary-container mt-0.5">[03]</span>
+                <span>Rango de extensión interna asignado por la Coordinación de Telecomunicaciones (ej. bloque <code class="font-mono text-mono-sm bg-surface border border-outline-variant px-1.5 py-0.5 rounded-sm">4100–4199</code>).</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Numbered Steps -->
+          <section id="pasos" class="space-y-4">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+              <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Procedimiento Paso a Paso</h2>
+              <span class="font-mono text-mono-sm text-on-secondary-container bg-surface border border-outline-variant px-2 py-0.5 rounded-sm tabular-nums">5 PASOS</span>
+            </div>
+
+            <!-- Step 1 -->
+            <article class="bg-surface border border-outline-variant rounded p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 bg-primary text-on-primary rounded font-mono text-mono-sm flex items-center justify-center tabular-nums">01</span>
+                  <h3 class="font-headline text-headline-sm text-primary">Acceder al módulo de Usuarios y Salas</h3>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">PASO 01/05</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant pl-10">
+                En el panel izquierdo de Zoom Admin Portal, expanda <strong class="text-primary">Administración del sistema de telefonía</strong> y seleccione <strong class="text-primary">Usuarios y salas</strong>.
+              </p>
+            </article>
+
+            <!-- Step 2 -->
+            <article class="bg-surface border border-outline-variant rounded p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 bg-primary text-on-primary rounded font-mono text-mono-sm flex items-center justify-center tabular-nums">02</span>
+                  <h3 class="font-headline text-headline-sm text-primary">Iniciar el alta y seleccionar usuario</h3>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">PASO 02/05</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant pl-10">
+                Haga clic en el botón <strong class="text-primary">Añadir</strong> en la esquina superior derecha. Busque al colaborador por correo institucional y seleccione su registro.
+              </p>
+            </article>
+
+            <!-- Step 3 WITH ANNOTATED SCREENSHOT -->
+            <article class="bg-surface border border-outline-variant rounded p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 bg-primary text-on-primary rounded font-mono text-mono-sm flex items-center justify-center tabular-nums">03</span>
+                  <h3 class="font-headline text-headline-sm text-primary">Asignar paquete, sede y extensión</h3>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">PASO 03/05</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant pl-10">
+                Complete los tres campos obligatorios indicados en la captura técnica (<strong class="text-primary">FIG. 1.2</strong>): sede del plantel, paquete de llamadas y número de extensión interna.
+              </p>
+
+              <!-- Technical Figure Frame with Numbered Callouts -->
+              <figure class="border border-outline-variant rounded overflow-hidden bg-background">
+                <div class="px-3 py-1.5 bg-surface-tech border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-tech uppercase text-primary">FIG. 1.2 · CAPTURA ANOTADA — ASIGNACIÓN DE USUARIO ZOOM PHONE</span>
+                  <span class="font-mono text-mono-sm text-on-secondary-container">ESCALA 1:1</span>
+                </div>
+                <div class="p-4 bg-blueprint-grid">
+                  <div class="bg-surface border border-outline-variant rounded p-4 space-y-3">
+                    <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                      <span class="font-mono text-mono-sm text-primary">portal.zoom.us/admin/phone/users/add</span>
+                      <span class="font-label text-label-tech uppercase text-on-secondary-container">MODAL DE ALTA</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div class="relative border border-secondary bg-surface-tech rounded p-3">
+                        <span class="absolute -top-2.5 -left-2.5 w-6 h-6 bg-primary text-on-primary rounded-full font-mono text-mono-sm flex items-center justify-center border-2 border-surface">1</span>
+                        <p class="font-label text-label-tech uppercase text-on-surface-variant">SEDE / PLANTEL</p>
+                        <p class="font-mono text-mono-sm text-primary mt-1">UACM - Del Valle</p>
+                      </div>
+                      <div class="relative border border-secondary bg-surface-tech rounded p-3">
+                        <span class="absolute -top-2.5 -left-2.5 w-6 h-6 bg-primary text-on-primary rounded-full font-mono text-mono-sm flex items-center justify-center border-2 border-surface">2</span>
+                        <p class="font-label text-label-tech uppercase text-on-surface-variant">PAQUETE DE VOZ</p>
+                        <p class="font-mono text-mono-sm text-primary mt-1">Zoom Phone Pro MX</p>
+                      </div>
+                      <div class="relative border border-secondary bg-surface-tech rounded p-3">
+                        <span class="absolute -top-2.5 -left-2.5 w-6 h-6 bg-primary text-on-primary rounded-full font-mono text-mono-sm flex items-center justify-center border-2 border-surface">3</span>
+                        <p class="font-label text-label-tech uppercase text-on-surface-variant">EXTENSIÓN INTERNA</p>
+                        <p class="font-mono text-mono-sm text-primary mt-1">4128 (Disponible)</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="px-4 py-2.5 bg-surface border-t border-outline-variant font-body text-body-sm text-on-surface-variant flex flex-wrap gap-4">
+                  <span><strong class="font-mono text-primary">[1]</strong> Seleccionar campus físico para E911.</span>
+                  <span><strong class="font-mono text-primary">[2]</strong> Licencia institucional asignada.</span>
+                  <span><strong class="font-mono text-primary">[3]</strong> Extensión de 4 dígitos sin colisión.</span>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- Step 4 -->
+            <article class="bg-surface border border-outline-variant rounded p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 bg-primary text-on-primary rounded font-mono text-mono-sm flex items-center justify-center tabular-nums">04</span>
+                  <h3 class="font-headline text-headline-sm text-primary">Configurar perfil de llamadas y DID saliente</h3>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">PASO 04/05</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant pl-10">
+                En la pestaña <strong class="text-primary">Políticas</strong> del usuario creado, asigne el identificador de llamadas salientes institucional (<code class="font-mono text-mono-sm bg-background border border-outline-variant px-1.5 py-0.5 rounded-sm">55-1107-0000</code>) y habilite la plantilla de desvío fuera de horario.
+              </p>
+            </article>
+
+            <!-- Step 5 -->
+            <article class="bg-surface border border-outline-variant rounded p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 bg-primary text-on-primary rounded font-mono text-mono-sm flex items-center justify-center tabular-nums">05</span>
+                  <h3 class="font-headline text-headline-sm text-primary">Guardar cambios y notificar al usuario</h3>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">PASO 05/05</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant pl-10">
+                Presione <strong class="text-primary">Guardar</strong>. El sistema enviará automáticamente las credenciales de aprovisionamiento al cliente Zoom Workplace del usuario.
+              </p>
+            </article>
+          </section>
+
+          <!-- Technical Tip, Warning, Verification -->
+          <section id="validacion" class="space-y-4">
+            <!-- Technical Tip -->
+            <div role="alert" class="bg-info-container text-on-info-container border border-info rounded p-4 flex items-start gap-3">
+              <svg class="w-5 h-5 text-info shrink-0 mt-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.5"></circle><path d="M10 9v4.5M10 6.5h.01"></path>
+              </svg>
+              <div>
+                <p class="font-label text-label-tech uppercase text-info mb-0.5">CONSEJO TÉCNICO · APROVISIONAMIENTO</p>
+                <p class="font-body text-body-md">Si el usuario requiere además un teléfono físico de escritorio, asigne la dirección MAC en el mismo perfil dentro de la sección <strong>Dispositivos asignados</strong>.</p>
+              </div>
+            </div>
+
+            <!-- Warning -->
+            <div role="alert" class="bg-warning-container text-on-warning-container border border-warning rounded p-4 flex items-start gap-3">
+              <svg class="w-5 h-5 text-warning shrink-0 mt-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                <path d="M10 3L2.5 16.5h15L10 3z"></path><path d="M10 8.5v4M10 14.5h.01"></path>
+              </svg>
+              <div>
+                <p class="font-label text-label-tech uppercase text-warning mb-0.5">ADVERTENCIA DE MARCACIÓN</p>
+                <p class="font-body text-body-md">No habilite permisos de llamadas internacionales ni números de tarificación especial salvo oficio autorizado por la Dirección de Informática.</p>
+              </div>
+            </div>
+
+            <!-- Verification of Results -->
+            <div role="alert" class="bg-success-container text-on-success-container border border-success rounded p-4 flex items-start gap-3">
+              <svg class="w-5 h-5 text-success shrink-0 mt-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="15" height="15"></rect><path d="M6 10.5l2.5 2.5L14 7.5"></path>
+              </svg>
+              <div>
+                <p class="font-label text-label-tech uppercase text-success mb-0.5">VERIFICACIÓN DE RESULTADOS</p>
+                <p class="font-body text-body-md">El usuario aparece listado con estado <strong>Activo</strong>, extensión asignada en el directorio UACM y puede realizar una llamada de prueba interna a la extensión de eco <code class="font-mono text-mono-sm bg-surface px-1.5 py-0.5 rounded-sm">*999</code>.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Previous / Next Navigation -->
+          <nav aria-label="Navegación entre procedimientos" class="pt-4 border-t border-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="#" class="bg-surface border border-outline-variant rounded p-4 hover:border-secondary hover:bg-surface-tech transition-colors duration-state-change">
+              <span class="font-label text-label-tech uppercase text-on-surface-variant block mb-1">← PROCEDIMIENTO ANTERIOR</span>
+              <span class="font-headline text-headline-sm text-primary">1.1.1 Entrar al portal de administración</span>
+            </a>
+            <a href="#" class="bg-surface border border-outline-variant rounded p-4 text-right hover:border-secondary hover:bg-surface-tech transition-colors duration-state-change">
+              <span class="font-label text-label-tech uppercase text-on-surface-variant block mb-1">SIGUIENTE PROCEDIMIENTO →</span>
+              <span class="font-headline text-headline-sm text-primary">1.3.1 Teléfonos de área común</span>
+            </a>
+          </nav>
+
+        </div>
+
+        <!-- RIGHT CONTEXTUAL INDEX COLUMN (4/12) -->
+        <aside class="xl:col-span-4 space-y-4 xl:sticky xl:top-20">
+          <div class="bg-surface border border-outline-variant rounded p-4 space-y-3">
+            <p class="font-label text-label-tech uppercase text-primary border-b border-outline-variant pb-2">EN ESTE PROCEDIMIENTO</p>
+            <ul class="space-y-1.5 font-body text-body-sm">
+              <li><a href="#prerrequisitos" class="block px-2 py-1 rounded text-on-secondary-container bg-surface-tech font-medium">1. Prerrequisitos y licencias</a></li>
+              <li><a href="#pasos" class="block px-2 py-1 rounded text-on-surface-variant hover:text-primary">2. Pasos 01 a 05 de alta</a></li>
+              <li><a href="#validacion" class="block px-2 py-1 rounded text-on-surface-variant hover:text-primary">3. Consejos, advertencias y verificación</a></li>
+            </ul>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded p-4 space-y-2.5">
+            <p class="font-label text-label-tech uppercase text-primary border-b border-outline-variant pb-2">PARÁMETROS DE REFERENCIA</p>
+            <dl class="space-y-2 font-body text-body-sm">
+              <div class="flex justify-between gap-2">
+                <dt class="text-on-surface-variant">Dominio SSO</dt>
+                <dd class="font-mono text-mono-sm text-primary">uacm.edu.mx</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-on-surface-variant">Licencia</dt>
+                <dd class="font-mono text-mono-sm text-primary">Zoom Phone Pro</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-on-surface-variant">Extensión prueba</dt>
+                <dd class="font-mono text-mono-sm text-secondary">*999</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded p-4 space-y-2.5">
+            <p class="font-label text-label-tech uppercase text-primary border-b border-outline-variant pb-2">PROCEDIMIENTOS RELACIONADOS</p>
+            <ul class="space-y-2 font-body text-body-sm">
+              <li><a href="../03-modo-lectura-ampliado/ModoLecturaAmpliado130.html" class="text-secondary hover:text-primary underline">Ver en Modo Lectura Ampliado (130%)</a></li>
+              <li><a href="../04-procedimiento-avanzado/ConfiguracionTroncalSipTls.html" class="text-secondary hover:text-primary underline">2.2.1 Configuración de troncal SIP y TLS</a></li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- BLUEPRINT TITLE-BLOCK FOOTER -->
+      <footer class="bg-surface border-t-2 border-primary mt-8">
+        <div class="max-w-6xl mx-auto px-6 py-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center text-body-sm">
+          <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-outline-variant pb-3 md:pb-0 md:pr-4">
+            <p class="font-label text-label-tech uppercase text-on-surface-variant">ORGANIZACIÓN CLIENTE</p>
+            <p class="font-headline text-label-md font-semibold text-primary">Universidad Autónoma de la Ciudad de México</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Uso interno operativo · Infraestructura VoIP</p>
+          </div>
+          <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-outline-variant pb-3 md:pb-0 md:pr-4">
+            <p class="font-label text-label-tech uppercase text-on-surface-variant">PROVEEDOR Y CONTROL DOCUMENTAL</p>
+            <p class="font-body text-body-sm text-primary font-medium">Netjer Networks · Guía Zoom Phone</p>
+            <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: DOC-ZP-USR-02 · Rev. 1.4 · 24/11/2026</p>
+          </div>
+          <div class="md:col-span-4 flex flex-wrap items-center justify-between md:justify-end gap-3">
+            <span class="inline-flex items-center gap-1.5 px-2 py-1 bg-surface-tech border border-outline-variant rounded-sm font-mono text-mono-sm text-primary">
+              <span class="w-1.5 h-1.5 bg-success rounded-full" aria-hidden="true"></span>
+              HTML Offline
+            </span>
+            <div class="flex items-center gap-3 font-body text-label-md">
+              <a href="../01-inicio-catalogo/InicioYCatalogo.html" class="text-secondary hover:text-primary underline">Índice</a>
+              <a href="#" class="text-secondary hover:text-primary underline">Volver al inicio</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('doc-sidebar');
+      var toggle = document.getElementById('sidebar-toggle');
+      if (sidebar && toggle) {
+        toggle.addEventListener('click', function () {
+          var hidden = sidebar.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', String(!hidden));
+        });
+      }
+      document.querySelectorAll('[data-nav-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-nav-toggle'));
+          if (target) target.classList.toggle('hidden');
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          var s = document.getElementById('global-search');
+          if (s) s.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

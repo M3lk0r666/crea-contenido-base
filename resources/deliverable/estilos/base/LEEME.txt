@@ -1,0 +1,11 @@
+El armazón compartido.
+
+No es un estilo: no tiene estilo.php, así que el catálogo lo ignora.
+
+Aquí viven la plantilla y el JavaScript que usan los estilos que solo cambian
+la apariencia. Un estilo que necesite otra estructura deja su propio
+documento.blade.php o documento.js en su carpeta y ese gana.
+
+Lo que hay aquí define el contrato del marcado: los ids (#principal, #menu,
+#secciones, #q, #visor…) y las clases que el JavaScript genera. Cambiar algo
+de esto afecta a todos los estilos que no traigan el suyo.

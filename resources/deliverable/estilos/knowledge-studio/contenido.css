@@ -1,0 +1,293 @@
+/*
+ * Knowledge Studio — el cuerpo de las páginas.
+ *
+ * Pisa lo que la hoja compartida deja puesto. Lo que cambia de fondo:
+ *
+ *   1. Los apartados van en serifa y en tinta, no en el color de marca.
+ *      Es la voz narrativa del estilo; con el verde encima se leerían
+ *      como rótulos de interfaz y no como los apartados de un libro. Por
+ *      lo mismo se apaga la barrita de color de la hoja compartida.
+ *   2. El cuerpo va a 16/27, que es la medida de lectura larga del
+ *      original, y los pasos numerados en círculos verdes.
+ *   3. Comandos y rutas en «Source Code Pro», que es lo único que
+ *      interrumpe la voz editorial, y a propósito: un puerto o una IP
+ *      tienen que leerse sin lugar a duda.
+ *   4. Los avisos llevan icono SVG propio de trazo 1.75 con remates
+ *      redondos, metido en el hueco «.nota-icono» que el renderizador
+ *      deja vacío. La etiqueta ya viene en negritas dentro del texto, así
+ *      que con el icono y el color queda lo que pide el original: color,
+ *      icono y palabra.
+ *
+ * Ninguna sombra: la profundidad son capas de tono y filetes de 1 px.
+ */
+
+.documento {
+    line-height: 1.6875;
+    color: var(--tinta-2);
+}
+
+.documento > :first-child { margin-top: 0; }
+
+/* ---------------- Jerarquía ---------------- */
+/* La serifa narra. Si esto pasa a la sans, el estilo se cae. */
+.documento h2 {
+    font-family: var(--serifa);
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -.25px;
+    font-weight: 600;
+    color: var(--tinta);
+    margin: 48px 0 18px;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+/* La barrita de color es de otro estilo; aquí la jerarquía es tipográfica. */
+.documento h2::before { content: none; display: none; }
+
+.documento h3 {
+    font-family: var(--serifa);
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -.15px;
+    font-weight: 600;
+    color: var(--tinta);
+    margin: 36px 0 14px;
+}
+.documento h4 {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+    color: var(--tinta);
+    margin: 28px 0 10px;
+}
+
+.documento p { margin: 18px 0; font-size: 16px; line-height: 27px; }
+.documento strong { color: var(--tinta); font-weight: 600; }
+.documento a { color: var(--primario); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.documento a:hover { color: var(--acento); }
+
+/* ---------------- Listas ---------------- */
+.documento ul { padding-left: 24px; list-style: disc; margin: 18px 0; }
+.documento ul > li::marker { color: var(--secundario); }
+.documento li { margin: 8px 0; }
+
+/* Pasos numerados: círculos verdes, que es como un manual numera. */
+.documento ol { counter-reset: paso var(--inicio, 0); }
+.documento ol > li { padding: 2px 0 2px 44px; margin: 14px 0; }
+.documento ol > li::before {
+    content: counter(paso);
+    width: 28px;
+    height: 28px;
+    top: 0;
+    border-radius: 50%;
+    background: var(--primario);
+    box-shadow: none;
+    color: var(--papel);
+    font-weight: 600;
+    font-size: 13px;
+}
+.documento ol ol > li::before { background: var(--secundario); color: #191C1B; }
+
+/* ---------------- Código ---------------- */
+.documento code {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--apagado);
+    border: 1px solid var(--contorno-tenue);
+    color: var(--acento);
+    border-radius: var(--radio-mini);
+    padding: 1px 6px;
+}
+.documento pre {
+    background: var(--suelo);
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio-chico);
+    padding: 16px 18px;
+    overflow-x: auto;
+    margin: 22px 0;
+}
+.documento pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--tinta);
+    font-size: 14px;
+    line-height: 22px;
+}
+
+/* ---------------- Tablas ---------------- */
+.tabla { margin: 22px 0; }
+.documento table {
+    font-size: 15px;
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio-chico);
+}
+.documento th {
+    background: var(--salvia);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--primario);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--contorno);
+}
+.documento td { padding: 11px 14px; border-bottom: 1px solid var(--contorno-tenue); line-height: 24px; }
+.documento tbody tr:nth-child(even) td { background: var(--suelo); }
+
+.documento hr { border-top: 1px solid var(--contorno); margin: 40px 0; }
+
+/* ---------------- Capturas ---------------- */
+/* La figura: encuadre suave sobre el papel cálido, sin barra de ventana. */
+.pantalla {
+    background: var(--suelo);
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio);
+    box-shadow: none;
+    margin: 24px 0 28px;
+}
+.pantalla-imagen { background: transparent; padding: 18px; }
+.pantalla-imagen::before { content: none; display: none; }
+.pantalla-imagen img { border-radius: var(--radio-chico); border: 1px solid var(--contorno); background: var(--papel); }
+.pantalla-pasos { padding: 4px 22px 10px; }
+
+/* ---------------- Adjuntos ---------------- */
+.documento a.adjunto {
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio-chico);
+    background: var(--papel);
+    color: var(--primario);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.documento a.adjunto:hover { background: var(--salvia); border-color: var(--primario); }
+.documento a[data-faltante] { color: var(--peligro); }
+
+/* ---------------- Avisos ---------------- */
+.nota {
+    position: relative;
+    margin: 24px 0;
+    padding: 16px 18px 16px 50px;
+    border: 0;
+    border-left: 3px solid var(--contorno);
+    border-radius: var(--radio-chico);
+    box-shadow: none;
+    min-height: 0;
+}
+.nota::before { content: none; display: none; }
+.nota + .nota { margin-top: 12px; }
+.nota p { margin: 0; font-size: 15px; line-height: 24px; }
+.nota p + p { margin-top: 9px; }
+.nota code { background: rgba(255, 255, 255, .72); border-color: transparent; }
+
+.nota-icono {
+    display: block;
+    position: absolute;
+    left: 17px;
+    top: 17px;
+    width: 20px;
+    height: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 20px 20px;
+}
+
+
+.nota-info {
+    background: #E2F3FF;
+    color: #003548;
+    border-left-color: #1D5E7A;
+    border-left-style: solid;
+}
+.nota-info p { color: #003548; }
+.nota-info strong { color: #003548; }
+.nota-info .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%231D5E7A%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%279%27/%3E%3Cpath%20d=%27M12%2011.2v5%27/%3E%3Cpath%20d=%27M12%207.6h.01%27/%3E%3C/svg%3E"); }
+
+.nota-consejo {
+    background: #ECFDF3;
+    color: #003916;
+    border-left-color: #15803D;
+    border-left-style: solid;
+}
+.nota-consejo p { color: #003916; }
+.nota-consejo strong { color: #003916; }
+.nota-consejo .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%2315803D%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M9.5%2018h5%27/%3E%3Cpath%20d=%27M10.5%2021h3%27/%3E%3Cpath%20d=%27M12%203a6%206%200%200%200-3.5%2010.9V16h7v-2.1A6%206%200%200%200%2012%203Z%27/%3E%3C/svg%3E"); }
+
+.nota-recuerda {
+    background: #E7EFE8;
+    color: #1A4F41;
+    border-left-color: #285C4D;
+    border-left-style: solid;
+}
+.nota-recuerda p { color: #1A4F41; }
+.nota-recuerda strong { color: #1A4F41; }
+.nota-recuerda .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23285C4D%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M6.5%203.6h11a1%201%200%200%201%201%201v15.8l-6.5-4.5-6.5%204.5V4.6a1%201%200%200%201%201-1Z%27/%3E%3C/svg%3E"); }
+
+.nota-advertencia {
+    background: #FFEDE5;
+    color: #532200;
+    border-left-color: #9B4500;
+    border-left-style: solid;
+}
+.nota-advertencia p { color: #532200; }
+.nota-advertencia strong { color: #532200; }
+.nota-advertencia .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%239B4500%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M10.6%204.2%202.9%2018.4a1.6%201.6%200%200%200%201.4%202.4h15.4a1.6%201.6%200%200%200%201.4-2.4L13.4%204.2a1.6%201.6%200%200%200-2.8%200Z%27/%3E%3Cpath%20d=%27M12%209.8v4.4%27/%3E%3Cpath%20d=%27M12%2017.4h.01%27/%3E%3C/svg%3E"); }
+
+.nota-tecnico {
+    background: #F0F1EE;
+    color: #262C29;
+    border-left-color: #58605C;
+    border-left-style: solid;
+}
+.nota-tecnico p { color: #262C29; }
+.nota-tecnico strong { color: #262C29; }
+.nota-tecnico .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%2358605C%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%273.2%27/%3E%3Cpath%20d=%27M19.4%2015a1.7%201.7%200%200%200%20.34%201.87l.06.06a2%202%200%201%201-2.83%202.83l-.06-.06A1.7%201.7%200%200%200%2015%2019.4a1.7%201.7%200%200%200-1%201.56V21a2%202%200%201%201-4%200v-.1A1.7%201.7%200%200%200%209%2019.4a1.7%201.7%200%200%200-1.87.34l-.06.06a2%202%200%201%201-2.83-2.83l.06-.06A1.7%201.7%200%200%200%204.6%2015a1.7%201.7%200%200%200-1.56-1H3a2%202%200%201%201%200-4h.1A1.7%201.7%200%200%200%204.6%209a1.7%201.7%200%200%200-.34-1.87l-.06-.06a2%202%200%201%201%202.83-2.83l.06.06A1.7%201.7%200%200%200%209%204.6a1.7%201.7%200%200%200%201-1.56V3a2%202%200%201%201%204%200v.1a1.7%201.7%200%200%200%201%201.5%201.7%201.7%200%200%200%201.87-.34l.06-.06a2%202%200%201%201%202.83%202.83l-.06.06A1.7%201.7%200%200%200%2019.4%209v0a1.7%201.7%200%200%200%201.56%201H21a2%202%200%201%201%200%204h-.1a1.7%201.7%200%200%200-1.5%201Z%27/%3E%3C/svg%3E"); }
+
+.nota-pendiente {
+    background: #FFFFFF;
+    color: #532200;
+    border-left-color: #9B4500;
+    border-left-style: dashed;
+}
+.nota-pendiente { border: 1px dashed #9B4500; }
+.nota-pendiente p { color: #532200; }
+.nota-pendiente strong { color: #532200; }
+.nota-pendiente .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%239B4500%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M13.5%203.5H7a1.5%201.5%200%200%200-1.5%201.5v14A1.5%201.5%200%200%200%207%2020.5h10a1.5%201.5%200%200%200%201.5-1.5V8.5l-5-5Z%27/%3E%3Cpath%20d=%27M13.5%203.5V8a.5.5%200%200%200%20.5.5h4.5%27/%3E%3Cpath%20d=%27M9.5%2015.5h5%27/%3E%3C/svg%3E"); }
+
+.nota-comprobacion {
+    background: #ECFDF3;
+    color: #003916;
+    border-left-color: #15803D;
+    border-left-style: solid;
+}
+.nota-comprobacion p { color: #003916; }
+.nota-comprobacion strong { color: #003916; }
+.nota-comprobacion .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%2315803D%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M20.5%2011.1V12a8.5%208.5%200%201%201-5-7.8%27/%3E%3Cpath%20d=%27m8.8%2011.6%203%203%208-8%27/%3E%3C/svg%3E"); }
+
+.nota-profundizar {
+    background: #FFEDE3;
+    color: #4F2500;
+    border-left-color: #8C4F1B;
+    border-left-style: solid;
+}
+.nota-profundizar p { color: #4F2500; }
+.nota-profundizar strong { color: #4F2500; }
+.nota-profundizar .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%238C4F1B%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M3.5%205.2A1.6%201.6%200%200%201%205.1%203.6h4.3A3.2%203.2%200%200%201%2012%206.8v12.8a2.4%202.4%200%200%200-2.4-2.4H5.1a1.6%201.6%200%200%201-1.6-1.6Z%27/%3E%3Cpath%20d=%27M20.5%205.2a1.6%201.6%200%200%200-1.6-1.6h-4.3A3.2%203.2%200%200%200%2012%206.8v12.8a2.4%202.4%200%200%201%202.4-2.4h4.5a1.6%201.6%200%200%200%201.6-1.6Z%27/%3E%3C/svg%3E"); }
+
+.nota-paso-importante {
+    background: #FFEDEA;
+    color: #690005;
+    border-left-color: #B91C1C;
+    border-left-style: solid;
+}
+.nota-paso-importante p { color: #690005; }
+.nota-paso-importante strong { color: #690005; }
+.nota-paso-importante .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23B91C1C%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M5.5%2021.5V3.8%27/%3E%3Cpath%20d=%27M5.5%204.4c4.3-1.8%208.7%201.8%2013%200v8.8c-4.3%201.8-8.7-1.8-13%200Z%27/%3E%3C/svg%3E"); }
+
+@media print {
+    .nota { break-inside: avoid; }
+    .documento pre { white-space: pre-wrap; }
+}

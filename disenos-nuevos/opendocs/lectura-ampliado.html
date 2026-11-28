@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modo de lectura ampliado (130 %) — OpenDocs Reference</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-subtle': '#EEF0FF',
+        'on-primary-subtle': '#002A78',
+        'secondary': '#243244',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#243244',
+        'surface-aux': '#F1F3F5',
+        'on-surface-aux': '#243244',
+        'border': '#DCE1E6',
+        'text-secondary': '#64748B',
+        'code-bg': '#F8FAFC',
+        'code-border': '#DCE1E6',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EBF3FE',
+        'on-info-container': '#002A78',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#003914',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF6E7',
+        'on-warning-container': '#4D2600',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Schibsted+Grotesk:wght@400;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --od-primary: #2563EB;
+      --od-secondary: #243244;
+      --od-bg: #FFFFFF;
+      --od-surface-aux: #F1F3F5;
+      --od-border: #DCE1E6;
+      --od-text-secondary: #64748B;
+      --od-zoom: 1.3;
+    }
+    .od-zoomed-body {
+      font-size: 19.5px;
+      line-height: 1.7;
+    }
+    .od-zoomed-h1 {
+      font-size: 42px;
+      line-height: 1.2;
+    }
+    .od-zoomed-h2 {
+      font-size: 28px;
+      line-height: 1.3;
+    }
+    .od-zoomed-h3 {
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    @media print {
+      aside, header[data-topbar], [data-no-print] { display: none !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Barra superior fija con indicador activo al 130 % -->
+  <header data-topbar class="sticky top-0 z-30 h-[52px] bg-surface border-b border-border px-md flex items-center justify-between gap-md">
+    <div class="flex items-center gap-sm min-w-0">
+      <button id="sidebar-toggle" type="button" aria-label="Mostrar u ocultar menú lateral" class="inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-surface text-on-surface hover:bg-surface-aux">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+      </button>
+      <div class="flex items-center gap-xs">
+        <span class="font-headline text-title-lg text-secondary whitespace-nowrap" data-design-text-token="title-lg">OpenDocs Reference</span>
+        <span class="hidden sm:inline-block text-border">/</span>
+        <span class="hidden sm:inline-block font-body text-body-sm text-text-secondary whitespace-nowrap" data-design-text-token="body-sm">Netjer Networks</span>
+      </div>
+    </div>
+
+    <div class="flex-1 max-w-md relative">
+      <label for="global-search" class="sr-only">Buscador global de procedimientos</label>
+      <svg class="w-4 h-4 text-text-secondary absolute left-sm top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="global-search" type="search" placeholder="Buscar procedimientos, comandos o códigos..." class="w-full h-8 pl-xl pr-2xl rounded bg-surface-aux border border-border font-body text-body-sm text-on-surface placeholder:text-text-secondary focus:bg-surface focus:border-primary focus:ring-0">
+      <kbd class="hidden md:inline-flex items-center px-xs py-0.5 rounded border border-border bg-surface font-code text-code-sm text-text-secondary absolute right-xs top-1/2 -translate-y-1/2">Ctrl + K</kbd>
+    </div>
+
+    <div class="flex items-center gap-xs shrink-0">
+      <div class="hidden md:flex items-center border border-border rounded bg-surface overflow-hidden" role="group" aria-label="Controles de zoom">
+        <button type="button" data-zoom-action="out" title="Reducir texto" class="px-sm py-xs font-label text-label-md text-on-surface hover:bg-surface-aux border-r border-border">A−</button>
+        <span id="zoom-indicator" class="px-sm py-xs font-code text-code-sm text-on-primary bg-primary tabular-nums border-r border-border" data-design-text-token="code-sm">130 %</span>
+        <button type="button" data-zoom-action="in" title="Ampliar texto" class="px-sm py-xs font-label text-label-md text-on-surface hover:bg-surface-aux border-r border-border">A+</button>
+        <button type="button" data-zoom-action="auto" class="px-sm py-xs font-label text-label-sm text-text-secondary hover:bg-surface-aux border-r border-border">Auto</button>
+        <button type="button" data-zoom-action="reset" class="px-sm py-xs font-label text-label-sm text-text-secondary hover:bg-surface-aux">100 %</button>
+      </div>
+      <button id="fullscreen-toggle" type="button" aria-label="Pantalla completa" title="Pantalla completa" class="inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-surface text-on-surface hover:bg-surface-aux">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+      </button>
+      <div class="hidden sm:flex items-center gap-xs pl-sm border-l border-border">
+        <span class="px-sm py-xs rounded bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">UACM</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex-1 flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar izquierdo accesible -->
+    <aside id="left-sidebar" class="w-[272px] shrink-0 bg-surface border-r border-border flex flex-col justify-between overflow-y-auto">
+      <div class="p-md flex flex-col gap-md">
+        <div class="pb-md border-b border-border">
+          <div class="flex items-center gap-sm mb-xs">
+            <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <div class="min-w-0">
+              <p class="font-title text-title-sm text-secondary truncate" data-design-text-token="title-sm">Guía Zoom Phone</p>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">UACM · Versión 1.4</p>
+            </div>
+          </div>
+          <label for="doc-selector" class="sr-only">Seleccionar documento</label>
+          <select id="doc-selector" class="mt-sm w-full rounded border border-border bg-surface-aux px-sm py-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+            <option value="zoom" selected>Guía Zoom Phone (v1.4)</option>
+            <option value="pbx">Manual PBX Grandstream (v2.1)</option>
+            <option value="sip">Troncales y E911 (v1.0)</option>
+          </select>
+        </div>
+
+        <nav aria-label="Índice del documento" class="flex flex-col gap-xs">
+          <p class="px-sm py-xs font-label text-label-sm text-text-secondary uppercase" data-design-text-token="label-sm">Vista general</p>
+          <a href="#inicio" class="px-sm py-xs border-l-2 border-transparent text-on-surface hover:bg-surface-aux font-body text-body-sm" data-design-text-token="body-sm">Inicio y catálogo</a>
+
+          <div class="mt-sm">
+            <button type="button" class="w-full flex items-center justify-between px-sm py-xs font-label text-label-sm text-secondary uppercase hover:bg-surface-aux rounded">
+              <span data-design-text-token="label-sm">1. Guía Zoom Phone</span>
+              <svg class="w-3.5 h-3.5 text-text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="flex flex-col pl-md mt-xs gap-xs border-l border-border ml-sm">
+              <a href="#proc-1-1" class="px-sm py-xs text-body-sm text-on-surface hover:text-primary hover:bg-surface-aux rounded" data-design-text-token="body-sm">1.1 Acceso al portal SSO</a>
+              <a href="#top" class="px-sm py-xs border-l-2 border-primary bg-primary-subtle/60 text-primary font-title text-body-sm" data-design-text-token="body-sm">1.2 Dar de alta un usuario</a>
+              <a href="#proc-1-3" class="px-sm py-xs text-body-sm text-on-surface hover:text-primary hover:bg-surface-aux rounded" data-design-text-token="body-sm">1.3 Áreas comunes y salas</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-border bg-surface-aux/50">
+        <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Zoom activo: <strong class="text-primary tabular-nums">130 %</strong></p>
+      </div>
+    </aside>
+
+    <!-- Área central ampliada (índice derecho oculto automáticamente para evitar desbordamiento) -->
+    <main class="flex-1 min-w-0 bg-surface">
+      <article id="top" class="max-w-[960px] mx-auto px-2xl py-xl">
+
+        <!-- Aviso discreto de modo ampliado -->
+        <div class="mb-lg px-md py-sm rounded border border-border bg-surface-aux flex flex-wrap items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="px-sm py-0.5 rounded bg-primary text-on-primary font-code text-code-sm tabular-nums">130 %</span>
+            <span class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">
+              Modo de lectura ampliado activo · Índice derecho ocultado automáticamente para conservar la anchura de lectura (Full HD, QHD y 4K).
+            </span>
+          </div>
+          <a href="#restablecer" class="font-label text-label-sm text-primary underline hover:opacity-80">Restablecer a 100 %</a>
+        </div>
+
+        <!-- Ruta de navegación -->
+        <nav aria-label="Ruta de navegación" class="mb-lg">
+          <ol class="flex flex-wrap items-center gap-xs font-body text-body-md text-text-secondary">
+            <li class="inline-flex items-center gap-xs">
+              <a href="#inicio" class="text-primary underline hover:opacity-80">Inicio</a>
+              <svg class="w-4 h-4 text-text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </li>
+            <li class="inline-flex items-center gap-xs">
+              <a href="#zoom" class="text-primary underline hover:opacity-80">Guía Zoom Phone</a>
+              <svg class="w-4 h-4 text-text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </li>
+            <li aria-current="page" class="text-on-surface font-title">1.2 Dar de alta un usuario en Zoom Phone</li>
+          </ol>
+        </nav>
+
+        <!-- Título ampliado -->
+        <header class="pb-lg border-b border-border mb-xl">
+          <h1 class="font-headline od-zoomed-h1 font-semibold text-secondary mb-md text-balance">Dar de alta un usuario en Zoom Phone</h1>
+          <p class="font-body od-zoomed-body text-on-surface text-pretty max-w-prose mb-md">
+            Procedimiento estándar para asignar una licencia de telefonía Zoom Phone, extensión interna y número directo (DID) a un usuario institucional previamente sincronizado en la consola de administración.
+          </p>
+          <p class="font-body text-body-md text-text-secondary">
+            Última actualización: <time datetime="2026-11-18" class="tabular-nums text-secondary">18 de noviembre de 2026</time> · Código: <code class="font-code text-code-md bg-surface-aux text-secondary px-xs rounded">DOC-ZP-USR-02</code>
+          </p>
+        </header>
+
+        <!-- Antes de empezar ampliado -->
+        <section class="mb-2xl">
+          <h2 class="font-headline od-zoomed-h2 font-semibold text-secondary mb-md">Antes de empezar</h2>
+          <ul class="list-disc pl-xl flex flex-col gap-sm font-body od-zoomed-body text-on-surface">
+            <li>Contar con perfil de <strong>Administrador de Telefonía</strong> en el portal institucional.</li>
+            <li>El usuario debe existir en Zoom Workplace con correo <code class="font-code bg-code-bg border border-code-border px-xs rounded">@uacm.edu.mx</code>.</li>
+            <li>Tener definida la sede asignada y el rango de extensión disponible para el plantel.</li>
+          </ul>
+        </section>
+
+        <!-- Pasos ampliados -->
+        <section class="mb-2xl">
+          <h2 class="font-headline od-zoomed-h2 font-semibold text-secondary mb-lg">Pasos del procedimiento</h2>
+          <ol class="flex flex-col gap-xl">
+            <li class="flex gap-lg">
+              <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary font-label text-label-lg inline-flex items-center justify-center shrink-0 mt-1 tabular-nums">1</span>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-headline od-zoomed-h3 font-semibold text-secondary mb-sm">Acceder al módulo de Usuarios y Salas</h3>
+                <p class="font-body od-zoomed-body text-on-surface text-pretty mb-lg">
+                  Inicie sesión en el portal administrativo de Zoom y seleccione <strong>Administración del sistema de telefonía</strong> &gt; <strong>Usuarios y salas</strong>. Haga clic en <strong>Añadir</strong>.
+                </p>
+
+                <!-- Captura adaptada al 100 % del ancho disponible sin scroll horizontal -->
+                <figure class="rounded-md border border-border bg-surface-aux p-lg">
+                  <div class="rounded border border-border bg-surface p-lg">
+                    <div class="flex items-center justify-between border-b border-border pb-sm mb-md">
+                      <span class="font-code text-code-md text-text-secondary">zoom.us/admin/phone/users</span>
+                      <span class="font-body text-body-sm text-primary underline">Captura adaptada</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                      <div class="p-md rounded border border-primary bg-primary-subtle/40">
+                        <span class="block font-label text-label-sm text-primary mb-xs">A · Menú lateral</span>
+                        <span class="font-title text-title-md text-secondary">Usuarios y salas</span>
+                      </div>
+                      <div class="p-md rounded border border-border bg-surface-aux">
+                        <span class="block font-label text-label-sm text-secondary mb-xs">B · Acción principal</span>
+                        <span class="inline-block px-md py-xs rounded bg-primary text-on-primary font-label text-label-md">+ Añadir usuario</span>
+                      </div>
+                    </div>
+                  </div>
+                  <figcaption class="mt-sm font-body text-body-md text-secondary">
+                    <strong>Figura 1:</strong> Vista adaptada de asignación de licencia Zoom Phone sin desbordamiento horizontal.
+                  </figcaption>
+                </figure>
+              </div>
+            </li>
+
+            <li class="flex gap-lg">
+              <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary font-label text-label-lg inline-flex items-center justify-center shrink-0 mt-1 tabular-nums">2</span>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-headline od-zoomed-h3 font-semibold text-secondary mb-sm">Seleccionar usuario, sede y extensión</h3>
+                <p class="font-body od-zoomed-body text-on-surface text-pretty mb-md">
+                  Busque al colaborador por correo institucional, seleccione su plantel y asigne la extensión y el paquete de llamadas correspondiente.
+                </p>
+                <!-- Tabla responsiva adaptada -->
+                <div class="w-full overflow-x-auto rounded border border-border bg-surface">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-surface-aux border-b border-border">
+                        <th scope="col" class="px-md py-sm font-label text-label-lg text-secondary">Campo</th>
+                        <th scope="col" class="px-md py-sm font-label text-label-lg text-secondary">Valor de ejemplo</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border font-body text-body-lg">
+                      <tr>
+                        <td class="px-md py-sm text-secondary">Usuario</td>
+                        <td class="px-md py-sm font-code text-primary">m.torres@uacm.edu.mx</td>
+                      </tr>
+                      <tr>
+                        <td class="px-md py-sm text-secondary">Plantel</td>
+                        <td class="px-md py-sm">Del Valle (DV-01)</td>
+                      </tr>
+                      <tr>
+                        <td class="px-md py-sm text-secondary">Extensión</td>
+                        <td class="px-md py-sm font-code tabular-nums">4128</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Navegación anterior / siguiente -->
+        <nav aria-label="Navegación entre procedimientos" class="pt-lg pb-xl border-t border-border flex flex-wrap items-center justify-between gap-md">
+          <a href="#anterior" class="inline-flex items-center gap-xs font-label text-label-lg text-primary underline hover:opacity-80">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>Anterior: 1.1 Acceso al portal SSO</span>
+          </a>
+          <a href="#siguiente" class="inline-flex items-center gap-xs font-label text-label-lg text-primary underline hover:opacity-80">
+            <span>Siguiente: 1.3 Áreas comunes y salas</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        </nav>
+
+        <!-- Pie de página -->
+        <footer class="pt-lg border-t border-border text-text-secondary font-body text-body-md">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+            <div>
+              <p class="font-title text-title-md text-secondary mb-xs">Guía Zoom Phone · UACM</p>
+              <p>Proveedor: Netjer Networks</p>
+            </div>
+            <div>
+              <p>Versión: <span class="font-code">1.4</span> · Generado: <span class="tabular-nums">25/11/2026</span></p>
+              <p>Confidencialidad: Uso interno institucional</p>
+            </div>
+            <div class="sm:text-right">
+              <p>Soporte: Mesa NOC Netjer · Ext. 8900</p>
+              <a href="#top" class="inline-block mt-xs text-primary underline hover:opacity-80">Volver al inicio</a>
+            </div>
+          </div>
+        </footer>
+
+      </article>
+    </main>
+
+  </div>
+
+  <script>
+    (function() {
+      var zoom = 130;
+      var indicator = document.getElementById('zoom-indicator');
+      document.querySelectorAll('[data-zoom-action]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var act = btn.getAttribute('data-zoom-action');
+          if (act === 'in') zoom = Math.min(160, zoom + 10);
+          else if (act === 'out') zoom = Math.max(80, zoom - 10);
+          else zoom = 100;
+          if (indicator) indicator.textContent = zoom + ' %';
+        });
+      });
+      var sidebarToggle = document.getElementById('sidebar-toggle');
+      var leftSidebar = document.getElementById('left-sidebar');
+      if (sidebarToggle && leftSidebar) {
+        sidebarToggle.addEventListener('click', function() {
+          leftSidebar.classList.toggle('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

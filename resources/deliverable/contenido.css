@@ -1,0 +1,258 @@
+/*
+ * Estilos del documento entregado.
+ * Se usan en tres lugares con el mismo resultado: la vista previa del editor,
+ * la vista previa completa del proyecto y el archivo que recibe el cliente.
+ * Los colores salen de variables para que cada cliente tenga su tema.
+ */
+.documento {
+    /* Toman el valor del tema cuando lo hay; si no (editor del portal), el de siempre. */
+    --doc-primario: var(--primario, #2563EB);
+    --doc-primario-suave: var(--primario-suave, #E9F0FD);
+    --doc-primario-tenue: var(--primario-tenue, #F4F7FE);
+    --doc-secundario: var(--secundario, #4648D4);
+    --doc-secundario-suave: var(--secundario-suave, #ECEDFB);
+    --doc-acento: var(--acento, #A31F36);
+    --doc-acento-suave: var(--acento-suave, #F8E9EC);
+    --doc-tinta: var(--tinta, #131B2E);
+    --doc-tinta-2: var(--tinta-2, #464555);
+    --doc-tenue: var(--tenue, #777587);
+    --doc-linea: var(--linea, #E4E6EF);
+    --doc-fondo: var(--fondo, #F8F9FE);
+    --doc-papel: var(--papel, #FFFFFF);
+
+    color: var(--doc-tinta);
+    line-height: 1.55;
+}
+
+.documento > :first-child { margin-top: 0; }
+
+.documento h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    margin: 2rem 0 .8rem;
+    padding-bottom: .45rem;
+    border-bottom: 1px solid var(--doc-linea);
+}
+/* Una barrita del color principal marca cada apartado de la página */
+.documento h2::before {
+    content: "";
+    display: inline-block;
+    width: .3rem;
+    height: 1.05em;
+    margin-right: .6rem;
+    border-radius: 3px;
+    background: var(--doc-primario);
+    vertical-align: -.16em;
+}
+
+.documento h3 { font-size: 1.02rem; font-weight: 600; margin: 1.4rem 0 .5rem; }
+.documento p { margin: .6rem 0; }
+.documento strong { color: var(--doc-tinta); font-weight: 600; }
+.documento a { color: var(--doc-acento); text-decoration: underline; text-underline-offset: 2px; }
+
+.documento ul { padding-left: 1.4rem; list-style: disc; margin: .6rem 0; }
+.documento ul > li::marker { color: var(--doc-secundario); }
+.documento ul ul { list-style: circle; }
+.documento li { margin: .25rem 0; }
+
+/* Pasos numerados: el número coincide con el marcador de la captura */
+.documento ol {
+    list-style: none;
+    padding: 0;
+    margin: .75rem 0;
+    counter-reset: paso var(--inicio, 0);
+}
+.documento ol > li {
+    counter-increment: paso;
+    position: relative;
+    padding: .2rem 0 .2rem 2.6rem;
+    margin: .5rem 0;
+}
+.documento ol > li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 0;
+    top: .05rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--doc-primario);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .14);
+    color: #fff;
+    font-weight: 700;
+    font-size: .85rem;
+    display: grid;
+    place-items: center;
+}
+.documento ol ol > li::before { background: var(--doc-tenue); }
+
+/* Captura con sus pasos */
+.pantalla {
+    background: var(--doc-papel);
+    border: 1px solid var(--doc-linea);
+    border-radius: .9rem;
+    margin: 1.1rem 0 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(19, 27, 46, .05);
+}
+.pantalla-imagen {
+    background: var(--doc-primario-tenue);
+    border-bottom: 1px solid var(--doc-linea);
+    padding: 0 .9rem .9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* Barra de ventana con los tres colores del tema: marca la captura de referencia */
+.pantalla-imagen::before {
+    content: "";
+    align-self: stretch;
+    height: 1.9rem;
+    margin: 0 -.9rem .9rem;
+    border-bottom: 1px solid var(--doc-linea);
+    background:
+        radial-gradient(circle at .95rem 50%, var(--doc-primario) .24rem, transparent .27rem),
+        radial-gradient(circle at 1.75rem 50%, var(--doc-secundario) .24rem, transparent .27rem),
+        radial-gradient(circle at 2.55rem 50%, var(--doc-acento) .24rem, transparent .27rem),
+        var(--doc-papel);
+}
+.pantalla-imagen img {
+    max-width: 100%;
+    max-height: 32rem;
+    height: auto;
+    border-radius: .35rem;
+    border: 1px solid var(--doc-linea);
+    background: #fff;
+}
+.pantalla-pasos { padding: .4rem 1.25rem .6rem; }
+
+/* Fotos verticales de teléfono: imagen al lado de los pasos */
+@media (min-width: 900px) {
+    .pantalla.vertical { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 42%); }
+    .pantalla.vertical .pantalla-imagen { grid-column: 2; grid-row: 1; border-bottom: 0; border-left: 1px solid var(--doc-linea); }
+    .pantalla.vertical .pantalla-pasos { grid-column: 1; grid-row: 1; padding: .75rem 1.35rem; }
+}
+
+/* Iconos de botones dentro del texto */
+.documento p img, .documento li img {
+    height: 1.55em;
+    width: auto;
+    vertical-align: middle;
+    margin: 0 .2rem;
+    border-radius: .2rem;
+}
+
+/* Imagen que falta: se ve el hueco en vez de romperse en silencio */
+.documento img[data-faltante] {
+    min-width: 12rem;
+    min-height: 3rem;
+    border: 1px dashed #D97706 !important;
+    background: #FFFBEB;
+    padding: .5rem;
+}
+
+/* Notas: un icono en su cuadro y el texto al lado */
+.nota {
+    position: relative;
+    margin: 1.1rem 0;
+    padding: .85rem 1rem .85rem 3.4rem;
+    border-radius: .75rem;
+    border: 0;
+    min-height: 3.2rem;
+}
+.nota::before {
+    position: absolute;
+    left: .85rem;
+    top: .75rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: .5rem;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: .95rem;
+    color: #fff;
+}
+.nota p { margin: 0; }
+.nota p + p { margin-top: .35rem; }
+.nota + .nota { margin-top: .6rem; }
+.nota-info { background: var(--doc-secundario-suave); }
+.nota-info::before { content: "i"; background: var(--doc-secundario); font-family: Georgia, serif; font-style: italic; }
+.nota-consejo { background: #ECFDF5; }
+.nota-consejo::before { content: "✓"; background: #059669; }
+.nota-recuerda { background: var(--doc-primario-suave); }
+.nota-recuerda::before { content: "★"; background: var(--doc-primario); }
+.nota-advertencia { background: #FFF4E5; }
+.nota-advertencia::before { content: "!"; background: #D97706; }
+.nota-tecnico { background: #F1F5F9; }
+.nota-tecnico::before { content: "⚙"; background: #475569; }
+.nota-pendiente { background: #FEF9E7; box-shadow: inset 0 0 0 1px #F3D88A; }
+.nota-pendiente::before { content: "…"; background: #CA8A04; line-height: 1.1; }
+/* La palomita cuadrada la distingue de la redonda del consejo. */
+.nota-comprobacion { background: #F0FDFA; }
+.nota-comprobacion::before { content: "✓"; background: #0D9488; border-radius: .25rem; }
+.nota-profundizar { background: #F5F3FF; }
+.nota-profundizar::before { content: "↗"; background: #6D28D9; }
+.nota-paso-importante { background: #FFF1F2; }
+.nota-paso-importante::before { content: "⚑"; background: #BE123C; }
+
+/*
+ * Hueco para el icono del estilo.
+ *
+ * Va vacío: este estilo dibuja su marca con ::before, y los que traigan
+ * iconos propios los meten aquí desde su CSS. Si nadie lo usa, no ocupa nada.
+ */
+.nota-icono { display: none; }
+
+/* Tablas */
+.tabla { overflow-x: auto; margin: .75rem 0; }
+.documento table {
+    border-collapse: collapse;
+    width: 100%;
+    background: var(--doc-papel);
+    font-size: .9rem;
+    border: 1px solid var(--doc-linea);
+    border-radius: .7rem;
+    overflow: hidden;
+}
+.documento th {
+    background: var(--doc-primario-suave);
+    text-align: left;
+    font-weight: 600;
+    font-size: .74rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--doc-tinta-2);
+    padding: .6rem .8rem;
+    border-bottom: 1px solid var(--doc-linea);
+}
+.documento td { padding: .6rem .8rem; border-bottom: 1px solid var(--doc-linea); vertical-align: top; }
+.documento tbody tr:nth-child(even) td { background: var(--doc-primario-tenue); }
+.documento tr:last-child td { border-bottom: 0; }
+
+.documento code {
+    background: var(--doc-primario-suave);
+    color: var(--doc-primario);
+    border-radius: .3rem;
+    padding: .05rem .4rem;
+    font-size: .88em;
+    font-weight: 500;
+}
+.documento hr { border: 0; border-top: 1px solid var(--doc-linea); margin: 1.5rem 0; }
+
+/* Un archivo que se descarga: se distingue del enlace normal. */
+.documento a.adjunto {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--doc-linea);
+    border-radius: 6px;
+    background: var(--doc-papel);
+    text-decoration: none;
+    font-weight: 600;
+}
+.documento a.adjunto::before { content: "\2193"; font-weight: 700; }
+.documento a.adjunto:hover { border-color: var(--doc-primario); }
+.documento a[data-faltante] { color: #B91C1C; text-decoration: line-through; }

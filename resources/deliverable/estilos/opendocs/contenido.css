@@ -1,0 +1,289 @@
+/*
+ * OpenDocs — el cuerpo de las páginas.
+ *
+ * Pisa lo que la hoja compartida deja puesto. Lo que cambia de fondo:
+ *
+ *   1. Los apartados van en «Schibsted Grotesk» y en tinta, con un
+ *      divisor debajo. Nada de barrita de color: el azul es de los
+ *      enlaces, no de los rótulos.
+ *   2. El cuerpo va a 17/28, un punto más grande que en los otros
+ *      estilos, que es la medida de lectura larga del original.
+ *   3. Los enlaces van subrayados siempre, también fuera del hover. Lo
+ *      pide el documento del original y es lo correcto en un manual: un
+ *      enlace tiene que verse sin pasarle el mouse por encima.
+ *   4. Los avisos son la firma del estilo y se arman distinto a los
+ *      demás: ver abajo.
+ *
+ * Ninguna sombra ni tarjeta alrededor de los párrafos.
+ */
+
+.documento {
+    line-height: 1.647;
+    color: var(--tinta);
+}
+
+.documento > :first-child { margin-top: 0; }
+
+/* ---------------- Jerarquía ---------------- */
+.documento h2 {
+    font-family: var(--titulos);
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -.25px;
+    font-weight: 600;
+    color: var(--tinta);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--contorno);
+}
+/* La barrita de color es de otro estilo; aquí la jerarquía es tipográfica. */
+.documento h2::before { content: none; display: none; }
+
+.documento h3 {
+    font-family: var(--titulos);
+    font-size: 22px;
+    line-height: 30px;
+    letter-spacing: -.1px;
+    font-weight: 600;
+    color: var(--tinta);
+    margin: 36px 0 12px;
+}
+.documento h4 {
+    font-family: var(--titulos);
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+    color: var(--tinta);
+    margin: 28px 0 10px;
+}
+
+.documento p { margin: 16px 0; font-size: 17px; line-height: 28px; }
+.documento strong { color: var(--tinta); font-weight: 700; }
+/* Subrayado explícito, también en reposo: lo pide el original. */
+.documento a { color: var(--primario); text-decoration: underline; text-underline-offset: 2px; }
+.documento a:hover { color: var(--acento); }
+
+/* ---------------- Listas ---------------- */
+.documento ul { padding-left: 24px; list-style: disc; margin: 16px 0; }
+.documento ul > li::marker { color: var(--tenue); }
+.documento li { margin: 7px 0; }
+
+/* Pasos numerados: cuadrados azules, sin relieve. */
+.documento ol { counter-reset: paso var(--inicio, 0); }
+.documento ol > li { padding: 2px 0 2px 42px; margin: 12px 0; }
+.documento ol > li::before {
+    content: counter(paso);
+    width: 26px;
+    height: 26px;
+    top: 2px;
+    border-radius: var(--radio-chico);
+    background: var(--primario);
+    box-shadow: none;
+    color: var(--papel);
+    font-weight: 700;
+    font-size: 13px;
+}
+.documento ol ol > li::before { background: var(--tenue); }
+
+/* ---------------- Código ---------------- */
+.documento code {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    background: var(--codigo-fondo);
+    border: 1px solid var(--contorno);
+    color: var(--acento);
+    border-radius: var(--radio-chico);
+    padding: 1px 5px;
+}
+.documento pre {
+    background: var(--codigo-fondo);
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio-chico);
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+.documento pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--tinta);
+    font-size: 13px;
+    line-height: 20px;
+}
+
+/* ---------------- Tablas ---------------- */
+.tabla { margin: 20px 0; }
+.documento table {
+    font-size: 15px;
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio-chico);
+}
+.documento th {
+    background: var(--auxiliar);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    color: var(--tinta);
+    padding: 9px 13px;
+    border-bottom: 1px solid var(--contorno);
+}
+.documento td { padding: 10px 13px; border-bottom: 1px solid var(--contorno); line-height: 25px; }
+.documento tbody tr:nth-child(even) td { background: var(--codigo-fondo); }
+
+.documento hr { border-top: 1px solid var(--contorno); margin: 36px 0; }
+
+/* ---------------- Capturas ---------------- */
+.pantalla {
+    background: var(--papel);
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio);
+    box-shadow: none;
+    margin: 20px 0 24px;
+}
+.pantalla-imagen { background: var(--auxiliar); padding: 16px; }
+/* Sin barra de ventana falsa: el original no dibuja degradados. */
+.pantalla-imagen::before { content: none; display: none; }
+.pantalla-imagen img { border-radius: var(--radio-chico); border: 1px solid var(--contorno); background: var(--papel); }
+.pantalla-pasos { padding: 4px 20px 10px; }
+
+/* ---------------- Adjuntos ---------------- */
+.documento a.adjunto {
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio-chico);
+    background: var(--papel);
+    color: var(--primario);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.documento a.adjunto:hover { background: var(--auxiliar); border-color: var(--primario); }
+.documento a[data-faltante] { color: var(--peligro); }
+
+/* ---------------- Avisos: la firma del estilo ---------------- */
+/*
+ * Encabezado tintado con icono y palabra, y el cuerpo en blanco debajo,
+ * al modo de la documentación de Apache Guacamole.
+ *
+ * La palabra del encabezado sale de «data-etiqueta», que el renderizador
+ * pone justo para esto. Como la misma palabra ya viene en negritas al
+ * principio del texto, se esconde ahí para que no salga dos veces: es la
+ * única regla de todo el sistema que depende de la forma del contenido,
+ * y por eso va acotada a «.nota[data-etiqueta] > p:first-of-type >
+ * strong:first-child» —el primer negritas del primer párrafo de una nota
+ * etiquetada—, que es exactamente lo que inserta la plantilla del editor.
+ *
+ * Si algún día el editor deja de poner la etiqueta en negritas, esto no
+ * rompe nada: simplemente no esconde nada.
+ *
+ * Las notas sin etiqueta —cualquier cita suelta— se clasifican como
+ * «info» y llevan «Nota» de encabezado, que no está en el texto.
+ */
+.nota {
+    position: relative;
+    margin: 22px 0;
+    padding: 0;
+    border: 1px solid var(--contorno);
+    border-left-width: 3px;
+    border-radius: var(--radio-chico);
+    box-shadow: none;
+    min-height: 0;
+    background: var(--papel);
+    overflow: hidden;
+}
+.nota::before {
+    content: attr(data-etiqueta);
+    display: block;
+    padding: 8px 14px 8px 40px;
+    border-bottom: 1px solid var(--contorno);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    /*
+     * Se apagan los restos del glifo de la hoja compartida. La familia y
+     * la cursiva hay que reponerlas a mano: allí el icono de «info» es una
+     * «i» en Georgia cursiva, y sin esto el encabezado la heredaba.
+     */
+    position: static;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: var(--auxiliar);
+    color: var(--tinta);
+    font-family: inherit;
+    font-style: normal;
+    text-align: left;
+}
+.nota-info::before { content: "Nota"; }
+
+/*
+ * Al esconder la etiqueta, la frase arranca donde antes iba el texto que
+ * la seguía —«Advertencia: un reinicio…» se queda en «un reinicio…»—, y
+ * en minúscula. Esto le devuelve la mayúscula.
+ */
+.nota > p:first-of-type::first-letter { text-transform: uppercase; }
+
+.nota + .nota { margin-top: 12px; }
+.nota > p { margin: 0; padding: 12px 15px; font-size: 16px; line-height: 26px; color: var(--tinta); }
+.nota > p + p { padding-top: 0; }
+.nota code { background: var(--codigo-fondo); }
+
+/* La etiqueta ya está en el encabezado; en el texto sobraría. */
+.nota[data-etiqueta] > p:first-of-type > strong:first-child,
+.nota-info > p:first-of-type > strong:first-child { display: none; }
+
+.nota-icono {
+    display: block;
+    position: absolute;
+    left: 13px;
+    top: 10px;
+    width: 18px;
+    height: 18px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px 18px;
+}
+
+
+.nota-info { border-left-color: #2563EB; }
+.nota-info::before { background: #EBF3FE; color: #002A78; }
+.nota-info .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%232563EB%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%279%27/%3E%3Cpath%20d=%27M12%2011.2v5%27/%3E%3Cpath%20d=%27M12%207.6h.01%27/%3E%3C/svg%3E"); }
+
+.nota-consejo { border-left-color: #15803D; }
+.nota-consejo::before { background: #ECFDF3; color: #003914; }
+.nota-consejo .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%2315803D%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M9.5%2018h5%27/%3E%3Cpath%20d=%27M10.5%2021h3%27/%3E%3Cpath%20d=%27M12%203a6%206%200%200%200-3.5%2010.9V16h7v-2.1A6%206%200%200%200%2012%203Z%27/%3E%3C/svg%3E"); }
+
+.nota-recuerda { border-left-color: #002A78; }
+.nota-recuerda::before { background: #EEF0FF; color: #002A78; }
+.nota-recuerda .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23002A78%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M6.5%203.6h11a1%201%200%200%201%201%201v15.8l-6.5-4.5-6.5%204.5V4.6a1%201%200%200%201%201-1Z%27/%3E%3C/svg%3E"); }
+
+.nota-advertencia { border-left-color: #B45309; }
+.nota-advertencia::before { background: #FEF6E7; color: #4D2600; }
+.nota-advertencia .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23B45309%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M10.6%204.2%202.9%2018.4a1.6%201.6%200%200%200%201.4%202.4h15.4a1.6%201.6%200%200%200%201.4-2.4L13.4%204.2a1.6%201.6%200%200%200-2.8%200Z%27/%3E%3Cpath%20d=%27M12%209.8v4.4%27/%3E%3Cpath%20d=%27M12%2017.4h.01%27/%3E%3C/svg%3E"); }
+
+.nota-tecnico { border-left-color: #64748B; }
+.nota-tecnico::before { background: #F1F3F5; color: #243244; }
+.nota-tecnico .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%2364748B%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27m9%2018-6-6%206-6%27/%3E%3Cpath%20d=%27m15%206%206%206-6%206%27/%3E%3C/svg%3E"); }
+
+.nota-pendiente { border-left-color: #B45309; }
+.nota-pendiente::before { background: #F1F3F5; color: #4D2600; }
+.nota-pendiente .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23B45309%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%279%27/%3E%3Cpath%20d=%27M12%207.5V12l3%202%27/%3E%3C/svg%3E"); }
+
+.nota-comprobacion { border-left-color: #15803D; }
+.nota-comprobacion::before { background: #ECFDF3; color: #003914; }
+.nota-comprobacion .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%2315803D%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M20.5%2011.1V12a8.5%208.5%200%201%201-5-7.8%27/%3E%3Cpath%20d=%27m8.8%2011.6%203%203%208-8%27/%3E%3C/svg%3E"); }
+
+.nota-profundizar { border-left-color: #2563EB; }
+.nota-profundizar::before { background: #EEF0FF; color: #002A78; }
+.nota-profundizar .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%232563EB%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M14%204h6v6%27/%3E%3Cpath%20d=%27M20%204%2011%2013%27/%3E%3Cpath%20d=%27M18%2014v5a1.5%201.5%200%200%201-1.5%201.5h-11A1.5%201.5%200%200%201%204%2019V8a1.5%201.5%200%200%201%201.5-1.5h5%27/%3E%3C/svg%3E"); }
+
+.nota-paso-importante { border-left-color: #B91C1C; }
+.nota-paso-importante::before { background: #FEF2F2; color: #690005; }
+.nota-paso-importante .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23B91C1C%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M5.5%2021.5V3.8%27/%3E%3Cpath%20d=%27M5.5%204.4c4.3-1.8%208.7%201.8%2013%200v8.8c-4.3%201.8-8.7-1.8-13%200Z%27/%3E%3C/svg%3E"); }
+
+@media print {
+    .nota { break-inside: avoid; }
+    .documento pre { white-space: pre-wrap; }
+}

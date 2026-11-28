@@ -1,0 +1,1080 @@
+/*
+ * Knowledge Studio — la interfaz del documento.
+ * Los estilos del cuerpo de cada página están en contenido.css.
+ *
+ * Reglas del estilo:
+ *   - El papel es cálido (#F6F3EC) y encima reposan tarjetas blancas y
+ *     bloques en salvia. Es lo que hace que una sesión larga canse menos.
+ *   - Dos voces: la serifa narra —capítulos y apartados— y la sans
+ *     instruye —pasos, menú, etiquetas—. Si los titulares pasan a la sans,
+ *     el estilo se cae.
+ *   - Los titulares van en TINTA, no en verde. El verde es de la
+ *     navegación y de la marca. Esto solo se ve midiendo el original, y
+ *     es la diferencia entre un libro y una interfaz.
+ *   - Esquinas suaves —8, 12, 16— y filetes de 1 px. Sombra solo en lo
+ *     que flota, y apenas perceptible.
+ *   - Iconos de trazo 1.75 con remates redondos; aquí solo se les da medida.
+ */
+:root {
+    --primario: #285C4D;
+    --primario-suave: #EEF2F1;
+    --primario-tenue: #F6F8F8;
+    --secundario: #C47D45;
+    --secundario-suave: #F9F2EC;
+    --acento: #8C4F1B;
+    --acento-suave: #F6F1ED;
+
+    /* Superficies del original. No se derivan aclarando: son valores dados. */
+    --papel: #FFFFFF;
+    --suelo: #F6F3EC;
+    --salvia: #E7EFE8;
+    --apagado: #F0F1EE;
+    --terracota-suave: #FFEDE3;
+
+    /* Tinta y filete */
+    --tinta: #262C29;
+    --tinta-2: #5D645E;
+    --tenue: #58605C;
+    --contorno: #D9DED8;
+    --contorno-tenue: #E8ECE7;
+    --linea: #D9DED8;   /* el nombre que espera la hoja de contenido */
+
+    /* Estados, independientes de la marca */
+    --exito: #15803D;
+    --exito-suave: #ECFDF3;
+    --aviso-tinta: #532200;
+    --aviso-fondo: #FFEDE5;
+    --peligro: #B91C1C;
+    --peligro-suave: #FFEDEA;
+    --info: #1D5E7A;
+    --info-suave: #E2F3FF;
+
+    /*
+     * Token propio, no «--tipografia».
+     *
+     * El sistema emite «--tipografia» cuando el estilo deja elegirla, y se
+     * incrusta después de esta hoja: pisaría a Open Sans, y el estilo
+     * cargaría 93 KB de tipografía incrustada para luego no usarla.
+     */
+    --tipografia-estilo: "Open Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+    --serifa: "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+    --mono: "Source Code Pro", ui-monospace, Consolas, monospace;
+
+    --radio: 12px;       /* tarjetas */
+    --radio-chico: 8px;  /* controles */
+    --radio-mini: 4px;   /* pastillas y teclas */
+
+    /* Movimiento: breve y callado. */
+    --salto: .12s ease-out;
+    --panel: .22s cubic-bezier(.2, 0, 0, 1);
+
+    /*
+     * La medida: el ancho máximo del texto corrido, el índice derecho y el
+     * hueco entre ambos. Es la perilla de este estilo.
+     *
+     * El documento del original pide 74ch —unos 620 px—, que para una
+     * pantalla grande deja demasiado hueco. Va en 1100, como los demás
+     * estilos. Si alguna vez se lee incómodo por renglón largo, se baja
+     * «--medida» y nada más.
+     */
+    --medida: 1100px;
+    --indice: 220px;
+    --separacion: 40px;
+
+    --alto-barra: 58px;
+    color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+    font-family: var(--tipografia-estilo);
+    background: var(--suelo);
+    color: var(--tinta);
+    font-size: 16px;
+    line-height: 1.6875;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primario); }
+button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+svg { flex-shrink: 0; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--primario);
+    outline-offset: 2px;
+}
+
+/* La etiqueta chica: versalitas con mucho espaciado, al modo editorial. */
+.secciones-titulo,
+.menu-categoria,
+.ruta .lbl,
+.resultado .donde,
+.indice-pagina p,
+.pie-pagina small,
+.pie-pagina .texto small,
+.pie-documento .lbl,
+.enlaces .lbl,
+.bloque-titulo > span {
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+/* ---------------- Aviso de vista previa ---------------- */
+.aviso-previa {
+    background: var(--tinta);
+    color: #E7EFE8;
+    font-size: 13px;
+    padding: 6px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.aviso-previa strong { color: #FFFFFF; font-weight: 600; }
+.aviso-previa a { color: #E8B98C; }
+
+/* ---------------- Encabezado ---------------- */
+.barra {
+    background: var(--papel);
+    border-bottom: 1px solid var(--contorno);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+.barra-contenido {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 56px;
+    padding: 0 24px;
+}
+.barra img { display: block; }
+
+.barra-marca { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 0; }
+.logo-izquierdo { height: 28px; width: auto; max-width: 140px; object-fit: contain; }
+.logo-derecho { height: 30px; width: auto; max-width: 150px; object-fit: contain; }
+
+.barra-titulo { min-width: 0; display: flex; flex-direction: column; }
+.barra-titulo b {
+    font-family: var(--serifa);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--tinta);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.barra-titulo span {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--tenue);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.barra-cuenta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    border: 1px solid var(--contorno);
+    border-radius: 999px;
+    background: var(--suelo);
+    color: var(--tenue);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.barra-cuenta:empty { display: none; }
+.barra-cuenta svg { width: 14px; height: 14px; color: var(--primario); }
+
+.barra-derecha { display: flex; align-items: center; justify-content: flex-end; gap: 16px; flex: 1 1 0; }
+
+.marca-cliente {
+    padding-left: 16px;
+    border-left: 1px solid var(--contorno);
+    display: flex;
+    align-items: center;
+}
+
+/* La franja: un filete de 2 px. En un libro no hay cintas de color. */
+.franja { display: flex; height: 2px; }
+.franja span:nth-child(1) { flex: 5; background: var(--primario); }
+.franja span:nth-child(2) { flex: 3; background: var(--secundario); }
+.franja span:nth-child(3) { flex: 2; background: var(--acento); }
+
+.btn-menu {
+    display: none;
+    border: 1px solid var(--contorno);
+    background: var(--papel);
+    color: var(--primario);
+    border-radius: var(--radio-chico);
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+.btn-menu:hover { background: var(--salvia); }
+.btn-menu svg { width: 18px; height: 18px; }
+
+/* Tamaño del texto */
+.tam {
+    display: flex;
+    align-items: center;
+    background: var(--apagado);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+    flex-shrink: 0;
+}
+.tam button {
+    border: 0;
+    background: transparent;
+    padding: 3px 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tenue);
+    border-radius: 999px;
+    min-width: 32px;
+    transition: background var(--salto), color var(--salto);
+}
+.tam button:hover { color: var(--primario); background: var(--papel); }
+#tam-valor { font-size: 12px; min-width: 48px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+#tam-valor.manual { background: var(--primario); color: var(--papel); }
+#tam-auto { font-size: 12px; }
+#tam-auto.activo { background: var(--salvia); color: var(--primario); }
+
+/* ---------------- Estructura ---------------- */
+.app {
+    display: grid;
+    grid-template-columns: 288px minmax(0, 1fr);
+    min-height: calc(100vh / var(--z, 1) - var(--alto-barra));
+}
+#lateral {
+    background: var(--papel);
+    border-right: 1px solid var(--contorno);
+    position: sticky;
+    top: var(--alto-barra);
+    height: calc(100vh / var(--z, 1) - var(--alto-barra));
+    overflow: auto;
+    z-index: 10;
+}
+.lateral-contenido { padding: 20px 14px 40px; }
+
+/*
+ * Se centra «main» entero, no cada pieza por su cuenta: así la cabecera y
+ * el cuerpo comparten el borde izquierdo y el párrafo no cambia de sitio
+ * cuando el índice derecho aparece o se va.
+ *
+ * El «width: 100%» no sobra: «main» es una casilla de la rejilla, y en
+ * cuanto lleva márgenes automáticos deja de estirarse y se encoge a su
+ * contenido.
+ */
+main {
+    padding: 36px 32px 80px;
+    min-width: 0;
+    width: 100%;
+    max-width: calc(var(--medida) + var(--separacion) + var(--indice) + 64px);
+    margin-inline: auto;
+}
+main > * { max-width: calc(var(--medida) + var(--separacion) + var(--indice)); }
+.migas-barra, .pagina-cabecera, .pie-pagina, .pie-documento, footer.pie-documento { max-width: var(--medida); }
+
+/*
+ * El inicio sí ocupa la pantalla: el tope existe por el renglón largo, y
+ * ahí no hay renglones largos, hay fichas.
+ */
+body.en-inicio main { max-width: 1760px; }
+body.en-inicio main > * { max-width: none; }
+
+/* En la portada del paquete todavía no hay documento elegido */
+body.en-paquete #secciones,
+body.en-paquete .secciones-titulo:not(:first-child) { display: none; }
+
+/* Selector de documentos: solo aparece cuando el archivo trae varios */
+.docs { display: grid; gap: 2px; margin-bottom: 18px; }
+.docs button {
+    border: 0;
+    background: transparent;
+    padding: 8px 11px;
+    border-radius: var(--radio-chico);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--tinta-2);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: background var(--salto), color var(--salto);
+}
+.docs button:hover { background: var(--apagado); color: var(--tinta); }
+.docs button.activa { background: var(--salvia); color: var(--primario); }
+.docs small {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tenue);
+    background: var(--papel);
+    border: 1px solid var(--contorno);
+    border-radius: 999px;
+    padding: 0 7px;
+}
+
+.secciones-titulo {
+    margin: 0 0 8px;
+    padding: 0 11px;
+    color: var(--tenue);
+}
+
+/* Selector de secciones */
+.secciones { display: grid; gap: 2px; margin-bottom: 16px; }
+.secciones button {
+    border: 0;
+    background: transparent;
+    padding: 8px 11px;
+    border-radius: var(--radio-chico);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--tinta-2);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: background var(--salto), color var(--salto);
+}
+.secciones button:hover { background: var(--apagado); color: var(--tinta); }
+.secciones button.activa { background: var(--salvia); color: var(--primario); }
+.secciones small {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--aviso-tinta);
+    background: var(--aviso-fondo);
+    border-radius: 999px;
+    padding: 1px 8px;
+    white-space: nowrap;
+}
+
+/*
+ * Menú de páginas: el índice del libro. El capítulo activo se tiñe de
+ * salvia y se pone en verde; no lleva filete de color porque en un índice
+ * impreso tampoco lo llevaría.
+ */
+.menu { display: flex; flex-direction: column; gap: 2px; }
+.menu-categoria {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0 6px;
+    padding: 0 11px;
+    color: var(--tenue);
+}
+.menu a {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 11px;
+    border-radius: var(--radio-chico);
+    color: var(--tinta-2);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    transition: background var(--salto), color var(--salto);
+}
+.menu a:hover { background: var(--apagado); color: var(--tinta); }
+.menu a .punto { width: 5px; height: 5px; margin-top: 9px; border-radius: 50%; background: currentColor; opacity: .35; flex-shrink: 0; }
+.menu a.activo { background: var(--salvia); color: var(--primario); font-weight: 600; }
+.menu a.activo:hover { background: var(--salvia); }
+.menu a.activo .punto { opacity: .75; }
+.menu a.activo .etiqueta-borrador { border-color: transparent; }
+.menu .inicio { color: var(--tinta); font-weight: 600; align-items: center; }
+.menu .inicio svg { width: 17px; height: 17px; color: var(--primario); }
+.menu .inicio.activo svg { color: var(--primario); }
+body.en-portada #lateral .menu { opacity: 1; }
+
+/* ---------------- Iconos y piezas sueltas ---------------- */
+.ico { width: 18px; height: 18px; }
+.ico-sm { width: 15px; height: 15px; }
+
+.pildora {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--salvia);
+    color: var(--primario);
+    white-space: nowrap;
+}
+.pildora-neutra { background: var(--apagado); color: var(--tenue); }
+.pildora .punto { width: 6px; height: 6px; border-radius: 50%; background: var(--tono, var(--primario)); }
+
+/* Tres tonos que se reparten entre categorías y documentos */
+.tono-1 { --tono: var(--primario); --tono-suave: var(--salvia); }
+.tono-2 { --tono: var(--acento); --tono-suave: var(--terracota-suave); }
+.tono-3 { --tono: var(--info); --tono-suave: var(--info-suave); }
+
+/* ---------------- Buscador ---------------- */
+.buscar { position: relative; }
+.buscar input {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    height: 48px;
+    padding: 0 110px 0 46px;
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio);
+    background: var(--papel);
+    color: var(--tinta);
+    outline: none;
+}
+.buscar input:focus { border-color: var(--primario); box-shadow: inset 0 0 0 1px var(--primario); }
+/* Con medida propia: un SVG sin ancho se estira al tamaño de su caja. */
+.buscar > svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--tenue);
+}
+.buscar kbd, .hbuscar kbd {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font: 500 12px/18px var(--mono);
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio-mini);
+    padding: 1px 7px;
+    color: var(--tenue);
+    background: var(--suelo);
+}
+.buscar input:not(:placeholder-shown) + kbd,
+.hbuscar input:not(:placeholder-shown) + kbd { display: none; }
+
+/* Buscador del encabezado */
+.hbuscar { position: relative; flex: 0 1 460px; min-width: 200px; }
+.hbuscar input {
+    width: 100%;
+    font: inherit;
+    font-size: 14px;
+    height: 36px;
+    padding: 0 70px 0 36px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--apagado);
+    color: var(--tinta);
+    outline: none;
+}
+.hbuscar input:focus { border-color: var(--primario); background: var(--papel); }
+.hbuscar > svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--tenue); width: 16px; height: 16px; }
+
+/* Lo único que flota, y lo único con sombra en todo el estilo. */
+.hresultados {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: min(460px, 92vw);
+    background: var(--papel);
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio);
+    box-shadow: 0 6px 20px rgba(38, 44, 41, .08);
+    padding: 8px;
+    display: none;
+    max-height: 70vh;
+    overflow: auto;
+    z-index: 30;
+}
+.hbuscar.abierto .hresultados { display: grid; gap: 2px; }
+.hresultados:empty { display: none; }
+body.en-inicio .hbuscar { visibility: hidden; }
+
+.resultados { margin-top: 14px; display: grid; gap: 8px; }
+.resultados:empty { display: none; }
+.resultado {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--papel);
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio);
+    padding: 13px 16px;
+    transition: border-color var(--salto), background var(--salto);
+}
+.hresultados .resultado { padding: 9px 11px; border-radius: var(--radio-chico); border-color: transparent; }
+.resultado:hover, .resultado.marcado { border-color: var(--primario); }
+.hresultados .resultado:hover { border-color: transparent; background: var(--salvia); }
+.resultado b { display: block; font-family: var(--serifa); font-size: 18px; line-height: 26px; font-weight: 600; color: var(--tinta); }
+.resultado small, .resultado .resumen { color: var(--tinta-2); font-size: 15px; line-height: 24px; }
+.resultado .donde { color: var(--acento); }
+.sin-resultados { color: var(--tenue); padding: 12px 4px; }
+
+/* ---------------- Inicio ---------------- */
+/* La portada: la guarda del libro. Salvia, mucho aire y nada más. */
+.portada {
+    background: var(--salvia);
+    border: 1px solid var(--contorno-tenue);
+    border-radius: 16px;
+    padding: 34px 36px 28px;
+    margin-bottom: 36px;
+}
+.portada > * { position: relative; }
+.portada .pildora { background: var(--papel); }
+.portada h1 {
+    font-family: var(--serifa);
+    margin: 12px 0 10px;
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -.5px;
+    font-weight: 600;
+    color: var(--tinta);
+}
+.portada > p, .portada p { margin: 0 0 20px; color: var(--tinta-2); max-width: 680px; font-size: 16px; line-height: 27px; }
+.portada .buscar { max-width: 860px; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; align-items: center; }
+.filtros > span { font-size: 13px; color: var(--tenue); font-weight: 600; margin-right: 2px; }
+.chip {
+    border: 1px solid var(--contorno);
+    background: var(--papel);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tinta-2);
+    text-decoration: none;
+    transition: background var(--salto), color var(--salto), border-color var(--salto);
+}
+.chip:hover { color: var(--primario); border-color: var(--primario); }
+.chip.activo { background: var(--primario); color: var(--papel); border-color: var(--primario); }
+.filtros .chip:hover { background: var(--papel); }
+.filtros .chip.activo { background: var(--primario); color: var(--papel); }
+
+/* Bloques del inicio */
+.bloque { margin-bottom: 48px; }
+.bloque + .bloque, .coleccion + .coleccion { margin-top: 0; }
+.bloque-titulo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--contorno);
+    flex-wrap: wrap;
+}
+.bloque-titulo div, .bloque-titulo > div { display: flex; align-items: center; gap: 9px; }
+.bloque-titulo h2 {
+    font-family: var(--serifa);
+    margin: 0;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -.15px;
+    font-weight: 600;
+    color: var(--tinta);
+}
+.bloque-titulo svg { color: var(--secundario); width: 18px; height: 18px; }
+.bloque-titulo > span { color: var(--tenue); }
+.bloque > p { color: var(--tinta-2); }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--papel);
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio);
+    padding: 18px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--salto), background var(--salto);
+}
+.tarjeta:hover, .coleccion:hover { border-color: var(--primario); }
+.tarjeta .arriba { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tarjeta .etiqueta {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 2px 9px;
+    background: var(--tono-suave, var(--salvia));
+    color: var(--tono, var(--primario));
+}
+.tarjeta b { font-family: var(--serifa); font-size: 18px; line-height: 26px; font-weight: 600; color: var(--tinta); }
+.tarjeta:hover b { color: var(--primario); }
+.tarjeta small, .tarjeta .resumen, .coleccion p {
+    color: var(--tinta-2);
+    font-size: 13px;
+    line-height: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.tarjeta .texto { display: flex; flex-direction: column; gap: 6px; }
+.tarjeta .abajo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--tenue);
+    font-size: 12px;
+    font-weight: 600;
+    padding-top: 12px;
+    border-top: 1px solid var(--contorno-tenue);
+}
+.tarjeta .abajo span, .tarjeta .abajo > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.tarjeta .abajo svg { width: 14px; height: 14px; }
+.tarjeta .flecha, .tarjeta .abajo .flecha { color: var(--secundario); transition: transform var(--salto); }
+.tarjeta:hover .flecha, .tarjeta:hover .abajo .flecha { transform: translateX(3px); }
+
+/* Documentos del paquete */
+.colecciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+.coleccion {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    background: var(--papel);
+    border: 1px solid var(--contorno);
+    border-radius: 16px;
+    padding: 22px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--salto);
+}
+.coleccion .arriba { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.coleccion .icono {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radio);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tono-suave, var(--salvia));
+    color: var(--tono, var(--primario));
+}
+.coleccion .icono svg { width: 22px; height: 22px; }
+.coleccion .datos { text-align: right; font-size: 12px; font-weight: 600; color: var(--tenue); }
+.coleccion .datos .pildora { background: var(--tono-suave, var(--salvia)); color: var(--tono, var(--primario)); }
+.coleccion h3 { font-family: var(--serifa); margin: 0 0 6px; font-size: 24px; line-height: 32px; font-weight: 600; color: var(--tinta); }
+.coleccion p { margin: 0; font-size: 15px; line-height: 24px; }
+.coleccion .contenido-principal {
+    margin-top: 14px;
+    background: var(--suelo);
+    border-radius: var(--radio-chico);
+    padding: 12px 14px;
+}
+.coleccion .contenido-principal b {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--tenue);
+    margin-bottom: 6px;
+}
+.coleccion ul { margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--tinta-2); }
+.coleccion li { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+.coleccion li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--tono, var(--primario)); flex-shrink: 0; }
+.coleccion .boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: var(--radio-chico);
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--contorno);
+    background: var(--papel);
+    color: var(--primario);
+    transition: background var(--salto), color var(--salto), border-color var(--salto);
+}
+.coleccion:first-child .boton, .coleccion:hover .boton {
+    background: var(--primario);
+    color: var(--papel);
+    border-color: var(--primario);
+}
+
+.etiqueta-borrador {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 1px 8px;
+    background: var(--aviso-fondo);
+    color: var(--aviso-tinta);
+    border: 1px solid #F3D5C2;
+    vertical-align: middle;
+    line-height: 1.5;
+}
+
+.preparacion {
+    background: var(--papel);
+    border: 1px dashed var(--contorno);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 36px;
+    text-align: center;
+    color: var(--tinta-2);
+}
+.preparacion h2 { font-family: var(--serifa); color: var(--tinta); margin: 0 0 8px; font-size: 24px; line-height: 32px; font-weight: 600; }
+
+/* ---------------- Página ---------------- */
+.migas-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.migas { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 13px; color: var(--tenue); }
+.migas a { color: var(--primario); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.migas a:hover { text-decoration: underline; }
+.migas a svg { width: 14px; height: 14px; }
+.migas .sep { width: 13px; height: 13px; opacity: .6; }
+.migas .actual { color: var(--tinta); font-weight: 600; }
+.migas-acciones { display: flex; align-items: center; gap: 8px; }
+
+.boton, .boton-suave {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--contorno);
+    background: var(--papel);
+    border-radius: var(--radio-chico);
+    padding: 6px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primario);
+    text-decoration: none;
+    transition: background var(--salto), color var(--salto), border-color var(--salto);
+}
+.boton { background: var(--primario); border-color: var(--primario); color: var(--papel); }
+.boton:hover { background: #1A4F41; border-color: #1A4F41; color: var(--papel); }
+.boton-suave:hover { background: var(--salvia); border-color: var(--primario); }
+.boton svg, .boton-suave svg { width: 15px; height: 15px; }
+
+/*
+ * El encabezado de la página: la entradilla de un capítulo. Sin tarjeta,
+ * separado del cuerpo por un filete, con el título en serifa y en tinta.
+ */
+.pagina-cabecera {
+    background: transparent;
+    padding: 0 0 22px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--contorno);
+}
+.pagina-cabecera > * { position: relative; }
+.pagina-cabecera .insignias { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.insignias { display: flex; flex-wrap: wrap; gap: 8px; }
+.pagina-cabecera h1 {
+    font-family: var(--serifa);
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -.5px;
+    margin: 0 0 10px;
+    font-weight: 600;
+    color: var(--tinta);
+}
+.pagina-cabecera .resumen { font-size: 16px; line-height: 27px; color: var(--tinta-2); margin: 0; max-width: 680px; }
+
+/* La ruta de menús del portal: los pasos en monoespaciada */
+.ruta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    background: var(--salvia);
+    border-radius: var(--radio-chico);
+    padding: 10px 14px;
+    margin-top: 18px;
+    font-size: 14px;
+}
+.ruta .lbl { color: var(--primario); margin-right: 6px; }
+.ruta .paso {
+    background: var(--papel);
+    padding: 2px 9px;
+    border-radius: var(--radio-mini);
+    font: 500 14px/22px var(--mono);
+    color: var(--tinta);
+}
+.ruta .sep { color: var(--tenue); font-weight: 600; }
+
+/* Cuerpo de la página y su índice derecho */
+.pagina-cuerpo { display: grid; gap: var(--separacion); align-items: start; }
+.pagina-cuerpo.con-indice { grid-template-columns: minmax(0, 1fr) var(--indice); }
+
+/*
+ * El cuerpo es papel continuo, no una tarjeta: el libro no encuadra cada
+ * capítulo. Lo blanco es el lienzo de lectura sobre el papel cálido.
+ */
+.cuerpo {
+    background: var(--papel);
+    border: 1px solid var(--contorno-tenue);
+    border-radius: 16px;
+    padding: 34px 40px;
+    min-width: 0;
+    max-width: var(--medida);
+}
+
+.indice-pagina {
+    position: sticky;
+    top: calc(var(--alto-barra) + 36px);
+    background: transparent;
+    border-left: 1px solid var(--contorno);
+    border-radius: 0;
+    padding: 0 0 0 18px;
+}
+.indice-pagina p { margin: 0 0 10px; padding: 0 9px; color: var(--tenue); }
+.indice-pagina button {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    padding: 6px 9px;
+    border-radius: var(--radio-chico);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--tinta-2);
+    transition: background var(--salto), color var(--salto);
+}
+.indice-pagina button:hover { background: var(--apagado); color: var(--tinta); }
+.indice-pagina button.activo { background: var(--salvia); color: var(--primario); font-weight: 600; }
+.indice-pagina a { color: var(--primario); }
+
+.columnas { display: grid; gap: 18px; }
+
+.pantalla-imagen { cursor: zoom-in; position: relative; }
+.pantalla-imagen::after {
+    content: "Ampliar figura";
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: var(--tinta);
+    color: var(--papel);
+    font-size: 11px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    opacity: 0;
+    transition: opacity var(--salto);
+}
+.pantalla-imagen:hover::after { opacity: 1; }
+
+/* Anterior / siguiente: «capítulo anterior», «capítulo siguiente» */
+.pie-pagina { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px; }
+.pie-pagina a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--papel);
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio);
+    padding: 14px 16px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+    transition: border-color var(--salto), background var(--salto);
+}
+.pie-pagina a:hover { border-color: var(--primario); background: var(--primario-tenue); }
+.pie-pagina .icono, .pie-pagina a.siguiente .icono {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--terracota-suave);
+    color: var(--acento);
+    flex-shrink: 0;
+    transition: background var(--salto), color var(--salto);
+}
+.pie-pagina a:hover .icono { background: var(--secundario); color: #FFFFFF; }
+.pie-pagina .texto { min-width: 0; display: flex; flex-direction: column; }
+.pie-pagina small, .pie-pagina .texto small { color: var(--tenue); }
+.pie-pagina b, .pie-pagina .texto b {
+    font-family: var(--serifa);
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--tinta);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pie-pagina a:hover b { color: var(--primario); }
+.pie-pagina .siguiente, .pie-pagina a.siguiente { justify-content: flex-end; text-align: right; grid-column: 2; }
+.pie-pagina a.siguiente:only-child { grid-column: 2; }
+
+/* ---------------- Pie del documento ---------------- */
+/* El colofón: lo que va al final de un libro. */
+footer.pie-documento, .pie-documento {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--contorno);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--tinta-2);
+}
+.pie-documento .columnas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding-bottom: 20px; }
+.pie-documento .grupo { min-width: 0; }
+.pie-documento b {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--tenue);
+    margin-bottom: 5px;
+}
+.pie-documento p { margin: 0; color: var(--tinta); }
+.pie-documento .der { text-align: right; }
+.pie-documento .enlaces, .pie-documento .der .enlaces { display: flex; justify-content: flex-end; gap: 12px; }
+.pie-documento .enlaces > span { color: var(--tenue); }
+.pie-documento .lbl { color: var(--tenue); }
+.pie-documento .der button, .pie-documento .enlaces button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: var(--primario);
+    font-size: 13px;
+    font-weight: 600;
+}
+.pie-documento .der button:hover, .pie-documento .enlaces button:hover { text-decoration: underline; }
+.pie-documento .cinta {
+    border-top: 1px solid var(--contorno-tenue);
+    padding-top: 14px;
+    text-align: center;
+    color: var(--tenue);
+    font-size: 12px;
+}
+
+.enlaces { display: flex; gap: 12px; flex-wrap: wrap; }
+.enlaces .lbl { color: var(--tenue); }
+.enlaces a, .enlaces button, .pie-pagina a { color: var(--primario); }
+.enlaces a:hover, .enlaces button:hover { text-decoration: underline; }
+
+/* ---------------- Visor de imagen ---------------- */
+.visor {
+    position: fixed;
+    inset: 0;
+    background: rgba(38, 44, 41, .92);
+    display: none;
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    cursor: zoom-out;
+}
+.visor.abierto { display: flex; }
+.visor img { max-width: 100%; max-height: 100%; border-radius: var(--radio-chico); background: var(--papel); }
+.visor .cerrar {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: var(--papel);
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 999px;
+    padding: 7px 15px;
+}
+
+/* ---------------- Pantallas medianas ---------------- */
+/*
+ * El índice derecho se retira donde el texto bajaría de ~760 px teniéndolo
+ * al lado: por debajo estorba más de lo que ayuda.
+ */
+@media (max-width: 1400px) {
+    .pagina-cuerpo.con-indice { grid-template-columns: minmax(0, 1fr); }
+    .indice-pagina { display: none; }
+    .barra-cuenta { display: none; }
+}
+
+@media (max-width: 1100px) {
+    .barra-derecha { flex: 0 0 auto; }
+    .marca-cliente { display: none; }
+}
+
+/* ---------------- Pantallas chicas ---------------- */
+@media (max-width: 900px) {
+    :root { --alto-barra: 0px; }
+    .app { grid-template-columns: 1fr; }
+    #lateral {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 288px;
+        height: 100vh;
+        z-index: 40;
+        transform: translateX(-100%);
+        transition: transform var(--panel);
+        border-right: 1px solid var(--contorno);
+        box-shadow: 0 0 28px rgba(38, 44, 41, .16);
+    }
+    body.menu-abierto #lateral { transform: none; }
+    .btn-menu { display: inline-flex; }
+    .tam { display: none; }
+    main { padding: 22px 16px 60px; }
+    .barra-contenido { height: auto; padding: 9px 14px; gap: 10px; flex-wrap: wrap; }
+    .barra-marca { flex: 1 1 0; }
+    .barra-derecha { display: none; }
+    .barra-titulo span { display: none; }
+    .logo-izquierdo { height: 24px; }
+    .hbuscar { order: 9; flex: 1 1 100%; }
+    body.en-inicio .hbuscar { display: none; }
+    .hresultados { width: 100%; }
+    .portada { padding: 22px 20px; }
+    .portada h1 { font-size: 30px; line-height: 38px; letter-spacing: -.25px; }
+    .pagina-cabecera h1 { font-size: 30px; line-height: 38px; letter-spacing: -.25px; }
+    .cuerpo { padding: 20px 18px; }
+    .pie-pagina { grid-template-columns: 1fr; }
+    .pie-pagina .siguiente, .pie-pagina a.siguiente, .pie-pagina a.siguiente:only-child { grid-column: 1; }
+    .pie-documento .columnas { grid-template-columns: 1fr; gap: 16px; }
+    .pie-documento .der { text-align: left; }
+    .pie-documento .enlaces, .pie-documento .der .enlaces { justify-content: flex-start; }
+    .velo-menu { position: fixed; inset: 0; background: rgba(38, 44, 41, .45); z-index: 35; }
+}
+
+@media (max-width: 560px) {
+    main { padding: 18px 14px 52px; }
+    .tarjetas, .colecciones { grid-template-columns: 1fr; }
+}
+
+@media print {
+    .barra, #lateral, .migas-acciones, .pie-pagina, .buscar, .hbuscar, .aviso-previa, footer, .indice-pagina {
+        display: none !important;
+    }
+    .app { display: block; }
+    main { padding: 0; max-width: none; }
+    main > * { max-width: none; }
+    .cuerpo, .pagina-cabecera { padding: 0; border: 0; }
+    .pagina-cuerpo.con-indice { display: block; }
+    .pantalla { break-inside: avoid; }
+    .pantalla-imagen img { max-height: none; }
+    body { background: #fff; }
+    .ruta { background: #fff; border: 1px solid #333; }
+}

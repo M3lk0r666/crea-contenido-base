@@ -1,0 +1,177 @@
+/*
+ * Neo-brutalism — el cuerpo de las páginas.
+ *
+ * Reestiliza las clases que emite el renderizador; no las renombra. Se carga
+ * después del contenido.css compartido, así que solo escribe lo que cambia.
+ */
+
+.documento { font-size: 17px; line-height: 1.7; }
+
+/*
+ * Los encabezados del original son texto grande con un filete debajo, no
+ * bandas de color. La banda llamaba más la atención que el contenido.
+ */
+.documento h2 {
+    margin: 44px 0 20px; padding-bottom: 8px;
+    font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2;
+    border-bottom: var(--borde);
+}
+.documento h2:first-child { margin-top: 0; }
+/* La base le pone una barrita de color al h2; el original no la tiene. */
+.documento h2::before { content: none; }
+.documento h3 {
+    margin: 28px 0 10px;
+    font-size: 19px; font-weight: 800; letter-spacing: -.01em;
+}
+.documento p { margin: 14px 0; }
+
+.documento code {
+    padding: 1px 5px; font-family: var(--mono); font-size: .88em;
+    background: var(--acento-suave);
+    border: 1px solid var(--filete); border-radius: 3px;
+}
+.documento pre {
+    margin: 20px 0; padding: 16px 18px;
+    font-family: var(--mono); font-size: 13.5px; line-height: 1.7; overflow-x: auto;
+    background: #171717; color: #F3F4F6;
+    border: var(--borde); border-radius: var(--radio); box-shadow: var(--golpe-3);
+}
+.documento pre code { background: none; border: 0; color: inherit; }
+
+/* Pasos numerados: círculo con filete, como una ficha */
+.documento ol { counter-reset: paso; list-style: none; padding-left: 0; }
+.documento ol > li {
+    position: relative; counter-increment: paso;
+    margin: 14px 0; padding-left: 42px;
+}
+.documento ol > li::before {
+    /* Cuadrada con esquinas suaves y su propia sombrita, como el original */
+    content: counter(paso, decimal-leading-zero);
+    position: absolute; left: 0; top: 2px;
+    display: grid; place-items: center;
+    width: 28px; height: 28px;
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    background: var(--primario-suave); color: var(--tinta);
+    border: var(--borde); border-radius: var(--radio-chico);
+    box-shadow: 1.5px 1.5px 0 var(--filete);
+}
+
+.documento ul > li::marker { color: var(--primario); }
+
+/* La tarjeta de captura con sus pasos */
+.pantalla {
+    margin: 24px 0;
+    background: var(--papel);
+    border: var(--borde); border-radius: var(--radio); box-shadow: var(--golpe-3);
+    overflow: hidden;
+}
+.pantalla-imagen { padding: 0; background: var(--fondo); border-bottom: var(--borde); }
+.pantalla-imagen img { display: block; width: 100%; cursor: zoom-in; }
+.pantalla-pasos { padding: 18px 20px; }
+
+/* Tablas: filete y encabezado sólido */
+.tabla {
+    margin: 24px 0; overflow-x: auto;
+    border: var(--borde); border-radius: var(--radio); box-shadow: var(--golpe-3);
+}
+.documento table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.documento thead th {
+    padding: 9px 12px; text-align: left;
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; font-weight: 800;
+    background: var(--tinta); color: #fff;
+}
+.documento td { padding: 9px 12px; border-top: 1px solid var(--linea); }
+.documento tbody tr:nth-child(even) { background: var(--fondo); }
+.documento td code { font-size: .85em; }
+
+/*
+ * Las cinco notas.
+ *
+ * Mismo esqueleto para todas: filete, sombra dura y una banda de color a la
+ * izquierda. Cambia el color y el signo, no la forma: así se distinguen de
+ * un vistazo sin que ninguna grite más que el contenido.
+ */
+.nota {
+    position: relative;
+    margin: 24px 0; padding: 16px 18px 16px 58px;
+    min-height: 0;
+    background: var(--papel);
+    border: var(--borde); border-left-width: 8px; border-radius: var(--radio);
+    box-shadow: var(--golpe-2);
+}
+.nota::before {
+    position: absolute; left: 16px; top: 15px;
+    display: grid; place-items: center;
+    width: 26px; height: 26px;
+    font-size: 15px; font-weight: 800; line-height: 1; color: #fff;
+    border: var(--borde); border-radius: var(--radio-chico);
+}
+.nota > p:first-of-type strong:first-child {
+    display: block; margin-bottom: 2px;
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; font-weight: 800;
+}
+.nota + .nota { margin-top: 12px; }
+
+.nota-info { border-left-color: var(--secundario); }
+.nota-info::before { content: "i"; background: var(--secundario); font-family: Georgia, serif; font-style: italic; }
+.nota-consejo { border-left-color: #059669; }
+.nota-consejo::before { content: "✓"; background: #059669; }
+.nota-recuerda { border-left-color: var(--primario); }
+.nota-recuerda::before { content: "★"; background: var(--primario); }
+.nota-advertencia { border-left-color: #D94A38; }
+.nota-advertencia::before { content: "!"; background: #D94A38; }
+.nota-tecnico { border-left-color: var(--tinta-2); }
+.nota-tecnico::before { content: "⚙"; background: var(--tinta-2); }
+.nota-pendiente { border-left-color: var(--acento); }
+.nota-pendiente::before { content: "…"; background: var(--acento); line-height: .8; }
+.nota-comprobacion { border-left-color: #0D9488; }
+.nota-comprobacion::before { content: "✓"; background: #0D9488; }
+.nota-profundizar { border-left-color: #6D28D9; }
+.nota-profundizar::before { content: "↗"; background: #6D28D9; }
+.nota-paso-importante { border-left-color: #BE123C; }
+.nota-paso-importante::before { content: "⚑"; background: #BE123C; }
+
+/* El hueco del icono no se usa aquí: el signo va en ::before */
+.nota-icono { display: none; }
+
+/* Adjuntos y huecos */
+/*
+ * Enlaces de prosa. No son botones, pero tampoco el subrayado de serie: traen
+ * el subrayado grueso del estilo y se rellenan al pasar el mouse.
+ *
+ * Se excluyen los adjuntos (ya son fichas) y los rotos (van en rojo tachado
+ * desde la hoja compartida, que se carga antes que ésta).
+ */
+.documento a:not(.adjunto):not([data-faltante]) {
+    /* Sin relleno lateral: abriría un hueco antes de la coma o el punto. */
+    color: var(--primario); font-weight: 600;
+    border-radius: var(--radio-chico);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--primario-suave);
+    text-underline-offset: 3px;
+}
+.documento a:not(.adjunto):not([data-faltante]):hover {
+    background: var(--primario-suave);
+    text-decoration-color: var(--primario);
+}
+
+.documento a.adjunto {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 12px; margin: 10px 0;
+    font-size: 13px; font-weight: 700; text-decoration: none;
+    background: var(--acento-suave); color: var(--tinta);
+    border: var(--borde); border-radius: var(--radio); box-shadow: var(--golpe-2);
+}
+.documento a.adjunto:active { transform: translate(1px, 1px); box-shadow: var(--golpe-1); }
+.documento [data-faltante] {
+    border: 2px dashed #D94A38; background: #FFEDEA; color: #680100;
+}
+
+.documento blockquote:not(.nota) {
+    margin: 18px 0; padding: 12px 16px;
+    background: var(--fondo); border: var(--borde); border-left-width: 8px;
+    border-left-color: var(--tenue); border-radius: var(--radio);
+}
+
+.documento hr { height: 0; margin: 26px 0; border: 0; border-top: var(--borde); }

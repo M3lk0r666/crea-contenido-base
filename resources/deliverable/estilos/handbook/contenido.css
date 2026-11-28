@@ -1,0 +1,183 @@
+/*
+ * Estilo «Handbook»: el cuerpo de las páginas.
+ *
+ * Manual ilustrado: pasos con numeración redonda amarilla, figuras con pie,
+ * tablas de filete y bloques didácticos con su insignia. El tipo de nota
+ * viaja con el contenido; aquí solo se le da forma.
+ */
+
+.documento {
+    font-family: var(--tipografia-estilo);
+    font-size: 17px;
+    line-height: 28px;
+    color: var(--tinta);
+}
+
+.documento h2 {
+    margin: 36px 0 14px;
+    padding-bottom: 8px;
+    font-family: var(--titulos); font-size: 22px; line-height: 28px;
+    font-weight: 700; letter-spacing: -.25px;
+    border-bottom: var(--filete);
+}
+.documento h2:first-child { margin-top: 0; }
+.documento h2::before { content: none; }
+.documento h3 {
+    margin: 26px 0 10px;
+    font-family: var(--titulos); font-size: 18px; line-height: 24px;
+    font-weight: 700; letter-spacing: -.1px;
+}
+.documento p { margin: 14px 0; }
+
+.documento code {
+    padding: 1px 5px;
+    font-family: var(--mono); font-size: 14px; font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    background: var(--secundaria); color: var(--tinta);
+    border: var(--filete-fino); border-radius: var(--radio-sm);
+}
+.documento pre {
+    margin: 18px 0; padding: 16px; overflow-x: auto;
+    font-family: var(--mono); font-size: 14px; line-height: 22px;
+    background: var(--filete-color); color: #F5F5F2;
+    border-radius: var(--radio-md);
+}
+.documento pre code { padding: 0; background: none; border: 0; color: inherit; }
+
+/*
+ * Pasos: como las fichas numeradas del original, con la insignia redonda
+ * amarilla y filete negro.
+ */
+.documento ol { counter-reset: paso; list-style: none; padding-left: 0; margin: 18px 0; }
+.documento ol > li {
+    counter-increment: paso;
+    position: relative;
+    min-height: 34px;
+    padding: 4px 0 4px 48px;
+    margin: 12px 0;
+}
+.documento ol > li::before {
+    content: counter(paso);
+    position: absolute; left: 0; top: 0;
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px;
+    font-family: var(--titulos); font-size: 16px; font-weight: 800;
+    background: var(--senal); color: var(--sobre-senal);
+    border: var(--filete); border-radius: 999px;
+}
+.documento ul { padding-left: 22px; margin: 14px 0; }
+.documento ul > li { margin: 7px 0; }
+.documento ul > li::marker { color: var(--filete-color); }
+
+/* ---------------- Capturas con pasos ---------------- */
+.pantalla {
+    margin: 24px 0; overflow: hidden;
+    background: var(--papel);
+    border: var(--filete); border-radius: var(--radio-md);
+    box-shadow: var(--sombra-3);
+}
+.pantalla-imagen { padding: 0; background: var(--fondo); border-bottom: var(--filete); }
+.pantalla-imagen img { display: block; width: 100%; cursor: zoom-in; }
+.pantalla-pasos { padding: 18px 20px; }
+.pantalla-pasos > ol:first-child { margin-top: 0; }
+
+/* ---------------- Tablas ---------------- */
+.tabla {
+    margin: 20px 0; overflow-x: auto;
+    border: var(--filete); border-radius: var(--radio-md);
+}
+.documento table {
+    width: 100%; border-collapse: collapse;
+    font-size: 15px; line-height: 24px;
+    font-variant-numeric: tabular-nums;
+}
+.documento thead th {
+    padding: 10px 14px; text-align: left;
+    font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+    background: var(--filete-color); color: #fff;
+}
+.documento td { padding: 10px 14px; border-top: var(--filete-fino); }
+.documento tbody tr:nth-child(even) { background: var(--fondo); }
+.documento td code { font-size: 13px; }
+
+/* ---------------- Enlaces ---------------- */
+/*
+ * Se excluyen los adjuntos (ya son fichas) y los rotos, que van en rojo
+ * tachado desde la hoja compartida, que se carga antes que ésta.
+ */
+.documento a:not(.adjunto):not([data-faltante]) {
+    color: var(--tinta); font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--senal);
+    text-underline-offset: 3px;
+}
+.documento a:not(.adjunto):not([data-faltante]):hover {
+    background: var(--senal);
+    text-decoration-color: var(--filete-color);
+}
+.documento a.adjunto {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 12px;
+    font-size: 13px; font-weight: 700; letter-spacing: .3px; text-decoration: none;
+    background: var(--papel); color: var(--tinta);
+    border: var(--filete); border-radius: var(--radio); box-shadow: var(--sombra-2);
+}
+.documento a.adjunto:hover { background: #FFF0C4; }
+.documento a.adjunto:active { transform: translate(1px, 1px); box-shadow: none; }
+
+/* ---------------- Bloques didácticos ---------------- */
+/*
+ * Rejilla y no flex: así una nota de varios párrafos deja todos sus párrafos
+ * en la columna del texto, y no en fila junto a la insignia.
+ */
+.nota {
+    display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start;
+    margin: 20px 0; padding: 16px;
+    border-radius: var(--radio-md);
+}
+/*
+ * La hoja compartida dibuja su propia marca con ::before («!», «✓», «⚙»…).
+ * Aquí la insignia es el <span class="nota-icono"> con su SVG, así que la de
+ * la hoja compartida hay que apagarla o se ven las dos encimadas.
+ */
+.nota::before { content: none; }
+
+.nota-icono {
+    display: block; grid-column: 1; grid-row: 1;
+    width: 36px; height: 36px;
+    border: var(--filete); border-radius: var(--radio-sm);
+    background-repeat: no-repeat; background-position: center; background-size: 21px 21px;
+}
+.nota > p { grid-column: 2; margin: 0; }
+.nota > p + p { margin-top: .4rem; }
+.nota + .nota { margin-top: 12px; }
+
+/* La etiqueta sale del propio párrafo, en versalitas y sobre el texto. */
+.nota > p:first-of-type strong:first-child {
+    display: block; margin-bottom: 3px;
+    font-size: 11px; line-height: 14px; font-weight: 700;
+    letter-spacing: .8px; text-transform: uppercase;
+}
+
+/* El paso importante es el único que levanta la hoja, como en el original. */
+.nota-paso-importante { box-shadow: var(--sombra-3); }
+.nota-paso-importante .nota-icono { border-radius: 999px; }
+.nota-info { background: #F5F5F2; border: var(--filete); }
+.nota-info .nota-icono { background-color: #5D5F5D; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.8'/%3E%3Cpath d='M12 11.2v5.2'/%3E%3Cpath d='M12 7.8h.01'/%3E%3C/svg%3E"); }
+.nota-consejo { background: #FFF0C4; border: var(--filete); }
+.nota-consejo .nota-icono { background-color: #FFD600; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.8 1 1.6 1 2.5h6c0-.9.3-1.7 1-2.5A6 6 0 0 0 12 3Z'/%3E%3C/svg%3E"); }
+.nota-recuerda { background: #EBF1FF; border: var(--filete); }
+.nota-recuerda .nota-icono { background-color: #2776C7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4.6L6 21V3Z'/%3E%3C/svg%3E"); }
+.nota-advertencia { background: #FFEDEA; border: 2px solid #D94A38; }
+.nota-advertencia .nota-icono { background-color: #D94A38; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 1.8 20.6h20.4L12 3Z'/%3E%3Cpath d='M12 9.6v4.6'/%3E%3Cpath d='M12 17.4h.01'/%3E%3C/svg%3E"); }
+.nota-tecnico { background: #E8E8E4; border: var(--filete); }
+.nota-tecnico .nota-icono { background-color: #171717; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6.5' y='6.5' width='11' height='11' rx='1.5'/%3E%3Crect x='9.8' y='9.8' width='4.4' height='4.4' rx='.6'/%3E%3Cpath d='M3.4 9.5h3.1M3.4 14.5h3.1M17.5 9.5h3.1M17.5 14.5h3.1M9.5 3.4v3.1M14.5 3.4v3.1M9.5 17.5v3.1M14.5 17.5v3.1'/%3E%3C/svg%3E"); }
+.nota-pendiente { background: #FFFDF0; border: 2px dashed var(--filete-color); }
+.nota-pendiente .nota-icono { background-color: #FFD600; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.8' stroke-dasharray='3.4 3'/%3E%3Cpath d='M12 7v5.2l3.1 2'/%3E%3C/svg%3E"); }
+.nota-comprobacion { background: #E9F8EE; border: var(--filete); }
+.nota-comprobacion .nota-icono { background-color: #279B55; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.2 4.6H7A1.6 1.6 0 0 0 5.4 6.2v13.2A1.6 1.6 0 0 0 7 21h10a1.6 1.6 0 0 0 1.6-1.6V6.2A1.6 1.6 0 0 0 17 4.6h-2.2'/%3E%3Crect x='9.2' y='2.8' width='5.6' height='3.4' rx='.8'/%3E%3Cpath d='M9.3 13.4l2.2 2.2 4.2-4.3'/%3E%3C/svg%3E"); }
+.nota-profundizar { background: #FFFFFF; border: var(--filete); }
+.nota-profundizar .nota-icono { background-color: #171717; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.6C10.5 5.1 8.3 4.4 5 4.4v13.4c3.3 0 5.5.7 7 2.2 1.5-1.5 3.7-2.2 7-2.2V4.4c-3.3 0-5.5.7-7 2.2Z'/%3E%3Cpath d='M12 6.6V20'/%3E%3C/svg%3E"); }
+.nota-paso-importante { background: #FFFFFF; border: var(--filete); }
+.nota-paso-importante .nota-icono { background-color: #FFD600; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.4 21V3.6'/%3E%3Cpath d='M5.4 4.6h12.3l-2.5 4.1 2.5 4.1H5.4V4.6Z'/%3E%3C/svg%3E"); }

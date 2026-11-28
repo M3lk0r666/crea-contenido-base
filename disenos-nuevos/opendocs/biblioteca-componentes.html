@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca de Componentes Visuales — OpenDocs Reference</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-subtle': '#EEF0FF',
+        'on-primary-subtle': '#002A78',
+        'secondary': '#243244',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#243244',
+        'surface-aux': '#F1F3F5',
+        'on-surface-aux': '#243244',
+        'border': '#DCE1E6',
+        'text-secondary': '#64748B',
+        'code-bg': '#F8FAFC',
+        'code-border': '#DCE1E6',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EBF3FE',
+        'on-info-container': '#002A78',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#003914',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF6E7',
+        'on-warning-container': '#4D2600',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Schibsted+Grotesk:wght@400;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --od-primary: #2563EB;
+      --od-secondary: #243244;
+      --od-bg: #FFFFFF;
+      --od-surface-aux: #F1F3F5;
+      --od-border: #DCE1E6;
+      --od-text-secondary: #64748B;
+      --od-zoom: 1;
+    }
+    @media print {
+      aside, header[data-topbar], [data-no-print] { display: none !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Barra superior fija (idéntica al shell) -->
+  <header data-topbar class="sticky top-0 z-30 h-[52px] bg-surface border-b border-border px-md flex items-center justify-between gap-md">
+    <div class="flex items-center gap-sm min-w-0">
+      <button id="sidebar-toggle" type="button" aria-label="Mostrar u ocultar menú lateral" class="inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-surface text-on-surface hover:bg-surface-aux">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+      </button>
+      <div class="flex items-center gap-xs">
+        <span class="font-headline text-title-lg text-secondary whitespace-nowrap" data-design-text-token="title-lg">OpenDocs Reference</span>
+        <span class="hidden sm:inline-block text-border">/</span>
+        <span class="hidden sm:inline-block font-body text-body-sm text-text-secondary whitespace-nowrap" data-design-text-token="body-sm">Sistema de Diseño</span>
+      </div>
+    </div>
+
+    <div class="flex-1 max-w-md relative">
+      <label for="global-search" class="sr-only">Buscador global de componentes</label>
+      <svg class="w-4 h-4 text-text-secondary absolute left-sm top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="global-search" type="search" placeholder="Buscar componentes, bloques o tokens..." class="w-full h-8 pl-xl pr-2xl rounded bg-surface-aux border border-border font-body text-body-sm text-on-surface placeholder:text-text-secondary focus:bg-surface focus:border-primary focus:ring-0">
+      <kbd class="hidden md:inline-flex items-center px-xs py-0.5 rounded border border-border bg-surface font-code text-code-sm text-text-secondary absolute right-xs top-1/2 -translate-y-1/2">Ctrl + K</kbd>
+    </div>
+
+    <div class="flex items-center gap-xs shrink-0">
+      <div class="hidden md:flex items-center border border-border rounded bg-surface overflow-hidden" role="group" aria-label="Controles de zoom">
+        <button type="button" class="px-sm py-xs font-label text-label-md text-on-surface hover:bg-surface-aux border-r border-border">A−</button>
+        <span class="px-sm py-xs font-code text-code-sm text-secondary tabular-nums bg-surface-aux border-r border-border">100 %</span>
+        <button type="button" class="px-sm py-xs font-label text-label-md text-on-surface hover:bg-surface-aux border-r border-border">A+</button>
+        <button type="button" class="px-sm py-xs font-label text-label-sm text-text-secondary hover:bg-surface-aux border-r border-border">Auto</button>
+        <button type="button" class="px-sm py-xs font-label text-label-sm text-text-secondary hover:bg-surface-aux">100 %</button>
+      </div>
+      <button type="button" aria-label="Pantalla completa" class="inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-surface text-on-surface hover:bg-surface-aux">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+      </button>
+      <div class="hidden sm:flex items-center gap-xs pl-sm border-l border-border">
+        <span class="px-sm py-xs rounded bg-secondary text-on-secondary font-label text-label-sm">UACM</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex-1 flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar izquierdo -->
+    <aside id="left-sidebar" class="w-[272px] shrink-0 bg-surface border-r border-border flex flex-col justify-between overflow-y-auto">
+      <div class="p-md flex flex-col gap-md">
+        <div class="pb-md border-b border-border">
+          <p class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Biblioteca de Componentes</p>
+          <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">OpenDocs Reference · v1.0</p>
+        </div>
+
+        <nav aria-label="Secciones de la biblioteca" class="flex flex-col gap-xs">
+          <p class="px-sm py-xs font-label text-label-sm text-text-secondary uppercase">Fundamentos</p>
+          <a href="#tipografia" class="px-sm py-xs border-l-2 border-primary bg-primary-subtle/60 text-primary font-title text-body-sm">Encabezados H1–H6 y texto</a>
+          <a href="#listas" class="px-sm py-xs border-l-2 border-transparent text-on-surface hover:bg-surface-aux font-body text-body-sm">Listas, pasos y checklist</a>
+          <a href="#controles" class="px-sm py-xs border-l-2 border-transparent text-on-surface hover:bg-surface-aux font-body text-body-sm">Botones, zoom y navegación</a>
+          <a href="#bloques-info" class="px-sm py-xs border-l-2 border-transparent text-on-surface hover:bg-surface-aux font-body text-body-sm">Bloques informativos</a>
+          <a href="#codigo-tablas" class="px-sm py-xs border-l-2 border-transparent text-on-surface hover:bg-surface-aux font-body text-body-sm">Código, tablas e imágenes</a>
+          <a href="#personalizacion" class="px-sm py-xs border-l-2 border-transparent text-on-surface hover:bg-surface-aux font-body text-body-sm">Personalización de 2 colores</a>
+        </nav>
+      </div>
+      <div class="p-md border-t border-border bg-surface-aux/50">
+        <p class="font-body text-body-sm text-text-secondary">Referencia Apache Guacamole</p>
+      </div>
+    </aside>
+
+    <!-- Área central -->
+    <main class="flex-1 min-w-0 bg-surface">
+      <div id="top" class="max-w-[920px] mx-auto px-xl py-xl flex flex-col gap-2xl">
+
+        <header class="pb-lg border-b border-border">
+          <h1 class="font-headline text-display-lg text-secondary mb-sm" data-design-text-token="display-lg">Biblioteca de Componentes Visuales</h1>
+          <p class="font-body text-body-lg text-on-surface text-pretty max-w-prose" data-design-text-token="body-lg">
+            Catálogo completo del sistema de diseño <strong>OpenDocs Reference</strong>. Todos los elementos siguen el lenguaje limpio de la documentación de Apache Guacamole y utilizan variables CSS configurables.
+          </p>
+        </header>
+
+        <!-- 1. Encabezados H1 a H6, párrafos y enlaces -->
+        <section id="tipografia" class="flex flex-col gap-md">
+          <h2 class="font-headline text-headline-md text-secondary border-b border-border pb-xs">1. Encabezados H1 a H6, párrafos y enlaces</h2>
+          <div class="flex flex-col gap-sm">
+            <h1 class="font-headline text-display-lg text-secondary">H1 · Título principal del documento</h1>
+            <h2 class="font-headline text-headline-lg text-secondary">H2 · Sección principal del procedimiento</h2>
+            <h3 class="font-headline text-headline-md text-secondary">H3 · Subsección técnica</h3>
+            <h4 class="font-headline text-headline-sm text-secondary">H4 · Paso o bloque de configuración</h4>
+            <h5 class="font-headline text-title-lg text-secondary">H5 · Grupo de parámetros</h5>
+            <h6 class="font-title text-title-sm text-text-secondary uppercase">H6 · Etiqueta auxiliar o nota de tabla</h6>
+          </div>
+          <p class="font-body text-body-md text-on-surface max-w-prose text-pretty">
+            Párrafo estándar con interlineado generoso para lectura técnica prolongada. Los enlaces internos y externos se muestran en color azul con subrayado explícito, como <a href="#bloques-info" class="text-primary underline hover:opacity-80">consultar los bloques informativos</a> o <a href="#codigo-tablas" class="text-primary underline hover:opacity-80">ver ejemplos de código</a>.
+          </p>
+        </section>
+
+        <!-- 2. Listas, pasos numerados y checklist -->
+        <section id="listas" class="flex flex-col gap-md">
+          <h2 class="font-headline text-headline-md text-secondary border-b border-border pb-xs">2. Listas, pasos numerados y checklist</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <div>
+              <h3 class="font-headline text-title-lg text-secondary mb-sm">Lista con viñetas y numerada</h3>
+              <ul class="list-disc pl-lg font-body text-body-md text-on-surface mb-md">
+                <li>Elemento de lista técnica con viñeta</li>
+                <li>Referencia a archivo de configuración</li>
+              </ul>
+              <ol class="list-decimal pl-lg font-body text-body-md text-on-surface">
+                <li>Primer paso secuencial</li>
+                <li>Segundo paso de validación</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="font-headline text-title-lg text-secondary mb-sm">Checklist de verificación</h3>
+              <ul class="flex flex-col gap-xs font-body text-body-md text-on-surface">
+                <li class="flex items-center gap-sm">
+                  <svg class="w-4 h-4 text-success shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Certificado TLSv1.3 instalado y vigente</span>
+                </li>
+                <li class="flex items-center gap-sm">
+                  <svg class="w-4 h-4 text-success shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Inspección SIP ALG deshabilitada</span>
+                </li>
+                <li class="flex items-center gap-sm">
+                  <svg class="w-4 h-4 text-text-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>
+                  <span>Prueba de audio bidireccional pendiente</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-headline text-title-lg text-secondary mb-sm">Pasos numerados de procedimiento</h3>
+            <div class="flex items-start gap-md">
+              <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary font-label text-label-md inline-flex items-center justify-center shrink-0 tabular-nums">1</span>
+              <p class="font-body text-body-md text-on-surface">Ejemplo de paso numerado con identificador circular en color secundario y alineación superior limpia.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Botones, controles de zoom, breadcrumbs y menú jerárquico -->
+        <section id="controles" class="flex flex-col gap-md">
+          <h2 class="font-headline text-headline-md text-secondary border-b border-border pb-xs">3. Botones, controles de zoom, breadcrumbs y menú jerárquico</h2>
+          <div class="flex flex-wrap items-center gap-md">
+            <button type="button" class="px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg">Botón primario</button>
+            <button type="button" class="px-md py-sm rounded bg-surface text-on-surface border border-border font-label text-label-md hover:bg-surface-aux">Botón secundario</button>
+            <div class="flex items-center border border-border rounded bg-surface overflow-hidden">
+              <button type="button" class="px-sm py-xs font-label text-label-md border-r border-border">A−</button>
+              <span class="px-sm py-xs font-code text-code-sm bg-surface-aux border-r border-border tabular-nums">100 %</span>
+              <button type="button" class="px-sm py-xs font-label text-label-md border-r border-border">A+</button>
+              <button type="button" class="px-sm py-xs font-label text-label-sm text-text-secondary border-r border-border">Auto</button>
+              <button type="button" class="px-sm py-xs font-label text-label-sm text-text-secondary">100 %</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg mt-sm">
+            <div class="p-md rounded border border-border">
+              <p class="font-label text-label-sm text-text-secondary uppercase mb-sm">Breadcrumb</p>
+              <ol class="flex items-center gap-xs font-body text-body-sm text-text-secondary">
+                <li><a href="#top" class="text-primary underline">Inicio</a></li>
+                <li>/</li>
+                <li><a href="#top" class="text-primary underline">Guía Zoom Phone</a></li>
+                <li>/</li>
+                <li class="text-on-surface font-title">Alta de usuario</li>
+              </ol>
+            </div>
+            <div class="p-md rounded border border-border">
+              <p class="font-label text-label-sm text-text-secondary uppercase mb-sm">Menú jerárquico</p>
+              <div class="flex flex-col gap-xs border-l border-border pl-sm">
+                <a href="#top" class="px-sm py-0.5 text-body-sm text-on-surface">1.1 Acceso al portal</a>
+                <a href="#top" class="px-sm py-0.5 border-l-2 border-primary bg-primary-subtle/60 text-primary font-title text-body-sm">1.2 Elemento activo</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Bloques informativos estilo Apache Guacamole -->
+        <section id="bloques-info" class="flex flex-col gap-md">
+          <h2 class="font-headline text-headline-md text-secondary border-b border-border pb-xs">4. Bloques informativos (estilo Apache Guacamole)</h2>
+          <p class="font-body text-body-sm text-text-secondary">Encabezado ligeramente coloreado, icono SVG lineal pequeño, borde lateral y cuerpo blanco.</p>
+
+          <div class="flex flex-col gap-md">
+            <!-- Nota informativa (Azul) -->
+            <div role="alert" class="rounded border border-border border-l-4 border-l-info bg-surface overflow-hidden">
+              <div class="flex items-center gap-sm px-md py-sm bg-info-container text-on-info-container border-b border-border">
+                <svg class="w-4 h-4 shrink-0 text-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span class="font-title text-title-sm">Nota informativa</span>
+              </div>
+              <div class="px-md py-md bg-surface text-on-surface font-body text-body-md">Información neutral o aclaración técnica relevante para el procedimiento.</div>
+            </div>
+
+            <!-- Consejo / Resultado esperado (Verde) -->
+            <div role="status" class="rounded border border-border border-l-4 border-l-success bg-surface overflow-hidden">
+              <div class="flex items-center gap-sm px-md py-sm bg-success-container text-on-success-container border-b border-border">
+                <svg class="w-4 h-4 shrink-0 text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span class="font-title text-title-sm">Consejo / Resultado esperado</span>
+              </div>
+              <div class="px-md py-md bg-surface text-on-surface font-body text-body-md">Recomendación operativa o estado final esperado tras completar los pasos.</div>
+            </div>
+
+            <!-- Importante (Naranja) -->
+            <div role="alert" class="rounded border border-border border-l-4 border-l-warning bg-surface overflow-hidden">
+              <div class="flex items-center gap-sm px-md py-sm bg-warning-container text-on-warning-container border-b border-border">
+                <svg class="w-4 h-4 shrink-0 text-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <span class="font-title text-title-sm">Importante</span>
+              </div>
+              <div class="px-md py-md bg-surface text-on-surface font-body text-body-md">Condición previa obligatoria que debe verificarse antes de aplicar cambios.</div>
+            </div>
+
+            <!-- Advertencia y peligro (Rojo) -->
+            <div role="alert" class="rounded border border-border border-l-4 border-l-danger bg-surface overflow-hidden">
+              <div class="flex items-center gap-sm px-md py-sm bg-danger-container text-on-danger-container border-b border-border">
+                <svg class="w-4 h-4 shrink-0 text-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                <span class="font-title text-title-sm">Advertencia / Peligro</span>
+              </div>
+              <div class="px-md py-md bg-surface text-on-surface font-body text-body-md">Riesgo de interrupción de servicio o pérdida de conectividad si se omite la precaución.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Código, tabla técnica e imágenes -->
+        <section id="codigo-tablas" class="flex flex-col gap-md">
+          <h2 class="font-headline text-headline-md text-secondary border-b border-border pb-xs">5. Bloque de código, código en línea, tabla e imágenes</h2>
+          <p class="font-body text-body-md text-on-surface">
+            Ejemplo de código en línea: <code class="font-code text-code-sm bg-code-bg border border-code-border px-xs rounded text-secondary">sip.transport=TLSv1.3</code>.
+          </p>
+
+          <div class="rounded border border-code-border bg-code-bg overflow-hidden">
+            <div class="flex items-center justify-between px-md py-xs bg-surface-aux border-b border-code-border">
+              <span class="font-code text-code-sm text-secondary">bash</span>
+              <button type="button" class="px-sm py-0.5 rounded border border-border bg-surface font-label text-label-sm">Copiar</button>
+            </div>
+            <pre class="p-md font-code text-code-md text-secondary overflow-x-auto"><code>openssl s_client -connect sbc-ejemplo.invalid:5061 -tls1_3</code></pre>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded border border-border bg-surface">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-aux border-b border-border">
+                  <th class="px-md py-sm font-label text-label-md text-secondary">Parámetro</th>
+                  <th class="px-md py-sm font-label text-label-md text-secondary">Valor</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border font-body text-body-sm">
+                <tr>
+                  <td class="px-md py-sm">Puerto TLS</td>
+                  <td class="px-md py-sm font-code text-primary tabular-nums">5061</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <figure class="rounded border border-border bg-surface-aux p-md">
+              <div class="h-24 rounded border border-border bg-surface flex items-center justify-center font-body text-body-sm text-text-secondary">Imagen con descripción estándar</div>
+              <figcaption class="mt-xs font-body text-body-sm text-secondary">Figura A: Captura simple con pie descriptivo.</figcaption>
+            </figure>
+            <figure class="rounded border border-border bg-surface-aux p-md">
+              <div class="h-24 rounded border border-border bg-surface flex items-center justify-center gap-sm font-body text-body-sm text-secondary">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary text-label-sm inline-flex items-center justify-center">1</span>
+                <span>Imagen anotada con marcador</span>
+              </div>
+              <figcaption class="mt-xs font-body text-body-sm text-secondary">Figura B: (1) Punto de referencia anotado.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 6. Personalización mediante dos colores configurables -->
+        <section id="personalizacion" class="flex flex-col gap-md">
+          <h2 class="font-headline text-headline-md text-secondary border-b border-border pb-xs">6. Personalización mediante dos colores configurables</h2>
+          <p class="font-body text-body-md text-on-surface text-pretty">
+            Las variables CSS <code class="font-code text-code-sm bg-code-bg border border-code-border px-xs rounded">--od-primary</code> y <code class="font-code text-code-sm bg-code-bg border border-code-border px-xs rounded">--od-secondary</code> permiten adaptar la plantilla a cualquier organización cliente sin modificar la estructura ni perder legibilidad.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+            <div class="p-md rounded border border-border bg-surface">
+              <p class="font-title text-title-sm text-secondary mb-xs">Tema base (UACM / Netjer)</p>
+              <div class="flex items-center gap-sm">
+                <span class="w-6 h-6 rounded bg-primary border border-border"></span>
+                <span class="font-code text-code-sm">#2563EB</span>
+                <span class="w-6 h-6 rounded bg-secondary border border-border"></span>
+                <span class="font-code text-code-sm">#243244</span>
+              </div>
+            </div>
+            <div class="p-md rounded border border-border bg-surface">
+              <p class="font-title text-title-sm text-secondary mb-xs">Ejemplo Cliente B (Verde)</p>
+              <div class="flex items-center gap-sm">
+                <span class="w-6 h-6 rounded bg-success border border-border"></span>
+                <span class="font-code text-code-sm">#15803D</span>
+                <span class="w-6 h-6 rounded bg-secondary border border-border"></span>
+                <span class="font-code text-code-sm">#243244</span>
+              </div>
+            </div>
+            <div class="p-md rounded border border-border bg-surface">
+              <p class="font-title text-title-sm text-secondary mb-xs">Ejemplo Cliente C (Ámbar)</p>
+              <div class="flex items-center gap-sm">
+                <span class="w-6 h-6 rounded bg-warning border border-border"></span>
+                <span class="font-code text-code-sm">#B45309</span>
+                <span class="w-6 h-6 rounded bg-secondary border border-border"></span>
+                <span class="font-code text-code-sm">#243244</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Navegación anterior / siguiente -->
+        <nav aria-label="Navegación de ejemplo" class="pt-lg border-t border-border flex items-center justify-between">
+          <a href="#top" class="font-label text-label-md text-primary underline">← Anterior: Modo ampliado</a>
+          <a href="#top" class="font-label text-label-md text-primary underline">Siguiente: Inicio →</a>
+        </nav>
+
+        <!-- Pie de página -->
+        <footer class="pt-lg border-t border-border text-text-secondary font-body text-body-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+            <div>
+              <p class="font-title text-title-sm text-secondary mb-xs">OpenDocs Reference</p>
+              <p>Cliente: UACM · Proveedor: Netjer Networks</p>
+            </div>
+            <div>
+              <p>Versión: <span class="font-code">1.0</span> · Generado: <span class="tabular-nums">25/11/2026</span></p>
+              <p>Confidencialidad: Uso interno institucional</p>
+            </div>
+            <div class="sm:text-right">
+              <p>Soporte: Mesa NOC Netjer · Ext. 8900</p>
+              <a href="#top" class="inline-block mt-xs text-primary underline">Volver al inicio</a>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

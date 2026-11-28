@@ -1,0 +1,87 @@
+/* Las reglas @import deben ir antes que cualquier otra */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+/* Estilos del documento entregado: vista previa y archivo final */
+@import "../deliverable/contenido.css";
+
+/* Modo oscuro para las vistas que todavía no se rediseñan (ver el archivo) */
+@import "./oscuro-puente.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    /*
+     * Acciones de una fila en la pantalla de contenido.
+     *
+     * Aparecen al pasar el ratón, así que necesitan contorno propio: sobre el
+     * fondo blanco del listado, un texto gris suelto no se lee como algo que
+     * se pueda presionar.
+     */
+    .accion-fila {
+        @apply inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white
+               px-2.5 py-1.5 text-sm font-medium text-gray-700 shadow-sm transition-colors
+               hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700
+               focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1;
+    }
+
+    .accion-fila-principal {
+        @apply border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100;
+    }
+
+    .accion-fila-peligro {
+        @apply text-red-600 hover:border-red-400 hover:bg-red-50 hover:text-red-700
+               focus:ring-red-500;
+    }
+
+    /* Solo icono: cuadrada, para que no quede más chica que las de texto. */
+    .accion-fila-icono {
+        @apply px-2 py-1.5 text-base leading-none;
+    }
+}
+
+/*
+ * Filas de las tablas de rappasoft: sin rayado alterno (DESIGN.md §6, filas
+ * separadas por línea). El selector con «tr» pesa más que las clases que pone
+ * el paquete, también en oscuro.
+ */
+tr.rappasoft-striped-row { background-color: #fff; }
+tr.rappasoft-striped-row:hover { background-color: rgb(248 250 252); }
+.dark tr.rappasoft-striped-row { background-color: rgb(15 23 42); color: inherit; }
+.dark tr.rappasoft-striped-row:hover { background-color: rgb(30 41 59 / 0.4); }
+
+[x-cloak] {
+    display: none !important;
+}
+
+/*
+ * Barra de desplazamiento discreta, para los cuerpos con scroll propio
+ * (el de los modales). Windows dibuja la suya con botoncitos de flecha
+ * arriba y abajo, y en una caja corta eso parece un control del
+ * formulario en vez de una barra. Aquí se queda en una línea fina.
+ */
+.barra-discreta { scrollbar-width: thin; scrollbar-color: rgb(203 213 225) transparent; }
+.barra-discreta::-webkit-scrollbar { width: 8px; }
+.barra-discreta::-webkit-scrollbar-button { display: none; height: 0; }
+.barra-discreta::-webkit-scrollbar-track { background: transparent; }
+.barra-discreta::-webkit-scrollbar-thumb { background-color: rgb(203 213 225); border-radius: 9999px; border: 2px solid transparent; background-clip: content-box; }
+.barra-discreta:hover::-webkit-scrollbar-thumb { background-color: rgb(148 163 184); }
+.dark .barra-discreta { scrollbar-color: rgb(51 65 85) transparent; }
+.dark .barra-discreta::-webkit-scrollbar-thumb { background-color: rgb(51 65 85); }
+.dark .barra-discreta:hover::-webkit-scrollbar-thumb { background-color: rgb(71 85 105); }
+
+/*
+ * Sin barra de desplazamiento, para las filas de pestañas.
+ *
+ * Llevan «overflow-x: auto» para poder deslizarse cuando no caben, y el CSS
+ * convierte en «auto» el eje que quedó en «visible»: la fila acaba siendo
+ * desplazable también en vertical y Windows le pinta ahí su barra con
+ * flechitas, que parece un control del formulario. Se sigue pudiendo
+ * deslizar con la rueda o arrastrando; solo no se dibuja.
+ */
+.sin-barra { scrollbar-width: none; -ms-overflow-style: none; }
+.sin-barra::-webkit-scrollbar { display: none; }

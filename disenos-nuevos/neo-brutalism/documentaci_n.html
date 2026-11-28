@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-error": "#ffffff", "on-primary-fixed-variant": "#832700", "on-secondary-fixed-variant": "#005138", "on-tertiary-fixed": "#241a00", "surface-container": "#f0eded", "surface": "#fcf9f8", "secondary-fixed-dim": "#4edea7", "tertiary-container": "#bc9834", "on-tertiary": "#ffffff", "on-surface": "#1c1b1b", "background": "#fcf9f8", "inverse-surface": "#313030", "secondary-container": "#6cf8bf", "on-secondary-fixed": "#002114", "surface-container-highest": "#e5e2e1", "on-surface-variant": "#59413a", "secondary": "#006c4c", "surface-container-high": "#eae7e7", "on-tertiary-fixed-variant": "#594400", "on-tertiary-container": "#423200", "on-secondary-container": "#00714f", "outline": "#8d7168", "surface-dim": "#dcd9d9", "error": "#ba1a1a", "tertiary-fixed": "#ffdf93", "surface-container-low": "#f6f3f2", "tertiary": "#765b00", "inverse-primary": "#ffb59c", "surface-tint": "#ab3600", "primary-fixed": "#ffdbcf", "tertiary-fixed-dim": "#e9c259", "on-background": "#1c1b1b", "surface-variant": "#e5e2e1", "primary-container": "#ff713d", "inverse-on-surface": "#f3f0ef", "on-error-container": "#93000a", "surface-bright": "#fcf9f8", "on-primary": "#ffffff", "on-secondary": "#ffffff", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#ffb59c", "primary": "#ab3600", "error-container": "#ffdad6", "outline-variant": "#e0bfb5", "on-primary-container": "#631b00", "on-primary-fixed": "#390c00", "secondary-fixed": "#6ffbc2" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "1rem", "space-md": "1rem", "space-lg": "1.5rem", "margin-md": "2rem", "margin-lg": "3rem", "space-sm": "0.5rem", "space-xl": "2.5rem", "gutter": "1.25rem", "space-xs": "0.25rem", "gutter-lg": "2rem" }, "fontFamily": { "body-lg": ["Inter"], "code-inline": ["JetBrains Mono"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "display-lg": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "label-badge": ["JetBrains Mono"], "code-block": ["JetBrains Mono"], "headline-sm": ["Inter"], "label-meta": ["Inter"], "display-lg-mobile": ["Inter"] }, "fontSize": { "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "code-inline": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "label-badge": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "code-block": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-meta": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest z-50 border-b-2 border-[#242424] shadow-[0_2px_0px_#242424]"><div class="h-16 w-full px-space-md flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm shrink-0"><img alt="Netjer Networks Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AOf_eGOMQz7lKxJbH76Xv8lQ98u3N4eS1bXvD01r6Hk-K6I=s120"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Netjer Networks</span><span class="px-space-xs py-0.5 bg-secondary-fixed text-on-secondary-fixed border border-[#242424] shadow-[1.5px_1.5px_0px_#242424] rounded font-label-badge text-label-badge uppercase">UACM</span><span class="hidden xl:inline text-on-surface-variant font-label-meta text-label-meta border-l border-outline-variant pl-space-sm">Infraestructura Voz IP</span></div><div class="flex-1 max-w-xl mx-auto hidden md:block"><div class="relative flex items-center bg-surface-container-lowest border-2 border-[#242424] shadow-[2px_2px_0px_#242424] rounded px-space-sm py-1.5"><span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-space-xs">search</span><input class="w-full bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant outline-none" placeholder="Buscar procedimientos, comandos, troncal SIP..." type="text"/><span class="px-1.5 py-0.5 bg-surface-container-highest border border-[#242424] text-on-surface font-label-badge text-label-badge rounded shadow-[1px_1px_0px_#242424] select-none">Ctrl + K</span></div></div><div class="flex items-center gap-space-sm shrink-0"><div class="hidden lg:flex items-center gap-1 font-label-meta text-label-meta text-on-surface-variant bg-surface-container-low px-space-sm py-1 border border-[#242424] rounded"><span class="material-symbols-outlined text-[15px] text-secondary">menu_book</span><span>3 Manuales</span><span class="text-outline-variant">•</span><span>103 Procedimientos</span></div><div class="hidden sm:flex items-center border-2 border-[#242424] shadow-[2px_2px_0px_#242424] rounded overflow-hidden bg-surface-container-lowest divide-x-2 divide-[#242424]"><button class="px-2 py-1 font-label-badge text-label-badge hover:bg-surface-container-high transition-colors" type="button">A-</button><button class="px-2.5 py-1 font-label-badge text-label-badge bg-surface-container-low hover:bg-surface-container-high transition-colors font-bold" type="button">100%</button><button class="px-2 py-1 font-label-badge text-label-badge hover:bg-surface-container-high transition-colors" type="button">A+</button><button class="px-2 py-1 font-label-badge text-label-badge hover:bg-surface-container-high transition-colors text-primary" type="button">Auto</button></div><div class="flex items-center gap-space-xs pl-space-xs border-l border-outline-variant"><div class="hidden md:flex flex-col text-right"><span class="font-label-meta text-label-meta text-on-surface leading-tight">UACM Ing. Redes</span><span class="font-label-badge text-label-badge text-secondary">Nodo Central</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center border-2 border-[#242424] shadow-[1.5px_1.5px_0px_#242424]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-[260px] bg-surface-container-lowest border-r-2 border-[#242424] z-40 flex flex-col justify-between overflow-y-auto"><div class="p-space-sm"><div class="px-space-xs py-space-xs mb-space-sm font-label-badge text-label-badge text-on-surface-variant uppercase tracking-wider flex items-center justify-between border-b border-outline-variant"><span>Documentación</span><span class="text-primary font-bold">v2.4-UACM</span></div><nav class="space-y-space-md" data-active-classes="bg-surface-container-high text-on-surface border border-[#242424] shadow-[2px_2px_0px_#242424] font-bold"><div class="space-y-1"><div class="px-2 py-1 font-label-badge text-label-badge text-on-surface-variant uppercase font-bold tracking-wide">Vista General</div><div class="space-y-0.5"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="inicio-y-alcance" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span>Inicio y Alcance</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="que-necesitas-hacer" href="#"><span class="material-symbols-outlined text-[18px]">explore</span><span>¿Qué necesitas hacer?</span></a></div></div><div class="space-y-1"><div class="px-2 py-1 font-label-badge text-label-badge text-on-surface-variant uppercase font-bold tracking-wide">Guía Zoom Phone</div><div class="space-y-0.5"><a aria-current="page" class="flex items-center gap-2 px-2.5 py-1.5 rounded transition-all bg-surface-container-high text-on-surface border border-[#242424] shadow-[2px_2px_0px_#242424] font-bold" data-path="acceso-al-portal" href="#"><span class="material-symbols-outlined text-[18px]">login</span><span>1.1 Acceso al portal</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="usuarios-y-licencias" href="#"><span class="material-symbols-outlined text-[18px]">badge</span><span>1.2 Usuarios y licencias</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="areas-comunes" href="#"><span class="material-symbols-outlined text-[18px]">meeting_room</span><span>1.3 Áreas comunes</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="aprovisionamiento-y-plantillas" href="#"><span class="material-symbols-outlined text-[18px]">settings_system_daydream</span><span>1.4 Aprovisionamiento</span></a></div></div><div class="space-y-1"><div class="px-2 py-1 font-label-badge text-label-badge text-on-surface-variant uppercase font-bold tracking-wide">Manual PBX Grandstream</div><div class="space-y-0.5"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="despliegue-e-ip" href="#"><span class="material-symbols-outlined text-[18px]">router</span><span>2.1 Despliegue e IP</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="sincronizacion-troncal-sip" href="#"><span class="material-symbols-outlined text-[18px]">sync_alt</span><span>2.2 Troncal SIP</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="extensiones-y-codecs" href="#"><span class="material-symbols-outlined text-[18px]">dialpad</span><span>2.3 Extensiones y códecs</span></a></div></div><div class="space-y-1"><div class="px-2 py-1 font-label-badge text-label-badge text-on-surface-variant uppercase font-bold tracking-wide">Soporte y Enrutamiento</div><div class="space-y-0.5"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reglas-de-desvio" href="#"><span class="material-symbols-outlined text-[18px]">call_split</span><span>3.1 Reglas de desvío</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="codigos-did" href="#"><span class="material-symbols-outlined text-[18px]">pin</span><span>3.2 Códigos DID</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="emergencias-e911" href="#"><span class="material-symbols-outlined text-[18px]">e911_emergency</span><span>3.3 Emergencias E911</span></a></div></div></nav></div><div class="p-space-sm"><div class="bg-surface-container-low border-2 border-[#242424] shadow-[3px_3px_0px_#242424] rounded p-space-sm"><div class="flex items-center gap-1.5 mb-1"><span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse border border-[#242424]"></span><span class="font-label-meta text-label-meta text-on-surface font-bold">Soporte Netjer</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Mesa de ayuda directa e ingeniería en telecomunicaciones.</p><a class="flex items-center justify-center gap-1.5 w-full py-1.5 bg-primary-container text-on-primary-container border-2 border-[#242424] shadow-[2px_2px_0px_#242424] rounded font-label-badge text-label-badge uppercase hover:bg-primary transition-colors hover:text-on-primary" data-path="abrir-ticket" href="#"><span>Abrir Ticket</span><span class="material-symbols-outlined text-[14px]">arrow_forward</span></a></div></div></aside><div class="pl-[260px]"><main class="relative pt-16 min-h-screen bg-surface-container-low"><div class="max-w-7xl mx-auto p-8"><div class="flex flex-col w-full">
+<!-- BREADCRUMBS & TOP ACTIONS -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm pb-space-lg">
+<div class="flex items-center flex-wrap gap-1.5 font-code-inline text-code-inline text-on-surface-variant">
+<span class="hover:text-primary transition-colors cursor-pointer">VISTA GENERAL</span>
+<span class="text-outline">/</span>
+<span class="hover:text-primary transition-colors cursor-pointer">GUÍA ZOOM PHONE</span>
+<span class="text-outline">/</span>
+<span class="hover:text-primary transition-colors cursor-pointer">1.1 ACCESO AL PORTAL</span>
+<span class="text-outline">/</span>
+<span class="px-2 py-0.5 bg-surface-container-highest text-on-surface rounded shadow-[1.5px_1.5px_0px_#242424] font-semibold border border-[#242424]">1.1.1 ENTRAR AL PORTAL</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-lowest text-on-surface border-2 border-[#242424] shadow-[2px_2px_0px_#242424] hover:shadow-[3px_3px_0px_#242424] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#242424] rounded font-label-badge text-label-badge uppercase transition-all" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Imprimir manual</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-lowest text-on-surface border-2 border-[#242424] shadow-[2px_2px_0px_#242424] hover:shadow-[3px_3px_0px_#242424] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#242424] rounded font-label-badge text-label-badge uppercase transition-all" id="btn-copy-link" onclick="navigator.clipboard.writeText(window.location.href); alert('Enlace permanente copiado al portapapeles.');" type="button">
+<span class="material-symbols-outlined text-[16px]">link</span>
+<span>Copiar enlace</span>
+</button>
+</div>
+</div>
+<!-- TITLE & HEADER METADATA -->
+<section class="mb-space-lg">
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed border border-[#242424] shadow-[1.5px_1.5px_0px_#242424] rounded font-label-badge text-label-badge font-bold">PROC-VOIP-01</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant border border-[#242424] rounded font-label-badge text-label-badge">Zoom Admin v5.14</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight mb-space-xs">
+      1.1.1 Entrar al portal de administración Zoom Phone
+    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-4xl mb-space-lg">
+      Procedimiento oficial para el inicio de sesión autenticado del personal de ingeniería en la consola centralizada de telefonía en la nube de la UACM, garantizando gobernanza SAML 2.0 y trazabilidad de cambios en producción.
+    </p>
+<!-- METADATA QUAD-GRID -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-sm bg-surface-container-lowest p-space-md border-2 border-[#242424] shadow-[3px_3px_0px_#242424] rounded">
+<div class="space-y-0.5">
+<div class="font-label-badge text-label-badge text-on-surface-variant uppercase tracking-wider">Dificultad</div>
+<div class="flex items-center gap-1.5 font-headline-sm text-headline-sm text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[20px]">build</span>
+<span>Intermedia</span>
+</div>
+</div>
+<div class="space-y-0.5">
+<div class="font-label-badge text-label-badge text-on-surface-variant uppercase tracking-wider">Tiempo Estimado</div>
+<div class="flex items-center gap-1.5 font-headline-sm text-headline-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">timer</span>
+<span>Aprox. 4 minutos</span>
+</div>
+</div>
+<div class="space-y-0.5">
+<div class="font-label-badge text-label-badge text-on-surface-variant uppercase tracking-wider">Nivel de Privilegio</div>
+<div class="flex items-center gap-1.5 font-headline-sm text-headline-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+<span class="truncate">Admin Telefonía</span>
+</div>
+</div>
+<div class="space-y-0.5">
+<div class="font-label-badge text-label-badge text-on-surface-variant uppercase tracking-wider">Estado del Servicio</div>
+<div class="flex items-center gap-1.5 font-headline-sm text-headline-sm text-secondary">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container animate-pulse border border-[#242424]"></span>
+<span>Operativo (Hoy)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- COMPATIBILITY VERIFICATION BANNER (GitManual Soft-Brutalist Callout) -->
+<section class="mb-space-xl">
+<div class="bg-secondary-fixed/40 border-2 border-[#242424] shadow-[4px_4px_0px_#242424] rounded-lg p-space-md sm:p-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed text-on-secondary-fixed border-2 border-[#242424] shadow-[2px_2px_0px_#242424] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[28px] font-bold">check</span>
+</div>
+<div>
+<div class="font-label-badge text-label-badge text-on-secondary-fixed uppercase tracking-wider font-bold">Verificación de Conectividad</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Validado para Red Institucional UACM</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-0.5">
+            Acceso autorizado sin complementos de terceros. Compatible nativamente sobre Edge, Chrome 115+ y Firefox Quantum con cifrado federado TLS 1.3.
+          </p>
+</div>
+</div>
+<div class="flex items-center border-2 border-[#242424] shadow-[2px_2px_0px_#242424] rounded overflow-hidden bg-surface-container-lowest shrink-0 divide-x-2 divide-[#242424]">
+<button class="px-3 py-1.5 font-label-badge text-label-badge bg-on-surface text-surface-container-lowest font-bold" type="button">Red Cableada (UACM)</button>
+<button class="px-3 py-1.5 font-label-badge text-label-badge bg-surface-container-lowest hover:bg-surface-container-high text-on-surface transition-colors" type="button">VPN Netjer</button>
+<button class="px-3 py-1.5 font-label-badge text-label-badge bg-surface-container-lowest hover:bg-surface-container-high text-on-surface transition-colors" type="button">Directo WAN</button>
+</div>
+</div>
+</section>
+<!-- TWO-COLUMN WORKFLOW GRID -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+<!-- LEFT 70% MAIN DOCUMENTATION COLUMN -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- PREREQUISITES PANEL -->
+<div class="bg-surface-container-lowest border-2 border-[#242424] shadow-[3px_3px_0px_#242424] rounded-lg p-space-lg">
+<div class="flex items-center justify-between border-b-2 border-[#242424] pb-space-sm mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">checklist</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Requisitos Previos de Seguridad</span>
+</div>
+<span class="font-label-badge text-label-badge uppercase px-2 py-0.5 bg-surface-container text-on-surface-variant border border-[#242424] rounded">Checklist Obligatorio</span>
+</div>
+<ul class="space-y-space-sm font-body-md text-body-md text-on-surface">
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<strong class="font-semibold">Credencial de Dominio Activa:</strong> Cuenta nominal corporativa <code class="font-code-inline text-code-inline bg-surface-container-high px-1.5 py-0.5 rounded border border-[#242424]">@uacm.edu.mx</code> con rol delegado de Telecomunicaciones en Google Workspace / Directorio Central.
+            </div>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<strong class="font-semibold">Dispositivo 2FA Enrolado:</strong> Llave FIDO2 o token dinámico sincronizado en Google Authenticator / Cisco Duo institucional.
+            </div>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<strong class="font-semibold">Segmento de Red Autorizado:</strong> Dirección IP asignada dentro de los rangos internos del Campus <code class="font-code-inline text-code-inline bg-surface-container-high px-1.5 py-0.5 rounded border border-[#242424]">10.20.0.0/16</code> o Gateway VPN Netjer.
+            </div>
+</li>
+</ul>
+</div>
+<!-- PROCEDURE STEPS -->
+<div class="space-y-space-lg">
+<!-- STEP 1 -->
+<article class="bg-surface-container-lowest border-2 border-[#242424] shadow-[3px_3px_0px_#242424] rounded-lg overflow-hidden">
+<div class="p-space-lg">
+<div class="flex items-start justify-between gap-space-md mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary text-on-primary border-2 border-[#242424] shadow-[1.5px_1.5px_0px_#242424] font-headline-sm text-headline-sm flex items-center justify-center font-bold">1</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Acceso a la URL de SSO Institucional</h3>
+</div>
+<span class="font-label-badge text-label-badge px-2 py-0.5 bg-surface-container text-on-surface-variant border border-[#242424] rounded">PASO 01 / 04</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+              Abra una nueva pestaña de explorador en modo estándar (evite perfiles temporales que descarten certificados SSL) y navegue directamente al subdominio federado corporativo asignado para la UACM:
+            </p>
+<!-- CODE BLOCK / URL -->
+<div class="bg-[#171717] text-[#F3F4F6] border-2 border-[#242424] rounded-lg overflow-hidden mb-space-md shadow-[2px_2px_0px_#242424]">
+<div class="flex items-center justify-between px-space-md py-1.5 bg-[#242424] border-b border-[#333333]">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-code-block text-code-block text-surface-container-highest">Endpoint URL • SAML Entrypoint</span>
+</div>
+<button class="px-2 py-0.5 bg-surface-container text-on-surface font-label-badge text-label-badge rounded border border-[#242424] hover:bg-surface-container-lowest transition-colors" onclick="navigator.clipboard.writeText('https://uacm.zoom.us/signin'); this.innerText='Copiado!';" type="button">
+                  Copiar
+                </button>
+</div>
+<div class="p-space-md font-code-block text-code-block text-[#6cf8bf] overflow-x-auto select-all">
+                https://uacm.zoom.us/signin
+              </div>
+</div>
+<div class="flex items-start gap-space-xs p-space-sm bg-error-container/40 border border-[#242424] rounded text-on-surface">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong>Importante:</strong> No intente autenticar mediante el formulario regular en <code class="font-code-inline text-code-inline bg-surface-container-lowest px-1 py-0.5 rounded border border-[#242424]">zoom.us</code>. Las cuentas de PBX están ligadas exclusivamente al Identity Provider (IdP) institucional SAML 2.0.
+              </p>
+</div>
+</div>
+</article>
+<!-- STEP 2 -->
+<article class="bg-surface-container-lowest border-2 border-[#242424] shadow-[3px_3px_0px_#242424] rounded-lg overflow-hidden">
+<div class="p-space-lg">
+<div class="flex items-start justify-between gap-space-md mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary text-on-primary border-2 border-[#242424] shadow-[1.5px_1.5px_0px_#242424] font-headline-sm text-headline-sm flex items-center justify-center font-bold">2</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Autenticación de Credenciales y Segundo Factor</h3>
+</div>
+<span class="font-label-badge text-label-badge px-2 py-0.5 bg-surface-container text-on-surface-variant border border-[#242424] rounded">PASO 02 / 04</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+              El navegador redirigirá automáticamente a la pantalla institucional de inicio de sesión de la Universidad. Introduzca su correo electrónico oficial, contraseña maestra e ingrese la clave temporal de 6 dígitos generada por su aplicativo de doble factor.
+            </p>
+<!-- TECHNICAL FLOW / SVG ARCHITECTURE DIAGRAM -->
+<div class="border-2 border-[#242424] rounded-lg bg-surface-container-low p-space-md mb-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-badge text-label-badge uppercase tracking-wider font-bold text-on-surface-variant">Traza de Validación SAML 2.0</span>
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed border border-[#242424] rounded font-label-badge text-label-badge">TLS 1.3 Encrypted</span>
+</div>
+<!-- SVG DIAGRAM -->
+<svg class="w-full h-auto text-on-surface" fill="none" viewbox="0 0 760 120" xmlns="http://www.w3.org/2000/svg">
+<!-- User Node -->
+<rect fill="#FFFFFF" height="60" rx="6" stroke="#242424" stroke-width="2" width="160" x="10" y="30"></rect>
+<text fill="#1C1B1B" font-family="Inter" font-size="12" font-weight="700" text-anchor="middle" x="90" y="58">Ingeniero UACM</text>
+<text fill="#59413A" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="90" y="74">Browser / User-Agent</text>
+<!-- Arrow 1 -->
+<path d="M170 60 H280" stroke="#242424" stroke-dasharray="4 4" stroke-width="2"></path>
+<polygon fill="#242424" points="280,60 272,55 272,65"></polygon>
+<text fill="#AB3600" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="225" y="50">1. AuthnRequest</text>
+<!-- IdP UACM Node -->
+<rect fill="#FFDBCF" height="80" rx="6" stroke="#242424" stroke-width="2" width="180" x="290" y="20"></rect>
+<text fill="#390C00" font-family="Inter" font-size="13" font-weight="700" text-anchor="middle" x="380" y="52">IdP UACM Central</text>
+<text fill="#832700" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="380" y="70">auth.uacm.edu.mx</text>
+<text fill="#006C4C" font-family="Inter" font-size="9" font-weight="600" text-anchor="middle" x="380" y="85">✓ MFA Token Validated</text>
+<!-- Arrow 2 -->
+<path d="M470 60 H580" stroke="#242424" stroke-width="2"></path>
+<polygon fill="#242424" points="580,60 572,55 572,65"></polygon>
+<text fill="#006C4C" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="525" y="50">2. SAML Assertion</text>
+<!-- Zoom Cloud Node -->
+<rect fill="#6CF8BF" height="60" rx="6" stroke="#242424" stroke-width="2" width="160" x="590" y="30"></rect>
+<text fill="#002114" font-family="Inter" font-size="12" font-weight="700" text-anchor="middle" x="670" y="58">Zoom Phone SP</text>
+<text fill="#005138" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="670" y="74">Tenant #892-UACM</text>
+</svg>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-xs">
+              En caso de fallo de redirección o latencia superior a 1500ms, compruebe la resolución interna de DNS del servidor IdP mediante terminal:
+            </p>
+<div class="bg-[#171717] text-[#F3F4F6] border-2 border-[#242424] rounded-lg overflow-hidden shadow-[2px_2px_0px_#242424]">
+<div class="flex items-center justify-between px-space-md py-1.5 bg-[#242424] border-b border-[#333333]">
+<span class="font-code-block text-code-block text-surface-container-highest">Terminal de Diagnóstico de Red</span>
+<button class="px-2 py-0.5 bg-surface-container text-on-surface font-label-badge text-label-badge rounded border border-[#242424] hover:bg-surface-container-lowest transition-colors" onclick="navigator.clipboard.writeText('nslookup auth.uacm.edu.mx 10.20.1.5'); this.innerText='Copiado!';" type="button">
+                  Copiar
+                </button>
+</div>
+<div class="p-space-md font-code-block text-code-block text-tertiary-fixed select-all">
+                $ nslookup auth.uacm.edu.mx 10.20.1.5
+              </div>
+</div>
+</div>
+</article>
+<!-- STEP 3 -->
+<article class="bg-surface-container-lowest border-2 border-[#242424] shadow-[3px_3px_0px_#242424] rounded-lg overflow-hidden">
+<div class="p-space-lg">
+<div class="flex items-start justify-between gap-space-md mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary text-on-primary border-2 border-[#242424] shadow-[1.5px_1.5px_0px_#242424] font-headline-sm text-headline-sm flex items-center justify-center font-bold">3</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Navegación al Módulo Zoom Phone</h3>
+</div>
+<span class="font-label-badge text-label-badge px-2 py-0.5 bg-surface-container text-on-surface-variant border border-[#242424] rounded">PASO 03 / 04</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+              Una vez dentro de la consola global de Zoom, diríjase al árbol de navegación izquierdo y siga la jerarquía de administración de telefonía IP:
+            </p>
+<div class="p-space-md bg-surface-container border-2 border-[#242424] rounded-lg mb-space-md flex flex-wrap items-center gap-space-sm font-label-badge text-label-badge">
+<span class="px-2 py-1 bg-surface-container-lowest border border-[#242424] rounded text-on-surface font-bold">1. Administración</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span>
+<span class="px-2 py-1 bg-surface-container-lowest border border-[#242424] rounded text-on-surface font-bold">2. Gestión de Telefonía</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span>
+<span class="px-2 py-1 bg-primary text-on-primary border border-[#242424] shadow-[1.5px_1.5px_0px_#242424] rounded font-bold">3. Zoom Phone</span>
+</div>
+<div class="p-space-md bg-surface-container-low border border-[#242424] rounded">
+<span class="font-label-meta text-label-meta text-on-surface font-bold">Selección obligatoria del Plantel (Sede):</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                En el selector superior del panel, cambie el alcance según la intervención requerida:
+              </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm mt-space-sm">
+<div class="p-2.5 bg-surface-container-lowest border-2 border-[#242424] rounded shadow-[2px_2px_0px_#242424]">
+<div class="font-headline-sm text-headline-sm text-on-surface">Plantel Del Valle</div>
+<div class="font-code-inline text-code-inline text-on-surface-variant text-[12px]">Site ID: UACM-DV-01 • 340 Extensiones</div>
+</div>
+<div class="p-2.5 bg-surface-container-lowest border-2 border-[#242424] rounded shadow-[2px_2px_0px_#242424]">
+<div class="font-headline-sm text-headline-sm text-on-surface">San Lorenzo Tezonco</div>
+<div class="font-code-inline text-code-inline text-on-surface-variant text-[12px]">Site ID: UACM-SLT-02 • 512 Extensiones</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- STEP 4 -->
+<article class="bg-surface-container-lowest border-2 border-[#242424] shadow-[3px_3px_0px_#242424] rounded-lg overflow-hidden">
+<div class="p-space-lg">
+<div class="flex items-start justify-between gap-space-md mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary text-on-primary border-2 border-[#242424] shadow-[1.5px_1.5px_0px_#242424] font-headline-sm text-headline-sm flex items-center justify-center font-bold">4</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Comprobación de Sesión Activa y Token de Auditoría</h3>
+</div>
+<span class="font-label-badge text-label-badge px-2 py-0.5 bg-surface-container text-on-surface-variant border border-[#242424] rounded">PASO 04 / 04</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+              Verifique que la barra superior de estado muestre el distintivo institucional en verde y que el temporizador de inactividad esté en marcha. Todo cambio aplicado en este entorno queda auditado bajo la norma NOM-UACM-TI.
+            </p>
+<div class="p-space-md bg-secondary-fixed/30 border-2 border-[#242424] rounded-lg flex items-center justify-between flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-secondary border border-[#242424]"></span>
+<span class="font-label-meta text-label-meta text-on-surface font-bold">Estado: Modo Administrador - Red UACM</span>
+</div>
+<div class="font-code-inline text-code-inline text-on-surface-variant bg-surface-container-lowest px-2 py-1 rounded border border-[#242424]">
+                TTL Restante: 59 min 42 seg
+              </div>
+</div>
+</div>
+</article>
+</div>
+<!-- INTERACTIVE FEEDBACK BLOCK (GitManual "Did you get it running?") -->
+<section class="bg-surface-container-lowest border-2 border-[#242424] shadow-[4px_4px_0px_#242424] rounded-lg p-space-lg">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-0.5">¿Pudiste acceder correctamente?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              En este nodo: 48 ingenieros accedieron hoy sin incidentes. 2 reportaron fallas de MFA.
+            </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 bg-secondary text-on-secondary border-2 border-[#242424] shadow-[2px_2px_0px_#242424] hover:shadow-[3px_3px_0px_#242424] hover:-translate-x-0.5 hover:-translate-y-0.5 rounded font-label-badge text-label-badge uppercase transition-all" onclick="this.classList.toggle('scale-95'); alert('¡Acceso verificado registrado en la telemetría del manual!');" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span>Funciona correctamente</span>
+</button>
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 bg-surface-container-lowest text-on-surface border-2 border-[#242424] shadow-[2px_2px_0px_#242424] hover:shadow-[3px_3px_0px_#242424] hover:-translate-x-0.5 hover:-translate-y-0.5 rounded font-label-badge text-label-badge uppercase transition-all" onclick="alert('Abriendo asistente de diagnóstico de SSO institucional...');" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+<span>Reportar bloqueo</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- RIGHT 30% CONTEXTUAL TECHNICAL PANEL -->
+<aside class="lg:col-span-4 flex flex-col gap-space-md sticky top-20">
+<!-- CARD 1: DEEP INSPECTION / MANUAL SHORTCUTS -->
+<div class="bg-surface-container-lowest border-2 border-[#242424] shadow-[3px_3px_0px_#242424] rounded-lg p-space-md">
+<div class="flex items-center justify-between pb-2 border-b border-[#242424] mb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 bg-primary-container text-on-primary-container font-label-badge text-label-badge font-bold border border-[#242424] rounded">PRO</span>
+<span class="font-label-meta text-label-meta text-on-surface font-bold uppercase tracking-wider">Atajos Relacionados</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">alt_route</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+          Procedimientos que habitualmente se ejecutan posterior al acceso de administrador:
+        </p>
+<nav class="space-y-space-xs font-body-sm text-body-sm">
+<a class="flex items-center justify-between p-2 rounded bg-surface-container-low hover:bg-surface-container border border-[#242424] transition-colors group" href="#">
+<span class="font-medium text-on-surface group-hover:text-primary transition-colors">1.1.2 Recuperación de credenciales</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_forward</span>
+</a>
+<a class="flex items-center justify-between p-2 rounded bg-surface-container-low hover:bg-surface-container border border-[#242424] transition-colors group" href="#">
+<span class="font-medium text-on-surface group-hover:text-primary transition-colors">1.2.1 Asignación de licencias</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_forward</span>
+</a>
+<a class="flex items-center justify-between p-2 rounded bg-surface-container-low hover:bg-surface-container border border-[#242424] transition-colors group" href="#">
+<span class="font-medium text-on-surface group-hover:text-primary transition-colors">3.1.2 Mapeo de colas de llamada</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_forward</span>
+</a>
+</nav>
+</div>
+<!-- CARD 2: ENVIRONMENT PARAMETERS -->
+<div class="bg-surface-container-lowest border-2 border-[#242424] shadow-[3px_3px_0px_#242424] rounded-lg p-space-md">
+<div class="flex items-center gap-1.5 pb-2 border-b border-[#242424] mb-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">settings_ethernet</span>
+<span class="font-label-meta text-label-meta text-on-surface font-bold uppercase tracking-wider">Parámetros del Entorno</span>
+</div>
+<div class="space-y-space-xs font-body-sm text-body-sm">
+<div class="flex items-center justify-between py-1 border-b border-outline-variant">
+<span class="text-on-surface-variant">Gateway SSO:</span>
+<span class="font-code-inline text-code-inline text-on-surface font-bold">10.240.12.1</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-outline-variant">
+<span class="text-on-surface-variant">Protocolo Cifrado:</span>
+<span class="font-code-inline text-code-inline text-secondary font-bold">HTTPS / TLS 1.3</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-outline-variant">
+<span class="text-on-surface-variant">Entity ID (SAML):</span>
+<span class="font-code-inline text-code-inline text-on-surface text-[11px] truncate max-w-[140px]" title="https://uacm.netjer.mx/idp">.../idp</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="text-on-surface-variant">Duración Sesión:</span>
+<span class="font-code-inline text-code-inline text-on-surface font-bold">3600 seg (60m)</span>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs border-t border-[#242424]">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-badge text-label-badge">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim border border-[#242424]"></span>
+<span>Certificado SSL UACM válido (expira 2025)</span>
+</div>
+</div>
+</div>
+<!-- CARD 3: ESCALATION & ON-DUTY SUPPORT -->
+<div class="bg-surface-container-low border-2 border-[#242424] shadow-[3px_3px_0px_#242424] rounded-lg p-space-md">
+<div class="flex items-center justify-between pb-2 border-b border-[#242424] mb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">support_agent</span>
+<span class="font-label-meta text-label-meta text-on-surface font-bold uppercase tracking-wider">Soporte NOC Turno</span>
+</div>
+<span class="px-1.5 py-0.5 bg-secondary-fixed text-on-secondary-fixed border border-[#242424] rounded font-label-badge text-label-badge font-bold">24/7</span>
+</div>
+<div class="flex items-center gap-space-sm mb-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border-2 border-[#242424] flex items-center justify-center font-bold text-on-surface text-headline-sm">
+            NJ
+          </div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface leading-tight">Ing. Soporte Netjer</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Mesa Operativa Central UACM</div>
+</div>
+</div>
+<div class="space-y-1.5 mb-space-md bg-surface-container-lowest p-2.5 rounded border border-[#242424]">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface-variant">Extensión VoIP Directa:</span>
+<span class="font-code-inline text-code-inline font-bold text-primary">*9001</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface-variant">Tiempo Promedio Respuesta:</span>
+<span class="font-code-inline text-code-inline font-bold">&lt; 3 minutos</span>
+</div>
+</div>
+<button class="w-full py-2 bg-primary text-on-primary border-2 border-[#242424] shadow-[2px_2px_0px_#242424] hover:shadow-[3px_3px_0px_#242424] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#242424] rounded font-label-badge text-label-badge uppercase flex items-center justify-center gap-1.5 transition-all" onclick="alert('Ticket rápido generado: #TKT-UACM-SSO-982. El operador NOC ha recibido su solicitud.');" type="button">
+<span class="material-symbols-outlined text-[16px]">confirmation_number</span>
+<span>Crear reporte de acceso</span>
+</button>
+</div>
+</aside>
+</div>
+</div></div></main><footer class="w-full bg-surface-container-lowest border-t-2 border-[#242424] py-space-lg"><div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-3 gap-space-lg"><div class="space-y-space-xs"><div class="flex items-center gap-space-xs"><span class="px-1.5 py-0.5 bg-secondary-fixed text-on-secondary-fixed border border-[#242424] rounded font-label-badge text-label-badge font-bold">UACM</span><span class="font-headline-sm text-headline-sm text-on-surface">Institución Académica</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Universidad Autónoma de la Ciudad de México. Coordinación de Informática y Telecomunicaciones — Proyecto de Interconexión PBX Digital &amp; Zoom Phone.</p></div><div class="space-y-space-xs"><span class="font-label-meta text-label-meta text-on-surface font-bold uppercase tracking-wider">Documentación &amp; Accesos</span><ul class="font-body-sm text-body-sm space-y-1 text-on-surface-variant"><li><a class="hover:text-primary transition-colors" href="#">Normativa de Telefonía IP 2024</a></li><li><a class="hover:text-primary transition-colors" href="#">Repositorio de Configuraciones Grandstream</a></li><li><a class="hover:text-primary transition-colors" href="#">Topología de Red del Campus Central</a></li><li><a class="hover:text-primary transition-colors" href="#">Matriz de Enrutamiento SIP Trunk</a></li></ul></div><div class="space-y-space-xs"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[20px]">verified</span><span class="font-headline-sm text-headline-sm text-on-surface">Proveedor Netjer Networks</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Despliegue certificado de infraestructura y conectividad VoIP. Plataforma de manuales técnicos basada en formato operativo GitManual.</p><div class="pt-space-xs"><span class="font-label-badge text-label-badge text-on-surface-variant border border-outline px-2 py-0.5 rounded bg-surface-container">SLA: 99.99% • Soporte NOC 24/7</span></div></div></div><div class="max-w-7xl mx-auto px-8 mt-space-lg pt-space-sm border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between text-on-surface-variant font-label-meta text-label-meta"><p>© 2024 Netjer Networks S.A. de C.V. &amp; UACM. Todos los derechos reservados.</p><p class="font-code-inline text-code-inline">Manual Shell: gitmanual-neo-v1.4</p></div></footer></div></body></html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.1.1 Entrar al portal de administración — Netjer Networks / UACM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-yellow': '#FFD600',
+        'on-brand-yellow': '#171717',
+        'brand-ink': '#171717',
+        'on-brand-ink': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-paper': '#F5F5F2',
+        'on-surface-paper': '#171717',
+        'surface-secondary': '#E8E8E4',
+        'on-surface-secondary': '#171717',
+        'surface-ink': '#171717',
+        'on-surface-ink': '#FFFFFF',
+        'info': '#2776C7',
+        'on-info': '#FFFFFF',
+        'info-container': '#EBF1FF',
+        'on-info-container': '#00315D',
+        'success': '#279B55',
+        'on-success': '#00210C',
+        'success-container': '#E9F8EE',
+        'on-success-container': '#003919',
+        'warning-container': '#FFF0C4',
+        'on-warning-container': '#221B00',
+        'danger': '#D94A38',
+        'on-danger': '#101010',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#680100',
+        'outline': '#5D5F5D',
+        'outline-variant': '#D0D0CA',
+        'muted': '#454745',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'code-md': ['14px', { lineHeight: '22px', fontWeight: '500' }],
+        'code-sm': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&amp;family=Reddit+Sans:wght@400;500;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-brand-primary: #FFD600;
+      --color-brand-ink: #171717;
+      --reading-scale: 1;
+    }
+    .reading-area {
+      font-size: calc(1rem * var(--reading-scale));
+    }
+  </style>
+</head>
+<body class="bg-surface-paper text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- BARRA SUPERIOR COMPARTIDA -->
+  <header class="sticky top-0 z-30 bg-surface border-b-2 border-brand-ink">
+    <div class="h-1.5 bg-brand-yellow border-b border-brand-ink"></div>
+    <div class="max-w-screen-2xl mx-auto px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../inicio-biblioteca/InicioBiblioteca.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink rounded-sm">
+          <div class="w-10 h-10 bg-brand-yellow border-2 border-brand-ink rounded flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <line x1="9" y1="7" x2="16" y2="7"></line>
+              <line x1="9" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">Netjer Networks</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-surface-ink text-on-surface-ink px-gutter-sm py-0.5 rounded-sm">UACM</span>
+            </div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-muted">Manual Técnico de Infraestructura</p>
+          </div>
+        </a>
+        <div class="hidden xl:flex items-center gap-gutter-xs pl-gutter-md border-l border-outline-variant">
+          <span data-design-text-token="code-sm" class="font-code text-code-sm bg-surface-paper border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm text-on-surface tabular-nums">4 colecciones · 48 páginas</span>
+        </div>
+      </div>
+
+      <div class="flex-1 max-w-md min-w-[240px]">
+        <!-- COMPONENT: searchbar-standard -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center bg-surface border-2 border-brand-ink rounded overflow-hidden focus-within:ring-2 focus-within:ring-brand-yellow">
+          <input id="global-search-input" type="search" aria-label="Buscar en el manual técnico" placeholder="Buscar capítulo, IP, puerto o comando..." class="w-full border-0 bg-transparent px-gutter-md py-1.5 font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+          <button type="submit" aria-label="Ejecutar búsqueda" class="bg-brand-yellow text-on-brand-yellow border-l-2 border-brand-ink px-gutter-md py-1.5 hover:bg-surface-ink hover:text-on-surface-ink transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div role="group" aria-label="Controles de tamaño de lectura" class="inline-flex items-center border-2 border-brand-ink rounded overflow-hidden bg-surface">
+          <button type="button" data-zoom="0.9" class="zoom-btn px-2.5 py-1 font-label text-label-lg text-on-surface hover:bg-warning-container border-r border-brand-ink transition-colors duration-state-change">A−</button>
+          <button type="button" data-zoom="1" class="zoom-btn px-2.5 py-1 font-label text-label-lg bg-brand-yellow text-on-brand-yellow border-r border-brand-ink transition-colors duration-state-change">100%</button>
+          <button type="button" data-zoom="1.15" class="zoom-btn px-2.5 py-1 font-label text-label-lg text-on-surface hover:bg-warning-container border-r border-brand-ink transition-colors duration-state-change">A+</button>
+          <button type="button" data-zoom="auto" class="zoom-btn px-2.5 py-1 font-label text-label-lg text-on-surface hover:bg-warning-container transition-colors duration-state-change">Auto</button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+          <div class="w-8 h-8 rounded-full bg-surface-ink text-on-surface-ink flex items-center justify-center font-label text-label-sm">UC</div>
+          <div class="leading-tight">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ing. Redes UACM</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-muted">Sede Centro Histórico</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="flex-1 max-w-screen-2xl w-full mx-auto flex items-stretch">
+
+    <!-- SIDEBAR ÍNDICE DE LIBRO TÉCNICO -->
+    <aside aria-label="Índice del manual" class="hidden md:flex flex-col w-72 shrink-0 bg-surface border-r-2 border-brand-ink p-gutter-md gap-gutter-md min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="pb-gutter-sm border-b-2 border-brand-ink flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Índice del Manual</span>
+        <span data-design-text-token="code-sm" class="font-code text-code-sm bg-brand-yellow text-on-brand-yellow border border-brand-ink px-1.5 py-0.5 rounded-sm">Ed. 2026</span>
+      </div>
+
+      <nav class="flex flex-col gap-gutter-md">
+        <a href="../inicio-biblioteca/InicioBiblioteca.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-warning-container text-on-surface transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">00 · Portada e Índice</span>
+        </a>
+
+        <!-- Capítulo 01 (Activo 1.1.1) -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <div class="flex items-center gap-gutter-sm px-gutter-xs py-1">
+            <span data-design-text-token="code-sm" class="font-code text-code-sm bg-surface-ink text-on-surface-ink px-1.5 py-0.5 rounded-sm">01</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">Fundamentos y Acceso</span>
+          </div>
+          <a href="../procedimiento-panel/ProcedimientoPanel.html" aria-current="page" class="flex items-center justify-between px-gutter-sm py-1.5 rounded bg-brand-yellow text-on-brand-yellow border-2 border-brand-ink shadow-[2px_2px_0_#171717]">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">1.1.1 Entrar al portal</span>
+            <span data-design-text-token="code-sm" class="font-code text-code-sm font-bold">p.04</span>
+          </a>
+          <a href="../modo-lectura/ModoLectura.html" class="flex items-center justify-between px-gutter-sm py-1.5 rounded hover:bg-warning-container text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="body-md" class="font-body text-body-md">1.2.1 Política de respaldos</span>
+            <span data-design-text-token="code-sm" class="font-code text-code-sm text-muted">p.09</span>
+          </a>
+        </div>
+
+        <!-- Capítulo 02 -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <div class="flex items-center gap-gutter-sm px-gutter-xs py-1">
+            <span data-design-text-token="code-sm" class="font-code text-code-sm bg-surface-ink text-on-surface-ink px-1.5 py-0.5 rounded-sm">02</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">Telefonía IP y Troncales</span>
+          </div>
+          <a href="../procedimiento-avanzado/ProcedimientoAvanzado.html" class="flex items-center justify-between px-gutter-sm py-1.5 rounded hover:bg-warning-container text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="body-md" class="font-body text-body-md">2.2.1 Troncal SIP y TLS</span>
+            <span data-design-text-token="code-sm" class="font-code text-code-sm text-muted">p.18</span>
+          </a>
+        </div>
+
+        <!-- Capítulo 03 -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <div class="flex items-center gap-gutter-sm px-gutter-xs py-1">
+            <span data-design-text-token="code-sm" class="font-code text-code-sm bg-surface-ink text-on-surface-ink px-1.5 py-0.5 rounded-sm">03</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">Seguridad y Certificados</span>
+          </div>
+          <a href="../modo-lectura/ModoLectura.html" class="flex items-center justify-between px-gutter-sm py-1.5 rounded hover:bg-warning-container text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="body-md" class="font-body text-body-md">3.1.1 Renovación TLS 1.3</span>
+            <span data-design-text-token="code-sm" class="font-code text-code-sm text-muted">p.31</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- CONTENIDO CENTRAL + PANEL CONTEXTUAL DERECHO -->
+    <div class="flex-1 grid grid-cols-1 xl:grid-cols-12 items-start">
+
+      <!-- COLUMNA DE PROCEDIMIENTO -->
+      <main class="xl:col-span-8 reading-area p-gutter-lg lg:p-gutter-xl">
+        <article class="max-w-3xl mx-auto flex flex-col gap-gutter-lg">
+
+          <!-- Encabezado de Capítulo -->
+          <header class="bg-surface border-2 border-brand-ink rounded-md p-gutter-lg shadow-[3px_3px_0_#171717]">
+            <div class="flex flex-wrap items-center gap-gutter-sm mb-gutter-sm">
+              <span data-design-text-token="code-sm" class="font-code text-code-sm bg-brand-yellow text-on-brand-yellow border border-brand-ink px-gutter-sm py-0.5 rounded-sm font-bold">CAPÍTULO 1.1.1</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">Acceso y Administración · Tiempo estimado: 5 min</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance mb-gutter-sm">
+              Entrar al portal de administración
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted text-pretty">
+              Procedimiento estándar para autenticar tu estación de trabajo en la consola de administración de Netjer Networks / UACM mediante HTTPS y verificación de sesión segura.
+            </p>
+          </header>
+
+          <!-- Bloque Editorial de Prerrequisitos -->
+          <section aria-labelledby="prereq-heading" class="bg-info-container text-on-info-container border-2 border-brand-ink rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded bg-info border-2 border-brand-ink flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54Z"></path>
+                  <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54Z"></path>
+                </svg>
+              </div>
+              <h2 id="prereq-heading" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-info-container">RECUERDA · PRERREQUISITOS ANTES DE COMENZAR</h2>
+            </div>
+            <ul class="list-disc pl-gutter-lg flex flex-col gap-1 font-body text-body-md text-on-info-container">
+              <li>Estar conectado a la red administrativa UACM o mediante túnel VPN autorizado (<code class="font-code text-code-sm bg-surface px-1 rounded-sm border border-outline-variant">10.24.0.0/24</code>).</li>
+              <li>Contar con usuario nominal y token de segundo factor (2FA) asignado por Netjer Networks.</li>
+              <li>Navegador actualizado compatible con TLS 1.3.</li>
+            </ul>
+          </section>
+
+          <!-- PASOS NUMERADOS EN CÍRCULOS AMARILLO Y NEGRO -->
+          <section class="flex flex-col gap-gutter-lg">
+            <!-- Paso 1 -->
+            <div class="bg-surface border-2 border-brand-ink rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-brand-yellow text-on-brand-yellow border-2 border-brand-ink flex items-center justify-center font-headline text-title-lg shrink-0">1</div>
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Abrir la dirección segura del portal</h3>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">
+                    Ingresa en la barra de direcciones la URL institucional utilizando siempre el protocolo cifrado <code class="font-code text-code-md bg-surface-paper px-1.5 py-0.5 rounded-sm border border-outline-variant">https://admin-netjer.uacm.edu.mx:443</code> o la IP de gestión <code class="font-code text-code-md bg-surface-paper px-1.5 py-0.5 rounded-sm border border-outline-variant">10.24.0.10</code>.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Figura Técnica 1.1 -->
+              <figure class="bg-surface-paper border-2 border-brand-ink rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="bg-surface border border-brand-ink rounded p-gutter-md">
+                  <div class="flex items-center gap-gutter-sm pb-gutter-sm mb-gutter-sm border-b border-outline-variant">
+                    <span class="w-3 h-3 rounded-full bg-danger border border-brand-ink"></span>
+                    <span class="w-3 h-3 rounded-full bg-brand-yellow border border-brand-ink"></span>
+                    <span class="w-3 h-3 rounded-full bg-success border border-brand-ink"></span>
+                    <span data-design-text-token="code-sm" class="font-code text-code-sm bg-surface-paper border border-outline-variant px-gutter-sm py-0.5 rounded-sm flex-1">https://admin-netjer.uacm.edu.mx/login</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-center">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">Acceso Institucional</span>
+                      <div class="h-8 bg-surface-paper border border-brand-ink rounded px-2 flex items-center font-code text-code-sm">operador.uacm</div>
+                      <div class="h-8 bg-surface-paper border border-brand-ink rounded px-2 flex items-center font-code text-code-sm">••••••••••••</div>
+                      <div class="h-8 bg-brand-yellow border-2 border-brand-ink rounded flex items-center justify-center font-label text-label-sm uppercase">Iniciar sesión</div>
+                    </div>
+                    <div class="bg-warning-container border border-brand-ink rounded p-gutter-sm flex items-center gap-gutter-sm">
+                      <div class="w-8 h-8 rounded bg-brand-yellow border border-brand-ink flex items-center justify-center shrink-0 font-headline text-title-md">!</div>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container">Verifica el candado TLS emitido por CA UACM antes de escribir tu clave.</p>
+                    </div>
+                  </div>
+                </div>
+                <figcaption data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                  <span class="bg-brand-yellow border border-brand-ink px-1.5 py-0.5 rounded-sm mr-1">Figura 1.1</span>
+                  Pantalla de autenticación del portal de administración Netjer / UACM.
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Paso 2 + Bloque Paso Importante -->
+            <div class="bg-surface border-2 border-brand-ink rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-brand-yellow text-on-brand-yellow border-2 border-brand-ink flex items-center justify-center font-headline text-title-lg shrink-0">2</div>
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Introducir credenciales y código de verificación 2FA</h3>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">
+                    Escribe tu identificador nominal y la contraseña temporal o vigente. Al presionar <strong class="font-bold">Iniciar sesión</strong>, el sistema solicitará el código dinámico de 6 dígitos.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Bloque Paso Importante -->
+              <div role="note" class="bg-warning-container text-on-warning-container border-2 border-brand-ink rounded-md p-gutter-md flex items-start gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-brand-yellow border-2 border-brand-ink flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
+                    <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
+                    <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
+                    <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" fill="#FFFFFF"></path>
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-warning-container mb-1">PASO IMPORTANTE</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-warning-container">Si es tu primer ingreso, el portal exigirá el cambio obligatorio de contraseña antes de habilitar el menú lateral de configuración.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Paso 3 + Bloque Comprobación -->
+            <div class="bg-surface border-2 border-brand-ink rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-brand-yellow text-on-brand-yellow border-2 border-brand-ink flex items-center justify-center font-headline text-title-lg shrink-0">3</div>
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Confirmar estado del tablero principal</h3>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">
+                    Una vez autenticado, verifica en la esquina superior derecha que aparezca tu rol asignado (<code class="font-code text-code-md bg-surface-paper px-1.5 py-0.5 rounded-sm border border-outline-variant">ADMIN_RED</code>) y el estado operativo de los nodos.
+                  </p>
+                </div>
+              </div>
+
+              <!-- COMPONENT: alert-success -->
+              <div role="status" data-component-id="alert-success" data-component-type="alert" data-component-variant="success" class="bg-success-container text-on-success-container border-2 border-success rounded-md p-gutter-md flex items-start gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-success border-2 border-brand-ink flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-success-container mb-1">COMPROBACIÓN</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-success-container">El indicador superior debe mostrar <strong class="font-bold">Sesión Activa · TLS 1.3</strong> sin alertas de certificado.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </article>
+      </main>
+
+      <!-- PANEL CONTEXTUAL DERECHO -->
+      <aside aria-label="Panel contextual del procedimiento" class="xl:col-span-4 bg-surface border-t-2 xl:border-t-0 xl:border-l-2 border-brand-ink p-gutter-lg flex flex-col gap-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Información técnica -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-surface-ink text-on-surface-ink px-gutter-sm py-1 rounded-sm inline-block w-fit">Información Técnica</h2>
+          <dl class="bg-surface-paper border-2 border-brand-ink rounded-md divide-y divide-outline-variant">
+            <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <dt data-design-text-token="label-lg" class="font-label text-label-lg text-muted">Host</dt>
+              <dd data-design-text-token="code-sm" class="font-code text-code-sm text-on-surface">10.24.0.10</dd>
+            </div>
+            <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <dt data-design-text-token="label-lg" class="font-label text-label-lg text-muted">Puerto</dt>
+              <dd data-design-text-token="code-sm" class="font-code text-code-sm text-on-surface">443 / TCP (HTTPS)</dd>
+            </div>
+            <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <dt data-design-text-token="label-lg" class="font-label text-label-lg text-muted">Cifrado</dt>
+              <dd data-design-text-token="code-sm" class="font-code text-code-sm text-on-surface">TLS 1.3</dd>
+            </div>
+            <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <dt data-design-text-token="label-lg" class="font-label text-label-lg text-muted">Expiración</dt>
+              <dd data-design-text-token="code-sm" class="font-code text-code-sm text-on-surface">15 min inactividad</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Consejo Técnico -->
+        <!-- COMPONENT: alert-tip -->
+        <div role="note" data-component-id="alert-tip" data-component-type="alert" data-component-variant="warning" class="bg-warning-container text-on-warning-container border-2 border-brand-ink rounded-md p-gutter-md flex items-start gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-brand-yellow border-2 border-brand-ink flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6"></path>
+              <path d="M10 22h4"></path>
+              <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" fill="#FFFFFF"></path>
+            </svg>
+          </div>
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase mb-1">CONSEJO TÉCNICO</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md">Usa una ventana privada si compartes terminal en el Centro de Datos para evitar caché de sesión.</p>
+          </div>
+        </div>
+
+        <!-- Advertencia ¡Cuidado! -->
+        <!-- COMPONENT: alert-warning -->
+        <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="error" class="bg-danger-container text-on-danger-container border-2 border-danger rounded-md p-gutter-md flex items-start gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-danger border-2 border-brand-ink flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="#FFD600"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase mb-1">¡CUIDADO!</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md">Cinco intentos fallidos bloquean la cuenta durante 30 minutos por política de seguridad.</p>
+          </div>
+        </div>
+
+        <!-- Enlaces Relacionados (Para Profundizar) -->
+        <section class="flex flex-col gap-gutter-sm pt-gutter-sm border-t-2 border-brand-ink">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-info border-2 border-brand-ink flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">PARA PROFUNDIZAR</h2>
+          </div>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="../modo-lectura/ModoLectura.html" class="block bg-surface-paper border border-brand-ink rounded px-gutter-md py-gutter-sm hover:bg-brand-yellow transition-colors duration-state-change">
+                <span data-design-text-token="code-sm" class="font-code text-code-sm text-muted block">1.2.1</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Política de respaldos y restauración →</span>
+              </a>
+            </li>
+            <li>
+              <a href="../procedimiento-avanzado/ProcedimientoAvanzado.html" class="block bg-surface-paper border border-brand-ink rounded px-gutter-md py-gutter-sm hover:bg-brand-yellow transition-colors duration-state-change">
+                <span data-design-text-token="code-sm" class="font-code text-code-sm text-muted block">2.2.1</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Configuración de Troncal SIP y TLS →</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+      </aside>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA EDITORIAL COMPARTIDO -->
+  <footer class="bg-surface border-t-2 border-brand-ink mt-auto">
+    <div class="max-w-screen-2xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-brand-yellow text-on-brand-yellow border border-brand-ink px-gutter-sm py-0.5 rounded-sm">Uso Interno</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-bold">Universidad Autónoma de la Ciudad de México · Netjer Networks</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <span data-design-text-token="code-sm" class="font-code text-code-sm text-muted">Versión v4.2 · Generado: 20/11/2026</span>
+        <a href="../inicio-biblioteca/InicioBiblioteca.html" class="font-label text-label-lg text-on-surface underline hover:bg-brand-yellow px-1 rounded-sm">Índice de documentos</a>
+        <a href="#" class="font-label text-label-lg bg-surface-ink text-on-surface-ink px-gutter-sm py-1 rounded-sm hover:bg-brand-yellow hover:text-on-brand-yellow transition-colors duration-state-change">↑ Volver al inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.zoom-btn');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-zoom');
+          var scale = val === 'auto' ? (window.innerWidth >= 1920 ? '1.1' : '1') : val;
+          document.documentElement.style.setProperty('--reading-scale', scale);
+          btns.forEach(function (b) {
+            b.classList.remove('bg-brand-yellow', 'text-on-brand-yellow');
+            b.classList.add('text-on-surface');
+          });
+          btn.classList.add('bg-brand-yellow', 'text-on-brand-yellow');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

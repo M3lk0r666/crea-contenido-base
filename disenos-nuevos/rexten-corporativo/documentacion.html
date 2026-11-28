@@ -1,0 +1,631 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de documentación técnica — Rexten Technical Docs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#1000F5',
+        'brand-black': '#000000',
+        'brand-white': '#FFFFFF',
+        'primary': '#003D9B',
+        'on-primary': '#FFFFFF',
+        'action': '#0052CC',
+        'on-action': '#FFFFFF',
+        'secondary': '#285AB9',
+        'on-secondary': '#FFFFFF',
+        'accent-light': '#709BFE',
+        'selected-container': '#DAE2FF',
+        'on-selected-container': '#001848',
+        'surface': '#FFFFFF',
+        'surface-aux': '#F4F5F7',
+        'surface-secondary': '#F3F3FD',
+        'surface-elevated': '#EDEDF8',
+        'outline': '#C3C6D6',
+        'on-surface': '#191B23',
+        'on-surface-variant': '#434654',
+        'on-surface-muted': '#737685',
+        'info': '#0052CC',
+        'info-container': '#EEF0FF',
+        'on-info-container': '#001848',
+        'success': '#137333',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D5325',
+        'warning': '#B06000',
+        'warning-container': '#FEF7E0',
+        'on-warning-container': '#5C3000',
+        'danger': '#BA1A1A',
+        'danger-container': '#FFDAD6',
+        'on-danger-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'nav': ['"Inter"', 'sans-serif'],
+        'meta': ['"Inter"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-xl-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['21px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '27px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '25px', fontWeight: '400' }],
+        'nav-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'nav-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'meta-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rexten-electric: #1000F5;
+      --rexten-primary: #003D9B;
+      --rexten-secondary: #285AB9;
+      --rexten-action: #0052CC;
+      --rexten-surface: #FFFFFF;
+      --rexten-border: #C3C6D6;
+      --rexten-doc-zoom: 1;
+    }
+    .doc-reading-scale {
+      font-size: calc(1rem * var(--rexten-doc-zoom));
+    }
+    @media print {
+      .no-print { display: none !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Barra superior fija -->
+  <header class="no-print sticky top-0 z-30 h-[52px] bg-surface border-b border-outline px-4 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="toggle-sidebar-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mostrar u ocultar menú lateral" class="inline-flex items-center justify-center w-8 h-8 rounded border border-outline bg-surface text-on-surface-variant hover:text-primary hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+        </svg>
+      </button>
+      <span data-design-text-token="nav-sm" class="font-nav text-nav-sm text-on-surface-variant truncate hidden sm:inline">
+        Rexten Technical Docs
+      </span>
+    </div>
+
+    <!-- Buscador global -->
+    <div class="flex-1 max-w-md relative">
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full rounded border border-outline bg-surface-aux focus-within:bg-surface focus-within:border-electric-blue focus-within:ring-2 focus-within:ring-electric-blue/20 transition-colors duration-state-change">
+        <svg class="w-4 h-4 text-on-surface-muted ml-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="global-search-input" type="search" aria-label="Buscar en toda la documentación" placeholder="Buscar manuales, capítulos o procedimientos..." class="w-full bg-transparent border-0 py-1.5 pl-2.5 pr-16 font-nav text-nav-sm text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <kbd class="absolute right-2 px-1.5 py-0.5 rounded-sm bg-surface border border-outline font-meta text-meta-sm text-on-surface-muted">
+          <span data-design-text-token="meta-sm">Ctrl + K</span>
+        </kbd>
+      </form>
+      <div id="search-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 rounded border border-outline bg-surface shadow-sm z-40 p-2">
+        <p data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-muted px-2 py-1">Resultados rápidos</p>
+        <a href="../02-procedimiento-imagenes/AltaUsuarioZoomPhone.html" class="block px-2 py-1.5 rounded-sm hover:bg-surface-secondary">
+          <span data-design-text-token="nav-sm" class="font-nav text-nav-sm text-primary block">Dar de alta un usuario en Zoom Phone</span>
+          <span data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-variant">Comunicaciones unificadas · Guía Zoom Phone</span>
+        </a>
+        <a href="../03-procedimiento-tecnico-avanzado/ConfiguracionTroncalSipTls.html" class="block px-2 py-1.5 rounded-sm hover:bg-surface-secondary">
+          <span data-design-text-token="nav-sm" class="font-nav text-nav-sm text-primary block">Configuración de Troncal SIP e Interconexión TLS</span>
+          <span data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-variant">Telefonía IP · Infraestructura y troncales</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Controles de lectura y herramientas -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <div class="hidden md:flex items-center rounded border border-outline bg-surface-aux p-0.5 gap-0.5" role="group" aria-label="Controles de zoom de lectura">
+        <button id="zoom-out-btn" type="button" aria-label="Disminuir tamaño de lectura" class="px-2 py-1 rounded-sm font-label text-label-sm text-on-surface-variant hover:bg-surface hover:text-primary transition-colors duration-state-change">A−</button>
+        <span id="zoom-pct-label" data-design-text-token="meta-sm" class="px-2 py-1 font-meta text-meta-sm text-primary tabular-nums">100%</span>
+        <button id="zoom-in-btn" type="button" aria-label="Aumentar tamaño de lectura" class="px-2 py-1 rounded-sm font-label text-label-sm text-on-surface-variant hover:bg-surface hover:text-primary transition-colors duration-state-change">A+</button>
+        <button id="zoom-auto-btn" type="button" class="px-2 py-1 rounded-sm font-meta text-meta-sm text-on-surface-variant hover:bg-surface hover:text-primary transition-colors duration-state-change">Auto</button>
+        <button id="zoom-reset-btn" type="button" title="Restablecer al 100%" class="px-2 py-1 rounded-sm font-meta text-meta-sm text-on-surface-variant hover:bg-surface hover:text-primary transition-colors duration-state-change">100%</button>
+      </div>
+
+      <button id="fullscreen-btn" type="button" aria-label="Pantalla completa" title="Pantalla completa" class="inline-flex items-center justify-center w-8 h-8 rounded border border-outline bg-surface text-on-surface-variant hover:text-primary hover:bg-surface-secondary transition-colors duration-state-change">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+
+      <button onclick="window.print()" type="button" aria-label="Imprimir documento" title="Imprimir" class="inline-flex items-center justify-center w-8 h-8 rounded border border-outline bg-surface text-on-surface-variant hover:text-primary hover:bg-surface-secondary transition-colors duration-state-change">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Estructura principal de columnas -->
+  <div class="flex-1 flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar izquierdo -->
+    <aside id="left-sidebar" class="no-print w-[272px] shrink-0 bg-surface-aux border-r border-outline flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Logotipo oficial Rexten Global Communications -->
+      <div class="bg-surface px-4 py-4 border-b border-outline">
+        <a href="CentroDocumentacionTecnica.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-sm">
+          <!-- Símbolo REXTEN en azul eléctrico #1000F5 -->
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="4" fill="#FFFFFF"></rect>
+            <path d="M7 9H17.5C20.5 9 22.5 10.8 22.5 13.5C22.5 15.6 21.2 17.2 19.2 17.8L23 27H18.8L15.4 18.4H11V27H7V9ZM11 12.2V15.4H16.8C18 15.4 18.7 14.7 18.7 13.8C18.7 12.9 18 12.2 16.8 12.2H11Z" fill="#000000"></path>
+            <path d="M21.5 9L29 27M29 9L21.5 27" stroke="#1000F5" stroke-width="3.2" stroke-linecap="square"></path>
+          </svg>
+          <div class="min-w-0">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-brand-black tracking-tight block leading-none">REXTEN</span>
+            <span data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-variant block mt-0.5">Global Communications</span>
+          </div>
+        </a>
+
+        <!-- Selector de documento y versión -->
+        <div class="mt-4 pt-3 border-t border-outline space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-variant uppercase tracking-wider">Conjunto documental</span>
+            <span data-design-text-token="meta-sm" class="font-meta text-meta-sm px-1.5 py-0.5 rounded-sm bg-selected-container text-on-selected-container">v2.4</span>
+          </div>
+          <label for="doc-selector" class="sr-only">Seleccionar documento</label>
+          <select id="doc-selector" class="w-full rounded border border-outline bg-surface px-2.5 py-1.5 font-nav text-nav-sm text-on-surface focus:border-electric-blue focus:ring-1 focus:ring-electric-blue">
+            <option selected>Catálogo general de documentación</option>
+            <option>Manual de Comunicaciones Unificadas</option>
+            <option>Guía de Telefonía IP y Troncales SIP</option>
+            <option>Estándares de Seguridad y Red</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Navegación jerárquica -->
+      <nav aria-label="Índice documental" class="flex-1 overflow-y-auto py-3 px-2 space-y-4">
+        <div>
+          <p data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-variant uppercase tracking-wider px-2.5 mb-1.5">Vista general</p>
+          <ul class="space-y-0.5">
+            <li>
+              <a href="CentroDocumentacionTecnica.html" aria-current="page" class="flex items-center gap-2 px-2.5 py-1.5 rounded-sm border-l-[3px] border-electric-blue bg-selected-container text-primary font-label text-nav-sm">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span data-design-text-token="nav-sm">Centro de documentación</span>
+              </a>
+            </li>
+            <li>
+              <a href="#informacion-general" class="flex items-center gap-2 px-2.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface-secondary hover:text-primary font-nav text-nav-sm transition-colors duration-state-change">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span data-design-text-token="nav-sm">Información general</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <details open class="group">
+          <summary class="flex items-center justify-between px-2.5 py-1 cursor-pointer list-none font-meta text-meta-sm text-on-surface-variant uppercase tracking-wider hover:text-primary">
+            <span>Comunicaciones unificadas</span>
+            <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </summary>
+          <ul class="mt-1 space-y-0.5 pl-2">
+            <li>
+              <a href="../02-procedimiento-imagenes/AltaUsuarioZoomPhone.html" class="block px-2.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface-secondary hover:text-primary font-nav text-nav-sm">
+                <span data-design-text-token="nav-sm">1.1 Alta de usuario en Zoom Phone</span>
+              </a>
+            </li>
+            <li>
+              <a href="#colas-atencion" class="block px-2.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface-secondary hover:text-primary font-nav text-nav-sm">
+                <span data-design-text-token="nav-sm">1.2 Colas de atención y horarios</span>
+              </a>
+            </li>
+            <li>
+              <a href="#aprovisionamiento" class="block px-2.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface-secondary hover:text-primary font-nav text-nav-sm">
+                <span data-design-text-token="nav-sm">1.3 Aprovisionamiento de terminales</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+
+        <details open class="group">
+          <summary class="flex items-center justify-between px-2.5 py-1 cursor-pointer list-none font-meta text-meta-sm text-on-surface-variant uppercase tracking-wider hover:text-primary">
+            <span>Telefonía IP e Infraestructura</span>
+            <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </summary>
+          <ul class="mt-1 space-y-0.5 pl-2">
+            <li>
+              <a href="../03-procedimiento-tecnico-avanzado/ConfiguracionTroncalSipTls.html" class="block px-2.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface-secondary hover:text-primary font-nav text-nav-sm">
+                <span data-design-text-token="nav-sm">2.1 Troncal SIP e Interconexión TLS</span>
+              </a>
+            </li>
+            <li>
+              <a href="#enrutamiento-did" class="block px-2.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface-secondary hover:text-primary font-nav text-nav-sm">
+                <span data-design-text-token="nav-sm">2.2 Enrutamiento DID y failover</span>
+              </a>
+            </li>
+            <li>
+              <a href="#qos-red" class="block px-2.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface-secondary hover:text-primary font-nav text-nav-sm">
+                <span data-design-text-token="nav-sm">2.3 Políticas QoS y VLAN de voz</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+
+        <details class="group">
+          <summary class="flex items-center justify-between px-2.5 py-1 cursor-pointer list-none font-meta text-meta-sm text-on-surface-variant uppercase tracking-wider hover:text-primary">
+            <span>Operación y Diagnóstico</span>
+            <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </summary>
+          <ul class="mt-1 space-y-0.5 pl-2">
+            <li>
+              <a href="#diagnostico-sip" class="block px-2.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface-secondary hover:text-primary font-nav text-nav-sm">
+                <span data-design-text-token="nav-sm">3.1 Captura de trazas SIP/TLS</span>
+              </a>
+            </li>
+            <li>
+              <a href="../05-biblioteca-componentes/BibliotecaComponentesVisuales.html" class="block px-2.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface-secondary hover:text-primary font-nav text-nav-sm">
+                <span data-design-text-token="nav-sm">3.2 Sistema visual de la plantilla</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+      </nav>
+    </aside>
+
+    <!-- Área central de documentación -->
+    <main class="flex-1 bg-surface min-w-0">
+      <div class="doc-reading-scale max-w-[900px] mx-auto px-6 sm:px-10 py-8">
+
+        <!-- Encabezado editorial de inicio -->
+        <section class="pb-8 border-b border-outline">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-1.5 h-4 bg-electric-blue rounded-sm inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="meta-sm" class="font-meta text-meta-sm text-primary uppercase tracking-wider">REXTEN Global Communications · Documentación Oficial</span>
+          </div>
+          <h1 data-design-text-token="headline-xl" class="font-headline text-headline-xl-mobile md:text-headline-xl text-primary mb-3 text-balance">
+            Centro de documentación técnica
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Repositorio estructurado de manuales de usuario, procedimientos operativos estándar, arquitectura de telefonía IP y guías de infraestructura tecnológica entregadas al cliente.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-meta text-meta-sm text-on-surface-variant">
+            <span>Versión del conjunto: <strong class="text-on-surface">v2.4</strong></span>
+            <span>Última actualización: <strong class="text-on-surface">26 nov 2026</strong></span>
+            <span>Formato: <strong class="text-on-surface">HTML autocontenido (uso local)</strong></span>
+          </div>
+        </section>
+
+        <!-- Procedimientos de consulta frecuente -->
+        <section class="py-8 border-b border-outline">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary mb-2">
+            Procedimientos de consulta frecuente
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-5">
+            Acceso directo a las guías operativas más utilizadas por administradores de plataforma y personal de soporte.
+          </p>
+
+          <div class="divide-y divide-outline border border-outline rounded bg-surface">
+            <a href="../02-procedimiento-imagenes/AltaUsuarioZoomPhone.html" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3.5 hover:bg-surface-aux transition-colors duration-state-change">
+              <div>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-action block">Dar de alta un usuario en Zoom Phone</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Asignación de licencia de voz, extensión interna y verificación de aprovisionamiento.</span>
+              </div>
+              <span data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-variant shrink-0">Comunicaciones unificadas →</span>
+            </a>
+
+            <a href="../03-procedimiento-tecnico-avanzado/ConfiguracionTroncalSipTls.html" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3.5 hover:bg-surface-aux transition-colors duration-state-change">
+              <div>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-action block">Configuración de Troncal SIP e Interconexión TLS</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Topología de señalización cifrada TLS v1.3, SRTP y matriz de diagnóstico.</span>
+              </div>
+              <span data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-variant shrink-0">Telefonía IP →</span>
+            </a>
+
+            <a href="../04-modo-lectura-ampliado/ModoLecturaAmpliado130.html" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3.5 hover:bg-surface-aux transition-colors duration-state-change">
+              <div>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-action block">Modo de lectura ampliado (130%) — Vista demostrativa</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Comportamiento responsivo del texto, tablas e índice derecho en monitores de alta resolución.</span>
+              </div>
+              <span data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-variant shrink-0">Accesibilidad →</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Documentos disponibles (tarjetas compactas editoriales) -->
+        <section class="py-8 border-b border-outline">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary mb-2">
+            Documentos disponibles
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-5">
+            Manuales principales incluidos en esta entrega técnica.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+            <article class="rounded border border-outline bg-surface p-4 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-variant">v1.8 · Nov 2026</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface mb-1.5">Zoom Phone y Voz IP</h3>
+                <p data-design-text-token="nav-sm" class="font-body text-nav-sm text-on-surface-variant">
+                  Administración de usuarios, licencias, extensiones y flujos de atención en nube.
+                </p>
+              </div>
+              <a href="../02-procedimiento-imagenes/AltaUsuarioZoomPhone.html" class="mt-4 inline-flex items-center gap-1.5 font-label text-label-sm text-action hover:underline">
+                <span>Abrir guía</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <article class="rounded border border-outline bg-surface p-4 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                  </svg>
+                  <span data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-variant">v2.4 · Nov 2026</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface mb-1.5">Telefonía IP y Troncales</h3>
+                <p data-design-text-token="nav-sm" class="font-body text-nav-sm text-on-surface-variant">
+                  Interconexión SIP sobre TLS, parámetros SBC, códecs de audio y redundancia.
+                </p>
+              </div>
+              <a href="../03-procedimiento-tecnico-avanzado/ConfiguracionTroncalSipTls.html" class="mt-4 inline-flex items-center gap-1.5 font-label text-label-sm text-action hover:underline">
+                <span>Abrir manual</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <article class="rounded border border-outline bg-surface p-4 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                  <span data-design-text-token="meta-sm" class="font-meta text-meta-sm text-on-surface-variant">v1.2 · Nov 2026</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface mb-1.5">Seguridad y Red</h3>
+                <p data-design-text-token="nav-sm" class="font-body text-nav-sm text-on-surface-variant">
+                  Certificados digitales, segmentación VLAN, diagnóstico y planes de continuidad.
+                </p>
+              </div>
+              <a href="#seguridad" class="mt-4 inline-flex items-center gap-1.5 font-label text-label-sm text-action hover:underline">
+                <span>Explorar sección</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Catálogo por categorías organizadas jerárquicamente -->
+        <section id="informacion-general" class="py-8">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary mb-2">
+            Categorías del catálogo técnico
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-6">
+            Índice editorial completo organizado por dominio operativo e infraestructura.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary pb-2 border-b border-outline mb-3">1. Información general</h3>
+              <ul class="space-y-2 font-body text-body-md">
+                <li><a href="#" class="text-action hover:underline">Alcance y arquitectura de la entrega documental</a></li>
+                <li><a href="#" class="text-action hover:underline">Convenciones tipográficas y avisos de seguridad</a></li>
+                <li><a href="#" class="text-action hover:underline">Control de versiones y registro de cambios</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary pb-2 border-b border-outline mb-3">2. Comunicaciones unificadas</h3>
+              <ul class="space-y-2 font-body text-body-md">
+                <li><a href="../02-procedimiento-imagenes/AltaUsuarioZoomPhone.html" class="text-action hover:underline">Dar de alta un usuario en Zoom Phone</a></li>
+                <li><a href="#" class="text-action hover:underline">Configuración de colas de llamadas y recepcionista automática</a></li>
+                <li><a href="#" class="text-action hover:underline">Políticas de desvío y buzón de voz corporativo</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary pb-2 border-b border-outline mb-3">3. Telefonía IP</h3>
+              <ul class="space-y-2 font-body text-body-md">
+                <li><a href="../03-procedimiento-tecnico-avanzado/ConfiguracionTroncalSipTls.html" class="text-action hover:underline">Configuración de Troncal SIP e Interconexión TLS</a></li>
+                <li><a href="#" class="text-action hover:underline">Plan de numeración interna y asignación de DID</a></li>
+                <li><a href="#" class="text-action hover:underline">Negociación de códecs Opus, G.711u y G.729A</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary pb-2 border-b border-outline mb-3">4. Infraestructura de red</h3>
+              <ul class="space-y-2 font-body text-body-md">
+                <li><a href="#" class="text-action hover:underline">Segmentación de VLAN de voz y marcado QoS DSCP</a></li>
+                <li><a href="#" class="text-action hover:underline">Reglas de firewall perimetral y puertos RTP/SRTP</a></li>
+              </ul>
+            </div>
+
+            <div id="seguridad">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary pb-2 border-b border-outline mb-3">5. Seguridad</h3>
+              <ul class="space-y-2 font-body text-body-md">
+                <li><a href="#" class="text-action hover:underline">Gestión de certificados TLS y validación mutua</a></li>
+                <li><a href="#" class="text-action hover:underline">Endurecimiento de acceso administrativo y SSO/2FA</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary pb-2 border-b border-outline mb-3">6. Administración de servicios</h3>
+              <ul class="space-y-2 font-body text-body-md">
+                <li><a href="#" class="text-action hover:underline">Perfiles de acceso y delegación de permisos</a></li>
+                <li><a href="#" class="text-action hover:underline">Respaldo programado de configuraciones PBX</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary pb-2 border-b border-outline mb-3">7. Instalación y configuración</h3>
+              <ul class="space-y-2 font-body text-body-md">
+                <li><a href="#" class="text-action hover:underline">Despliegue inicial de conmutadores y gateways</a></li>
+                <li><a href="#" class="text-action hover:underline">Aprovisionamiento automático de teléfonos IP</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary pb-2 border-b border-outline mb-3">8. Operación y mantenimiento</h3>
+              <ul class="space-y-2 font-body text-body-md">
+                <li><a href="#" class="text-action hover:underline">Rutinas de verificación periódica de enlaces</a></li>
+                <li><a href="#" class="text-action hover:underline">Ventanas de mantenimiento y actualización de firmware</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary pb-2 border-b border-outline mb-3">9. Diagnóstico y soporte técnico</h3>
+              <ul class="space-y-2 font-body text-body-md">
+                <li><a href="#" class="text-action hover:underline">Análisis de capturas SIP y códigos de respuesta</a></li>
+                <li><a href="../05-biblioteca-componentes/BibliotecaComponentesVisuales.html" class="text-action hover:underline">Biblioteca de componentes visuales de la plantilla</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pie de página corporativo -->
+        <footer class="mt-8 pt-6 border-t border-outline bg-surface text-on-surface-muted font-meta text-meta-sm">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <path d="M7 9H17.5C20.5 9 22.5 10.8 22.5 13.5C22.5 15.6 21.2 17.2 19.2 17.8L23 27H18.8L15.4 18.4H11V27H7V9ZM11 12.2V15.4H16.8C18 15.4 18.7 14.7 18.7 13.8C18.7 12.9 18 12.2 16.8 12.2H11Z" fill="#000000"></path>
+                  <path d="M21.5 9L29 27M29 9L21.5 27" stroke="#1000F5" stroke-width="3.2" stroke-linecap="square"></path>
+                </svg>
+                <span class="font-label text-on-surface">REXTEN Global Communications</span>
+              </div>
+              <p>Documento: Centro de documentación técnica · Versión 2.4 · Generado: 26/11/2026</p>
+              <p>Responsable editorial: Ingeniería de Documentación Técnica REXTEN · Uso interno autorizado del cliente.</p>
+            </div>
+            <div class="flex flex-col md:items-end gap-1.5 shrink-0">
+              <a href="#" class="text-action hover:underline font-label">↑ Volver al inicio</a>
+              <p>Soporte técnico: consultar canales oficiales asignados en el contrato de servicio.</p>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('left-sidebar');
+      const toggleSidebarBtn = document.getElementById('toggle-sidebar-btn');
+      const searchInput = document.getElementById('global-search-input');
+      const searchDropdown = document.getElementById('search-dropdown');
+      const zoomPctLabel = document.getElementById('zoom-pct-label');
+      let currentZoom = 100;
+
+      if (toggleSidebarBtn && sidebar) {
+        toggleSidebarBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (searchInput) searchInput.focus();
+        }
+        if (e.key === 'Escape' && searchDropdown) {
+          searchDropdown.classList.add('hidden');
+        }
+      });
+
+      if (searchInput && searchDropdown) {
+        searchInput.addEventListener('focus', function () {
+          searchDropdown.classList.remove('hidden');
+        });
+        document.addEventListener('click', function (e) {
+          if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+            searchDropdown.classList.add('hidden');
+          }
+        });
+      }
+
+      function applyZoom(pct) {
+        currentZoom = Math.min(160, Math.max(80, pct));
+        document.documentElement.style.setProperty('--rexten-doc-zoom', (currentZoom / 100).toString());
+        if (zoomPctLabel) zoomPctLabel.textContent = currentZoom + '%';
+      }
+
+      const zIn = document.getElementById('zoom-in-btn');
+      const zOut = document.getElementById('zoom-out-btn');
+      const zReset = document.getElementById('zoom-reset-btn');
+      const zAuto = document.getElementById('zoom-auto-btn');
+      if (zIn) zIn.addEventListener('click', function () { applyZoom(currentZoom + 10); });
+      if (zOut) zOut.addEventListener('click', function () { applyZoom(currentZoom - 10); });
+      if (zReset) zReset.addEventListener('click', function () { applyZoom(100); });
+      if (zAuto) zAuto.addEventListener('click', function () { applyZoom(window.innerWidth >= 1920 ? 115 : 100); });
+    })();
+  </script>
+
+
+</body></html>

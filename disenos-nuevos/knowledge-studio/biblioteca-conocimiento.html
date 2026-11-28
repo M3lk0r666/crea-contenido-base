@@ -1,0 +1,558 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio y biblioteca de conocimiento — Knowledge Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#285C4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E7EFE8',
+        'on-primary-container': '#1A4F41',
+        'secondary': '#C47D45',
+        'on-secondary': '#191C1B',
+        'secondary-text': '#8C4F1B',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4F2500',
+        'background': '#F6F3EC',
+        'on-background': '#262C29',
+        'surface': '#FFFFFF',
+        'on-surface': '#262C29',
+        'surface-alt': '#E7EFE8',
+        'on-surface-alt': '#262C29',
+        'surface-muted': '#F0F1EE',
+        'on-surface-muted': '#58605C',
+        'text-secondary': '#5D645E',
+        'outline': '#D9DED8',
+        'outline-subtle': '#E8ECE7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#003916',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'info': '#1D5E7A',
+        'on-info': '#FFFFFF',
+        'info-container': '#E2F3FF',
+        'on-info-container': '#003548',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Open Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&amp;family=Open+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-surface-alt selection:text-on-primary-container">
+
+  <!-- Barra superior global -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-6 h-14 flex items-center justify-between gap-4">
+      <!-- Identidad del proveedor y cliente -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="toggle-sidebar-btn" type="button" aria-label="Contraer o expandir menú lateral" class="inline-flex items-center justify-center w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M9 4v16"></path>
+          </svg>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              <path d="M8 7h8"></path>
+              <path d="M8 11h6"></path>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Netjer Networks</div>
+            <div class="font-body text-body-sm text-text-secondary hidden sm:block" data-design-text-token="body-sm">Universidad Autónoma de la Ciudad de México</div>
+          </div>
+        </div>
+        <span class="hidden xl:inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-alt text-on-primary-container font-label text-label-sm tabular-nums ml-2" data-design-text-token="label-sm">
+          3 colecciones · 103 páginas
+        </span>
+      </div>
+
+      <!-- Buscador global -->
+      <div class="flex-1 max-w-md hidden md:block">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-text-secondary absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="global-search" type="search" placeholder="Buscar procedimientos, comandos o códigos..." aria-label="Buscar en toda la documentación" class="w-full pl-9 pr-16 py-1.5 rounded bg-background border border-outline text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+          <kbd class="absolute right-2 px-1.5 py-0.5 rounded-sm bg-surface border border-outline font-mono text-mono-sm text-text-secondary">Ctrl + K</kbd>
+        </div>
+      </div>
+
+      <!-- Controles de zoom y cliente -->
+      <div class="flex items-center gap-3">
+        <div class="inline-flex items-center rounded border border-outline bg-background p-0.5" role="group" aria-label="Tamaño de lectura">
+          <button type="button" class="px-2 py-1 rounded-sm font-label text-label-sm text-on-surface hover:bg-surface transition-colors duration-state-change" aria-label="Disminuir tamaño de texto">A−</button>
+          <span class="px-2 font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">100%</span>
+          <button type="button" class="px-2 py-1 rounded-sm font-label text-label-sm text-on-surface hover:bg-surface transition-colors duration-state-change" aria-label="Aumentar tamaño de texto">A+</button>
+          <button type="button" class="px-2 py-1 rounded-sm font-label text-label-sm text-on-surface-muted border-l border-outline hover:bg-surface transition-colors duration-state-change">Auto</button>
+        </div>
+        <div class="flex items-center gap-2 pl-2 border-l border-outline">
+          <span class="px-2.5 py-1 rounded bg-surface-alt text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">UACM</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor principal -->
+  <div class="max-w-[1440px] mx-auto flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Barra lateral izquierda (Índice de libro digital) -->
+    <aside id="left-sidebar" class="w-72 shrink-0 border-r border-outline bg-surface min-h-[1024px] hidden lg:flex flex-col justify-between p-5" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <nav aria-label="Índice de documentación" class="flex flex-col gap-6">
+        <div class="flex items-center justify-between pb-3 border-b border-outline-subtle">
+          <span class="font-label text-label-sm uppercase text-text-secondary" data-design-text-token="label-sm">Índice editorial</span>
+          <span class="font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">Ed. 2026</span>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-sm uppercase text-text-secondary px-2.5 mb-1" data-design-text-token="label-sm">Vista general</span>
+          <a href="#" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+            </svg>
+            <span>Inicio y biblioteca</span>
+          </a>
+          <a href="../05-biblioteca-componentes/BibliotecaComponentes.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-alt hover:text-on-surface font-body text-body-sm transition-colors duration-state-change" data-design-text-token="body-sm">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span>Biblioteca visual</span>
+          </a>
+        </div>
+
+        <details open class="group">
+          <summary class="flex items-center justify-between px-2.5 py-1.5 cursor-pointer list-none font-label text-label-sm uppercase text-text-secondary hover:text-on-surface">
+            <span>I. Guía Zoom Phone</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-state-change group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+          <ul class="mt-1.5 flex flex-col gap-0.5 border-l border-outline ml-3 pl-2.5">
+            <li><a href="#" class="block px-2.5 py-1.5 rounded text-body-sm text-on-surface-muted hover:bg-surface-alt hover:text-on-surface">1.1 Acceso al portal SSO</a></li>
+            <li><a href="../02-guia-zoom-phone/DarAltaUsuarioZoomPhone.html" class="block px-2.5 py-1.5 rounded text-body-sm text-on-surface-muted hover:bg-surface-alt hover:text-on-surface">1.2 Dar de alta un usuario</a></li>
+            <li><a href="#" class="block px-2.5 py-1.5 rounded text-body-sm text-on-surface-muted hover:bg-surface-alt hover:text-on-surface">1.3 Áreas comunes y salas</a></li>
+            <li><a href="#" class="block px-2.5 py-1.5 rounded text-body-sm text-on-surface-muted hover:bg-surface-alt hover:text-on-surface">1.4 Plantillas de sede</a></li>
+          </ul>
+        </details>
+
+        <details open class="group">
+          <summary class="flex items-center justify-between px-2.5 py-1.5 cursor-pointer list-none font-label text-label-sm uppercase text-text-secondary hover:text-on-surface">
+            <span>II. PBX Grandstream</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-state-change group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+          <ul class="mt-1.5 flex flex-col gap-0.5 border-l border-outline ml-3 pl-2.5">
+            <li><a href="#" class="block px-2.5 py-1.5 rounded text-body-sm text-on-surface-muted hover:bg-surface-alt hover:text-on-surface">2.1 Despliegue e IP</a></li>
+            <li><a href="../04-tutorial-troncal-sip/ConfiguracionTroncalSipTls.html" class="block px-2.5 py-1.5 rounded text-body-sm text-on-surface-muted hover:bg-surface-alt hover:text-on-surface">2.2 Troncal SIP e interconexión TLS</a></li>
+            <li><a href="#" class="block px-2.5 py-1.5 rounded text-body-sm text-on-surface-muted hover:bg-surface-alt hover:text-on-surface">2.3 Extensiones y códecs</a></li>
+          </ul>
+        </details>
+
+        <details class="group">
+          <summary class="flex items-center justify-between px-2.5 py-1.5 cursor-pointer list-none font-label text-label-sm uppercase text-text-secondary hover:text-on-surface">
+            <span>III. Teléfonos IP</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-state-change group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+          <ul class="mt-1.5 flex flex-col gap-0.5 border-l border-outline ml-3 pl-2.5">
+            <li><a href="#" class="block px-2.5 py-1.5 rounded text-body-sm text-on-surface-muted hover:bg-surface-alt hover:text-on-surface">3.1 Uso de teléfono IP</a></li>
+            <li><a href="#" class="block px-2.5 py-1.5 rounded text-body-sm text-on-surface-muted hover:bg-surface-alt hover:text-on-surface">3.2 Reglas de desvío</a></li>
+            <li><a href="#" class="block px-2.5 py-1.5 rounded text-body-sm text-on-surface-muted hover:bg-surface-alt hover:text-on-surface">3.3 Emergencias E911</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <!-- Nota de soporte -->
+      <div class="mt-8 p-4 rounded-md bg-background border border-outline flex flex-col gap-2">
+        <div class="flex items-center gap-2 text-primary">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Soporte Netjer</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Mesa de ayuda para personal técnico autorizado de la UACM. Extensión interna <span class="font-mono text-mono-sm text-on-surface">*8900</span>.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Lienzo editorial principal -->
+    <main class="flex-1 min-w-0 px-6 lg:px-12 py-10 flex flex-col gap-12">
+
+      <!-- Encabezado editorial y buscador principal -->
+      <section class="bg-surface border border-outline rounded-lg p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-alt text-on-primary-container">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Base de conocimiento institucional · UACM</span>
+          </div>
+          <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            ¿Qué necesitas aprender o consultar hoy?
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+            Documentación técnica, manuales operativos y guías ilustradas elaboradas por Netjer Networks para la infraestructura de voz IP, telefonía en la nube y conmutación de la Universidad Autónoma de la Ciudad de México.
+          </p>
+
+          <!-- Buscador principal -->
+          <div class="mt-2 flex flex-col gap-3">
+            <div class="relative flex items-center">
+              <svg class="w-5 h-5 text-primary absolute left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input type="search" placeholder="Busca por procedimiento, extensión, troncal SIP o teléfono IP..." aria-label="Buscador principal de la biblioteca" class="w-full pl-12 pr-24 py-3.5 rounded-md bg-background border border-outline text-body-md text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="button" class="absolute right-2 px-3.5 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">Buscar</button>
+            </div>
+
+            <!-- Categorías temáticas / filtros -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label text-label-sm text-text-secondary mr-1" data-design-text-token="label-sm">Categorías:</span>
+              <button type="button" class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">Todas (103)</button>
+              <button type="button" class="px-3 py-1 rounded-full bg-surface-alt text-on-primary-container font-label text-label-sm hover:bg-outline-subtle transition-colors duration-state-change">Zoom Phone (54)</button>
+              <button type="button" class="px-3 py-1 rounded-full bg-surface-alt text-on-primary-container font-label text-label-sm hover:bg-outline-subtle transition-colors duration-state-change">PBX Grandstream (32)</button>
+              <button type="button" class="px-3 py-1 rounded-full bg-surface-alt text-on-primary-container font-label text-label-sm hover:bg-outline-subtle transition-colors duration-state-change">Teléfonos IP (17)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ilustración lineal editorial -->
+        <div class="lg:col-span-4 hidden lg:flex items-center justify-center">
+          <svg class="w-56 h-56 text-primary" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="24" y="34" width="132" height="156" rx="10" fill="#F6F3EC" stroke="#285C4D" stroke-width="1.75"></rect>
+            <rect x="42" y="52" width="132" height="156" rx="10" fill="#FFFFFF" stroke="#285C4D" stroke-width="1.75"></rect>
+            <path d="M64 82h88" stroke="#285C4D" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M64 100h68" stroke="#C47D45" stroke-width="2" stroke-linecap="round"></path>
+            <rect x="64" y="118" width="88" height="44" rx="6" fill="#E7EFE8" stroke="#285C4D" stroke-width="1.5"></rect>
+            <circle cx="84" cy="140" r="8" stroke="#285C4D" stroke-width="1.5"></circle>
+            <path d="M102 136h36M102 146h24" stroke="#285C4D" stroke-width="1.5" stroke-linecap="round"></path>
+            <circle cx="172" cy="54" r="18" fill="#FFEDE3" stroke="#C47D45" stroke-width="1.75"></circle>
+            <path d="M165 54l5 5 9-9" stroke="#C47D45" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Colecciones de documentación (Publicaciones digitales) -->
+      <section class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline pb-3">
+          <div>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Colecciones de documentación</h2>
+            <p class="font-body text-body-sm text-text-secondary mt-0.5" data-design-text-token="body-sm">Tres manuales maestros estructurados como publicaciones independientes</p>
+          </div>
+          <span class="font-label text-label-sm text-secondary-text uppercase" data-design-text-token="label-sm">Revisión oficial · Nov 2026</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- Colección 1: Zoom Phone -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-md p-6 flex flex-col justify-between gap-5 h-full">
+            <div class="flex flex-col gap-4">
+              <header class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded bg-surface-alt text-primary flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">v1.4 · 54 págs.</span>
+              </header>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Telefonía en la nube Zoom Phone</h3>
+                <p class="font-body text-body-sm text-on-surface-muted mt-2" data-design-text-token="body-sm">
+                  Administración de cuentas institucionales, asignación de licencias de voz y perfiles por plantel UACM.
+                </p>
+              </div>
+              <div class="p-3.5 rounded bg-background border border-outline-subtle">
+                <span class="font-label text-label-sm text-primary block mb-1.5" data-design-text-token="label-sm">Capítulos incluidos</span>
+                <ul class="font-body text-body-sm text-on-surface-muted space-y-1">
+                  <li>• Acceso federado SSO y roles</li>
+                  <li>• Alta individual y carga masiva</li>
+                  <li>• Áreas comunes y auto-aprovisionamiento</li>
+                </ul>
+              </div>
+            </div>
+            <a href="../02-guia-zoom-phone/DarAltaUsuarioZoomPhone.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+              <span>Abrir colección</span>
+            </a>
+          </article>
+
+          <!-- Colección 2: PBX Grandstream -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-md p-6 flex flex-col justify-between gap-5 h-full">
+            <div class="flex flex-col gap-4">
+              <header class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded bg-surface-alt text-primary flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="8" rx="2"></rect>
+                    <rect x="2" y="13" width="20" height="8" rx="2"></rect>
+                    <path d="M6 7h.01M6 17h.01M10 7h6M10 17h6"></path>
+                  </svg>
+                </div>
+                <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">v2.1 · 32 págs.</span>
+              </header>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Manual PBX Grandstream UCM</h3>
+                <p class="font-body text-body-sm text-on-surface-muted mt-2" data-design-text-token="body-sm">
+                  Orquestación del conmutador local UCM6300, troncales SIP seguras con TLS/SRTP y matriz de códecs.
+                </p>
+              </div>
+              <div class="p-3.5 rounded bg-background border border-outline-subtle">
+                <span class="font-label text-label-sm text-primary block mb-1.5" data-design-text-token="label-sm">Módulos técnicos</span>
+                <ul class="font-body text-body-sm text-on-surface-muted space-y-1">
+                  <li>• Topología VLAN de voz y SBC</li>
+                  <li>• Troncales SIP con certificados TLS</li>
+                  <li>• Prioridad de códecs Opus y G.711u</li>
+                </ul>
+              </div>
+            </div>
+            <a href="../04-tutorial-troncal-sip/ConfiguracionTroncalSipTls.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-surface-alt transition-colors duration-state-change">
+              <span>Explorar manual</span>
+            </a>
+          </article>
+
+          <!-- Colección 3: Teléfonos IP -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-md p-6 flex flex-col justify-between gap-5 h-full">
+            <div class="flex flex-col gap-4">
+              <header class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <path d="M9 9h6v4H9zM9 17h.01M12 17h.01M15 17h.01"></path>
+                  </svg>
+                </div>
+                <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">v1.0 · 17 págs.</span>
+              </header>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Uso y operación de teléfonos IP</h3>
+                <p class="font-body text-body-sm text-on-surface-muted mt-2" data-design-text-token="body-sm">
+                  Guía práctica para escritorio, desvío horario y marcación E911.
+                </p>
+              </div>
+              <div class="p-3.5 rounded bg-background border border-outline-subtle">
+                <span class="font-label text-label-sm text-secondary-text block mb-1.5" data-design-text-token="label-sm">Temas operativos</span>
+                <ul class="font-body text-body-sm text-on-surface-muted space-y-1">
+                  <li>• Transferencia atendida y ciega</li>
+                  <li>• Códigos DID y buzón institucional</li>
+                  <li>• Protocolo de emergencia E911</li>
+                </ul>
+              </div>
+            </div>
+            <a href="../02-guia-zoom-phone/DarAltaUsuarioZoomPhone.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-surface-alt transition-colors duration-state-change">
+              <span>Consultar guía IP</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Procedimientos de consulta frecuente y guías destacadas -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-outline pb-2.5">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Procedimientos de consulta frecuente</h2>
+            <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Acceso directo</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="../02-guia-zoom-phone/DarAltaUsuarioZoomPhone.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline rounded-md p-5 flex flex-col justify-between gap-3 hover:border-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-sm bg-surface-alt text-on-primary-container font-label text-label-sm">Zoom Phone</span>
+                <span class="font-label text-label-sm text-text-secondary tabular-nums">5 min · Básico</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Dar de alta un usuario en Zoom Phone</h3>
+                <p class="font-body text-body-sm text-on-surface-muted mt-1">Asignación de licencia, número de extensión y sede institucional.</p>
+              </div>
+            </a>
+
+            <a href="../04-tutorial-troncal-sip/ConfiguracionTroncalSipTls.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline rounded-md p-5 flex flex-col justify-between gap-3 hover:border-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">PBX Grandstream</span>
+                <span class="font-label text-label-sm text-text-secondary tabular-nums">12 min · Avanzado</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Configuración de troncal SIP e interconexión TLS</h3>
+                <p class="font-body text-body-sm text-on-surface-muted mt-1">Cifrado TLS 1.3, SRTP y validación con Gateway SBC.</p>
+              </div>
+            </a>
+
+            <a href="../03-modo-lectura-ampliado/ModoLecturaAmpliado130.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline rounded-md p-5 flex flex-col justify-between gap-3 hover:border-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-sm bg-surface-alt text-on-primary-container font-label text-label-sm">Accesibilidad</span>
+                <span class="font-label text-label-sm text-text-secondary tabular-nums">Zoom 130%</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Modo de lectura ampliado en consola</h3>
+                <p class="font-body text-body-sm text-on-surface-muted mt-1">Lectura cómoda para puestos de monitoreo NOC y pantallas 4K.</p>
+              </div>
+            </a>
+
+            <a href="../05-biblioteca-componentes/BibliotecaComponentes.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline rounded-md p-5 flex flex-col justify-between gap-3 hover:border-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Tema visual</span>
+                <span class="font-label text-label-sm text-text-secondary">Referencia</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Biblioteca de componentes editoriales</h3>
+                <p class="font-body text-body-sm text-on-surface-muted mt-1">Catálogo completo de iconografía SVG, tipografía y bloques.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Accesos rápidos y estado offline -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <div class="border-b border-outline pb-2.5">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Accesos rápidos</h2>
+          </div>
+          <div class="bg-surface border border-outline rounded-md p-5 flex flex-col gap-3">
+            <a href="../02-guia-zoom-phone/DarAltaUsuarioZoomPhone.html" class="flex items-center justify-between py-2 border-b border-outline-subtle text-on-surface hover:text-primary transition-colors duration-state-change">
+              <span class="font-body text-body-sm font-medium">Guía destacada: Alta de usuario</span>
+              <span class="font-mono text-mono-sm text-secondary-text">→</span>
+            </a>
+            <a href="../04-tutorial-troncal-sip/ConfiguracionTroncalSipTls.html" class="flex items-center justify-between py-2 border-b border-outline-subtle text-on-surface hover:text-primary transition-colors duration-state-change">
+              <span class="font-body text-body-sm font-medium">Tutorial técnico: Troncal SIP/TLS</span>
+              <span class="font-mono text-mono-sm text-secondary-text">→</span>
+            </a>
+            <a href="../05-biblioteca-componentes/BibliotecaComponentes.html" class="flex items-center justify-between py-2 text-on-surface hover:text-primary transition-colors duration-state-change">
+              <span class="font-body text-body-sm font-medium">Catálogo visual Knowledge Studio</span>
+              <span class="font-mono text-mono-sm text-secondary-text">→</span>
+            </a>
+          </div>
+
+          <div class="p-5 rounded-md bg-surface-alt border border-outline flex items-start gap-3">
+            <svg class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 16v-4"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-on-primary-container" data-design-text-token="label-lg">Consulta 100% offline</span>
+              <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">
+                Esta biblioteca reside en un único archivo HTML autocontenido. No requiere conexión a internet ni servidores externos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pie de página tipo colofón editorial -->
+      <footer class="mt-4 pt-8 border-t border-outline text-body-sm text-on-surface-muted">
+        <div class="bg-surface border border-outline rounded-md p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-5 flex flex-col gap-1.5">
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Knowledge Studio — Manual de Telefonía IP</span>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+              Cliente: <strong class="font-semibold text-on-surface">Universidad Autónoma de la Ciudad de México</strong> · Elaborado por <strong class="font-semibold text-on-surface">Netjer Networks</strong>.
+            </p>
+            <p class="font-label text-label-sm text-warning mt-1" data-design-text-token="label-sm">Aviso: Documentación técnica de uso interno institucional.</p>
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-1 font-body text-body-sm">
+            <span class="font-label text-label-sm uppercase text-text-secondary" data-design-text-token="label-sm">Edición y archivo</span>
+            <span class="tabular-nums">Versión 2.4 · Generado: 24 nov 2026</span>
+            <span>Archivo HTML autocontenido · Consulta offline</span>
+          </div>
+          <div class="md:col-span-3 flex flex-col md:items-end gap-2 font-label text-label-lg">
+            <a href="#" class="text-primary hover:underline">Índice general</a>
+            <a href="#top" onclick="window.scrollTo({top:0,behavior:&#39;smooth&#39;});return false;" class="text-on-surface-muted hover:text-primary">Volver al inicio ↑</a>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('toggle-sidebar-btn');
+      var sidebar = document.getElementById('left-sidebar');
+      if (btn && sidebar) {
+        btn.addEventListener('click', function () {
+          sidebar.classList.toggle('lg:flex');
+          sidebar.classList.toggle('hidden');
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          var input = document.getElementById('global-search');
+          if (input) input.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

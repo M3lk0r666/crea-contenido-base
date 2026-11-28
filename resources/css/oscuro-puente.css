@@ -1,0 +1,263 @@
+/*
+ * Puente del modo oscuro.
+ *
+ * El portal se está rediseñando vista por vista. Las vistas ya rediseñadas
+ * traen sus propias clases dark:, que pesan lo mismo que estas reglas pero
+ * salen después en la hoja, así que ganan. Las que todavía no se rediseñan
+ * usan colores claros fijos (bg-white, text-gray-900…): aquí se traducen a su
+ * equivalente oscuro para que el modo oscuro funcione en todo el portal.
+ *
+ * Conforme se rediseñe cada vista, estas reglas dejan de hacer falta para
+ * ella; cuando no quede ninguna sin rediseñar, este archivo se puede borrar.
+ *
+ * Excepción: .documento (la vista previa del entregable, que lleva los colores
+ * del tema del cliente) y .modo-claro se quedan claros, como papel.
+ *
+ * Generado: si se agregan colores nuevos en vistas sin rediseño, agregar su
+ * regla aquí con la misma forma.
+ */
+
+/* El navegador dibuja barras de desplazamiento y controles nativos en oscuro */
+.dark { color-scheme: dark; }
+
+/* La vista previa del documento conserva su aspecto de papel */
+.dark .documento { color-scheme: light; background-color: #fff; }
+.dark :where(.documento):not([class*="p-"]) { padding: 1.25rem; border-radius: 0.75rem; }
+
+/* Campos de formulario sin clases de color propias */
+/* Los de WireUI son transparentes dentro de su propio marco: esos no se tocan */
+.dark :is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), select, textarea):where(:not(.bg-transparent, .documento *, .modo-claro *)) {
+    background-color: rgb(15 23 42);
+    border-color: rgb(51 65 85);
+    color: rgb(241 245 249);
+}
+.dark :where(input, textarea)::placeholder { color: rgb(100 116 139); }
+.dark :is(input[type=checkbox], input[type=radio]):where(:not(:checked, .documento *)) {
+    background-color: rgb(15 23 42);
+    border-color: rgb(71 85 105);
+}
+
+/* Texto largo (guías, políticas) */
+.dark .prose:where(:not(.documento *)) {
+    --tw-prose-body: rgb(203 213 225);
+    --tw-prose-headings: rgb(241 245 249);
+    --tw-prose-links: rgb(165 180 252);
+    --tw-prose-bold: rgb(241 245 249);
+    --tw-prose-code: rgb(241 245 249);
+    --tw-prose-hr: rgb(51 65 85);
+    --tw-prose-th-borders: rgb(51 65 85);
+    --tw-prose-td-borders: rgb(30 41 59);
+    --tw-prose-bullets: rgb(100 116 139);
+    --tw-prose-counters: rgb(148 163 184);
+    --tw-prose-quotes: rgb(203 213 225);
+    --tw-prose-quote-borders: rgb(51 65 85);
+}
+
+/* Traducción de colores claros fijos */
+.dark .bg-white:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(15 23 42 / 1); }
+.dark .bg-white\/90:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(15 23 42 / 0.9); }
+.dark .bg-white\/95:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(15 23 42 / 0.95); }
+.dark .bg-gray-50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 0.6); }
+.dark .bg-gray-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 1); }
+.dark .bg-gray-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(51 65 85 / 1); }
+.dark .text-gray-900:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(241 245 249 / 1); }
+.dark .text-gray-800:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(241 245 249 / 1); }
+.dark .text-gray-700:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(203 213 225 / 1); }
+.dark .text-gray-600:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(203 213 225 / 1); }
+.dark .text-gray-500:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(148 163 184 / 1); }
+.dark .text-gray-400:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(100 116 139 / 1); }
+.dark .text-gray-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(71 85 105 / 1); }
+.dark .border-gray-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(30 41 59 / 1); }
+.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]):where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(30 41 59 / 1); }
+.dark .border-gray-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(30 41 59 / 1); }
+.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]):where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(30 41 59 / 1); }
+.dark .border-gray-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(51 65 85 / 1); }
+.dark .divide-gray-300 > :not([hidden]) ~ :not([hidden]):where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(51 65 85 / 1); }
+.dark .hover\:bg-gray-50:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 0.6); }
+.dark .hover\:bg-gray-100:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 1); }
+.dark .hover\:bg-gray-200:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(51 65 85 / 1); }
+.dark .hover\:text-gray-900:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(241 245 249 / 1); }
+.dark .hover\:text-gray-800:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(241 245 249 / 1); }
+.dark .hover\:text-gray-700:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(241 245 249 / 1); }
+.dark .hover\:text-gray-500:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(203 213 225 / 1); }
+.dark .hover\:border-gray-300:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(71 85 105 / 1); }
+.dark .focus\:bg-gray-50:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 1); }
+.dark .focus\:bg-gray-100:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 1); }
+.dark .bg-slate-50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 0.6); }
+.dark .bg-slate-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 1); }
+.dark .bg-slate-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(51 65 85 / 1); }
+.dark .text-slate-900:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(241 245 249 / 1); }
+.dark .text-slate-800:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(241 245 249 / 1); }
+.dark .text-slate-700:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(203 213 225 / 1); }
+.dark .text-slate-600:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(203 213 225 / 1); }
+.dark .text-slate-500:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(148 163 184 / 1); }
+.dark .text-slate-400:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(100 116 139 / 1); }
+.dark .text-slate-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(71 85 105 / 1); }
+.dark .border-slate-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(30 41 59 / 1); }
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]):where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(30 41 59 / 1); }
+.dark .border-slate-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(30 41 59 / 1); }
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]):where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(30 41 59 / 1); }
+.dark .border-slate-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(51 65 85 / 1); }
+.dark .divide-slate-300 > :not([hidden]) ~ :not([hidden]):where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(51 65 85 / 1); }
+.dark .hover\:bg-slate-50:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 0.6); }
+.dark .hover\:bg-slate-100:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 1); }
+.dark .hover\:bg-slate-200:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(51 65 85 / 1); }
+.dark .hover\:text-slate-900:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(241 245 249 / 1); }
+.dark .hover\:text-slate-800:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(241 245 249 / 1); }
+.dark .hover\:text-slate-700:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(241 245 249 / 1); }
+.dark .hover\:text-slate-500:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(203 213 225 / 1); }
+.dark .hover\:border-slate-300:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(71 85 105 / 1); }
+.dark .focus\:bg-slate-50:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 1); }
+.dark .focus\:bg-slate-100:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(30 41 59 / 1); }
+.dark .bg-blue-50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(59 130 246 / 0.1); }
+.dark .bg-blue-50\/50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(59 130 246 / 0.06); }
+.dark .bg-blue-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(59 130 246 / 0.2); }
+.dark .text-blue-700:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(147 197 253 / 1); }
+.dark .text-blue-800:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(147 197 253 / 1); }
+.dark .text-blue-900:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(147 197 253 / 1); }
+.dark .text-blue-600:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(96 165 250 / 1); }
+.dark .border-blue-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(59 130 246 / 0.2); }
+.dark .border-blue-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(59 130 246 / 0.3); }
+.dark .border-blue-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(59 130 246 / 0.4); }
+.dark .hover\:bg-blue-50:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(59 130 246 / 0.1); }
+.dark .hover\:bg-blue-100:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(59 130 246 / 0.2); }
+.dark .hover\:border-blue-300:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(59 130 246 / 0.5); }
+.dark .hover\:border-blue-400:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(59 130 246 / 0.6); }
+.dark .hover\:text-blue-700:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(147 197 253 / 1); }
+.dark .hover\:text-blue-800:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(147 197 253 / 1); }
+.dark .hover\:text-blue-900:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(147 197 253 / 1); }
+.dark .focus\:bg-blue-50:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(59 130 246 / 0.1); }
+.dark .focus\:bg-blue-100:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(59 130 246 / 0.2); }
+.dark .bg-indigo-50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(99 102 241 / 0.1); }
+.dark .bg-indigo-50\/50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(99 102 241 / 0.06); }
+.dark .bg-indigo-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(99 102 241 / 0.2); }
+.dark .text-indigo-700:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(165 180 252 / 1); }
+.dark .text-indigo-800:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(165 180 252 / 1); }
+.dark .text-indigo-900:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(165 180 252 / 1); }
+.dark .text-indigo-600:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(129 140 248 / 1); }
+.dark .border-indigo-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(99 102 241 / 0.2); }
+.dark .border-indigo-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(99 102 241 / 0.3); }
+.dark .border-indigo-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(99 102 241 / 0.4); }
+.dark .hover\:bg-indigo-50:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(99 102 241 / 0.1); }
+.dark .hover\:bg-indigo-100:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(99 102 241 / 0.2); }
+.dark .hover\:border-indigo-300:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(99 102 241 / 0.5); }
+.dark .hover\:border-indigo-400:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(99 102 241 / 0.6); }
+.dark .hover\:text-indigo-700:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(165 180 252 / 1); }
+.dark .hover\:text-indigo-800:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(165 180 252 / 1); }
+.dark .hover\:text-indigo-900:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(165 180 252 / 1); }
+.dark .focus\:bg-indigo-50:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(99 102 241 / 0.1); }
+.dark .focus\:bg-indigo-100:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(99 102 241 / 0.2); }
+.dark .bg-red-50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(239 68 68 / 0.1); }
+.dark .bg-red-50\/50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(239 68 68 / 0.06); }
+.dark .bg-red-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(239 68 68 / 0.2); }
+.dark .text-red-700:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 165 165 / 1); }
+.dark .text-red-800:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 165 165 / 1); }
+.dark .text-red-900:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 165 165 / 1); }
+.dark .text-red-600:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(248 113 113 / 1); }
+.dark .border-red-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(239 68 68 / 0.2); }
+.dark .border-red-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(239 68 68 / 0.3); }
+.dark .border-red-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(239 68 68 / 0.4); }
+.dark .hover\:bg-red-50:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(239 68 68 / 0.1); }
+.dark .hover\:bg-red-100:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(239 68 68 / 0.2); }
+.dark .hover\:border-red-300:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(239 68 68 / 0.5); }
+.dark .hover\:border-red-400:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(239 68 68 / 0.6); }
+.dark .hover\:text-red-700:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 165 165 / 1); }
+.dark .hover\:text-red-800:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 165 165 / 1); }
+.dark .hover\:text-red-900:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 165 165 / 1); }
+.dark .focus\:bg-red-50:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(239 68 68 / 0.1); }
+.dark .focus\:bg-red-100:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(239 68 68 / 0.2); }
+.dark .bg-green-50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(34 197 94 / 0.1); }
+.dark .bg-green-50\/50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(34 197 94 / 0.06); }
+.dark .bg-green-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(34 197 94 / 0.2); }
+.dark .text-green-700:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(134 239 172 / 1); }
+.dark .text-green-800:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(134 239 172 / 1); }
+.dark .text-green-900:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(134 239 172 / 1); }
+.dark .text-green-600:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(74 222 128 / 1); }
+.dark .border-green-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(34 197 94 / 0.2); }
+.dark .border-green-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(34 197 94 / 0.3); }
+.dark .border-green-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(34 197 94 / 0.4); }
+.dark .hover\:bg-green-50:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(34 197 94 / 0.1); }
+.dark .hover\:bg-green-100:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(34 197 94 / 0.2); }
+.dark .hover\:border-green-300:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(34 197 94 / 0.5); }
+.dark .hover\:border-green-400:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(34 197 94 / 0.6); }
+.dark .hover\:text-green-700:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(134 239 172 / 1); }
+.dark .hover\:text-green-800:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(134 239 172 / 1); }
+.dark .hover\:text-green-900:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(134 239 172 / 1); }
+.dark .focus\:bg-green-50:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(34 197 94 / 0.1); }
+.dark .focus\:bg-green-100:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(34 197 94 / 0.2); }
+.dark .bg-emerald-50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(16 185 129 / 0.1); }
+.dark .bg-emerald-50\/50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(16 185 129 / 0.06); }
+.dark .bg-emerald-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(16 185 129 / 0.2); }
+.dark .text-emerald-700:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(110 231 183 / 1); }
+.dark .text-emerald-800:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(110 231 183 / 1); }
+.dark .text-emerald-900:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(110 231 183 / 1); }
+.dark .text-emerald-600:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(52 211 153 / 1); }
+.dark .border-emerald-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(16 185 129 / 0.2); }
+.dark .border-emerald-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(16 185 129 / 0.3); }
+.dark .border-emerald-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(16 185 129 / 0.4); }
+.dark .hover\:bg-emerald-50:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(16 185 129 / 0.1); }
+.dark .hover\:bg-emerald-100:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(16 185 129 / 0.2); }
+.dark .hover\:border-emerald-300:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(16 185 129 / 0.5); }
+.dark .hover\:border-emerald-400:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(16 185 129 / 0.6); }
+.dark .hover\:text-emerald-700:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(110 231 183 / 1); }
+.dark .hover\:text-emerald-800:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(110 231 183 / 1); }
+.dark .hover\:text-emerald-900:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(110 231 183 / 1); }
+.dark .focus\:bg-emerald-50:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(16 185 129 / 0.1); }
+.dark .focus\:bg-emerald-100:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(16 185 129 / 0.2); }
+.dark .bg-amber-50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(245 158 11 / 0.1); }
+.dark .bg-amber-50\/50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(245 158 11 / 0.06); }
+.dark .bg-amber-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(245 158 11 / 0.2); }
+.dark .text-amber-700:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 211 77 / 1); }
+.dark .text-amber-800:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 211 77 / 1); }
+.dark .text-amber-900:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 211 77 / 1); }
+.dark .text-amber-600:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(251 191 36 / 1); }
+.dark .border-amber-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(245 158 11 / 0.2); }
+.dark .border-amber-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(245 158 11 / 0.3); }
+.dark .border-amber-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(245 158 11 / 0.4); }
+.dark .hover\:bg-amber-50:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(245 158 11 / 0.1); }
+.dark .hover\:bg-amber-100:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(245 158 11 / 0.2); }
+.dark .hover\:border-amber-300:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(245 158 11 / 0.5); }
+.dark .hover\:border-amber-400:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(245 158 11 / 0.6); }
+.dark .hover\:text-amber-700:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 211 77 / 1); }
+.dark .hover\:text-amber-800:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 211 77 / 1); }
+.dark .hover\:text-amber-900:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(252 211 77 / 1); }
+.dark .focus\:bg-amber-50:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(245 158 11 / 0.1); }
+.dark .focus\:bg-amber-100:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(245 158 11 / 0.2); }
+.dark .bg-yellow-50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(234 179 8 / 0.1); }
+.dark .bg-yellow-50\/50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(234 179 8 / 0.06); }
+.dark .bg-yellow-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(234 179 8 / 0.2); }
+.dark .text-yellow-700:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(253 224 71 / 1); }
+.dark .text-yellow-800:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(253 224 71 / 1); }
+.dark .text-yellow-900:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(253 224 71 / 1); }
+.dark .text-yellow-600:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(250 204 21 / 1); }
+.dark .border-yellow-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(234 179 8 / 0.2); }
+.dark .border-yellow-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(234 179 8 / 0.3); }
+.dark .border-yellow-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(234 179 8 / 0.4); }
+.dark .hover\:bg-yellow-50:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(234 179 8 / 0.1); }
+.dark .hover\:bg-yellow-100:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(234 179 8 / 0.2); }
+.dark .hover\:border-yellow-300:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(234 179 8 / 0.5); }
+.dark .hover\:border-yellow-400:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(234 179 8 / 0.6); }
+.dark .hover\:text-yellow-700:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(253 224 71 / 1); }
+.dark .hover\:text-yellow-800:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(253 224 71 / 1); }
+.dark .hover\:text-yellow-900:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(253 224 71 / 1); }
+.dark .focus\:bg-yellow-50:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(234 179 8 / 0.1); }
+.dark .focus\:bg-yellow-100:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(234 179 8 / 0.2); }
+.dark .bg-purple-50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(168 85 247 / 0.1); }
+.dark .bg-purple-50\/50:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(168 85 247 / 0.06); }
+.dark .bg-purple-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(168 85 247 / 0.2); }
+.dark .text-purple-700:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(216 180 254 / 1); }
+.dark .text-purple-800:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(216 180 254 / 1); }
+.dark .text-purple-900:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(216 180 254 / 1); }
+.dark .text-purple-600:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(192 132 252 / 1); }
+.dark .border-purple-100:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(168 85 247 / 0.2); }
+.dark .border-purple-200:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(168 85 247 / 0.3); }
+.dark .border-purple-300:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(168 85 247 / 0.4); }
+.dark .hover\:bg-purple-50:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(168 85 247 / 0.1); }
+.dark .hover\:bg-purple-100:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(168 85 247 / 0.2); }
+.dark .hover\:border-purple-300:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(168 85 247 / 0.5); }
+.dark .hover\:border-purple-400:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { border-color: rgb(168 85 247 / 0.6); }
+.dark .hover\:text-purple-700:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(216 180 254 / 1); }
+.dark .hover\:text-purple-800:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(216 180 254 / 1); }
+.dark .hover\:text-purple-900:hover:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { color: rgb(216 180 254 / 1); }
+.dark .focus\:bg-purple-50:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(168 85 247 / 0.1); }
+.dark .focus\:bg-purple-100:focus:where(:not(.documento, .documento *, .modo-claro, .modo-claro *)) { background-color: rgb(168 85 247 / 0.2); }

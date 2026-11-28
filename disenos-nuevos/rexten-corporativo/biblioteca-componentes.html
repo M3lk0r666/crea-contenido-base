@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca de componentes visuales — Rexten Technical Docs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#1000F5',
+        'brand-black': '#000000',
+        'brand-white': '#FFFFFF',
+        'primary': '#003D9B',
+        'on-primary': '#FFFFFF',
+        'action': '#0052CC',
+        'on-action': '#FFFFFF',
+        'secondary': '#285AB9',
+        'on-secondary': '#FFFFFF',
+        'accent-light': '#709BFE',
+        'selected-container': '#DAE2FF',
+        'on-selected-container': '#001848',
+        'surface': '#FFFFFF',
+        'surface-aux': '#F4F5F7',
+        'surface-secondary': '#F3F3FD',
+        'surface-elevated': '#EDEDF8',
+        'outline': '#C3C6D6',
+        'on-surface': '#191B23',
+        'on-surface-variant': '#434654',
+        'on-surface-muted': '#737685',
+        'info': '#0052CC',
+        'info-container': '#EEF0FF',
+        'on-info-container': '#001848',
+        'success': '#137333',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D5325',
+        'warning': '#B06000',
+        'warning-container': '#FEF7E0',
+        'on-warning-container': '#5C3000',
+        'danger': '#BA1A1A',
+        'danger-container': '#FFDAD6',
+        'on-danger-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'nav': ['"Inter"', 'sans-serif'],
+        'meta': ['"Inter"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-xl-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['21px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '27px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '25px', fontWeight: '400' }],
+        'nav-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'nav-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'meta-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rexten-electric: #1000F5;
+      --rexten-primary: #003D9B;
+      --rexten-secondary: #285AB9;
+    }
+    .theme-preview-custom {
+      --rexten-primary: #0F4C81;
+      --rexten-secondary: #1B6CA8;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Barra superior fija -->
+  <header class="sticky top-0 z-30 h-[52px] bg-surface border-b border-outline px-6 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <svg class="w-7 h-7 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="4" fill="#FFFFFF"></rect>
+        <path d="M7 9H17.5C20.5 9 22.5 10.8 22.5 13.5C22.5 15.6 21.2 17.2 19.2 17.8L23 27H18.8L15.4 18.4H11V27H7V9ZM11 12.2V15.4H16.8C18 15.4 18.7 14.7 18.7 13.8C18.7 12.9 18 12.2 16.8 12.2H11Z" fill="#000000"></path>
+        <path d="M21.5 9L29 27M29 9L21.5 27" stroke="#1000F5" stroke-width="3.2" stroke-linecap="square"></path>
+      </svg>
+      <span class="font-headline text-label-lg text-on-surface">REXTEN TECHNICAL DOCS</span>
+      <span class="px-2 py-0.5 rounded-sm bg-selected-container font-meta text-meta-sm text-primary">Sistema de Diseño v2.4</span>
+    </div>
+    <a href="../01-inicio-catalogo/CentroDocumentacionTecnica.html" class="font-nav text-nav-sm text-action hover:underline">← Volver al catálogo</a>
+  </header>
+
+  <main class="flex-1 max-w-[1140px] w-full mx-auto px-6 sm:px-10 py-10 space-y-12">
+
+    <section class="pb-8 border-b border-outline">
+      <h1 data-design-text-token="headline-xl" class="font-headline text-headline-xl-mobile md:text-headline-xl text-primary mb-3">
+        Biblioteca de componentes visuales
+      </h1>
+      <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+        Vista previa integral de tokens, tipografía, estados interactivos, bloques informativos, tablas, código e iconografía SVG lineal de Rexten Technical Docs.
+      </p>
+    </section>
+
+    <!-- 1. Paleta de colores -->
+    <section class="space-y-4">
+      <h2 class="font-headline text-headline-lg text-primary">1. Paleta de colores corporativa y funcional</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
+        <div class="rounded border border-outline p-2.5 bg-surface">
+          <div class="h-10 rounded-sm bg-electric-blue mb-2"></div>
+          <p class="font-label text-label-sm text-on-surface">Azul eléctrico</p>
+          <p class="font-code text-meta-sm text-on-surface-muted">#1000F5</p>
+        </div>
+        <div class="rounded border border-outline p-2.5 bg-surface">
+          <div class="h-10 rounded-sm bg-primary mb-2"></div>
+          <p class="font-label text-label-sm text-on-surface">Azul corporativo</p>
+          <p class="font-code text-meta-sm text-on-surface-muted">#003D9B</p>
+        </div>
+        <div class="rounded border border-outline p-2.5 bg-surface">
+          <div class="h-10 rounded-sm bg-action mb-2"></div>
+          <p class="font-label text-label-sm text-on-surface">Azul enlaces</p>
+          <p class="font-code text-meta-sm text-on-surface-muted">#0052CC</p>
+        </div>
+        <div class="rounded border border-outline p-2.5 bg-surface">
+          <div class="h-10 rounded-sm bg-secondary mb-2"></div>
+          <p class="font-label text-label-sm text-on-surface">Azul secundario</p>
+          <p class="font-code text-meta-sm text-on-surface-muted">#285AB9</p>
+        </div>
+        <div class="rounded border border-outline p-2.5 bg-surface">
+          <div class="h-10 rounded-sm bg-selected-container mb-2"></div>
+          <p class="font-label text-label-sm text-on-surface">Selección</p>
+          <p class="font-code text-meta-sm text-on-surface-muted">#DAE2FF</p>
+        </div>
+        <div class="rounded border border-outline p-2.5 bg-surface">
+          <div class="h-10 rounded-sm bg-surface-aux border border-outline mb-2"></div>
+          <p class="font-label text-label-sm text-on-surface">Fondo auxiliar</p>
+          <p class="font-code text-meta-sm text-on-surface-muted">#F4F5F7</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tipografía -->
+    <section class="space-y-4">
+      <h2 class="font-headline text-headline-lg text-primary">2. Jerarquía tipográfica (Inter + Source Code Pro)</h2>
+      <div class="rounded border border-outline p-6 space-y-3 bg-surface">
+        <p class="font-headline text-headline-xl text-primary">H1 — Título principal de documento (34px / 600)</p>
+        <p class="font-headline text-headline-lg text-on-surface">H2 — Encabezado de sección técnica (26px / 600)</p>
+        <p class="font-headline text-headline-md text-on-surface">H3 — Subsección o paso numerado (21px / 600)</p>
+        <p class="font-headline text-headline-sm text-on-surface">H4 — Subtítulo de bloque o tabla (17px / 600)</p>
+        <p class="font-body text-body-md text-on-surface">Texto principal (15px, interlineado 1.67): Lectura continua y clara con <a href="#" class="text-action hover:underline">enlaces funcionales</a> y <code class="font-code text-code-md px-1.5 py-0.5 rounded-sm bg-surface-secondary text-primary">código en línea</code>.</p>
+      </div>
+    </section>
+
+    <!-- 3. Botones y estados interactivos -->
+    <section class="space-y-4">
+      <h2 class="font-headline text-headline-lg text-primary">3. Botones y estados (Normal, Hover, Focus, Disabled)</h2>
+      <div class="rounded border border-outline p-6 flex flex-wrap items-center gap-4 bg-surface">
+        <button type="button" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg">Primary (Normal)</button>
+        <button type="button" class="px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg">Primary (Hover)</button>
+        <button type="button" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg ring-2 ring-electric-blue ring-offset-2">Primary (Focus)</button>
+        <button type="button" class="px-4 py-2 rounded bg-surface border border-outline text-action hover:bg-surface-secondary font-label text-label-lg">Secondary</button>
+        <button type="button" disabled class="px-4 py-2 rounded bg-surface-aux border border-outline text-on-surface-variant font-label text-label-lg cursor-not-allowed">Disabled</button>
+      </div>
+    </section>
+
+    <!-- 4. Bloques informativos -->
+    <section class="space-y-4">
+      <h2 class="font-headline text-headline-lg text-primary">4. Bloques informativos (estilo Apache Guacamole)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded border border-outline border-l-4 border-l-info bg-surface overflow-hidden">
+          <div class="px-4 py-2 bg-info-container border-b border-outline font-label text-label-lg text-on-info-container">Nota informativa / Importante</div>
+          <div class="p-4 font-body text-body-md text-on-surface">Contexto técnico relevante para el administrador.</div>
+        </div>
+        <div class="rounded border border-outline border-l-4 border-l-success bg-surface overflow-hidden">
+          <div class="px-4 py-2 bg-success-container border-b border-outline font-label text-label-lg text-on-success-container">Consejo / Resultado satisfactorio</div>
+          <div class="p-4 font-body text-body-md text-on-surface">Confirmación de operación exitosa o buena práctica.</div>
+        </div>
+        <div class="rounded border border-outline border-l-4 border-l-warning bg-surface overflow-hidden">
+          <div class="px-4 py-2 bg-warning-container border-b border-outline font-label text-label-lg text-on-warning-container">Precaución / Advertencia</div>
+          <div class="p-4 font-body text-body-md text-on-surface">Validación previa requerida antes de aplicar cambios.</div>
+        </div>
+        <div class="rounded border border-outline border-l-4 border-l-danger bg-surface overflow-hidden">
+          <div class="px-4 py-2 bg-danger-container border-b border-outline font-label text-label-lg text-on-danger-container">Peligro / Seguridad</div>
+          <div class="p-4 font-body text-body-md text-on-surface">Riesgo crítico de interrupción o seguridad.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Familia de iconos SVG lineales originales -->
+    <section class="space-y-4">
+      <h2 class="font-headline text-headline-lg text-primary">5. Familia de iconos SVG lineales autocontenidos</h2>
+      <div class="rounded border border-outline p-5 grid grid-cols-4 sm:grid-cols-8 gap-4 bg-surface text-primary">
+        <div class="flex flex-col items-center gap-1.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span class="font-meta text-meta-sm text-on-surface-muted">Docs</span>
+        </div>
+        <div class="flex flex-col items-center gap-1.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"></path></svg>
+          <span class="font-meta text-meta-sm text-on-surface-muted">Telefonía</span>
+        </div>
+        <div class="flex flex-col items-center gap-1.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect></svg>
+          <span class="font-meta text-meta-sm text-on-surface-muted">Servidor</span>
+        </div>
+        <div class="flex flex-col items-center gap-1.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span class="font-meta text-meta-sm text-on-surface-muted">Seguridad</span>
+        </div>
+        <div class="flex flex-col items-center gap-1.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span class="font-meta text-meta-sm text-on-surface-muted">Buscar</span>
+        </div>
+        <div class="flex flex-col items-center gap-1.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="font-meta text-meta-sm text-on-surface-muted">Imprimir</span>
+        </div>
+        <div class="flex flex-col items-center gap-1.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <span class="font-meta text-meta-sm text-on-surface-muted">Validar</span>
+        </div>
+        <div class="flex flex-col items-center gap-1.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"></path></svg>
+          <span class="font-meta text-meta-sm text-on-surface-muted">Ajustes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Personalización mediante variables CSS -->
+    <section class="space-y-4">
+      <h2 class="font-headline text-headline-lg text-primary">6. Personalización corporativa mediante variables CSS</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded border border-outline p-5 bg-surface space-y-2">
+          <span class="font-meta text-meta-sm text-on-surface-muted uppercase">Tema por defecto (REXTEN)</span>
+          <h3 class="font-headline text-headline-md text-primary">Encabezado primario (#003D9B)</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Los colores semánticos permanecen constantes.</p>
+        </div>
+        <div class="theme-preview-custom rounded border border-outline p-5 bg-surface space-y-2">
+          <span class="font-meta text-meta-sm text-on-surface-muted uppercase">Ejemplo personalizado (2 variables CSS)</span>
+          <h3 class="font-headline text-headline-md" style="color: var(--rexten-primary);">Encabezado adaptado (--rexten-primary)</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Sobrescribe únicamente <code class="font-code text-code-md">--rexten-primary</code> y <code class="font-code text-code-md">--rexten-secondary</code>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+
+</body></html>

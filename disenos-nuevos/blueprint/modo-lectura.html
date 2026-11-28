@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modo de Lectura Ampliado (130%) — Blueprint Engineering | Netjer Networks · UACM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#12304A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE6F0',
+        'on-primary-container': '#12304A',
+        'secondary': '#007EA7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EAF3F8',
+        'on-secondary-container': '#004D67',
+        'background': '#F7F9FC',
+        'on-background': '#17232E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17232E',
+        'surface-tech': '#EAF3F8',
+        'on-surface-tech': '#12304A',
+        'surface-variant': '#E6EEF5',
+        'on-surface-variant': '#435364',
+        'outline': '#7A8FA3',
+        'outline-variant': '#C7D5E0',
+        'success': '#157347',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F6EE',
+        'on-success-container': '#0F5132',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF5E7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEECEC',
+        'on-error-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-tech': ['11px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-toggle': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bp-primary: #12304A;
+      --bp-secondary: #007EA7;
+    }
+    .bg-blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(18, 48, 74, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 48, 74, 0.055) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .reading-scale-130 {
+      font-size: 130%;
+      line-height: 1.65;
+    }
+    @media print {
+      aside, header button, .no-print { display: none !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- GLOBAL TOP BAR (IDENTICAL SHELL, 130% ACTIVE) -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant h-14 px-4 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="sidebar-toggle" type="button" aria-label="Alternar menú lateral" aria-expanded="true" class="inline-flex items-center justify-center w-8 h-8 bg-surface text-primary border border-outline-variant rounded hover:border-secondary hover:bg-surface-tech transition-colors duration-state-change shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+          <path d="M3 5h14M3 10h14M3 15h10"></path>
+        </svg>
+      </button>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 bg-primary text-on-primary rounded flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+            <rect x="3" y="3" width="18" height="18"></rect>
+            <path d="M8 16V8l8 8V8"></path>
+          </svg>
+        </div>
+        <div class="min-w-0 leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="font-headline text-label-md font-semibold text-primary truncate">Netjer Networks</span>
+            <span class="hidden sm:inline-block font-mono text-mono-sm text-on-secondary-container bg-surface-tech border border-outline-variant px-1.5 py-0.5 rounded-sm tabular-nums">3 docs · 103 págs</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant truncate">Universidad Autónoma de la Ciudad de México</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden md:flex flex-1 max-w-md">
+      <label class="w-full relative flex items-center bg-background border border-outline-variant rounded px-3 py-1.5 focus-within:border-secondary focus-within:bg-surface transition-colors duration-state-change">
+        <svg class="w-4 h-4 text-on-surface-variant mr-2 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5"></circle>
+          <path d="M12.5 12.5L17 17"></path>
+        </svg>
+        <input id="global-search" type="search" placeholder="Buscar procedimientos, códigos, IP o configuración..." class="w-full bg-transparent border-none p-0 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        <kbd class="ml-2 px-1.5 py-0.5 bg-surface border border-outline-variant rounded-sm font-mono text-mono-sm text-on-surface-variant shrink-0">Ctrl + K</kbd>
+      </label>
+    </div>
+
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div class="flex items-center bg-background border border-outline-variant rounded p-0.5" role="group" aria-label="Controles de escala de lectura">
+        <button type="button" class="px-2 py-1 font-mono text-mono-sm text-primary hover:bg-surface rounded-sm">A−</button>
+        <span class="px-2 py-1 font-mono text-mono-sm text-on-primary bg-primary border border-primary rounded-sm tabular-nums">130%</span>
+        <button type="button" class="px-2 py-1 font-mono text-mono-sm text-primary hover:bg-surface rounded-sm">A+</button>
+        <button type="button" class="px-2 py-1 font-label text-label-tech uppercase text-on-secondary-container hover:bg-surface rounded-sm">Auto</button>
+      </div>
+      <div class="hidden sm:flex items-center gap-1.5 pl-2 border-l border-outline-variant">
+        <span class="px-2.5 py-1 bg-primary-container text-on-primary-container border border-outline-variant rounded font-label text-label-tech uppercase tracking-wider">UACM</span>
+        <div class="w-7 h-7 bg-primary text-on-primary rounded flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+            <path d="M4 17V7l6-4 6 4v10M8 17v-5h4v5"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE SHELL -->
+  <div class="flex-1 flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- COLLAPSIBLE LEFT SIDEBAR -->
+    <aside id="doc-sidebar" class="w-64 shrink-0 bg-surface border-r border-outline-variant min-h-[1024px] flex flex-col justify-between transition-all duration-panel-toggle" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <nav class="p-3 space-y-5" aria-label="Navegación de documentación">
+        <div class="flex items-center justify-between px-2 pt-1 pb-2 border-b border-outline-variant">
+          <span class="font-label text-label-tech uppercase text-on-surface-variant">ESTRUCTURA DE GUÍA</span>
+          <span class="font-mono text-mono-sm text-on-secondary-container bg-surface-tech border border-outline-variant px-1.5 py-0.5 rounded-sm">v2.4</span>
+        </div>
+        <div>
+          <p class="px-2 mb-1.5 font-label text-label-tech uppercase text-on-surface-variant">VISTA GENERAL</p>
+          <ul class="space-y-1">
+            <li>
+              <a href="../01-inicio-catalogo/InicioYCatalogo.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-tech hover:text-primary font-body text-body-sm">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                  <rect x="3" y="3" width="6" height="6"></rect><rect x="11" y="3" width="6" height="6"></rect>
+                  <rect x="3" y="11" width="6" height="6"></rect><rect x="11" y="11" width="6" height="6"></rect>
+                </svg>
+                <span>Inicio y Catálogo</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="px-2 mb-1.5 font-label text-label-tech uppercase text-primary">01 · GUÍA ZOOM PHONE</p>
+          <ul class="space-y-0.5">
+            <li><a href="#" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-tech hover:text-primary font-body text-body-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1.1</span><span>Acceso al portal</span></a></li>
+            <li><a href="#" aria-current="page" class="flex items-center gap-2 px-2.5 py-1.5 rounded bg-primary text-on-primary font-body text-body-sm font-medium"><span class="font-mono text-mono-sm tabular-nums">1.2</span><span>Usuarios y licencias</span></a></li>
+            <li><a href="#" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-tech hover:text-primary font-body text-body-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1.3</span><span>Áreas comunes</span></a></li>
+            <li><a href="#" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-tech hover:text-primary font-body text-body-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1.4</span><span>Aprovisionamiento IP</span></a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="p-3 m-3 bg-surface-tech border border-outline-variant rounded">
+        <p class="font-label text-label-tech uppercase text-primary mb-1">Soporte Netjer</p>
+        <p class="font-body text-body-sm text-on-surface-variant mb-2">Mesa técnica autorizada UACM.</p>
+        <div class="font-mono text-mono-sm text-primary bg-surface border border-outline-variant px-2 py-1 rounded-sm text-center">NOC EXT. *8900</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT (130% ENLARGED READING MODE, COLLAPSED RIGHT INDEX) -->
+    <main class="flex-1 min-w-0 flex flex-col justify-between">
+      <div class="max-w-4xl w-full mx-auto px-6 py-6 space-y-6">
+
+        <!-- Reading Mode 130% Status Bar + Collapsed Contextual Index Toggle -->
+        <div class="bg-surface-tech border border-secondary rounded p-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 bg-primary text-on-primary rounded-sm font-mono text-mono-sm tabular-nums">130% ACTIVO</span>
+            <p class="font-body text-body-sm text-primary">
+              Modo de lectura ampliado para monitores Full HD, QHD, 4K y pantallas compactas. Índice contextual contraído.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="toggle-toc" type="button" class="px-2.5 py-1 bg-surface text-primary border border-outline-variant rounded font-body text-label-md hover:border-secondary">
+              Mostrar índice
+            </button>
+            <a href="../02-procedimiento-estandar/DarDeAltaUsuarioZoomPhone.html" class="px-2.5 py-1 bg-surface text-on-secondary-container border border-outline-variant rounded font-body text-label-md hover:border-secondary">
+              Restablecer 100%
+            </a>
+          </div>
+        </div>
+
+        <!-- Collapsible Contextual Index (Collapsed by default to free horizontal space) -->
+        <div id="collapsed-toc" class="hidden bg-surface border border-outline-variant rounded p-4">
+          <p class="font-label text-label-tech uppercase text-primary mb-2">EN ESTE PROCEDIMIENTO (ÍNDICE CONTEXTUAL)</p>
+          <div class="flex flex-wrap gap-3 font-body text-body-sm">
+            <a href="#prereq-130" class="text-on-secondary-container underline">1. Prerrequisitos</a>
+            <a href="#pasos-130" class="text-on-secondary-container underline">2. Pasos 01 a 05</a>
+            <a href="#verif-130" class="text-on-secondary-container underline">3. Validación</a>
+          </div>
+        </div>
+
+        <!-- SCALED READING CONTENT (130%, ZERO HORIZONTAL OVERFLOW) -->
+        <div class="reading-scale-130 space-y-6 break-words">
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+            <span class="font-label text-label-tech uppercase text-on-secondary-container">PROCEDIMIENTO OFICIAL · DOC-ZP-USR-02</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">TIEMPO: 6 MIN · NIVEL: PBX-ADMIN-L2</span>
+          </div>
+
+          <header class="space-y-3">
+            <h1 class="font-headline text-headline-lg text-primary text-balance">
+              1.2.1 Dar de alta un usuario en Zoom Phone
+            </h1>
+            <p class="font-body text-on-surface-variant text-pretty">
+              Procedimiento operativo para asignar licencia de telefonía IP, número de extensión institucional y perfil de llamadas a un usuario de la Universidad Autónoma de la Ciudad de México.
+            </p>
+          </header>
+
+          <!-- Prerequisites -->
+          <section id="prereq-130" class="bg-surface-tech border border-outline-variant rounded p-5 space-y-3">
+            <h2 class="font-headline text-headline-md text-primary">Antes de empezar (Prerrequisitos)</h2>
+            <ul class="space-y-2 text-on-surface">
+              <li>• Cuenta institucional activa con dominio <code class="font-mono bg-surface border border-outline-variant px-1.5 py-0.5 rounded-sm">@uacm.edu.mx</code>.</li>
+              <li>• Licencia disponible en el pool <strong>Zoom Phone Pro UACM</strong>.</li>
+              <li>• Extensión interna asignada (bloque <code class="font-mono bg-surface border border-outline-variant px-1.5 py-0.5 rounded-sm">4100–4199</code>).</li>
+            </ul>
+          </section>
+
+          <!-- Steps adapted to 130% width -->
+          <section id="pasos-130" class="space-y-5">
+            <h2 class="font-headline text-headline-md text-primary border-b border-outline-variant pb-2">Pasos de ejecución</h2>
+
+            <article class="bg-surface border border-outline-variant rounded p-5 space-y-2">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 bg-primary text-on-primary rounded font-mono flex items-center justify-center shrink-0 tabular-nums">01</span>
+                <h3 class="font-headline text-headline-sm text-primary">Acceder a Usuarios y Salas</h3>
+              </div>
+              <p class="text-on-surface-variant">
+                Expanda <strong>Administración del sistema de telefonía</strong> en el menú lateral y seleccione <strong>Usuarios y salas</strong>.
+              </p>
+            </article>
+
+            <article class="bg-surface border border-outline-variant rounded p-5 space-y-2">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 bg-primary text-on-primary rounded font-mono flex items-center justify-center shrink-0 tabular-nums">02</span>
+                <h3 class="font-headline text-headline-sm text-primary">Seleccionar colaborador institucional</h3>
+              </div>
+              <p class="text-on-surface-variant">
+                Presione <strong>Añadir</strong> y busque la cuenta del usuario por correo electrónico UACM.
+              </p>
+            </article>
+
+            <article class="bg-surface border border-outline-variant rounded p-5 space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 bg-primary text-on-primary rounded font-mono flex items-center justify-center shrink-0 tabular-nums">03</span>
+                <h3 class="font-headline text-headline-sm text-primary">Asignar sede, paquete y extensión</h3>
+              </div>
+              <p class="text-on-surface-variant">
+                Complete los campos mostrados en la <strong>FIG. 1.2</strong>. Puede ampliar individualmente la captura si requiere inspeccionar los valores en pantallas pequeñas.
+              </p>
+
+              <!-- Responsive image/figure adapted to full available width + individual zoom button -->
+              <figure class="border border-outline-variant rounded overflow-hidden bg-background">
+                <div class="px-3 py-2 bg-surface-tech border-b border-outline-variant flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label text-label-tech uppercase text-primary">FIG. 1.2 · ASIGNACIÓN DE EXTENSIÓN</span>
+                  <button type="button" id="zoom-figure-btn" class="px-2.5 py-1 bg-surface text-on-secondary-container border border-outline-variant rounded-sm font-label text-label-tech uppercase hover:border-secondary">
+                    Ampliar figura
+                  </button>
+                </div>
+                <div id="figure-box" class="p-4 bg-blueprint-grid">
+                  <div class="bg-surface border border-outline-variant rounded p-4 grid grid-cols-1 gap-3">
+                    <div class="flex items-center justify-between border border-secondary bg-surface-tech rounded p-3">
+                      <span class="font-mono text-primary">[1] Sede: UACM - Del Valle</span>
+                      <span class="font-label text-label-tech uppercase text-on-secondary-container">E911</span>
+                    </div>
+                    <div class="flex items-center justify-between border border-secondary bg-surface-tech rounded p-3">
+                      <span class="font-mono text-primary">[2] Paquete: Zoom Phone Pro MX</span>
+                      <span class="font-label text-label-tech uppercase text-on-secondary-container">LICENCIA</span>
+                    </div>
+                    <div class="flex items-center justify-between border border-secondary bg-surface-tech rounded p-3">
+                      <span class="font-mono text-primary">[3] Extensión: 4128</span>
+                      <span class="font-label text-label-tech uppercase text-success">DISPONIBLE</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </article>
+          </section>
+
+          <!-- Verification -->
+          <section id="verif-130" class="bg-success-container text-on-success-container border border-success rounded p-5 space-y-1">
+            <p class="font-label text-label-tech uppercase text-success">VERIFICACIÓN DE RESULTADOS</p>
+            <p>Confirme el estado <strong>Activo</strong> del usuario y realice una llamada de prueba interna a la extensión <code class="font-mono bg-surface px-1.5 py-0.5 rounded-sm">*999</code>.</p>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- BLUEPRINT TITLE-BLOCK FOOTER -->
+      <footer class="bg-surface border-t-2 border-primary mt-8">
+        <div class="max-w-4xl mx-auto px-6 py-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center text-body-sm">
+          <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-outline-variant pb-3 md:pb-0 md:pr-4">
+            <p class="font-label text-label-tech uppercase text-on-surface-variant">ORGANIZACIÓN CLIENTE</p>
+            <p class="font-headline text-label-md font-semibold text-primary">Universidad Autónoma de la Ciudad de México</p>
+            <p class="font-body text-body-sm text-on-surface-variant text-balance">Uso interno operativo · Infraestructura VoIP</p>
+          </div>
+          <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-outline-variant pb-3 md:pb-0 md:pr-4">
+            <p class="font-label text-label-tech uppercase text-on-surface-variant">PROVEEDOR Y CONTROL DOCUMENTAL</p>
+            <p class="font-body text-body-sm text-primary font-medium">Netjer Networks · Modo Lectura 130%</p>
+            <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: DOC-ZP-USR-02 · Rev. 1.4 · 24/11/2026</p>
+          </div>
+          <div class="md:col-span-4 flex flex-wrap items-center justify-between md:justify-end gap-3">
+            <span class="inline-flex items-center gap-1.5 px-2 py-1 bg-surface-tech border border-outline-variant rounded-sm font-mono text-mono-sm text-primary">
+              <span class="w-1.5 h-1.5 bg-success rounded-full" aria-hidden="true"></span>
+              HTML Offline
+            </span>
+            <div class="flex items-center gap-3 font-body text-label-md">
+              <a href="../01-inicio-catalogo/InicioYCatalogo.html" class="text-on-secondary-container hover:text-primary underline">Índice</a>
+              <a href="#" class="text-on-secondary-container hover:text-primary underline">Volver al inicio</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('doc-sidebar');
+      var toggle = document.getElementById('sidebar-toggle');
+      if (sidebar && toggle) {
+        toggle.addEventListener('click', function () {
+          var hidden = sidebar.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', String(!hidden));
+        });
+      }
+      var tocBtn = document.getElementById('toggle-toc');
+      var tocPanel = document.getElementById('collapsed-toc');
+      if (tocBtn && tocPanel) {
+        tocBtn.addEventListener('click', function () {
+          var h = tocPanel.classList.toggle('hidden');
+          tocBtn.textContent = h ? 'Mostrar índice' : 'Ocultar índice';
+        });
+      }
+      var figBtn = document.getElementById('zoom-figure-btn');
+      var figBox = document.getElementById('figure-box');
+      if (figBtn && figBox) {
+        figBtn.addEventListener('click', function () {
+          var expanded = figBox.classList.toggle('p-8');
+          figBtn.textContent = expanded ? 'Reducir figura' : 'Ampliar figura';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

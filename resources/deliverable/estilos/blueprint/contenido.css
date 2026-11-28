@@ -1,0 +1,310 @@
+/*
+ * Blueprint — el cuerpo de las páginas.
+ *
+ * Pisa lo que la hoja compartida deja puesto. Lo que cambia de fondo:
+ *
+ *   1. Los apartados llevan rótulo, no barrita de color: el número y el
+ *      título en condensada y versalitas encima, como un plano numera sus
+ *      vistas. La barrita de color es de otro estilo.
+ *   2. Comandos, direcciones IP y puertos van en «IBM Plex Mono» con
+ *      cifras tabulares, que es la razón de que esa fuente esté aquí: un
+ *      1 y una l no se pueden confundir en una IP.
+ *   3. Los avisos llevan icono SVG propio de trazo 1.5, remate cuadrado y
+ *      unión en pico —simbología de esquema, no iconos redonditos—, metido
+ *      en el hueco «.nota-icono» que el renderizador deja vacío a
+ *      propósito. La etiqueta ya viene en negritas en el texto.
+ *   4. Las capturas se enmarcan con filete y una regleta superior, como la
+ *      caja de una figura.
+ *
+ * Ninguna sombra: la profundidad son filetes de 1 px.
+ */
+
+.documento {
+    line-height: 1.625;
+    color: var(--tinta-2);
+}
+
+.documento > :first-child { margin-top: 0; }
+
+/* ---------------- Jerarquía ---------------- */
+.documento h2 {
+    font-size: 26px;
+    line-height: 34px;
+    letter-spacing: -.25px;
+    font-weight: 600;
+    color: var(--primario);
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--contorno);
+}
+/* La barrita de color es de otro estilo; aquí la jerarquía es tipográfica. */
+.documento h2::before { content: none; display: none; }
+
+.documento h3 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    color: var(--primario);
+    margin: 32px 0 12px;
+}
+.documento h4 {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    color: var(--tinta);
+    margin: 24px 0 8px;
+}
+
+.documento p { margin: 16px 0; font-size: 16px; line-height: 26px; }
+.documento strong { color: var(--tinta); font-weight: 600; }
+.documento a { color: var(--secundario); text-decoration: underline; text-underline-offset: 2px; }
+.documento a:hover { color: var(--primario); }
+
+/* ---------------- Listas ---------------- */
+.documento ul { padding-left: 22px; list-style: square; margin: 16px 0; }
+.documento ul > li::marker { color: var(--secundario); }
+.documento li { margin: 6px 0; }
+
+/*
+ * Pasos numerados. Cuadrados y en monoespaciada con cifras tabulares: en
+ * un procedimiento el número es un identificador, no un adorno, y así el
+ * 1 y el 10 ocupan lo mismo y la columna queda a plomo.
+ */
+.documento ol { counter-reset: paso var(--inicio, 0); }
+.documento ol > li { padding: 2px 0 2px 40px; margin: 10px 0; }
+.documento ol > li::before {
+    content: counter(paso, decimal-leading-zero);
+    width: 28px;
+    height: 24px;
+    top: 2px;
+    border-radius: var(--radio-mini);
+    background: var(--primario);
+    box-shadow: none;
+    color: var(--papel);
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+.documento ol ol > li::before { background: var(--tinta-2); }
+
+/* ---------------- Código e identificadores ---------------- */
+.documento code {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    background: var(--tecnica);
+    border: 1px solid var(--contorno);
+    color: var(--acento);
+    border-radius: var(--radio-mini);
+    padding: 0 5px;
+}
+.documento pre {
+    background: var(--primario);
+    border: 1px solid var(--primario);
+    border-radius: var(--radio-chico);
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+.documento pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: #D7E3EC;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+/* ---------------- Tablas ---------------- */
+.tabla { margin: 20px 0; }
+.documento table {
+    font-size: 14px;
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio-mini);
+}
+.documento th {
+    background: var(--tecnica);
+    font-family: var(--condensada);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: .9px;
+    text-transform: uppercase;
+    color: var(--primario);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--contorno);
+}
+.documento td { padding: 9px 12px; border-bottom: 1px solid var(--contorno); line-height: 22px; }
+.documento tbody tr:nth-child(even) td { background: var(--suelo); }
+
+.documento hr { border-top: 1px solid var(--contorno); margin: 32px 0; }
+
+/* ---------------- Capturas ---------------- */
+/* Marco de figura: filete, regleta superior y esquinas casi rectas. */
+.pantalla {
+    background: var(--papel);
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio-chico);
+    box-shadow: none;
+    margin: 20px 0 24px;
+}
+.pantalla-imagen {
+    background: var(--suelo);
+    padding: 16px;
+    border-bottom: 1px solid var(--contorno);
+}
+/* Sin barra de ventana falsa: el original no dibuja degradados. */
+.pantalla-imagen::before {
+    content: "";
+    align-self: stretch;
+    height: 3px;
+    margin: -16px -16px 16px;
+    background: var(--secundario);
+    border: 0;
+}
+.pantalla-imagen img { border-radius: 0; border: 1px solid var(--contorno); }
+.pantalla-pasos { padding: 4px 20px 8px; }
+
+/* ---------------- Adjuntos ---------------- */
+.documento a.adjunto {
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio-mini);
+    background: var(--papel);
+    color: var(--secundario);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.documento a.adjunto:hover { background: var(--suelo); border-color: var(--secundario); }
+.documento a[data-faltante] { color: var(--peligro); }
+
+/* ---------------- Avisos ---------------- */
+.nota {
+    position: relative;
+    margin: 20px 0;
+    padding: 14px 16px 14px 46px;
+    border: 1px solid var(--contorno);
+    border-left-width: 3px;
+    border-radius: var(--radio-mini);
+    box-shadow: none;
+    min-height: 0;
+}
+.nota::before { content: none; display: none; }
+.nota + .nota { margin-top: 10px; }
+.nota p { margin: 0; font-size: 14px; line-height: 22px; }
+.nota p + p { margin-top: 8px; }
+.nota code { background: rgba(255, 255, 255, .7); }
+
+.nota-icono {
+    display: block;
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    width: 20px;
+    height: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 20px 20px;
+}
+
+
+.nota-info {
+    background: #E0F2FE;
+    color: #0C4A6E;
+    border-color: #0369A1;
+    border-style: solid;
+}
+.nota-info p { color: #0C4A6E; }
+.nota-info strong { color: #0C4A6E; }
+.nota-info .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%230369A1%27%20stroke-width=%271.5%27%20stroke-linecap=%27square%27%20stroke-linejoin=%27miter%27%3E%3Crect%20x=%273.5%27%20y=%273.5%27%20width=%2717%27%20height=%2717%27/%3E%3Cpath%20d=%27M12%2011v6%27/%3E%3Cpath%20d=%27M12%207.5h.01%27/%3E%3C/svg%3E"); }
+
+.nota-consejo {
+    background: #EAF3F8;
+    color: #004D67;
+    border-color: #007EA7;
+    border-style: solid;
+}
+.nota-consejo p { color: #004D67; }
+.nota-consejo strong { color: #004D67; }
+.nota-consejo .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23007EA7%27%20stroke-width=%271.5%27%20stroke-linecap=%27square%27%20stroke-linejoin=%27miter%27%3E%3Cpath%20d=%27M9%2019h6%27/%3E%3Cpath%20d=%27M10%2022h4%27/%3E%3Cpath%20d=%27M12%202.5%206.5%208v6l3%204h5l3-4V8L12%202.5Z%27/%3E%3C/svg%3E"); }
+
+.nota-recuerda {
+    background: #DCE6F0;
+    color: #12304A;
+    border-color: #12304A;
+    border-style: solid;
+}
+.nota-recuerda p { color: #12304A; }
+.nota-recuerda strong { color: #12304A; }
+.nota-recuerda .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%2312304A%27%20stroke-width=%271.5%27%20stroke-linecap=%27square%27%20stroke-linejoin=%27miter%27%3E%3Cpath%20d=%27M6%203h12v18l-6-5-6%205z%27/%3E%3C/svg%3E"); }
+
+.nota-advertencia {
+    background: #FEF5E7;
+    color: #78350F;
+    border-color: #B45309;
+    border-style: solid;
+}
+.nota-advertencia p { color: #78350F; }
+.nota-advertencia strong { color: #78350F; }
+.nota-advertencia .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23B45309%27%20stroke-width=%271.5%27%20stroke-linecap=%27square%27%20stroke-linejoin=%27miter%27%3E%3Cpath%20d=%27M12%203%202.5%2020.5h19L12%203Z%27/%3E%3Cpath%20d=%27M12%209.5v5%27/%3E%3Cpath%20d=%27M12%2017.5h.01%27/%3E%3C/svg%3E"); }
+
+.nota-tecnico {
+    background: #E6EEF5;
+    color: #17232E;
+    border-color: #435364;
+    border-style: solid;
+}
+.nota-tecnico p { color: #17232E; }
+.nota-tecnico strong { color: #17232E; }
+.nota-tecnico .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23435364%27%20stroke-width=%271.5%27%20stroke-linecap=%27square%27%20stroke-linejoin=%27miter%27%3E%3Cpath%20d=%27M14.5%205%2019%209.5l-9.5%209.5H5v-4.5L14.5%205Z%27/%3E%3Cpath%20d=%27M12.5%207%2017%2011.5%27/%3E%3C/svg%3E"); }
+
+.nota-pendiente {
+    background: #FFFFFF;
+    color: #78350F;
+    border-color: #B45309;
+    border-style: dashed;
+}
+.nota-pendiente p { color: #78350F; }
+.nota-pendiente strong { color: #78350F; }
+.nota-pendiente .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23B45309%27%20stroke-width=%271.5%27%20stroke-linecap=%27square%27%20stroke-linejoin=%27miter%27%3E%3Cpath%20d=%27M14%203H6v18h12V7l-4-4Z%27/%3E%3Cpath%20d=%27M14%203v4h4%27/%3E%3Cpath%20d=%27M9%2015h6%27/%3E%3Cpath%20d=%27M9%2011h3%27/%3E%3C/svg%3E"); }
+
+.nota-comprobacion {
+    background: #E8F6EE;
+    color: #0F5132;
+    border-color: #157347;
+    border-style: solid;
+}
+.nota-comprobacion p { color: #0F5132; }
+.nota-comprobacion strong { color: #0F5132; }
+.nota-comprobacion .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23157347%27%20stroke-width=%271.5%27%20stroke-linecap=%27square%27%20stroke-linejoin=%27miter%27%3E%3Crect%20x=%273.5%27%20y=%273.5%27%20width=%2717%27%20height=%2717%27/%3E%3Cpath%20d=%27m7.5%2012%203%203%206-6.5%27/%3E%3C/svg%3E"); }
+
+.nota-profundizar {
+    background: #EAF3F8;
+    color: #17232E;
+    border-color: #004D67;
+    border-style: solid;
+}
+.nota-profundizar p { color: #17232E; }
+.nota-profundizar strong { color: #17232E; }
+.nota-profundizar .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23004D67%27%20stroke-width=%271.5%27%20stroke-linecap=%27square%27%20stroke-linejoin=%27miter%27%3E%3Cpath%20d=%27M4%204h7v16H4z%27/%3E%3Cpath%20d=%27M13%204h7v16h-7z%27/%3E%3Cpath%20d=%27M7%208h1%27/%3E%3Cpath%20d=%27M16%208h1%27/%3E%3C/svg%3E"); }
+
+.nota-paso-importante {
+    background: #FEECEC;
+    color: #7F1D1D;
+    border-color: #B91C1C;
+    border-style: solid;
+}
+.nota-paso-importante p { color: #7F1D1D; }
+.nota-paso-importante strong { color: #7F1D1D; }
+.nota-paso-importante .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23B91C1C%27%20stroke-width=%271.5%27%20stroke-linecap=%27square%27%20stroke-linejoin=%27miter%27%3E%3Cpath%20d=%27M6%2022V3%27/%3E%3Cpath%20d=%27M6%203.5h13l-3%204.5%203%204.5H6%27/%3E%3C/svg%3E"); }
+
+/* El punteado del pendiente no lleva filete lateral grueso: es un borrador. */
+.nota-pendiente { border-left-width: 1px; }
+
+@media print {
+    .nota { break-inside: avoid; }
+    .documento pre { white-space: pre-wrap; background: #fff; border-color: #333; }
+    .documento pre code { color: #000; }
+}

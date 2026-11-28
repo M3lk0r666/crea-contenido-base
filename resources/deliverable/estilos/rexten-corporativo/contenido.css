@@ -1,0 +1,296 @@
+/*
+ * Rexten corporativo — el cuerpo de las páginas.
+ *
+ * Pisa lo que la hoja compartida deja puesto. Tres cambios de fondo:
+ *
+ *   1. La jerarquía la carga la tipografía, no el adorno. Fuera la barrita
+ *      de color de los apartados: tamaño, peso y un filete bastan.
+ *   2. El código va en «Source Code Pro» sobre la superficie lila del
+ *      original, que es la que reserva para código, encabezados de tabla
+ *      y avisos.
+ *   3. Los avisos llevan icono SVG propio de trazo 1.75, dibujado aquí y
+ *      metido en el hueco «.nota-icono» que el renderizador deja vacío a
+ *      propósito. La etiqueta —«Consejo:», «Advertencia:»— ya viene en el
+ *      texto en negritas, así que con el icono y el color queda completo
+ *      lo que pide el original: color, icono y palabra.
+ *
+ * Ninguna sombra: la profundidad son filetes de 1 px.
+ */
+
+.documento {
+    line-height: 1.69;
+    color: var(--tinta);
+}
+
+.documento > :first-child { margin-top: 0; }
+
+/* ---------------- Jerarquía ---------------- */
+.documento h2 {
+    font-size: 26px;
+    line-height: 34px;
+    letter-spacing: -.3px;
+    font-weight: 600;
+    color: var(--primario);
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--contorno);
+}
+/* La barrita de color es de otro estilo; aquí la jerarquía es tipográfica. */
+.documento h2::before { content: none; display: none; }
+
+.documento h3 {
+    font-size: 21px;
+    line-height: 28px;
+    letter-spacing: -.2px;
+    font-weight: 600;
+    color: var(--primario);
+    margin: 32px 0 12px;
+}
+.documento h4 {
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--tinta);
+    margin: 24px 0 8px;
+}
+
+.documento p { margin: 16px 0; font-size: 16px; line-height: 27px; color: var(--tinta-2); }
+.documento strong { color: var(--tinta); font-weight: 600; }
+.documento a { color: var(--acento); text-decoration: underline; text-underline-offset: 2px; }
+.documento a:hover { color: var(--primario); }
+
+/* ---------------- Listas ---------------- */
+.documento ul { padding-left: 24px; list-style: disc; margin: 16px 0; }
+.documento ul > li::marker { color: var(--secundario); }
+.documento li { margin: 6px 0; color: var(--tinta-2); }
+
+/*
+ * Pasos numerados. El número va en un cuadro de esquinas suaves, no en un
+ * círculo: el original no tiene nada redondo fuera de las viñetas.
+ */
+.documento ol { counter-reset: paso var(--inicio, 0); }
+.documento ol > li { padding: 2px 0 2px 40px; margin: 10px 0; }
+.documento ol > li::before {
+    content: counter(paso);
+    width: 26px;
+    height: 26px;
+    top: 1px;
+    border-radius: var(--radio-chico);
+    background: var(--primario);
+    box-shadow: none;
+    color: var(--papel);
+    font-weight: 600;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+.documento ol ol > li::before { background: var(--tinta-2); }
+
+/* ---------------- Código ---------------- */
+.documento code {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    background: var(--superficie-2);
+    border: 1px solid var(--contorno);
+    color: var(--primario);
+    border-radius: var(--radio-chico);
+    padding: 0 5px;
+}
+.documento pre {
+    background: var(--superficie-2);
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio);
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+.documento pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--tinta);
+    font-size: 13px;
+    line-height: 20px;
+}
+
+/* ---------------- Tablas ---------------- */
+.tabla { margin: 20px 0; }
+.documento table {
+    font-size: 15px;
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio);
+}
+.documento th {
+    background: var(--superficie-2);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--tinta-2);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--contorno);
+}
+.documento td { padding: 10px 12px; border-bottom: 1px solid var(--contorno); color: var(--tinta-2); }
+.documento tbody tr:nth-child(even) td { background: var(--superficie-aux); }
+
+.documento hr { border-top: 1px solid var(--contorno); margin: 32px 0; }
+
+/* ---------------- Capturas ---------------- */
+.pantalla {
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio);
+    box-shadow: none;
+    margin: 20px 0 24px;
+}
+/* Sin barra de ventana falsa: el original no dibuja degradados. */
+.pantalla-imagen {
+    background: var(--superficie-aux);
+    padding: 16px;
+}
+.pantalla-imagen::before { content: none; display: none; }
+.pantalla-imagen img { border-radius: var(--radio-chico); border: 1px solid var(--contorno); }
+.pantalla-pasos { padding: 4px 20px 8px; }
+
+/* ---------------- Adjuntos ---------------- */
+.documento a.adjunto {
+    border: 1px solid var(--contorno);
+    border-radius: var(--radio-chico);
+    background: var(--papel);
+    color: var(--acento);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.documento a.adjunto:hover { background: var(--superficie-aux); border-color: var(--acento); }
+.documento a[data-faltante] { color: var(--peligro); }
+
+/* ---------------- Avisos ---------------- */
+/*
+ * El icono deja de ser un glifo en un cuadro de color y pasa a ser el SVG
+ * del hueco. Por eso «::before» se apaga: dibujaba la letra.
+ */
+.nota {
+    position: relative;
+    margin: 20px 0;
+    padding: 14px 16px 14px 46px;
+    border: 1px solid var(--contorno);
+    border-left-width: 3px;
+    border-radius: var(--radio-chico);
+    box-shadow: none;
+    min-height: 0;
+}
+.nota::before { content: none; display: none; }
+.nota + .nota { margin-top: 10px; }
+.nota p { margin: 0; font-size: 15px; line-height: 25px; }
+.nota p + p { margin-top: 8px; }
+.nota code { background: rgba(255, 255, 255, .7); }
+
+.nota-icono {
+    display: block;
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    width: 20px;
+    height: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 20px 20px;
+}
+
+
+.nota-info {
+    background: #EEF0FF;
+    color: #001848;
+    border-color: #0052CC;
+    border-style: solid;
+}
+.nota-info p { color: #001848; }
+.nota-info strong { color: #001848; }
+.nota-info .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%230052CC%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%279%27/%3E%3Cpath%20d=%27M12%2011v5%27/%3E%3Cpath%20d=%27M12%207.6h.01%27/%3E%3C/svg%3E") }
+
+.nota-consejo {
+    background: #E6F4EA;
+    color: #0D5325;
+    border-color: #137333;
+    border-style: solid;
+}
+.nota-consejo p { color: #0D5325; }
+.nota-consejo strong { color: #0D5325; }
+.nota-consejo .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23137333%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M9%2018h6%27/%3E%3Cpath%20d=%27M10%2021h4%27/%3E%3Cpath%20d=%27M12%203a6%206%200%200%200-3.5%2010.9V16h7v-2.1A6%206%200%200%200%2012%203Z%27/%3E%3C/svg%3E") }
+
+.nota-recuerda {
+    background: #DAE2FF;
+    color: #001848;
+    border-color: #003D9B;
+    border-style: solid;
+}
+.nota-recuerda p { color: #001848; }
+.nota-recuerda strong { color: #001848; }
+.nota-recuerda .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23003D9B%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M6%203.8h12v17l-6-4.4-6%204.4z%27/%3E%3C/svg%3E") }
+
+.nota-advertencia {
+    background: #FEF7E0;
+    color: #5C3000;
+    border-color: #B06000;
+    border-style: solid;
+}
+.nota-advertencia p { color: #5C3000; }
+.nota-advertencia strong { color: #5C3000; }
+.nota-advertencia .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23B06000%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M12%203.6%202.6%2020h18.8L12%203.6Z%27/%3E%3Cpath%20d=%27M12%209.5v4.5%27/%3E%3Cpath%20d=%27M12%2017.1h.01%27/%3E%3C/svg%3E") }
+
+.nota-tecnico {
+    background: #F4F5F7;
+    color: #191B23;
+    border-color: #434654;
+    border-style: solid;
+}
+.nota-tecnico p { color: #191B23; }
+.nota-tecnico strong { color: #191B23; }
+.nota-tecnico .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23434654%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M14.6%205.4a3.6%203.6%200%200%201%205%205l-9.4%209.4-5%20.6.6-5%208.8-10Z%27/%3E%3Cpath%20d=%27M13%207%2017%2011%27/%3E%3C/svg%3E") }
+
+.nota-pendiente {
+    background: #FFFFFF;
+    color: #5C3000;
+    border-color: #B06000;
+    border-style: dashed;
+}
+.nota-pendiente p { color: #5C3000; }
+.nota-pendiente strong { color: #5C3000; }
+.nota-pendiente .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23B06000%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M14%203.5H6.5v17h11V7l-3.5-3.5Z%27/%3E%3Cpath%20d=%27M14%203.5V7h3.5%27/%3E%3Cpath%20d=%27M9.5%2015.5h5%27/%3E%3C/svg%3E") }
+
+.nota-comprobacion {
+    background: #E6F4EA;
+    color: #0D5325;
+    border-color: #137333;
+    border-style: solid;
+}
+.nota-comprobacion p { color: #0D5325; }
+.nota-comprobacion strong { color: #0D5325; }
+.nota-comprobacion .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23137333%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%279%27/%3E%3Cpath%20d=%27m8.2%2012.2%202.6%202.6%205-5.6%27/%3E%3C/svg%3E") }
+
+.nota-profundizar {
+    background: #EDEDF8;
+    color: #191B23;
+    border-color: #285AB9;
+    border-style: solid;
+}
+.nota-profundizar p { color: #191B23; }
+.nota-profundizar strong { color: #191B23; }
+.nota-profundizar .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23285AB9%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M12%206.4C10.4%205%208%204.4%204%204.6v13c4-.2%206.4.4%208%201.8%201.6-1.4%204-2%208-1.8v-13c-4-.2-6.4.4-8%201.8Z%27/%3E%3Cpath%20d=%27M12%206.4v13%27/%3E%3C/svg%3E") }
+
+.nota-paso-importante {
+    background: #FFDAD6;
+    color: #410002;
+    border-color: #BA1A1A;
+    border-style: solid;
+}
+.nota-paso-importante p { color: #410002; }
+.nota-paso-importante strong { color: #410002; }
+.nota-paso-importante .nota-icono { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23BA1A1A%27%20stroke-width=%271.75%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M6%2021V4%27/%3E%3Cpath%20d=%27M6%204.4c4-1.6%208%201.6%2012%200v8c-4%201.6-8-1.6-12%200z%27/%3E%3C/svg%3E") }
+
+/* El punteado del pendiente no lleva filete lateral grueso: es un borrador. */
+.nota-pendiente { border-left-width: 1px; }
+
+@media print {
+    .nota { break-inside: avoid; }
+    .documento pre { white-space: pre-wrap; }
+}

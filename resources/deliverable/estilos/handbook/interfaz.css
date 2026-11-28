@@ -1,0 +1,765 @@
+/*
+ * Estilo «Handbook»: el cascarón.
+ *
+ * Es un manual técnico ilustrado: papel gris de escritorio, hojas blancas con
+ * filete negro y sombra dura encima, amarillo señal para lo que manda y tinta
+ * negra para todo lo demás. La profundidad no viene de sombras difusas sino
+ * del contraste y del filete.
+ *
+ * Portado de los HTML de Stitch que están en disenos-nuevos/handbook/, con
+ * los valores medidos de su configuración de Tailwind, no a ojo.
+ */
+
+:root {
+    /*
+     * Paleta propia. Si el proyecto trae tema, el bloque del tema se incrusta
+     * después y pisa estas tres ranuras.
+     */
+    --primario: #2776C7;
+    --primario-suave: #EBF1FF;
+    --primario-tenue: #F6F9FF;
+    --secundario: #279B55;
+    --secundario-suave: #E9F8EE;
+    --acento: #D94A38;
+    --acento-suave: #FFEDEA;
+
+    --tinta: #171717;
+    --tinta-2: #454745;
+    --tenue: #5D5F5D;
+    --linea: #D0D0CA;
+    --fondo: #F5F5F2;
+    --papel: #FFFFFF;
+
+    /*
+     * Lo que no se negocia con el tema.
+     *
+     * El amarillo señal y la tinta negra SON el estilo: con la paleta de un
+     * cliente encima dejaría de ser un manual ilustrado. Juegan el mismo papel
+     * que el filete negro de Neo-brutalism. Por eso el amarillo no se mapea a
+     * «--primario»: ahí va el acento que el tema sí puede cambiar.
+     */
+    --senal: #FFD600;
+    --sobre-senal: #171717;
+    --filete-color: #171717;
+    --filete: 2px solid var(--filete-color);
+    --filete-fino: 1px solid var(--linea);
+    --secundaria: #E8E8E4;
+    --sombra-3: 3px 3px 0 var(--filete-color);
+    --sombra-4: 4px 4px 0 var(--filete-color);
+    --sombra-2: 2px 2px 0 var(--filete-color);
+
+    --radio-sm: 4px;
+    --radio: 6px;
+    --radio-md: 8px;
+    --radio-lg: 12px;
+
+    /*
+     * Token propio, no «--tipografia»: el tema del cliente emite siempre esa
+     * variable y se incrusta después de esta hoja, así que borraría las
+     * tipografías incrustadas. Son parte del estilo, no de la marca.
+     */
+    --tipografia-estilo: "Reddit Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+    --titulos: "Red Hat Display", var(--tipografia-estilo);
+    --mono: "Source Code Pro", ui-monospace, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+/*
+ * Sin esto el filtro de la portada marca el chip pero no oculta nada: el
+ * armazón oculta con el atributo «hidden» y cualquier «display» lo pisa.
+ */
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    font-family: var(--tipografia-estilo);
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--tinta);
+    background: var(--fondo);
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+svg { flex-shrink: 0; width: 18px; height: 18px; }
+.ico { width: 18px; height: 18px; stroke-width: 2; }
+.ico-sm { width: 14px; height: 14px; stroke-width: 2; }
+
+/*
+ * «.app» ES la fila: el armazón mete dentro #lateral y #principal, sin
+ * ningún envoltorio intermedio. («.columnas» es otra cosa, de la portada.)
+ */
+.app {
+    display: flex; align-items: stretch;
+    width: 100%; max-width: 1536px; margin: 0 auto;
+    min-height: calc(100vh - 62px);
+}
+
+/* ---------------- Barra superior ---------------- */
+
+/*
+ * La franja del armazón son tres tramos de color; aquí se convierte en la
+ * banda amarilla de 6 px con su filete, que es la primera cosa que se ve del
+ * manual.
+ */
+.franja {
+    display: block; order: -1; height: 6px;
+    background: var(--senal);
+    border-bottom: 1px solid var(--filete-color);
+}
+.franja span { display: none; }
+
+.barra {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; flex-direction: column;
+    background: var(--papel);
+    border-bottom: var(--filete);
+}
+.barra-contenido {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px;
+    /* width: 100% o el margen automático le quita el estirado en la columna. */
+    width: 100%; max-width: 1536px; margin: 0 auto; padding: 8px 24px;
+}
+.barra-marca { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.logo-izquierdo, .logo-derecho { max-height: 34px; width: auto; }
+
+.barra-titulo { display: flex; flex-direction: column; min-width: 0; }
+.barra-titulo b {
+    font-family: var(--titulos); font-size: 18px; line-height: 24px;
+    font-weight: 700; letter-spacing: -.1px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.barra-titulo span { font-size: 12px; line-height: 16px; color: var(--tenue); }
+
+.barra-derecha { display: flex; align-items: center; gap: 16px; }
+/*
+ * «N páginas», con su icono de hoja. Antes estaba como círculo negro de 32 px
+ * y el texto no cabía: parecía un avatar ilegible. En el original es una caja
+ * de filete fino en monoespaciada, separada del título por una línea.
+ */
+.barra-cuenta {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-left: 4px; padding-left: 16px;
+    border-left: var(--filete-fino);
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    font-variant-numeric: tabular-nums; color: var(--tinta);
+}
+.barra-cuenta svg { width: 14px; height: 14px; color: var(--tenue); }
+
+/* ---------------- Buscador ---------------- */
+.buscar, .hbuscar { position: relative; flex: 1; min-width: 220px; max-width: 560px; }
+
+/*
+ * El de la portada es otro animal: ocupa dos tercios del ancho y termina en
+ * un tope amarillo. El armazón no emite un botón «Buscar» ahí, así que el
+ * tope es el <kbd> del atajo, que ya vive en esa esquina.
+ */
+.portada .buscar { max-width: 760px; width: 100%; }
+.portada .buscar input {
+    padding: 11px 92px 11px 40px; font-size: 15px;
+    box-shadow: var(--sombra-2);
+}
+.portada .buscar kbd {
+    right: 0; top: 0; bottom: 0; transform: none;
+    display: flex; align-items: center; padding: 0 20px;
+    font-family: var(--tipografia-estilo); font-size: 13px; font-weight: 700;
+    letter-spacing: .3px;
+    background: var(--senal); color: var(--sobre-senal);
+    border: 0; border-left: var(--filete); border-radius: 0;
+}
+.buscar svg, .hbuscar svg {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    color: var(--tenue); pointer-events: none;
+}
+.buscar input, .hbuscar input {
+    width: 100%; padding: 8px 56px 8px 36px;
+    font: inherit; font-size: 14px; color: var(--tinta);
+    background: var(--papel);
+    border: var(--filete); border-radius: var(--radio);
+}
+.buscar input:focus, .hbuscar input:focus {
+    outline: none; box-shadow: var(--sombra-2);
+}
+.buscar kbd, .hbuscar kbd {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    padding: 2px 6px;
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    background: var(--secundaria); color: var(--tinta-2);
+    border: var(--filete-fino); border-radius: var(--radio-sm);
+}
+
+/* ---------------- Zoom de lectura ---------------- */
+.tam {
+    display: inline-flex; align-items: center; overflow: hidden;
+    background: var(--papel);
+    border: var(--filete); border-radius: var(--radio);
+}
+.tam button {
+    padding: 5px 10px;
+    font: inherit; font-size: 13px; font-weight: 700; color: var(--tinta);
+    background: none; border: 0; border-right: var(--filete-fino); cursor: pointer;
+}
+.tam button:last-child { border-right: 0; }
+.tam button:hover { background: #FFF0C4; }
+.tam button.activo, .tam button:active { background: var(--senal); color: var(--sobre-senal); }
+.tam .manual { font-family: var(--mono); font-size: 12px; }
+
+.btn-menu {
+    display: none; align-items: center; justify-content: center;
+    width: 36px; height: 36px;
+    background: var(--papel); color: var(--tinta);
+    border: var(--filete); border-radius: var(--radio); cursor: pointer;
+}
+.btn-menu:active { box-shadow: var(--sombra-2); }
+
+/* ---------------- Cuerpo y barra lateral ---------------- */
+#lateral {
+    display: flex; flex-direction: column; gap: 16px;
+    width: 288px; flex-shrink: 0; padding: 16px;
+    background: var(--papel);
+    border-right: var(--filete);
+}
+.lateral-contenido { display: flex; flex-direction: column; gap: 16px; }
+
+.secciones-titulo {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 0; padding-bottom: 8px;
+    font-size: 11px; line-height: 14px; font-weight: 700;
+    letter-spacing: .8px; text-transform: uppercase; color: var(--tinta);
+    border-bottom: var(--filete);
+}
+.secciones { display: flex; flex-direction: column; gap: 4px; }
+.secciones button, .docs button {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; padding: 8px 10px; text-align: left;
+    font: inherit; font-size: 13px; font-weight: 700; color: var(--tinta);
+    background: none; border: 2px solid transparent; border-radius: var(--radio);
+    cursor: pointer;
+}
+.secciones button:hover, .docs button:hover { background: #FFF0C4; }
+.secciones button.activa, .docs button.activa {
+    background: var(--senal); color: var(--sobre-senal);
+    border-color: var(--filete-color); box-shadow: var(--sombra-2);
+}
+.docs { display: flex; flex-direction: column; gap: 4px; }
+
+/*
+ * Menú de páginas.
+ *
+ * Como en el original: el hover solo tiñe y el filete negro queda reservado
+ * para la página abierta. Si el hover también encuadra, el menú parpadea en
+ * recuadros y se pierde dónde está uno.
+ */
+.menu { display: flex; flex-direction: column; gap: 4px; }
+/*
+ * En el original el número del capítulo va en una caja negra. Aquí no hay
+ * numeración, así que la caja negra encierra el título de la categoría.
+ */
+.menu-categoria {
+    display: inline-flex; align-items: center; align-self: flex-start;
+    margin: 14px 0 4px; padding: 4px 9px;
+    font-size: 11px; line-height: 14px; font-weight: 700;
+    letter-spacing: .8px; text-transform: uppercase;
+    background: var(--filete-color); color: #fff;
+    border-radius: var(--radio-sm);
+}
+.menu a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 8px;
+    font-size: 15px; line-height: 20px; text-decoration: none; color: var(--tinta);
+    border: 2px solid transparent; border-radius: var(--radio);
+}
+.menu a:hover { background: #FFF0C4; }
+.menu a.activo, .menu a.activo:hover {
+    background: var(--senal); color: var(--sobre-senal); font-weight: 700;
+    border-color: var(--filete-color); box-shadow: var(--sombra-2);
+}
+.menu a.inicio { font-weight: 700; }
+#lateral .menu svg { color: currentColor; }
+
+/* ---------------- Área de lectura ---------------- */
+#principal { flex: 1; min-width: 0; padding: 32px 24px; }
+
+/*
+ * La hoja: en vista de página el contenido vive dentro de una hoja blanca
+ * centrada, que es el gesto que define este estilo. En la portada el armazón
+ * marca el body con «en-inicio» y entonces las tarjetas son las que llevan
+ * el papel, así que la hoja estorba.
+ */
+/*
+ * 1120 = los 1024 del «max-w-5xl» del original más sus 48 de aire a cada
+ * lado. Antes estaba en 768 y dejaba dos franjas vacías a los costados.
+ */
+body:not(.en-inicio) #principal {
+    align-self: flex-start;
+    max-width: 1120px; margin: 32px auto; padding: 48px;
+    background: var(--papel);
+    border: var(--filete); border-radius: var(--radio-md);
+    box-shadow: var(--sombra-4);
+}
+
+/* ---------------- Migas y acciones ---------------- */
+.migas-barra {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 20px; padding-bottom: 14px;
+    border-bottom: var(--filete-fino);
+}
+.migas {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    font-size: 11px; line-height: 14px; font-weight: 700;
+    letter-spacing: .8px; text-transform: uppercase; color: var(--tenue);
+}
+.migas a { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: var(--tenue); }
+.migas a:hover { color: var(--tinta); text-decoration: underline; }
+.migas a svg { width: 13px; height: 13px; }
+.migas .sep { color: var(--linea); }
+.migas .actual {
+    padding: 2px 7px; color: var(--sobre-senal);
+    background: var(--senal);
+    border: 1px solid var(--filete-color); border-radius: var(--radio-sm);
+}
+.migas-acciones { display: flex; align-items: center; gap: 10px; }
+
+/* ---------------- Botones y pastillas ---------------- */
+.boton, .boton-suave {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 13px;
+    font: inherit; font-size: 13px; font-weight: 700; line-height: 18px;
+    letter-spacing: .3px; color: var(--tinta); text-decoration: none;
+    background: var(--papel); cursor: pointer;
+    border: var(--filete); border-radius: var(--radio);
+}
+.boton { background: var(--senal); color: var(--sobre-senal); box-shadow: var(--sombra-2); }
+.boton:hover { filter: brightness(1.05); }
+.boton-suave:hover { background: #FFF0C4; }
+.boton:active, .boton-suave:active { transform: translate(1px, 1px); box-shadow: none; }
+.boton svg, .boton-suave svg { width: 16px; height: 16px; }
+
+.pildora, .chip, .etiqueta {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 8px;
+    font-size: 11px; line-height: 14px; font-weight: 700;
+    letter-spacing: .8px; text-transform: uppercase;
+    background: var(--secundaria); color: var(--tinta);
+    border: 1px solid var(--filete-color); border-radius: var(--radio-sm);
+}
+.pildora-neutra {
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    letter-spacing: 0; text-transform: none;
+    background: var(--papel); color: var(--tinta-2);
+}
+.etiqueta-borrador {
+    display: inline-flex; align-items: center; padding: 3px 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+    background: var(--acento-suave); color: #680100;
+    border: 1px solid var(--acento); border-radius: var(--radio-sm);
+}
+
+/* ---------------- Cabecera de la página ---------------- */
+.pagina-cabecera {
+    display: flex; flex-direction: column; gap: 10px;
+    padding-bottom: 24px; margin-bottom: 28px;
+    border-bottom: var(--filete);
+}
+.insignias { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pagina-cabecera h1 {
+    margin: 0;
+    font-family: var(--titulos); font-size: 30px; line-height: 36px;
+    font-weight: 800; letter-spacing: -.4px;
+}
+.pagina-cabecera .resumen {
+    margin: 0; font-size: 17px; line-height: 28px; color: var(--tinta-2);
+}
+
+.ruta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin-top: 6px; padding: 9px 12px;
+    font-family: var(--mono); font-size: 12px; line-height: 18px; font-weight: 500;
+    background: var(--fondo);
+    border: var(--filete-fino); border-radius: var(--radio);
+}
+.ruta .lbl {
+    font-family: var(--tipografia-estilo); font-size: 11px; font-weight: 700;
+    letter-spacing: .8px; text-transform: uppercase; color: var(--tenue);
+}
+.ruta .sep { color: var(--linea); }
+
+.pagina-cuerpo { max-width: none; }
+
+/* ---------------- «En esta página» ---------------- */
+/*
+ * El armazón lo arma con <p> y <button>, no con enlaces: un selector sobre
+ * «a» no agarraría nada y saldrían los botones del navegador.
+ */
+.indice-pagina {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin-top: 36px; padding: 16px;
+    background: var(--fondo);
+    border: var(--filete); border-radius: var(--radio-md);
+}
+.indice-pagina p {
+    flex-basis: 100%; margin: 0;
+    font-size: 11px; line-height: 14px; font-weight: 700;
+    letter-spacing: .8px; text-transform: uppercase; color: var(--tenue);
+}
+.indice-pagina button {
+    padding: 5px 10px;
+    font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .3px;
+    color: var(--tinta); background: var(--papel); cursor: pointer;
+    border: 1px solid var(--filete-color); border-radius: var(--radio-sm);
+}
+.indice-pagina button:hover { background: #FFF0C4; }
+.indice-pagina button.activo {
+    background: var(--senal); color: var(--sobre-senal);
+    border-width: 2px; box-shadow: var(--sombra-2);
+}
+
+/* ---------------- Anterior y siguiente ---------------- */
+/*
+ * Cuidado con el marcado: el armazón le pone clase solo al siguiente. El
+ * anterior es un <a> pelón, así que se estiliza «.pie-pagina a».
+ */
+.pie-pagina, .pie-documento {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px; margin-top: 32px; padding-top: 20px;
+    border-top: var(--filete);
+}
+.pie-pagina a {
+    display: inline-flex; align-items: center; gap: 10px;
+    max-width: 48%; padding: 10px 14px; text-decoration: none; color: var(--tinta);
+    background: var(--papel);
+    border: var(--filete); border-radius: var(--radio); box-shadow: var(--sombra-2);
+}
+.pie-pagina a:hover { background: #FFF0C4; box-shadow: var(--sombra-3); }
+.pie-pagina a:active { transform: translate(1px, 1px); box-shadow: none; }
+.pie-pagina a.siguiente { background: var(--senal); color: var(--sobre-senal); }
+.pie-pagina a.siguiente:hover { background: var(--senal); filter: brightness(1.05); }
+.pie-pagina a.siguiente:only-child { margin-left: auto; }
+.pie-pagina .texto { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.pie-pagina .texto small {
+    font-size: 11px; font-weight: 700; letter-spacing: .8px;
+    text-transform: uppercase; color: var(--tenue);
+}
+.pie-pagina a.siguiente .texto small { color: var(--tinta-2); }
+.pie-pagina .texto b {
+    font-family: var(--titulos); font-size: 15px; font-weight: 700;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pie-pagina .icono { display: inline-flex; }
+
+/* ---------------- Pie del documento ---------------- */
+.pie-documento {
+    display: block;
+    margin-top: 48px; padding: 24px;
+    background: var(--papel);
+    border-top: var(--filete);
+}
+/*
+ * Una sola fila, repartida a los extremos: a la izquierda quién lo publica y
+ * a la derecha la versión y los accesos. En el original no hay tres columnas
+ * apiladas ni el rótulo «Acceso rápido».
+ */
+.pie-documento .columnas {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px;
+}
+.pie-documento .columnas > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pie-documento .columnas > div > b {
+    font-size: 15px; font-weight: 700; color: var(--tinta);
+}
+.pie-documento .columnas > div > p {
+    margin: 0; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--tenue);
+}
+/* El rótulo del grupo de accesos no existe en el original. */
+.pie-documento .der > b { display: none; }
+/* Uno es enlace subrayado y el otro botón negro, como las dos acciones de allá. */
+.pie-documento .enlaces button[data-ir="inicio"] {
+    padding: 2px 5px;
+    background: none; border: 0; box-shadow: none;
+    text-decoration: underline; text-underline-offset: 3px;
+    border-radius: var(--radio-sm);
+}
+.pie-documento .enlaces button[data-ir="inicio"]:hover { background: var(--senal); }
+.pie-documento .enlaces button[data-ir="arriba"] {
+    background: var(--filete-color); color: #fff;
+    border-color: var(--filete-color); box-shadow: none;
+    border-radius: var(--radio-sm);
+}
+.pie-documento .enlaces button[data-ir="arriba"]:hover {
+    background: var(--senal); color: var(--sobre-senal);
+}
+body:not(.en-inicio) .pie-documento {
+    margin: 40px -48px -48px; padding: 28px 48px;
+    border-radius: 0 0 var(--radio-md) var(--radio-md);
+}
+.pie-documento .grupo { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--tinta-2); }
+.pie-documento .lbl, .enlaces .lbl {
+    font-size: 11px; font-weight: 700; letter-spacing: .8px;
+    text-transform: uppercase; color: var(--tenue);
+}
+.enlaces { display: flex; flex-wrap: wrap; gap: 8px; }
+.enlaces a, .enlaces button {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 12px;
+    font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .3px;
+    color: var(--tinta); text-decoration: none;
+    background: var(--papel); cursor: pointer;
+    border: var(--filete); border-radius: var(--radio); box-shadow: var(--sombra-2);
+}
+.enlaces a:hover, .enlaces button:hover { background: #FFF0C4; }
+.enlaces button:active { transform: translate(1px, 1px); box-shadow: none; }
+/* El «·» entre los dos botones sobra cuando ya son botones. */
+.pie-documento .enlaces > span { display: none; }
+.pie-documento .cinta {
+    display: block; margin-top: 18px;
+    padding: 9px 14px; text-align: center;
+    font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+    background: var(--filete-color); color: #fff;
+    border-radius: var(--radio-sm);
+}
+
+/* ---------------- Portada ---------------- */
+/*
+ * La cubierta: en el original todo esto vive dentro de una hoja con filete y
+ * sombra, no suelto sobre el papel; de ahí que lo nuestro se viera plano.
+ * «.portada» cierra justo antes de los bloques, así que es exactamente la
+ * pieza que hay que encajonar.
+ */
+.portada {
+    display: flex; flex-direction: column; gap: 16px;
+    max-width: 1180px; margin: 0 auto 24px; padding: 32px;
+    background: var(--papel);
+    border: var(--filete); border-radius: var(--radio-md);
+    box-shadow: var(--sombra-4);
+    overflow: hidden;
+}
+/*
+ * La pastilla hace de cintillo de cabecera: sangra a los bordes de la hoja,
+ * en negro con el texto en amarillo y su filete amarillo debajo. Es el único
+ * elemento con texto real que tenemos para ese renglón del original.
+ */
+.portada > .pildora {
+    align-self: stretch;
+    margin: -32px -32px 10px; padding: 11px 32px;
+    background: var(--filete-color); color: var(--senal);
+    border: 0; border-bottom: 2px solid var(--senal); border-radius: 0;
+    font-size: 11px; line-height: 14px; font-weight: 700;
+    letter-spacing: .8px; text-transform: uppercase;
+}
+.portada > .buscar, .portada > .filtros { align-self: flex-start; }
+.portada > .filtros { margin-bottom: 0; }
+.portada > h1 { margin-top: 6px; }
+.portada > .punto { display: none; }
+.portada h1 {
+    margin: 0;
+    font-family: var(--titulos); font-size: 40px; line-height: 46px;
+    font-weight: 800; letter-spacing: -.75px;
+}
+.portada > p { margin: 0; font-size: 17px; line-height: 28px; color: var(--tinta-2); max-width: 70ch; }
+
+.bloque { padding: 0; background: none; border: 0; box-shadow: none; }
+.bloque + .bloque { margin-top: 36px; }
+.bloque > .bloque-titulo, .bloque-titulo {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 18px; padding-bottom: 12px;
+    border-bottom: var(--filete);
+}
+.bloque > .bloque-titulo > div { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.bloque > .bloque-titulo h2 {
+    margin: 0;
+    font-family: var(--titulos); font-size: 22px; line-height: 28px;
+    font-weight: 700; letter-spacing: -.25px;
+}
+.bloque > .bloque-titulo svg {
+    width: 34px; height: 34px; padding: 7px;
+    background: var(--senal); color: var(--sobre-senal);
+    border: var(--filete); border-radius: var(--radio-sm);
+}
+.bloque > .bloque-titulo > span {
+    font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--tenue);
+}
+.bloque > p { margin: 0 0 16px; font-size: 15px; line-height: 24px; color: var(--tinta-2); }
+
+.colecciones { display: flex; flex-direction: column; gap: 24px; }
+.coleccion {
+    padding: 24px;
+    background: var(--papel);
+    border: var(--filete); border-radius: var(--radio-md);
+    box-shadow: var(--sombra-3);
+}
+.coleccion + .coleccion { margin-top: 0; }
+.coleccion p { margin: 6px 0 0; font-size: 15px; line-height: 24px; color: var(--tinta-2); }
+.coleccion:hover { box-shadow: var(--sombra-4); }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 16px; }
+.tarjeta {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    height: 100%; padding: 16px; text-decoration: none; color: var(--tinta);
+    background: var(--papel);
+    border: var(--filete); border-radius: var(--radio-md);
+    box-shadow: var(--sombra-3);
+}
+.tarjeta:hover { background: #FFFDF0; box-shadow: var(--sombra-4); }
+.tarjeta .arriba { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.tarjeta .texto { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.tarjeta b {
+    font-family: var(--titulos); font-size: 16px; line-height: 22px; font-weight: 700;
+}
+.tarjeta small, .tarjeta .resumen {
+    font-size: 13px; line-height: 20px; color: var(--tinta-2);
+}
+.tarjeta .abajo {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-top: 12px;
+    font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+    color: var(--tenue);
+    border-top: var(--filete-fino);
+}
+.tarjeta .abajo svg { width: 15px; height: 15px; }
+.tarjeta .flecha, .tarjeta .abajo .flecha {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px;
+    background: var(--papel); color: var(--tinta);
+    border: var(--filete); border-radius: var(--radio-sm);
+    transition: transform .12s;
+}
+.tarjeta:hover .flecha, .tarjeta:hover .abajo .flecha {
+    background: var(--senal); color: var(--sobre-senal);
+}
+.tarjeta .abajo > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.flecha { display: inline-flex; align-items: center; gap: 6px; }
+
+.preparacion { opacity: .62; }
+.tono-1, .tono-2, .tono-3 { background: var(--papel); }
+
+/* ---------------- Filtros y resultados ---------------- */
+.filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.filtros > span {
+    font-size: 11px; font-weight: 700; letter-spacing: .8px;
+    text-transform: uppercase; color: var(--tenue);
+}
+/*
+ * Pastillas redondas, no recuadros: la elegida va en negro con texto blanco
+ * y las demás en blanco con filete fino, como en el original.
+ */
+.filtros .chip {
+    padding: 5px 16px;
+    font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 700;
+    letter-spacing: .3px; text-transform: none;
+    background: var(--papel); color: var(--tinta); cursor: pointer;
+    border: 1px solid var(--filete-color); border-radius: 999px;
+}
+.filtros .chip:hover { background: var(--senal); }
+.filtros .chip.activo { background: var(--filete-color); color: #fff; }
+.filtros .chip:active { transform: translate(1px, 1px); }
+
+/*
+ * Los resultados usan la misma tarjeta que la portada: en el original la
+ * búsqueda no cambia de lenguaje visual, solo filtra lo que se ve.
+ */
+.resultados { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 16px; }
+.resultado {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 16px; text-decoration: none; color: var(--tinta);
+    background: var(--papel);
+    border: var(--filete); border-radius: var(--radio-md);
+    box-shadow: var(--sombra-3);
+}
+.resultado:hover { background: #FFFDF0; box-shadow: var(--sombra-4); }
+.resultado b { font-family: var(--titulos); font-size: 16px; line-height: 22px; font-weight: 700; }
+.resultado .resumen, .resultado small { font-size: 13px; line-height: 20px; color: var(--tinta-2); }
+.resultado .donde, .donde {
+    font-size: 11px; font-weight: 700; letter-spacing: .8px;
+    text-transform: uppercase; color: var(--tenue);
+}
+.sin-resultados {
+    padding: 24px; text-align: center; color: var(--tinta-2);
+    background: var(--papel);
+    border: 2px dashed var(--linea); border-radius: var(--radio-md);
+}
+
+/* Resultados del buscador de la barra: lista compacta, no tarjetas */
+.hbuscar .hresultados {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40;
+    max-height: 60vh; overflow: auto;
+    background: var(--papel);
+    border: var(--filete); border-radius: var(--radio-md); box-shadow: var(--sombra-4);
+}
+.hresultados:empty { display: none; }
+.hresultados .resultado {
+    gap: 3px; padding: 10px 14px;
+    border: 0; border-bottom: var(--filete-fino); border-radius: 0; box-shadow: none;
+}
+.hresultados .resultado:hover { background: #FFF0C4; box-shadow: none; }
+.hresultados .resultado b { font-size: 14px; line-height: 20px; }
+.hresultados .resultado small, .hresultados .resultado .donde { font-size: 12px; }
+
+/* ---------------- Visor de imágenes ---------------- */
+.visor {
+    display: none; position: fixed; inset: 0; z-index: 60;
+    align-items: center; justify-content: center; padding: 32px;
+    background: rgba(23, 23, 23, .88);
+}
+.visor.abierto { display: flex; }
+.visor img {
+    max-width: 100%; max-height: 100%;
+    background: var(--papel);
+    border: var(--filete); border-radius: var(--radio-md);
+}
+.visor .cerrar {
+    position: absolute; top: 20px; right: 20px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    font-size: 20px; font-weight: 700; color: var(--tinta);
+    background: var(--senal); cursor: pointer;
+    border: var(--filete); border-radius: var(--radio); box-shadow: var(--sombra-2);
+}
+
+/* ---------------- Aviso de vista previa ---------------- */
+.aviso-previa {
+    padding: 10px 24px;
+    font-size: 13px; font-weight: 700; letter-spacing: .3px;
+    background: #FFF0C4; color: #221B00;
+    border-bottom: var(--filete);
+}
+.aviso-previa a { color: inherit; }
+
+.marca-cliente { display: inline-flex; align-items: center; gap: 8px; }
+.cinta { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ---------------- Pantallas estrechas ---------------- */
+@media (max-width: 1023px) {
+    #lateral {
+        position: fixed; inset: 0 auto 0 0; z-index: 50;
+        transform: translateX(-100%); transition: transform .18s;
+        overflow: auto;
+    }
+    body.menu-abierto #lateral { transform: none; box-shadow: var(--sombra-4); }
+    .btn-menu { display: inline-flex; }
+    #principal { padding: 20px 16px; }
+    body:not(.en-inicio) #principal { padding: 24px; }
+    body:not(.en-inicio) .pie-documento { margin: 28px -24px -24px; padding: 20px 24px; }
+    body:not(.en-inicio) #principal { max-width: none; }
+    .pagina-cabecera h1 { font-size: 24px; line-height: 30px; }
+    .portada h1 { font-size: 30px; line-height: 36px; letter-spacing: -.5px; }
+    .pie-pagina a { max-width: 100%; }
+}
+
+@media (max-width: 640px) {
+    .barra-contenido { padding: 8px 16px; }
+    .buscar, .hbuscar { order: 3; flex-basis: 100%; max-width: none; }
+    .tarjetas, .resultados { grid-template-columns: 1fr; }
+}
+
+/* ---------------- Impresión ---------------- */
+@media print {
+    .barra, .franja, #lateral, .migas-acciones, .indice-pagina,
+    .pie-pagina, .buscar, .hbuscar, .aviso-previa, .filtros, .visor { display: none !important; }
+    body { background: #fff; }
+    body:not(.en-inicio) #principal {
+        max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none;
+    }
+}
