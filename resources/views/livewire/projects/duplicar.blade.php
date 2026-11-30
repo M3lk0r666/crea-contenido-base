@@ -44,8 +44,8 @@
         </div>
 
         <x-slot name="footer" class="flex justify-end gap-x-3">
-            <x-wire-button flat label="Cancelar" x-on:click="close" />
-            <x-wire-button primary icon="document-duplicate" label="Duplicar"
+            <x-button type="button" variante="terciario" etiqueta="Cancelar" x-on:click="close" />
+            <x-button type="button" variante="primario" icono="ri-file-copy-line" etiqueta="Duplicar" cargando="duplicar"
                 wire:click="duplicar" wire:loading.attr="disabled" wire:target="duplicar" />
         </x-slot>
     </x-wire-modal-card>

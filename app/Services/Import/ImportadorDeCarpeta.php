@@ -79,6 +79,8 @@ class ImportadorDeCarpeta
                     'version' => $config['version'] ?? '1.0',
                     'output_filename' => $config['archivo_salida'] ?? null,
                     'settings' => array_filter(['pie' => $config['pie'] ?? null]),
+                    // Quien corre la importación es quien lo levantó.
+                    'created_by' => $usuarioId,
                 ]
             );
 

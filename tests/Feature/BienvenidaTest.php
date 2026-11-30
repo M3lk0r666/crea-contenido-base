@@ -36,7 +36,7 @@ class BienvenidaTest extends TestCase
 
     public function test_toma_el_nombre_de_la_empresa_de_los_ajustes(): void
     {
-        Setting::updateOrCreate(['key' => 'empresa_nombre'], ['value' => 'Netjer Networks']);
+        Setting::updateOrCreate(['key' => 'emisor1_nombre'], ['value' => 'Netjer Networks']);
         app(AjustesDelSistema::class)->olvidar();
 
         $this->get('/')->assertSee('Sistema interno de Netjer Networks');

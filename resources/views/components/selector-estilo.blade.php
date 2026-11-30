@@ -1,5 +1,6 @@
 {{--
-    Selector del estilo del entregable.
+    Selector del estilo del entregable. Marco en Editorial Sand (fase 6.3.6);
+    las miniaturas no se recolorean.
 
     El estilo es cómo se ve y cómo se navega el documento, con su paleta
     incluida. Se elige por para qué sirve el documento, no por de quién es.
@@ -31,22 +32,22 @@
         notas: @js($notas),
         nota() { return this.notas[this.elegido] ?? null },
     }">
-    <label class="mb-1.5 block text-[13px] font-medium text-slate-900 dark:text-slate-200">{{ $etiqueta }}</label>
+    <label class="ui-label mb-1.5">{{ $etiqueta }}</label>
 
     <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
         {{-- No elegir ninguno: se usa el predeterminado del sistema --}}
         <label class="group cursor-pointer">
-            <span class="block overflow-hidden rounded-lg border-2 transition-colors"
-                :class="elegido === '' ? 'border-indigo-600' : 'border-slate-200 group-hover:border-indigo-300 dark:border-slate-700'">
+            <span class="block overflow-hidden rounded-ui border-2 transition-colors duration-ui-state"
+                :class="elegido === '' ? 'border-ui-primary' : 'border-ui-border group-hover:border-ui-border-strong'">
                 {{--
                     Sin miniatura a propósito. Enseñar aquí la del
                     predeterminado deja dos tarjetas idénticas y parece que
                     hay dos estilos: esto no es un estilo, es «no elijo».
                 --}}
-                <span class="flex aspect-[16/10] flex-col items-center justify-center gap-1 bg-slate-50 px-3 text-center dark:bg-slate-800">
-                    <i class="ri-magic-line text-xl text-slate-400"></i>
+                <span class="flex aspect-[16/10] flex-col items-center justify-center gap-1 bg-ui-surface-secondary px-3 text-center">
+                    <i class="ri-magic-line text-xl text-ui-on-surface-muted" aria-hidden="true"></i>
                     @if ($porOmision)
-                        <span class="text-[11px] leading-tight text-slate-500 dark:text-slate-400">
+                        <span class="text-ui-label-sm font-medium text-ui-on-surface-muted">
                             Hoy: {{ $porOmision->nombre }}
                         </span>
                     @endif
@@ -55,28 +56,28 @@
 
             <span class="mt-1.5 flex items-start gap-1.5">
                 <input type="radio" value="" x-model="elegido"
-                    class="mt-0.5 h-3.5 w-3.5 flex-none border-slate-300 text-indigo-600 focus:ring-indigo-600">
-                <span class="text-[13px] font-medium leading-tight text-slate-900 dark:text-slate-100">{{ $vacio }}</span>
+                    class="ui-check mt-px flex-none">
+                <span class="text-ui-label-lg text-ui-on-surface">{{ $vacio }}</span>
             </span>
         </label>
 
         @foreach ($estilos as $estilo)
             <label class="group cursor-pointer" title="{{ $estilo->descripcion }}">
-                <span class="relative block overflow-hidden rounded-lg border-2 transition-colors"
-                    :class="elegido === '{{ $estilo->id }}' ? 'border-indigo-600' : 'border-slate-200 group-hover:border-indigo-300 dark:border-slate-700'">
+                <span class="relative block overflow-hidden rounded-ui border-2 transition-colors duration-ui-state"
+                    :class="elegido === '{{ $estilo->id }}' ? 'border-ui-primary' : 'border-ui-border group-hover:border-ui-border-strong'">
 
                     @if ($estilo->miniatura())
                         <img src="{{ route('admin.estilos.miniatura', $estilo->id).'?v='.$estilo->versionDeMiniatura() }}"
                             alt="Así se ve el estilo {{ $estilo->nombre }}" loading="lazy"
                             class="block aspect-[16/10] w-full object-cover object-left-top">
                     @else
-                        <span class="flex aspect-[16/10] items-center justify-center bg-slate-50 dark:bg-slate-800">
-                            <i class="ri-layout-4-line text-2xl text-slate-400"></i>
+                        <span class="flex aspect-[16/10] items-center justify-center bg-ui-surface-secondary">
+                            <i class="ri-layout-4-line text-2xl text-ui-on-surface-muted" aria-hidden="true"></i>
                         </span>
                     @endif
 
                     {{-- Palomita sobre la miniatura: se ve de un vistazo cuál está elegido --}}
-                    <span class="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-indigo-600 text-white shadow"
+                    <span class="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-ui-primary text-ui-on-primary shadow-ui-card"
                         x-show="elegido === '{{ $estilo->id }}'" x-cloak>
                         <i class="ri-check-line text-xs"></i>
                     </span>
@@ -84,13 +85,13 @@
 
                 <span class="mt-1.5 flex items-start gap-1.5">
                     <input type="radio" value="{{ $estilo->id }}" x-model="elegido"
-                        class="mt-0.5 h-3.5 w-3.5 flex-none border-slate-300 text-indigo-600 focus:ring-indigo-600">
+                        class="ui-check mt-px flex-none">
                     <span class="min-w-0">
-                        <span class="block text-[13px] font-medium leading-tight text-slate-900 dark:text-slate-100">
+                        <span class="block text-ui-label-lg text-ui-on-surface">
                             {{ $estilo->nombre }}
                         </span>
                         @if ($estilo->para)
-                            <span class="mt-0.5 block truncate text-[11px] text-slate-500 dark:text-slate-400">{{ $estilo->para }}</span>
+                            <span class="mt-0.5 block truncate text-ui-label-md text-ui-on-surface-muted">{{ $estilo->para }}</span>
                         @endif
                     </span>
                 </span>
@@ -100,12 +101,12 @@
 
     {{-- Lo que antes ocupaba cada tarjeta ahora se cuenta solo del elegido --}}
     <template x-if="nota()">
-        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400" x-text="nota().descripcion"></p>
+        <p class="ui-ayuda mt-2" x-text="nota().descripcion"></p>
     </template>
 
     <template x-if="nota() && ! nota().paquete">
-        <p class="mt-1 flex items-start gap-1 text-[11px] text-amber-700 dark:text-amber-500">
-            <i class="ri-alert-line mt-px"></i>
+        <p class="mt-1 flex items-start gap-1 text-ui-label-md text-ui-warning">
+            <i class="ri-alert-line mt-px" aria-hidden="true"></i>
             No sirve para el paquete del cliente (varios documentos en un archivo).
         </p>
     </template>
@@ -114,17 +115,17 @@
         <a x-show="elegido"
             :href="'{{ $verConMiContenido }}{{ str_contains($verConMiContenido, '?') ? '&' : '?' }}estilo=' + elegido"
             target="_blank" rel="noopener" x-cloak
-            class="mt-2 inline-flex items-center gap-1 text-xs font-medium text-indigo-700 hover:underline dark:text-indigo-400">
+            class="mt-2 inline-flex items-center gap-1 rounded-ui-xs text-ui-label-md text-ui-primary-text hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary">
             Ver con mi contenido
-            <i class="ri-external-link-line"></i>
+            <i class="ri-external-link-line" aria-hidden="true"></i>
         </a>
     @endif
 
     @if ($ayuda)
-        <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{{ $ayuda }}</p>
+        <p class="ui-ayuda mt-1.5">{{ $ayuda }}</p>
     @endif
 
     @error($attributes->wire('model')->value())
-        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+        <p class="ui-error mt-1">{{ $message }}</p>
     @enderror
 </div>

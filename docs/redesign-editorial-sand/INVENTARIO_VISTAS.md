@@ -202,6 +202,8 @@ Todos se pueden adaptar con los componentes compartidos. **Ninguno necesita un d
 
 ## 6. Componentes y piezas que se pueden centralizar
 
+> **Estado al cerrar la 6.3 (29/11/2026):** paleta, tipografía y WireUI (6.2) ✔; `x-studio.*` ✔; tablas (trait + CSS acotado a `.ui-tabla`, sin publicar vistas) ✔; toasts y diálogo ✔; acciones de fila (ahora `.ui-accion`) ✔; rayado y barras ✔; `x-button` ampliado con `variante` ✔. Los demás componentes de Jetstream **se dejaron igual** a propósito: solo los usan autenticación y perfil, que no se tocan hasta la 6.7 (ver `PROGRESO.md`, sesión del 29/11). `.accion-fila*` quedó sin uso.
+
 | Pieza | Hoy | Centralizable | Cómo |
 |---|---|---|---|
 | Paleta claro / oscuro | Escrita a mano en cada vista | **Sí** | Variables CSS + colores semánticos en `tailwind.config.js` (fase 6.2) |

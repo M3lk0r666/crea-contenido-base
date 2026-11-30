@@ -24,8 +24,24 @@
 
         <div x-data="{ pestana: 'documento' }" x-on:ir-a-pestana.window="pestana = $event.detail.pestana">
 
-            {{-- Pestañas. El punto rojo aparece donde hay algo que revisar. --}}
-            <nav class="sin-barra -mt-2 mb-6 flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-slate-800" role="tablist">
+            {{--
+                Pestañas. El punto rojo aparece donde hay algo que revisar.
+
+                Van fijas al borde superior: el cuerpo del modal es lo que se
+                desplaza, y en una pantalla chica unas pestañas que se van con
+                el scroll dejan a la persona sin saber dónde está ni cómo
+                cambiar de apartado. El pie con «Guardar» ya está fijo por el
+                propio modal, así que con esto los dos extremos se quedan
+                quietos y solo se mueven los campos.
+
+                Sin márgenes negativos a propósito: el relleno superior se sacó
+                del contenedor que se desplaza (ver studio/modal), así que la
+                barra se fija a ras y nada se ve pasar por encima. Además, una
+                clase que el proyecto no usaba todavía no estaría compilada en
+                el CSS y no haría nada.
+            --}}
+            <div class="sticky top-0 z-10 mb-6 bg-white dark:bg-slate-900">
+            <nav class="sin-barra flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-slate-800" role="tablist">
                 @foreach ($pestanas as $id => $pestana)
                     @php($conError = $errors->hasAny($pestana['campos']))
                     <button type="button" role="tab" x-on:click="pestana = '{{ $id }}'"
@@ -44,6 +60,7 @@
                     </button>
                 @endforeach
             </nav>
+            </div>
 
             {{-- Altura mínima pareja: el modal no brinca al cambiar de pestaña --}}
             <div class="min-h-[24rem]">
@@ -104,15 +121,18 @@
                                 @endforeach
                             </div>
                         </x-studio.campo>
-                    </x-studio.seccion>
 
-                    <x-studio.seccion letra="B" titulo="Quién lo trabaja">
                         <x-studio.campo etiqueta="Descripción interna" modelo="description"
                             ayuda="Para qué es este documento. No se muestra al cliente.">
                             <textarea wire:model="description" rows="2" placeholder="Ej. Guía para el equipo de soporte de la sede GaDi."
                                 class="{{ $control }} px-3.5 py-2.5"></textarea>
                         </x-studio.campo>
+                    </x-studio.seccion>
+                </div>
 
+                {{-- Equipo --}}
+                <div x-show="pestana === 'equipo'" x-cloak class="space-y-6">
+                    <x-studio.seccion letra="A" titulo="Quién lo trabaja">
                         <x-studio.campo etiqueta="Creadores asignados" modelo="creadores"
                             ayuda="Solo ellos (y los administradores, siempre) pueden ver y editar este proyecto.">
                             <div class="max-h-48 divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200 dark:divide-slate-800 dark:border-slate-700">
@@ -131,6 +151,27 @@
                             </div>
                         </x-studio.campo>
                     </x-studio.seccion>
+
+                    {{--
+                        Solo en el alta: a un proyecto que ya existe no se le
+                        siembra nada, y ofrecerlo al editar solo confundiría.
+                    --}}
+                    @if (! $projectId && $plantilla->disponible())
+                        <x-studio.seccion letra="B" titulo="Cómo empezar"
+                            descripcion="Un proyecto vacío no dice por dónde entrar. Con el ejemplo puesto, escribir es duplicar y editar.">
+                            <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 p-4 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800/60">
+                                <input type="checkbox" wire:model="conEjemplo"
+                                    class="mt-0.5 h-4 w-4 flex-none rounded border-[1.5px] border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="min-w-0">
+                                    <span class="block text-[13px] font-medium text-slate-900 dark:text-slate-100">Empezar con contenido de ejemplo</span>
+                                    <span class="mt-1 block text-xs leading-relaxed text-slate-500 dark:text-slate-400">{{ $plantilla->descripcion() }}</span>
+                                    <span class="mt-1.5 block text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                                        Desmárcala si el contenido va a llegar de otro lado: una importación desde Word o un proyecto que vas a duplicar.
+                                    </span>
+                                </span>
+                            </label>
+                        </x-studio.seccion>
+                    @endif
                 </div>
 
                 {{-- Apariencia --}}

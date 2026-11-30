@@ -10,6 +10,7 @@ use App\Models\Project;
 use App\Models\User;
 use App\Services\Estilo\CatalogoDeEstilos;
 use App\Services\Estilo\VariablesDelEstilo;
+use App\Services\Plantilla\PlantillaDeProyecto;
 use App\Services\Variables\VariablesDelProyecto;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -34,8 +35,9 @@ class Form extends Component
     public const PESTANAS = [
         'documento' => [
             'client_id', 'name', 'subtitle', 'type', 'description',
-            'version', 'status', 'creadores', 'creadores.*',
+            'version', 'status',
         ],
+        'equipo' => ['creadores', 'creadores.*', 'conEjemplo'],
         'apariencia' => ['design', 'font_stack'],
         'variables' => ['variables', 'variables.*.nombre', 'variables.*.valor'],
         'entrega' => ['output_mode', 'output_filename', 'slug'],
@@ -84,6 +86,17 @@ class Form extends Component
     /** @var array<int, int> */
     public array $creadores = [];
 
+    /**
+     * Sembrar el proyecto nuevo con el contenido de ejemplo.
+     *
+     * Marcada de salida porque es lo que casi siempre conviene: empezar con
+     * algo que duplicar cuesta mucho menos que empezar con un panel vacío.
+     * Se desmarca cuando el contenido va a llegar de otro lado —una
+     * importación desde Word, un proyecto que se va a duplicar—, que es
+     * justo cuando los ejemplos estorbarían.
+     */
+    public bool $conEjemplo = true;
+
     protected function rules(): array
     {
         return [
@@ -116,6 +129,7 @@ class Form extends Component
             'variables.*.valor' => ['nullable', 'string', 'max:255'],
             'creadores' => ['array'],
             'creadores.*' => ['exists:users,id'],
+            'conEjemplo' => ['boolean'],
         ];
     }
 
@@ -172,6 +186,8 @@ class Form extends Component
         $this->font_stack = (string) $proyecto->font_stack;
         $this->variables = $this->comoLista(app(VariablesDelProyecto::class)->de($proyecto));
         $this->creadores = $proyecto->creators->pluck('id')->all();
+        // Editar nunca siembra: la casilla solo existe en el alta.
+        $this->conEjemplo = false;
         $this->abierto = true;
         $this->dispatch('ir-a-pestana', pestana: 'documento');
     }
@@ -189,9 +205,10 @@ class Form extends Component
             throw $error;
         }
 
+        $esAlta = ! $this->projectId;
         $creadores = $datos['creadores'] ?? [];
         $variables = $datos['variables'] ?? [];
-        unset($datos['creadores'], $datos['variables']);
+        unset($datos['creadores'], $datos['variables'], $datos['conEjemplo']);
 
         // Cadena vacía en un radio significa «heredar», y eso en la base es null.
         $datos['design'] = $datos['design'] ?: null;
@@ -199,6 +216,11 @@ class Form extends Component
 
         if (blank($datos['slug'])) {
             $datos['slug'] = Project::slugUnico($datos['name'], (int) $datos['client_id'], $this->projectId);
+        }
+
+        // Solo al crear: editar un proyecto ajeno no te vuelve su autor.
+        if ($esAlta) {
+            $datos['created_by'] = auth()->id();
         }
 
         $proyecto = Project::updateOrCreate(['id' => $this->projectId], $datos);
@@ -210,14 +232,43 @@ class Form extends Component
         ]);
         $proyecto->save();
 
+        // Después de las variables, a propósito: así la plantilla solo
+        // rellena las que quedaron sin capturar y nunca pisa lo escrito.
+        $sembrado = $esAlta && $this->conEjemplo ? $this->sembrar($proyecto) : null;
+
         $this->abierto = false;
         $this->dispatch('refreshDatatable');
         $this->dispatch('proyectos-cambiaron');
         $this->notification()->success(
-            $this->projectId ? 'Proyecto actualizado' : 'Proyecto creado',
-            $proyecto->name
+            $esAlta ? 'Proyecto creado' : 'Proyecto actualizado',
+            $sembrado?->aplicada
+                ? $proyecto->name.' · '.$sembrado->resumen()
+                : $proyecto->name
         );
         $this->limpiar();
+    }
+
+    /**
+     * Siembra el contenido de ejemplo sin poner en riesgo el alta.
+     *
+     * Si la plantilla falla —falta su carpeta, falla una imagen—, el proyecto
+     * ya está creado y así se queda: se reporta el error y se avisa en
+     * pantalla. Perder el alta por unos ejemplos sería un mal negocio.
+     */
+    private function sembrar(Project $proyecto): ?\App\Services\Plantilla\ResumenDeLaPlantilla
+    {
+        try {
+            return app(PlantillaDeProyecto::class)->aplicar($proyecto, auth()->id());
+        } catch (\Throwable $error) {
+            report($error);
+
+            $this->notification()->warning(
+                'El proyecto se creó, sin el contenido de ejemplo',
+                'Puedes empezar desde cero o revisar la plantilla. El detalle quedó en el registro.'
+            );
+
+            return null;
+        }
     }
 
     public function limpiar(): void
@@ -231,6 +282,7 @@ class Form extends Component
         $this->version = '1.0';
         $this->output_mode = OutputMode::SelfContained->value;
         $this->status = ProjectStatus::EnEdicion->value;
+        $this->conEjemplo = true;
         $this->resetValidation();
     }
 
@@ -279,6 +331,7 @@ class Form extends Component
     {
         $titulos = [
             'documento' => ['nombre' => 'Documento', 'icono' => 'ri-file-text-line'],
+            'equipo' => ['nombre' => 'Equipo', 'icono' => 'ri-team-line'],
             'apariencia' => ['nombre' => 'Apariencia', 'icono' => 'ri-palette-line'],
             'variables' => ['nombre' => 'Variables', 'icono' => 'ri-braces-line'],
             'entrega' => ['nombre' => 'Entrega', 'icono' => 'ri-send-plane-line'],
@@ -369,6 +422,7 @@ class Form extends Component
             'vistaPrevia' => $this->projectId
                 ? route('admin.projects.preview', $this->projectId)
                 : null,
+            'plantilla' => app(PlantillaDeProyecto::class),
             'usuarios' => User::orderBy('name')->get(['id', 'name', 'email'])
                 ->map(fn (User $u) => ['id' => $u->id, 'name' => $u->name, 'description' => $u->email])->all(),
         ]);

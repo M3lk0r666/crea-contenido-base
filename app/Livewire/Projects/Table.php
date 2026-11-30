@@ -33,6 +33,9 @@ class Table extends DataTableComponent
                 'projects.client_id as client_id',
                 'projects.subtitle as subtitle',
                 'projects.version as version',
+                // Sin esto, «autor» no encuentra a nadie y toda fila diría
+                // «sin registrar». Es la misma trampa del user_id de builds.
+                'projects.created_by as created_by',
             ])
             ->setDefaultSort('updated_at', 'desc')
             ->setSearchPlaceholder($this->clientId ? 'Filtrar proyectos de este cliente…' : 'Buscar por nombre o cliente…')
@@ -110,7 +113,9 @@ class Table extends DataTableComponent
 
     public function builder(): Builder
     {
-        $consulta = Project::query()->with('client')->withCount('creators');
+        $consulta = Project::query()
+            ->with(['client', 'autor:id,name', 'creators:id,name'])
+            ->withCount('creators');
 
         if ($this->clientId) {
             $consulta->where('projects.client_id', $this->clientId);
@@ -145,6 +150,16 @@ class Table extends DataTableComponent
                 ->html()
                 ->collapseOnMobile();
         }
+
+        $columnas[] = Column::make('Creador')
+            ->label(fn ($fila) => view('admin.projects.partials.autor', ['proyecto' => $fila])->render())
+            ->html()
+            ->collapseOnMobile();
+
+        $columnas[] = Column::make('Colaboradores')
+            ->label(fn ($fila) => view('admin.projects.partials.colaboradores', ['proyecto' => $fila])->render())
+            ->html()
+            ->collapseOnMobile();
 
         return array_merge($columnas, [
             Column::make('Tipo', 'type')

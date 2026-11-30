@@ -10,8 +10,9 @@
 |---|---|
 | 6.0 Auditoría | ✔ Terminada |
 | 6.1 Validación | ✔ Terminada el 27/11/2026 |
-| 6.2 Tokens | ✔ Terminada el 27/11/2026. **Pendiente de la validación de Alberto** |
-| 6.3 en adelante | Sin autorización todavía |
+| 6.2 Tokens | ✔ Terminada el 27/11/2026. Validada por Alberto (commit `1d9a880`) |
+| 6.3 Componentes compartidos | ✔ Terminada el 29/11/2026. **Pendiente de la validación de Alberto** |
+| 6.4 en adelante | Sin autorización todavía |
 
 El detalle está en `PROGRESO.md`.
 
@@ -104,7 +105,7 @@ El orden original se respeta, con tres ajustes justificados por dependencias té
 
 - `components/studio/modal.blade.php`, `seccion.blade.php`, `campo.blade.php`: encabezado, apartados con letra, campos, pie y velo sin blur.
 - `app/Livewire/Concerns/EstiloDeTabla.php`: encabezado, filas, buscador, «por página» y píldoras.
-- Vistas de rappasoft publicadas (D-11): el menú de filtros, el selector de columnas, la paginación y la barra de herramientas.
+- Vistas de rappasoft publicadas (D-11): el menú de filtros, el selector de columnas, la paginación y la barra de herramientas. **Resultado de la 6.3:** no hizo falta publicar ninguna (ver T-12).
 - Componentes de Jetstream: `button`, `secondary-button`, `danger-button`, `input`, `label`, `checkbox`, `input-error`, `validation-errors`, `form-section`, `action-section`, `section-title`, `section-border`, `dialog-modal`, `confirmation-modal`, `modal`, `dropdown`, `dropdown-link`, `action-message`, `banner`, `authentication-card`.
 - `resources/css/app.css`: `.accion-fila*`, rayado de rappasoft, `.barra-discreta`.
 - Toasts y diálogo de WireUI: lo que no alcance el preset, con CSS acotado.
@@ -121,8 +122,11 @@ El orden original se respeta, con tres ajustes justificados por dependencias té
 |---|---|
 | T-03 | Las vistas publicadas de rappasoft dejan de recibir arreglos del paquete. Se registra cuáles se publicaron |
 | T-04 | Los modales que todavía usan `x-wire-modal-card` (lanzador, duplicar, traer páginas, paquete) **no** heredan `x-studio.modal`. Pasarlos a `x-studio.modal` es V, pero toca su marcado: se hace en la vista de su módulo, respetando la regla R-16 |
-| T-09 | **Encontrado en la 6.2.** En oscuro, `oscuro-puente.css` pinta de slate **todo** `input`, `select` y `textarea` sin `bg-transparent`, con especificidad (0,1,1). Eso le gana a una sola utilidad como `bg-ui-surface` (0,1,0), así que un campo migrado saldría con el fondo del puente. **Sin tocar el puente (regla R-27):** la clase de control de la 6.3 se escribe como `:is(input, select, textarea).ui-control`. Tiene la misma especificidad (0,1,1) y sale después en la hoja, así que gana. Hay que verificarlo con capturas en oscuro |
-| T-10 | **Encontrado en la 6.2.** Los botones `flat` de WireUI (5 usos) dejan el texto en `primary-600` también en oscuro: 3.1:1 sobre las vistas sin migrar, igual que antes con el índigo (3.2:1). Se resuelve al cambiarlos por el botón propio |
+| T-09 | ✔ **Resuelto en la 6.3.1.** En oscuro, `oscuro-puente.css` pinta de slate **todo** `input`, `select` y `textarea` sin `bg-transparent`. **Corrección:** en la 6.2 se anotó que su regla pesa (0,1,1); en realidad pesa **(0,2,1)** (`.dark :is(input…)` más el `:where`, que no suma). La regla de casillas también pesa (0,2,1). **Solución, sin tocar el puente (regla R-27):** los controles migrados usan `:is(:root, .dark) :is(input, select, textarea).ui-control`, que pesa (0,2,1) y sale después en la hoja, así que gana en los dos modos. Verificado con capturas en claro y oscuro |
+| T-10 | ✔ **Resuelto en la 6.3.3.** Los 12 `x-wire-button` se cambiaron por `<x-button variante="…">`. El terciario usa `on-surface-muted`: 6.47:1 en claro y 7.24:1 en oscuro (antes 3.1:1) |
+| T-11 | **Encontrado en la 6.3.** Hasta que se migren el shell (6.4) y los módulos, en oscuro las piezas migradas (campos, modales, tablas) muestran superficies cálidas (`#211F1C`) sobre las tarjetas azul marino del puente. En claro la diferencia casi no se nota. Es transitorio |
+| T-12 | **Encontrado en la 6.3.** Para no publicar vistas de rappasoft, lo que el paquete deja fijo (botón «Filtros», paginación, la «x» del buscador, tabla vacía, etiquetas y selectores de filtros) se pinta con CSS acotado a `.ui-tabla`, apoyado en atributos de su marcado de la **3.7.3**. Al actualizar el paquete hay que revisar esas capturas |
+| T-13 | **Anterior al rediseño.** Al abrir un modal de WireUI por evento, el foco se queda en la página; la trampa de foco empieza cuando el foco ya está dentro. No se cambió (sería una función nueva) |
 
 ### Fase 6.4: shell y navegación
 
@@ -257,4 +261,4 @@ En sesiones de trabajo. Es orientativa.
 
 ## Punto de partida recomendado
 
-**Siguiente:** la fase 6.3, cuando Alberto valide la 6.2. Las recomendaciones para empezarla están en `PROGRESO.md`, en la sesión del 27/11.
+**Siguiente:** la fase 6.4, cuando Alberto valide la 6.3. Las recomendaciones para empezarla están en `PROGRESO.md`, en la sesión del 29/11.

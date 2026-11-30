@@ -31,6 +31,7 @@ class Project extends Model
         'output_filename',
         'output_mode',
         'status',
+        'created_by',
         'settings',
     ];
 
@@ -118,6 +119,21 @@ class Project extends Model
     }
 
     /** @return HasMany<Section, $this> */
+    /**
+     * Quién levantó el proyecto.
+     *
+     * No es lo mismo que «creators»: esos son los que pueden trabajarlo
+     * ahora. Esto es quién lo hizo, y no cambia aunque cambien los demás.
+     * Puede ser nulo: los proyectos anteriores a que se guardara, y los de
+     * un usuario dado de baja.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function autor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
     public function sections(): HasMany
     {
         return $this->hasMany(Section::class)->orderBy('position')->orderBy('id');

@@ -102,7 +102,7 @@ Ya costaron tiempo; no hay que redescubrirlas.
 
 - **R-26.** Toda pieza migrada se verifica en claro **y** en oscuro, aunque Stitch solo traiga el claro.
 - **R-27.** `oscuro-puente.css` **no se edita** durante la migración: cubre las vistas que faltan. Se retira en la fase 7, cuando ninguna vista dependa de él. Una vista migrada no debe necesitarlo.
-  - Ojo con su regla de campos: pinta todo `input`/`select`/`textarea` en oscuro. Los controles migrados la ganan con un selector `:is(input, select, textarea).ui-control` (riesgo T-09).
+  - Ojo con su regla de campos: pinta todo `input`/`select`/`textarea` en oscuro y pesa **(0,2,1)**. Los controles migrados la ganan con `:is(:root, .dark) :is(input, select, textarea).ui-control`, que pesa lo mismo y sale después (riesgo T-09, resuelto en la 6.3). Cualquier regla nueva que tenga que ganarle al puente usa el mismo prefijo `:is(:root, .dark)`.
 
 ## F. Verificación
 

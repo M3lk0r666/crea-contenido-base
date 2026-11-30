@@ -96,7 +96,7 @@
                         </p>
                     </div>
 
-                    <x-wire-button primary icon="arrow-down-tray" label="Descargar"
+                    <x-button variante="primario" icono="ri-download-2-line" etiqueta="Descargar"
                         href="{{ route('admin.builds.download', $construccion->id) }}" />
                 </div>
 
@@ -111,9 +111,9 @@
         @endif
 
         <x-slot name="footer" class="flex justify-end gap-x-3">
-            <x-wire-button flat label="Cerrar" x-on:click="close" />
-            <x-wire-button primary icon="archive-box"
-                :label="$enMarcha ? 'En la cola…' : 'Construir el paquete'"
+            <x-button type="button" variante="terciario" etiqueta="Cerrar" x-on:click="close" />
+            <x-button type="button" variante="primario" icono="ri-archive-line" cargando="construir"
+                :etiqueta="$enMarcha ? 'En la cola…' : 'Construir el paquete'"
                 wire:click="construir" wire:loading.attr="disabled" wire:target="construir"
                 :disabled="$enMarcha" />
         </x-slot>

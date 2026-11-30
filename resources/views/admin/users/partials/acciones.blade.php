@@ -1,15 +1,18 @@
-<div class="flex items-center gap-2">
+{{-- Acciones de la fila: botones de solo icono, terciarios (Editorial Sand, .ui-accion en app.css) --}}
+<div class="flex items-center justify-end gap-1">
     @can('update', $usuario)
         <button type="button" x-on:click="$dispatch('usuario-editar', { id: {{ $usuario->id }} })"
-            class="accion-fila accion-fila-icono" title="Editar">
-            <i class="ri-pencil-line"></i>
+            class="ui-accion" title="Editar">
+            <span class="sr-only">Editar {{ $usuario->name }}</span>
+            <i class="ri-pencil-line" aria-hidden="true"></i>
         </button>
     @endcan
 
     @can('delete', $usuario)
         <button type="button" wire:click="confirmarEliminacion({{ $usuario->id }})"
-            class="accion-fila accion-fila-icono accion-fila-peligro" title="Eliminar">
-            <i class="ri-delete-bin-line"></i>
+            class="ui-accion ui-accion-peligro" title="Eliminar">
+            <span class="sr-only">Eliminar {{ $usuario->name }}</span>
+            <i class="ri-delete-bin-line" aria-hidden="true"></i>
         </button>
     @endcan
 </div>

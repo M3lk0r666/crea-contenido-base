@@ -9,11 +9,11 @@
             </div>
 
             <div class="flex items-center gap-3">
-                <x-wire-button flat label="Roles y permisos" icon="shield-check"
+                <x-button variante="terciario" icono="ri-shield-check-line" etiqueta="Roles y permisos"
                     href="{{ route('admin.roles.index') }}" />
 
                 @can('create', App\Models\User::class)
-                    <x-wire-button primary label="Nuevo usuario" icon="plus"
+                    <x-button type="button" variante="primario" icono="ri-add-line" etiqueta="Nuevo usuario"
                         x-on:click="$dispatch('usuario-crear')" />
                 @endcan
             </div>

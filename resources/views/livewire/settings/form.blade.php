@@ -60,77 +60,115 @@
             {{-- ───────────── Empresa ───────────── --}}
             <section x-show="pestana === 'empresa'" role="tabpanel" aria-label="Empresa" class="{{ $tarjeta }}">
                 <div class="space-y-8 p-5 sm:p-7">
-                    <x-studio.seccion letra="A" titulo="Datos de la empresa"
-                        descripcion="Aparecen en el pie de todos los documentos que se entregan.">
-                        <div class="space-y-4">
-                            <x-studio.campo etiqueta="Nombre" modelo="empresa_nombre" requerido icono="ri-building-line" placeholder="Ej. Netjer Networks" />
 
-                            <div class="grid gap-4 sm:grid-cols-2">
-                                <x-studio.campo etiqueta="Sitio web" modelo="empresa_sitio" icono="ri-global-line" placeholder="netjer.mx" />
-                                <x-studio.campo etiqueta="Correo" modelo="empresa_correo" tipo="email" icono="ri-mail-line" placeholder="contacto@empresa.com" />
-                            </div>
-
-                            <x-studio.campo etiqueta="Teléfono" modelo="empresa_telefono" icono="ri-phone-line" placeholder="55 0000 0000" class="sm:max-w-xs" />
-
-                            <x-studio.campo etiqueta="Pie del documento" modelo="pie_documento" placeholder="Ej. Netjer · Uso interno"
-                                ayuda="Última línea de cada página del documento. Si se deja vacío, se usa el nombre de la empresa." />
+                    {{--
+                        Dos empresas, un interruptor. Los datos de las dos se
+                        editan aquí mismo a propósito: si cambiar de emisor
+                        obligara a volver a capturar nombre, correo y color,
+                        nadie lo haría bien dos veces seguidas.
+                    --}}
+                    <x-studio.seccion letra="A" titulo="Quién emite"
+                        descripcion="La empresa marcada es la que se ve en el portal y la que firma los documentos que se construyan.">
+                        <div class="grid gap-3 sm:grid-cols-2" role="radiogroup">
+                            @foreach (\App\Services\Ajustes\AjustesDelSistema::EMISORES as $n)
+                                <label wire:key="emisor-activo-{{ $n }}"
+                                    @class(['flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors', 'border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-500/10' => $emisorActivo === $n, 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600' => $emisorActivo !== $n])>
+                                    <input type="radio" wire:model.live="emisorActivo" value="{{ $n }}"
+                                        class="mt-0.5 h-4 w-4 flex-none border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                    <span class="min-w-0">
+                                        <span class="block truncate text-[13px] font-medium text-slate-900 dark:text-slate-100">{{ $emisores[$n]['nombre'] ?: 'Empresa '.$n.' (sin nombre)' }}</span>
+                                        <span class="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                                            <span class="inline-block h-2.5 w-2.5 flex-none rounded-full" style="background-color: {{ $emisores[$n]['color'] ?: '#0B57D0' }}"></span>
+                                            {{ $emisores[$n]['logo'] ? 'Con logo' : 'Sin logo' }}
+                                        </span>
+                                    </span>
+                                </label>
+                            @endforeach
                         </div>
                     </x-studio.seccion>
 
-                    <div class="border-t border-slate-100 dark:border-slate-800"></div>
+                    @foreach (\App\Services\Ajustes\AjustesDelSistema::EMISORES as $n)
+                        @php($archivo = ${'logo'.$n})
+                        <div class="border-t border-slate-100 dark:border-slate-800"></div>
 
-                    <x-studio.seccion letra="B" titulo="Logo"
-                        descripcion="Se muestra en la esquina izquierda de la barra, junto al del cliente.">
-                        <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
-                            <div class="modo-claro flex h-24 w-48 flex-none items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3">
-                                @if ($logo && $logo->isPreviewable())
-                                    <img src="{{ $logo->temporaryUrl() }}" alt="Logo por guardar" class="max-h-full max-w-full object-contain">
-                                @elseif ($urlLogo)
-                                    <img src="{{ $urlLogo }}" alt="Logo de la empresa" class="max-h-full max-w-full object-contain">
-                                @else
-                                    <span class="flex flex-col items-center gap-1 text-xs text-slate-400">
-                                        <i class="ri-image-line text-2xl"></i> Sin logo
-                                    </span>
-                                @endif
-                            </div>
+                        <x-studio.seccion :letra="chr(65 + $n)" wire:key="emisor-{{ $n }}"
+                            :titulo="($emisores[$n]['nombre'] ?: 'Empresa '.$n).($emisorActivo === $n ? ' · emite' : '')"
+                            descripcion="Nombre, contacto, color y logo. Aparecen en el pie de los documentos que firme esta empresa.">
+                            <div class="space-y-4">
+                                <x-studio.campo etiqueta="Nombre" modelo="emisores.{{ $n }}.nombre" :requerido="$emisorActivo === $n" icono="ri-building-line" placeholder="Ej. Netjer Networks México" />
 
-                            <div class="min-w-0 flex-1 space-y-3">
-                                <div class="flex flex-wrap items-center gap-3">
-                                    <label class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-indigo-200 bg-white px-3 text-sm font-medium text-indigo-600 transition-colors hover:bg-indigo-50 focus-within:ring-2 focus-within:ring-indigo-500 dark:border-indigo-500/40 dark:bg-slate-900 dark:text-indigo-300 dark:hover:bg-indigo-500/10">
-                                        <i class="ri-upload-2-line"></i> {{ $logoActual || $logo ? 'Cambiar archivo' : 'Seleccionar archivo' }}
-                                        <input type="file" wire:model="logo" accept="image/png,image/jpeg,image/webp" class="sr-only">
-                                    </label>
-                                    <span class="min-w-0 truncate text-xs text-slate-500 dark:text-slate-400">
-                                        <span wire:loading.remove wire:target="logo">{{ $logo ? $logo->getClientOriginalName().' · sin guardar' : 'Sin archivos seleccionados' }}</span>
-                                        <span wire:loading wire:target="logo"><i class="ri-loader-4-line animate-spin"></i> Subiendo…</span>
-                                    </span>
+                                <div class="grid gap-4 sm:grid-cols-2">
+                                    <x-studio.campo etiqueta="Sitio web" modelo="emisores.{{ $n }}.sitio" icono="ri-global-line" placeholder="netjer.mx" />
+                                    <x-studio.campo etiqueta="Correo" modelo="emisores.{{ $n }}.correo" tipo="email" icono="ri-mail-line" placeholder="contacto@empresa.com" />
                                 </div>
 
-                                <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                                    PNG, JPG o WEBP, hasta 2 MB. Se reduce al alto de la barra; un PNG con
-                                    fondo transparente es lo que mejor se ve.
-                                </p>
+                                <div class="grid gap-4 sm:grid-cols-2">
+                                    <x-studio.campo etiqueta="Teléfono" modelo="emisores.{{ $n }}.telefono" icono="ri-phone-line" placeholder="55 0000 0000" />
 
-                                @error('logo')
-                                    <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
-                                @enderror
+                                    <x-studio.campo etiqueta="Color de marca" modelo="emisores.{{ $n }}.color"
+                                        ayuda="El color de la banda de los correos. Los demás tonos se calculan solos.">
+                                        <div class="flex items-center gap-2">
+                                            <input type="color" wire:model.live="emisores.{{ $n }}.color" aria-label="Elegir el color"
+                                                class="h-11 w-14 flex-none cursor-pointer rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900">
+                                            <input type="text" wire:model="emisores.{{ $n }}.color" placeholder="#0B57D0" spellcheck="false"
+                                                class="{{ $control }} h-11 px-3.5 font-mono @error('emisores.'.$n.'.color') !border-red-500 @enderror">
+                                        </div>
+                                    </x-studio.campo>
+                                </div>
 
-                                @if ($logoActual)
-                                    <button type="button" wire:click="quitarLogo" wire:loading.attr="disabled" wire:target="quitarLogo"
-                                        class="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-red-600 transition-colors hover:text-red-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:text-red-400">
-                                        <i class="ri-delete-bin-line"></i> Quitar logo
-                                    </button>
-                                @endif
+                                <x-studio.campo etiqueta="Pie del documento" modelo="emisores.{{ $n }}.pie" placeholder="Ej. Netjer · Uso interno"
+                                    ayuda="Última línea de cada página del documento. Si se deja vacío, se usa el nombre de la empresa." />
+
+                                <x-studio.campo etiqueta="Logo" modelo="logo{{ $n }}"
+                                    ayuda="PNG, JPG o WebP. Va arriba a la izquierda del documento y en la barra del portal.">
+                                    <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+                                        <div class="flex h-24 w-40 flex-none items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-2 dark:border-slate-700 dark:bg-slate-800">
+                                            @if ($archivo && $archivo->isPreviewable())
+                                                <img src="{{ $archivo->temporaryUrl() }}" alt="Logo por guardar" class="max-h-full max-w-full object-contain">
+                                            @elseif ($urlLogos[$n] ?? null)
+                                                <img src="{{ $urlLogos[$n] }}" alt="Logo de la empresa {{ $n }}" class="max-h-full max-w-full object-contain">
+                                            @else
+                                                <span class="flex flex-col items-center gap-1 text-xs text-slate-400">
+                                                    <i class="ri-image-line text-2xl"></i> Sin logo
+                                                </span>
+                                            @endif
+                                        </div>
+
+                                        <div class="min-w-0 flex-1 space-y-2">
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <label class="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-[13px] font-medium text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
+                                                    <i class="ri-upload-2-line"></i> {{ ($urlLogos[$n] ?? null) || $archivo ? 'Cambiar archivo' : 'Seleccionar archivo' }}
+                                                    <input type="file" wire:model="logo{{ $n }}" accept="image/png,image/jpeg,image/webp" class="sr-only">
+                                                </label>
+                                                <span class="min-w-0 truncate text-xs text-slate-500 dark:text-slate-400">
+                                                    <span wire:loading.remove wire:target="logo{{ $n }}">{{ $archivo ? $archivo->getClientOriginalName().' · sin guardar' : 'Sin archivos seleccionados' }}</span>
+                                                    <span wire:loading wire:target="logo{{ $n }}"><i class="ri-loader-4-line animate-spin"></i> Subiendo…</span>
+                                                </span>
+                                            </div>
+
+                                            @error('logo'.$n)
+                                                <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                                            @enderror
+
+                                            @if ($urlLogos[$n] ?? null)
+                                                <button type="button" wire:click="quitarLogo({{ $n }})"
+                                                    class="inline-flex items-center gap-1.5 text-xs font-medium text-red-600 transition-colors hover:text-red-700 dark:text-red-400">
+                                                    <i class="ri-delete-bin-line"></i> Quitar logo
+                                                </button>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </x-studio.campo>
                             </div>
-                        </div>
-                    </x-studio.seccion>
+                        </x-studio.seccion>
+                    @endforeach
                 </div>
 
                 <footer class="flex flex-col-reverse items-stretch justify-between gap-3 rounded-b-xl border-t border-slate-100 bg-slate-50/60 px-5 py-4 sm:flex-row sm:items-center sm:px-7 dark:border-slate-800 dark:bg-slate-900/60">
                     <p class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                         <i class="ri-information-line"></i> Los documentos nuevos usan estos datos al construirse.
                     </p>
-                    <button type="button" wire:click="guardar" wire:loading.attr="disabled" wire:target="guardar,logo" class="{{ $primario }} justify-center">
+                    <button type="button" wire:click="guardar" wire:loading.attr="disabled" wire:target="guardar,logo1,logo2" class="{{ $primario }} justify-center">
                         <i class="ri-loader-4-line animate-spin" wire:loading wire:target="guardar"></i>
                         <i class="ri-check-line text-base" wire:loading.remove wire:target="guardar"></i>
                         Guardar cambios
@@ -242,7 +280,7 @@
                             <div>
                                 <label for="correo-remitente-nombre" class="{{ $etiqueta }}">Nombre del remitente</label>
                                 <input id="correo-remitente-nombre" type="text" wire:model="correo_remitente_nombre"
-                                    placeholder="{{ $empresa_nombre ?: config('app.name') }}"
+                                    placeholder="{{ $emisores[$emisorActivo]['nombre'] ?: config('app.name') }}"
                                     class="{{ $control }} @error('correo_remitente_nombre') !border-red-500 @enderror">
                                 <p class="{{ $ayuda }}">Si lo dejas vacío se usa el nombre de la empresa.</p>
                                 @error('correo_remitente_nombre') <p class="mt-1.5 text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror

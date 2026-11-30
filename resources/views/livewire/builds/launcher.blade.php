@@ -174,7 +174,7 @@
                     </p>
                 </div>
 
-                <x-wire-button primary icon="arrow-down-tray" label="Descargar"
+                <x-button variante="primario" icono="ri-download-2-line" etiqueta="Descargar"
                     href="{{ route('admin.builds.download', $construccion->id) }}" />
             </div>
         @endif
@@ -208,15 +208,15 @@
             </a>
 
             <div class="flex gap-x-3">
-                <x-wire-button flat label="Cerrar" x-on:click="close"
+                <x-button type="button" variante="terciario" etiqueta="Cerrar" x-on:click="close"
                     wire:loading.attr="disabled" wire:target="construir" />
 
-                <x-wire-button primary icon="cube" spinner="construir"
+                <x-button type="button" variante="primario" icono="ri-box-3-line" cargando="construir"
                     wire:click="construir" wire:loading.attr="disabled" wire:target="construir"
                     :disabled="! $this->sePuedeConstruir() || $enMarcha">
                     <span wire:loading.remove wire:target="construir">{{ $enMarcha ? 'En la cola…' : 'Construir ahora' }}</span>
                     <span wire:loading wire:target="construir">Mandando a la cola…</span>
-                </x-wire-button>
+                </x-button>
             </div>
         </x-slot>
     </x-wire-modal-card>

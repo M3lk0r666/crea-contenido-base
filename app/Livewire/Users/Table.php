@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Users;
 
+use App\Livewire\Concerns\EstiloDeTabla;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
@@ -10,6 +11,7 @@ use WireUi\Traits\WireUiActions;
 
 class Table extends DataTableComponent
 {
+    use EstiloDeTabla;
     use WireUiActions;
 
     protected $model = User::class;
@@ -24,6 +26,8 @@ class Table extends DataTableComponent
             ->setEmptyMessage('No hay usuarios.')
             ->setPerPageAccepted([10, 25, 50])
             ->setColumnSelectDisabled();
+
+        $this->aplicarEstiloDeTabla();
     }
 
     public function builder(): Builder

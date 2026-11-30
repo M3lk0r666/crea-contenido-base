@@ -7,6 +7,7 @@ use App\Services\Ajustes\AjustesDelSistema;
 use App\Services\Correo\ConfiguradorDeCorreo;
 use App\Services\Media\AlmacenDeLogos;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -21,20 +22,29 @@ class Form extends Component
     use WireUiActions;
     use WithFileUploads;
 
-    public string $empresa_nombre = '';
+    /**
+     * Cuál de las dos empresas emite.
+     *
+     * Es el interruptor: cambiarlo cambia de golpe el logo, el nombre, el
+     * color y el pie, tanto en el portal como en lo que se entrega.
+     */
+    public int $emisorActivo = 1;
 
-    public string $empresa_sitio = '';
-
-    public string $empresa_correo = '';
-
-    public string $empresa_telefono = '';
-
-    public string $pie_documento = '';
+    /**
+     * Los dos emisores con sus datos, tal como los guarda AjustesDelSistema.
+     *
+     * Se editan los dos en la misma pantalla a propósito: así cambiar de
+     * empresa es marcar una casilla y no volver a capturar cinco campos.
+     *
+     * @var array<int, array<string, string>>
+     */
+    public array $emisores = [];
 
     /** @var \Livewire\Features\SupportFileUploads\TemporaryUploadedFile|null */
-    public $logo = null;
+    public $logo1 = null;
 
-    public string $logoActual = '';
+    /** @var \Livewire\Features\SupportFileUploads\TemporaryUploadedFile|null */
+    public $logo2 = null;
 
     /** A dónde mandar el correo de prueba. */
     public string $correoDePrueba = '';
@@ -70,12 +80,8 @@ class Form extends Component
 
         $guardados = $ajustes->todos();
 
-        $this->empresa_nombre = $guardados['empresa_nombre'];
-        $this->empresa_sitio = $guardados['empresa_sitio'];
-        $this->empresa_correo = $guardados['empresa_correo'];
-        $this->empresa_telefono = $guardados['empresa_telefono'];
-        $this->pie_documento = $guardados['pie_documento'];
-        $this->logoActual = $guardados['empresa_logo'];
+        $this->emisores = $ajustes->emisores();
+        $this->emisorActivo = $ajustes->emisorActivo();
 
         $this->correo_activo = $guardados['correo_activo'] === '1';
         $this->correo_servidor = $guardados['correo_servidor'];
@@ -151,38 +157,73 @@ class Form extends Component
 
     protected function rules(): array
     {
-        return [
-            'empresa_nombre' => ['required', 'string', 'max:120'],
-            'empresa_sitio' => ['nullable', 'string', 'max:255'],
-            'empresa_correo' => ['nullable', 'email', 'max:255'],
-            'empresa_telefono' => ['nullable', 'string', 'max:50'],
-            'pie_documento' => ['nullable', 'string', 'max:160'],
-            'logo' => app(AlmacenDeLogos::class)->reglaDeValidacion(),
+        $deLogo = app(AlmacenDeLogos::class)->reglaDeValidacion();
+
+        $reglas = [
+            'emisorActivo' => ['required', 'integer', Rule::in(AjustesDelSistema::EMISORES)],
+            'logo1' => $deLogo,
+            'logo2' => $deLogo,
         ];
+
+        foreach (AjustesDelSistema::EMISORES as $n) {
+            $reglas["emisores.{$n}.nombre"] = [
+                /*
+                 * Solo el que emite tiene que estar completo. El otro puede
+                 * quedarse a medias mientras se captura: obligar a llenar
+                 * los dos para guardar uno sería un estorbo.
+                 */
+                Rule::requiredIf(fn () => $this->emisorActivo === $n),
+                'nullable', 'string', 'max:120',
+            ];
+            $reglas["emisores.{$n}.sitio"] = ['nullable', 'string', 'max:255'];
+            $reglas["emisores.{$n}.correo"] = ['nullable', 'email', 'max:255'];
+            $reglas["emisores.{$n}.telefono"] = ['nullable', 'string', 'max:50'];
+            // Seis dígitos con almohadilla: es lo que entiende el correo.
+            $reglas["emisores.{$n}.color"] = ['required', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'];
+            $reglas["emisores.{$n}.pie"] = ['nullable', 'string', 'max:160'];
+            $reglas["emisores.{$n}.logo"] = ['nullable', 'string'];
+        }
+
+        return $reglas;
     }
 
     protected function validationAttributes(): array
     {
-        return [
-            'empresa_nombre' => 'nombre de la empresa',
-            'empresa_sitio' => 'sitio web',
-            'empresa_correo' => 'correo',
-            'empresa_telefono' => 'teléfono',
-            'pie_documento' => 'pie del documento',
-            'logo' => 'logo',
-        ];
+        $nombres = ['emisorActivo' => 'empresa que emite'];
+
+        foreach (AjustesDelSistema::EMISORES as $n) {
+            $nombres["emisores.{$n}.nombre"] = "nombre de la empresa {$n}";
+            $nombres["emisores.{$n}.sitio"] = "sitio web de la empresa {$n}";
+            $nombres["emisores.{$n}.correo"] = "correo de la empresa {$n}";
+            $nombres["emisores.{$n}.telefono"] = "teléfono de la empresa {$n}";
+            $nombres["emisores.{$n}.color"] = "color de marca de la empresa {$n}";
+            $nombres["emisores.{$n}.pie"] = "pie del documento de la empresa {$n}";
+            $nombres["logo{$n}"] = "logo de la empresa {$n}";
+        }
+
+        return $nombres;
     }
 
     /**
      * Se revisa al elegir el archivo, no al guardar: la vista muestra una
      * miniatura y un PDF ahí reventaría la pantalla antes de poder avisar.
      */
-    public function updatedLogo(): void
+    public function updatedLogo1(): void
+    {
+        $this->revisarElLogo(1);
+    }
+
+    public function updatedLogo2(): void
+    {
+        $this->revisarElLogo(2);
+    }
+
+    private function revisarElLogo(int $numero): void
     {
         try {
-            $this->validateOnly('logo');
+            $this->validateOnly("logo{$numero}");
         } catch (ValidationException $error) {
-            $this->reset('logo');
+            $this->reset("logo{$numero}");
 
             throw $error;
         }
@@ -192,33 +233,41 @@ class Form extends Component
     {
         $this->authorize('administrar-sistema');
 
-        $datos = $this->validate();
+        $this->validate();
 
-        if ($this->logo) {
-            $logos->eliminar($this->logoActual);
-            $this->logoActual = $logos->guardar($this->logo, 'empresa');
-            $this->logo = null;
+        foreach (AjustesDelSistema::EMISORES as $n) {
+            $subido = $this->{"logo{$n}"};
+
+            if ($subido) {
+                // El logo viejo se borra solo cuando ya hay uno nuevo bueno.
+                $logos->eliminar($this->emisores[$n]['logo'] ?? '');
+                $this->emisores[$n]['logo'] = $logos->guardar($subido, "emisor{$n}");
+                $this->{"logo{$n}"} = null;
+            }
+
+            $ajustes->guardarEmisor($n, $this->emisores[$n]);
         }
 
-        $ajustes->guardar([
-            'empresa_nombre' => $datos['empresa_nombre'],
-            'empresa_sitio' => $datos['empresa_sitio'],
-            'empresa_correo' => $datos['empresa_correo'],
-            'empresa_telefono' => $datos['empresa_telefono'],
-            'pie_documento' => $datos['pie_documento'],
-            'empresa_logo' => $this->logoActual,
-        ]);
+        $ajustes->guardar(['emisor_activo' => (string) $this->emisorActivo]);
 
-        $this->notification()->success('Configuración guardada', 'Los documentos nuevos ya usan estos datos.');
+        $this->notification()->success(
+            'Configuración guardada',
+            ($this->emisores[$this->emisorActivo]['nombre'] ?: 'La empresa activa')
+                .' es quien emite: el portal y los documentos nuevos usan su marca.'
+        );
     }
 
-    public function quitarLogo(AjustesDelSistema $ajustes, AlmacenDeLogos $logos): void
+    public function quitarLogo(int $numero, AjustesDelSistema $ajustes, AlmacenDeLogos $logos): void
     {
         $this->authorize('administrar-sistema');
 
-        $logos->eliminar($this->logoActual);
-        $this->logoActual = '';
-        $ajustes->guardar(['empresa_logo' => '']);
+        if (! in_array($numero, AjustesDelSistema::EMISORES, true)) {
+            return;
+        }
+
+        $logos->eliminar($this->emisores[$numero]['logo'] ?? '');
+        $this->emisores[$numero]['logo'] = '';
+        $ajustes->guardarEmisor($numero, ['logo' => '']);
 
         $this->notification()->success('Logo quitado');
     }
@@ -276,8 +325,14 @@ class Form extends Component
 
     public function render()
     {
+        $almacen = app(AlmacenDeLogos::class);
+
         return view('livewire.settings.form', [
-            'urlLogo' => app(AlmacenDeLogos::class)->url($this->logoActual),
+            // La dirección del logo guardado de cada emisor, para la miniatura.
+            'urlLogos' => array_map(
+                fn (array $emisor) => $almacen->url($emisor['logo'] ?? ''),
+                $this->emisores
+            ),
         ]);
     }
 }

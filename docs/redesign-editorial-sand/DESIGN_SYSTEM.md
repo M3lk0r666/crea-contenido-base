@@ -510,9 +510,51 @@ WireUI 2.6 pinta con `primary-500`, `secondary-200`, `negative-600`… En `tailw
 - Las rampas son monótonas en luminancia.
 - `background.white`/`background.dark` (el color que separa el anillo de foco de WireUI) pasa a `#FFFEFC`/`#211F1C`.
 
-**Limitación conocida (anterior a este cambio):** los botones `flat` de WireUI (5 usos; el portal no usa `outline`) pintan el texto en `primary-600` también en oscuro. Sobre el fondo oscuro de las vistas sin migrar dan 3.1:1; con el índigo daban 3.2:1. Se resuelve al reemplazarlos por botones propios en la fase 6.3.
+**Limitación de la 6.2, resuelta en la 6.3 (T-10):** los botones `flat` de WireUI pintaban el texto en `primary-600` también en oscuro (3.1:1). Los 12 `x-wire-button` del portal se cambiaron por `<x-button variante="…">` (§14.4).
 
-### 14.4 Lo que **no** se toca
+### 14.4 Componentes compartidos (fase 6.3)
+
+Todo está en `resources/css/app.css` (`@layer components`) y en los componentes Blade indicados. Es **opcional por clase**: lo que no lleva la clase sigue como estaba.
+
+**Campos** (§8.2)
+
+| Clase | Para qué |
+|---|---|
+| `ui-control` | `input`, `select` y `textarea`. 36 px, filete `border-strong`, foco de 2 px en `primary`, error con `aria-invalid="true"` o `ui-control-error`, deshabilitado y solo lectura en `surface-secondary` |
+| `ui-control-con-icono` · `ui-control-con-prefijo` | Variantes de forma: las utilidades de Tailwind no le ganan a `ui-control` |
+| `ui-check` | Casillas y radios: 16 px, `rounded-xs` o redondo, relleno `primary` (en oscuro la palomita va en `on-primary`) |
+| `ui-label` · `ui-label-requerido` · `ui-ayuda` · `ui-error` | Etiqueta, asterisco, ayuda y mensaje de error |
+
+- El selector es `:is(:root, .dark) :is(input, select, textarea).ui-control`, de especificidad (0,2,1): le gana al puente (T-09) y a `@tailwindcss/forms`.
+- `x-studio.campo` ya los usa en su input predeterminado. Si el control va en el slot, ponle `class="ui-control"` (o `ui-check`).
+
+**Botones** (§8.1): `<x-button variante="…">`
+
+| Atributo | Valores |
+|---|---|
+| `variante` | `primario`, `secundario`, `terciario`, `destructivo` |
+| `compacto` | 28 px de alto, `label-md` |
+| `icono` | Clase de Remix (`ri-add-line`). Sin texto queda cuadrado (36 o 28 px): pásale `aria-label` |
+| `etiqueta` | El texto, si no se usa el slot |
+| `cargando` | Método de Livewire: mientras corre, el icono cambia por `ri-loader-4-line` girando |
+| `href` | Dibuja un `<a>` con el mismo aspecto |
+
+- **Sin `variante`, `x-button` es el botón de Jetstream de siempre** (mismo aspecto, `type="submit"`): así no cambian autenticación ni perfil.
+- El `type` sigue siendo `submit` por omisión; fuera de un formulario se pasa `type="button"`.
+- Por debajo son las clases `ui-btn`, `ui-btn-primario|secundario|terciario|destructivo`, `ui-btn-compacto` y `ui-btn-icono`.
+- Deshabilitado: `surface-secondary` + `on-surface-muted`, sin opacidad. Mientras carga (`data-loading` de Livewire) conserva su color.
+
+**Modal:** `x-studio.modal` (panel `surface`, `rounded-ui-lg`, `shadow-ui-overlay`, título `headline-md`, cerrar terciario, velo `overlay` al 40 % sin desenfoque) y `x-studio.seccion` (letra en 28 × 28 `primary`).
+
+**Tablas:** el trait `EstiloDeTabla` pone `.ui-tabla` en el contenedor de rappasoft. Lo que el paquete no deja configurar se pinta con CSS acotado a esa clase (T-12).
+
+**Acciones de fila:** `ui-accion` (32 × 32, terciario) y `ui-accion-peligro`.
+
+**Menú desplegable:** `ui-menu`, `ui-menu-item`, `ui-menu-item-peligro`, `ui-menu-separador`. Listo para los menús que se migren; hoy no lo usa ninguna vista.
+
+**WireUI:** toasts (`x-wire-notifications`) y diálogo de confirmación (`x-wire-dialog`) se reestilizan con CSS acotado a su `x-data`, sin reemplazarlos.
+
+### 14.5 Lo que **no** se toca
 
 - Los nombres por omisión de Tailwind: `rounded-*`, el espaciado, `font-mono` y la paleta `slate`/`indigo`.
 - `oscuro-puente.css`.

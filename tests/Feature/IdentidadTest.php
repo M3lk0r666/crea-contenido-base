@@ -44,9 +44,9 @@ class IdentidadTest extends TestCase
     {
         Livewire::actingAs($this->usuario('admin'))
             ->test(ConfiguracionForm::class)
-            ->set('empresa_nombre', 'Netjer Networks')
-            ->set('empresa_correo', 'soporte@netjer.mx')
-            ->set('pie_documento', 'Netjer · Uso interno')
+            ->set('emisores.1.nombre', 'Netjer Networks')
+            ->set('emisores.1.correo', 'soporte@netjer.mx')
+            ->set('emisores.1.pie', 'Netjer · Uso interno')
             ->call('guardar')
             ->assertHasNoErrors();
 
@@ -69,7 +69,7 @@ class IdentidadTest extends TestCase
         $this->actingAs($this->usuario('admin'))
             ->get(route('admin.settings.index'))
             ->assertOk()
-            ->assertSee('Datos de la empresa')
+            ->assertSee('Quién emite')
             ->assertSee('Correo (SMTP)')
             ->assertSee('Destinatarios de alertas');
     }
@@ -87,8 +87,8 @@ class IdentidadTest extends TestCase
 
         Livewire::actingAs($this->usuario('admin'))
             ->test(ConfiguracionForm::class)
-            ->set('empresa_nombre', 'Netjer')
-            ->set('logo', $this->logoDePrueba())
+            ->set('emisores.1.nombre', 'Netjer')
+            ->set('logo1', $this->logoDePrueba())
             ->call('guardar')
             ->assertHasNoErrors();
 
@@ -108,13 +108,13 @@ class IdentidadTest extends TestCase
 
         $componente = Livewire::actingAs($this->usuario('admin'))
             ->test(ConfiguracionForm::class)
-            ->set('empresa_nombre', 'Netjer')
-            ->set('logo', $this->logoDePrueba())
+            ->set('emisores.1.nombre', 'Netjer')
+            ->set('logo1', $this->logoDePrueba())
             ->call('guardar');
 
         $ruta = app(AjustesDelSistema::class)->obtener('empresa_logo');
 
-        $componente->call('quitarLogo');
+        $componente->call('quitarLogo', 1);
 
         Storage::disk('public')->assertMissing($ruta);
         $this->assertSame('', app(AjustesDelSistema::class)->obtener('empresa_logo'));
@@ -128,9 +128,9 @@ class IdentidadTest extends TestCase
         // tumbaría la pantalla si llegara a cargarse.
         Livewire::actingAs($this->usuario('admin'))
             ->test(ConfiguracionForm::class)
-            ->set('empresa_nombre', 'Netjer')
-            ->set('logo', UploadedFile::fake()->create('contrato.pdf', 50, 'application/pdf'))
-            ->assertHasErrors('logo')
+            ->set('emisores.1.nombre', 'Netjer')
+            ->set('logo1', UploadedFile::fake()->create('contrato.pdf', 50, 'application/pdf'))
+            ->assertHasErrors('logo1')
             ->assertSet('logo', null);
     }
 

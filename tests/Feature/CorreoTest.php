@@ -242,12 +242,12 @@ class CorreoTest extends TestCase
     public function test_un_ajuste_nuevo_no_rompe_aunque_la_cache_sea_vieja(): void
     {
         \Illuminate\Support\Facades\Cache::forever('ajustes.sistema', [
-            'empresa_nombre' => 'Netjer',
-            'empresa_sitio' => '',
-            'empresa_correo' => '',
-            'empresa_telefono' => '',
-            'empresa_logo' => '',
-            'pie_documento' => '',
+            'emisor1_nombre' => 'Netjer',
+            'emisor1_sitio' => '',
+            'emisor1_correo' => '',
+            'emisor1_telefono' => '',
+            'emisor1_logo' => '',
+            'emisor1_pie' => '',
             // Sin ninguna clave de correo: así estaba antes del cambio.
         ]);
 
@@ -255,7 +255,7 @@ class CorreoTest extends TestCase
 
         $this->assertArrayHasKey('correo_activo', $todos);
         $this->assertSame('0', $todos['correo_activo']);
-        $this->assertSame('Netjer', $todos['empresa_nombre'], 'Lo guardado no se pierde.');
+        $this->assertSame('Netjer', $todos['emisor1_nombre'], 'Lo guardado no se pierde.');
 
         $this->actingAs($this->usuario('admin'))
             ->get(route('admin.settings.index'))

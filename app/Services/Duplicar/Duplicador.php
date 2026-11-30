@@ -46,6 +46,13 @@ class Duplicador
             $copia->slug = Project::slugUnico($datos['name'], (int) $clienteId);
             $copia->output_filename = Str::slug($datos['name']).'.html';
 
+            /*
+             * El autor es quien duplica, no quien escribió el original.
+             * «replicate()» se trae el created_by de origen, y dejarlo así
+             * diría que la copia la hizo alguien que no la hizo.
+             */
+            $copia->created_by = $usuarioId;
+
             if (array_key_exists('variables', $datos)) {
                 $copia->settings = array_merge($origen->settings ?? [], ['variables' => $datos['variables']]);
             }

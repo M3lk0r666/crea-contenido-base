@@ -143,6 +143,404 @@
     .accion-fila-icono {
         @apply px-2 py-1.5 text-base leading-none;
     }
+
+    /* ==================================================================
+     * Editorial Sand · campos de formulario (fase 6.3.1, T-09)
+     *
+     * Opt-in: solo los elementos que llevan .ui-control / .ui-check los
+     * usan; los campos sin migrar siguen como estaban.
+     *
+     * El prefijo «:is(:root, .dark)» sube la especificidad a (0,2,1), la
+     * misma que la regla de campos de oscuro-puente.css. Como esta hoja
+     * sale después del puente, gana en los dos modos sin tocar el puente.
+     * Ninguna regla alcanza a .documento: se exige la clase propia.
+     * ================================================================== */
+    :is(:root, .dark) :is(:is(input, select, textarea).ui-control, .ui-tabla select) {
+        display: block;
+        width: 100%;
+        min-height: 36px;
+        padding: 7px 12px;
+        border: 1px solid rgb(var(--ui-border-strong));
+        border-radius: 6px;
+        background-color: rgb(var(--ui-surface));
+        color: rgb(var(--ui-on-surface));
+        font-size: 13px;
+        line-height: 20px;
+        box-shadow: none;
+        transition: border-color 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
+    }
+
+    :is(:root, .dark) :is(input, textarea).ui-control::placeholder {
+        color: rgb(var(--ui-on-surface-muted));
+        opacity: 1;
+    }
+
+    :is(:root, .dark) textarea.ui-control { min-height: 72px; resize: vertical; }
+    :is(:root, .dark) :is(select.ui-control, .ui-tabla select) { padding-right: 36px; background-position: right 10px center; }
+    /* Variantes de forma (las utilidades de Tailwind no pesan lo suficiente). */
+    :is(:root, .dark) input.ui-control.ui-control-con-icono { padding-left: 36px; }
+    :is(:root, .dark) input.ui-control.ui-control-con-prefijo { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+
+    :is(:root, .dark) :is(:is(input, select, textarea).ui-control, .ui-tabla select):hover:not(:disabled, [readonly]) {
+        border-color: rgb(var(--ui-on-surface-muted));
+    }
+
+    /* Foco: 2 px en primary (1 de filete + 1 de sombra, sin mover el texto). */
+    :is(:root, .dark) :is(:is(input, select, textarea).ui-control, .ui-tabla select):focus {
+        outline: none;
+        border-color: rgb(var(--ui-primary));
+        box-shadow: 0 0 0 1px rgb(var(--ui-primary));
+    }
+
+    :is(:root, .dark) :is(:is(input, select, textarea).ui-control, .ui-tabla select):is([aria-invalid="true"], .ui-control-error) {
+        border-color: rgb(var(--ui-error));
+    }
+    :is(:root, .dark) :is(:is(input, select, textarea).ui-control, .ui-tabla select):is([aria-invalid="true"], .ui-control-error):focus {
+        box-shadow: 0 0 0 1px rgb(var(--ui-error));
+    }
+
+    /* Deshabilitado: sin opacidad parcial (DESIGN_SYSTEM §9). */
+    :is(:root, .dark) :is(:is(input, select, textarea).ui-control, .ui-tabla select):disabled {
+        border-color: rgb(var(--ui-border));
+        background-color: rgb(var(--ui-surface-secondary));
+        color: rgb(var(--ui-on-surface-muted));
+        cursor: not-allowed;
+        -webkit-text-fill-color: rgb(var(--ui-on-surface-muted));
+    }
+
+    /* Solo lectura: se puede seleccionar y copiar; sin hover ni cursor de texto engañoso. */
+    :is(:root, .dark) :is(input, textarea).ui-control[readonly] {
+        border-color: rgb(var(--ui-border));
+        background-color: rgb(var(--ui-surface-secondary));
+    }
+
+    /* Casillas y radios */
+    :is(:root, .dark) input:is([type="checkbox"], [type="radio"]).ui-check {
+        width: 16px;
+        height: 16px;
+        border: 1px solid rgb(var(--ui-border-strong));
+        color: rgb(var(--ui-primary));
+        cursor: pointer;
+        transition: border-color 120ms ease-out;
+    }
+    :is(:root, .dark) input[type="checkbox"].ui-check { border-radius: 4px; }
+    :is(:root, .dark) input[type="radio"].ui-check { border-radius: 9999px; }
+    :is(:root, .dark) input:is([type="checkbox"], [type="radio"]).ui-check:not(:checked) {
+        background-color: rgb(var(--ui-surface));
+    }
+    :is(:root, .dark) input:is([type="checkbox"], [type="radio"]).ui-check:checked {
+        border-color: rgb(var(--ui-primary));
+        background-color: rgb(var(--ui-primary));
+    }
+    /* En oscuro primary es claro: la palomita y el punto van en on-primary (#171614). */
+    .dark input[type="checkbox"].ui-check:checked {
+        background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%23171614' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+    }
+    .dark input[type="radio"].ui-check:checked {
+        background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%23171614' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+    }
+    :is(:root, .dark) input:is([type="checkbox"], [type="radio"]).ui-check:hover:not(:disabled) {
+        border-color: rgb(var(--ui-primary));
+    }
+    :is(:root, .dark) input:is([type="checkbox"], [type="radio"]).ui-check:focus { outline: none; box-shadow: none; }
+    :is(:root, .dark) input:is([type="checkbox"], [type="radio"]).ui-check:focus-visible {
+        box-shadow: 0 0 0 2px rgb(var(--ui-surface)), 0 0 0 4px rgb(var(--ui-primary));
+    }
+    :is(:root, .dark) input:is([type="checkbox"], [type="radio"]).ui-check:disabled {
+        border-color: rgb(var(--ui-border));
+        cursor: not-allowed;
+    }
+    :is(:root, .dark) input:is([type="checkbox"], [type="radio"]).ui-check:disabled:not(:checked) {
+        background-color: rgb(var(--ui-surface-secondary));
+    }
+    :is(:root, .dark) input:is([type="checkbox"], [type="radio"]).ui-check:disabled:checked {
+        border-color: rgb(var(--ui-on-surface-muted));
+        background-color: rgb(var(--ui-on-surface-muted));
+    }
+
+    /* ==================================================================
+     * Editorial Sand · botones (fase 6.3.3, DESIGN_SYSTEM §8.1, T-10)
+     *
+     * Los usa <x-button variante="…"> (resources/views/components/button.blade.php).
+     * Sin «variante», x-button conserva su aspecto anterior (Jetstream).
+     * Las utilidades que se pongan en el propio botón (w-full, ms-3…)
+     * siguen ganando: esta capa sale antes que la de utilidades.
+     * ================================================================== */
+    .ui-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 16px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        user-select: none;
+        transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .ui-btn > i { font-size: 16px; line-height: 1; }
+    .ui-btn:focus { outline: none; }
+    .ui-btn:focus-visible { box-shadow: 0 0 0 2px rgb(var(--ui-surface)), 0 0 0 4px rgb(var(--ui-primary)); }
+
+    .ui-btn-primario { background-color: rgb(var(--ui-primary)); color: rgb(var(--ui-on-primary)); }
+    .ui-btn-primario:hover { background-color: rgb(var(--ui-primary-hover)); }
+
+    .ui-btn-secundario { background-color: rgb(var(--ui-surface)); border-color: rgb(var(--ui-border)); color: rgb(var(--ui-on-surface)); }
+    .ui-btn-secundario:hover { background-color: rgb(var(--ui-surface-secondary)); }
+
+    /* Terciario (antes «flat»): on-surface-muted se lee en los dos modos (T-10). */
+    .ui-btn-terciario { padding: 0 12px; background-color: transparent; color: rgb(var(--ui-on-surface-muted)); }
+    .ui-btn-terciario:hover { background-color: rgb(var(--ui-surface-secondary)); color: rgb(var(--ui-on-surface)); }
+
+    .ui-btn-destructivo { background-color: rgb(var(--ui-error)); color: rgb(var(--ui-on-error)); }
+    .ui-btn-destructivo:hover { background-color: color-mix(in srgb, rgb(var(--ui-error)) 92%, black); }
+    .ui-btn-destructivo:focus-visible { box-shadow: 0 0 0 2px rgb(var(--ui-surface)), 0 0 0 4px rgb(var(--ui-error)); }
+
+    /* Compacto: paginación, acciones de fila, modales chicos. */
+    .ui-btn-compacto { height: 28px; padding: 0 12px; gap: 4px; font-size: 12px; line-height: 16px; }
+    .ui-btn-compacto > i { font-size: 14px; }
+
+    /* Solo icono: cuadrado. */
+    .ui-btn-icono { width: 36px; padding: 0; }
+    .ui-btn-icono.ui-btn-compacto { width: 28px; }
+    .ui-btn-icono > i { font-size: 18px; }
+
+    /* Deshabilitado, sin opacidad parcial. Mientras carga (data-loading lo
+       pone Livewire en el botón que disparó la petición) conserva su color. */
+    .ui-btn:is(:disabled, [aria-disabled="true"]):not([data-loading]) {
+        background-color: rgb(var(--ui-surface-secondary));
+        border-color: rgb(var(--ui-border));
+        color: rgb(var(--ui-on-surface-muted));
+        cursor: not-allowed;
+    }
+    .ui-btn.ui-btn-terciario:is(:disabled, [aria-disabled="true"]):not([data-loading]) { background-color: transparent; border-color: transparent; }
+    .ui-btn[data-loading] { cursor: progress; }
+
+    /* ==================================================================
+     * Editorial Sand · velo del modal (fase 6.3.2)
+     *
+     * WireUI escribe el velo con bg-secondary-400/60. Solo en los modales
+     * de x-studio.modal (los que contienen .ui-modal) se cambia al velo del
+     * sistema: overlay al 40 %, sin desenfoque. Los demás modales de WireUI
+     * no cambian.
+     * ================================================================== */
+    [wireui-modal]:has(> div > .ui-modal) > div:first-child {
+        background-color: rgb(var(--ui-overlay) / 0.4);
+    }
+
+    /* ==================================================================
+     * Editorial Sand · tablas de rappasoft (fase 6.3.4)
+     *
+     * Lo que el paquete (3.7.3) deja fijo en sus vistas y no expone por
+     * configuración. Todo va acotado a .ui-tabla, que pone EstiloDeTabla:
+     * una tabla sin el trait no cambia. No se publicó ninguna vista.
+     * ================================================================== */
+    :is(:root, .dark) .ui-tabla input.ui-control.ui-control-buscador { background-color: rgb(var(--ui-background)); border-color: rgb(var(--ui-border)); }
+    @media (min-width: 640px) {
+        :is(:root, .dark) .ui-tabla input.ui-control.ui-control-buscador { width: 20rem; }
+    }
+    :is(:root, .dark) .ui-tabla select[id$="-perPage"] { width: auto; min-width: 72px; }
+
+    /* La «x» para borrar la búsqueda queda pegada al buscador. */
+    :is(:root, .dark) .ui-tabla input.ui-control.ui-control-buscador:has(+ div [wire\:click="clearSearch"]) {
+        border-top-right-radius: 0; border-bottom-right-radius: 0;
+    }
+    :is(:root, .dark) .ui-tabla [wire\:click="clearSearch"] {
+        border-color: rgb(var(--ui-border));
+        border-radius: 0 6px 6px 0;
+        background-color: rgb(var(--ui-surface-secondary));
+        color: rgb(var(--ui-on-surface-muted));
+    }
+    :is(:root, .dark) .ui-tabla [wire\:click="clearSearch"]:hover { color: rgb(var(--ui-on-surface)); }
+
+    /* Botón «Filtros»: aspecto de botón secundario. */
+    :is(:root, .dark) .ui-tabla button[x-on\:click="filtersOpen = !filtersOpen"],
+    :is(:root, .dark) .ui-tabla button[x-on\:click="filterPopoverOpen = !filterPopoverOpen"] {
+        align-items: center;
+        height: 36px;
+        padding: 0 14px;
+        border: 1px solid rgb(var(--ui-border));
+        border-radius: 6px;
+        background-color: rgb(var(--ui-surface));
+        color: rgb(var(--ui-on-surface));
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        box-shadow: none;
+        transition: background-color 120ms ease-out;
+    }
+    :is(:root, .dark) .ui-tabla button[x-on\:click="filtersOpen = !filtersOpen"]:hover,
+    :is(:root, .dark) .ui-tabla button[x-on\:click="filterPopoverOpen = !filterPopoverOpen"]:hover { background-color: rgb(var(--ui-surface-secondary)); }
+    :is(:root, .dark) .ui-tabla button[x-on\:click="filtersOpen = !filtersOpen"]:focus-visible,
+    :is(:root, .dark) .ui-tabla button[x-on\:click="filterPopoverOpen = !filterPopoverOpen"]:focus-visible {
+        outline: none; box-shadow: 0 0 0 2px rgb(var(--ui-surface)), 0 0 0 4px rgb(var(--ui-primary));
+    }
+    :is(:root, .dark) .ui-tabla button[x-on\:click="filtersOpen = !filtersOpen"] > svg,
+    :is(:root, .dark) .ui-tabla button[x-on\:click="filterPopoverOpen = !filterPopoverOpen"] > svg { width: 16px; height: 16px; color: rgb(var(--ui-on-surface-muted)); }
+    /* Contador de filtros activos: insignia de marca. */
+    :is(:root, .dark) .ui-tabla button[x-on\:click="filtersOpen = !filtersOpen"] > span,
+    :is(:root, .dark) .ui-tabla button[x-on\:click="filterPopoverOpen = !filterPopoverOpen"] > span {
+        border-radius: 4px; padding: 0 6px; background-color: rgb(var(--ui-primary-soft)); color: rgb(var(--ui-on-primary-soft));
+        font-size: 12px; line-height: 16px; text-transform: none;
+    }
+
+    /* Etiquetas de los filtros. */
+    :is(:root, .dark) .ui-tabla label[for*="-filter-"] { font-size: 13px; line-height: 18px; font-weight: 500; color: rgb(var(--ui-on-surface)); }
+
+    /* «Mostrando n resultados» y «Ordenamiento aplicado». */
+    :is(:root, .dark) .ui-tabla :is(.paged-pagination-results, .total-pagination-results) { font-size: 13px; line-height: 18px; color: rgb(var(--ui-on-surface-muted)); }
+    :is(:root, .dark) .ui-tabla :is(.paged-pagination-results, .total-pagination-results) .font-medium { color: rgb(var(--ui-on-surface)); }
+    :is(:root, .dark) .ui-tabla small { font-size: 12px; color: rgb(var(--ui-on-surface-muted)); }
+
+    /* Paginación: botones compactos rounded-xs; la página actual en primary. */
+    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] .shadow-sm { box-shadow: none; gap: 4px; }
+    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] :is(button, span.relative.items-center) {
+        min-width: 28px;
+        height: 28px;
+        margin-left: 0;
+        padding: 0 8px;
+        justify-content: center;
+        border: 1px solid rgb(var(--ui-border));
+        border-radius: 4px;
+        background-color: rgb(var(--ui-surface));
+        color: rgb(var(--ui-on-surface));
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        transition: background-color 120ms ease-out;
+    }
+    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] button:hover { background-color: rgb(var(--ui-surface-secondary)); color: rgb(var(--ui-on-surface)); }
+    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] button:focus-visible { outline: none; box-shadow: 0 0 0 2px rgb(var(--ui-surface)), 0 0 0 4px rgb(var(--ui-primary)); }
+    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] [aria-disabled="true"] > span.relative.items-center { color: rgb(var(--ui-on-surface-muted)); background-color: rgb(var(--ui-surface-secondary)); }
+    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] [aria-current="page"] > span.relative.items-center {
+        border-color: rgb(var(--ui-primary)); background-color: rgb(var(--ui-primary)); color: rgb(var(--ui-on-primary));
+    }
+    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] svg { width: 16px; height: 16px; }
+
+    /* Tabla vacía. */
+    :is(:root, .dark) .ui-tabla tr[wire\:key^="empty-message-"] > td > div { background-color: transparent; }
+    :is(:root, .dark) .ui-tabla tr[wire\:key^="empty-message-"] span { padding: 32px 0; font-size: 14px; line-height: 21px; font-weight: 400; color: rgb(var(--ui-on-surface-muted)); }
+
+    /* ==================================================================
+     * Editorial Sand · acciones de fila (fase 6.3.6, DESIGN_SYSTEM §8.5)
+     * Botones de solo icono, terciarios.
+     * ================================================================== */
+    .ui-accion {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 32px; height: 32px; flex: none;
+        border-radius: 6px;
+        color: rgb(var(--ui-on-surface-muted));
+        transition: background-color 120ms ease-out, color 120ms ease-out;
+    }
+    .ui-accion > i { font-size: 16px; line-height: 1; }
+    .ui-accion:hover { background-color: rgb(var(--ui-surface-secondary)); color: rgb(var(--ui-on-surface)); }
+    .ui-accion:focus { outline: none; }
+    .ui-accion:focus-visible { box-shadow: 0 0 0 2px rgb(var(--ui-surface)), 0 0 0 4px rgb(var(--ui-primary)); }
+    .ui-accion-peligro:hover { background-color: rgb(var(--ui-error-soft)); color: rgb(var(--ui-error)); }
+
+    /* ==================================================================
+     * Editorial Sand · menú desplegable compartido (fase 6.3.6)
+     * Para los menús que se migren: .ui-menu en el panel y .ui-menu-item
+     * en cada opción (a o button). Hoy no lo usa ninguna vista.
+     * ================================================================== */
+    .ui-menu {
+        min-width: 180px; padding: 4px;
+        border: 1px solid rgb(var(--ui-border)); border-radius: 8px;
+        background-color: rgb(var(--ui-surface)); color: rgb(var(--ui-on-surface));
+        box-shadow: var(--ui-shadow-overlay);
+    }
+    .ui-menu-item {
+        display: flex; width: 100%; align-items: center; gap: 8px;
+        padding: 6px 10px; border-radius: 6px;
+        font-size: 13px; line-height: 18px; font-weight: 500; text-align: left;
+        color: rgb(var(--ui-on-surface));
+        transition: background-color 120ms ease-out;
+    }
+    .ui-menu-item > i { font-size: 16px; color: rgb(var(--ui-on-surface-muted)); }
+    .ui-menu-item:hover, .ui-menu-item:focus-visible { outline: none; background-color: rgb(var(--ui-surface-secondary)); }
+    .ui-menu-item-peligro, .ui-menu-item-peligro > i { color: rgb(var(--ui-error)); }
+    .ui-menu-separador { height: 1px; margin: 4px 0; background-color: rgb(var(--ui-border)); }
+
+    /* ==================================================================
+     * Editorial Sand · avisos de WireUI (fase 6.3.6, DESIGN_SYSTEM §8.9)
+     *
+     * Se reestiliza <x-wire-notifications> sin reemplazarlo: reglas
+     * acotadas a su raíz (x-data="wireui_notifications"). El prefijo
+     * :is(:root, .dark) gana a las clases dark: de WireUI y al puente.
+     * Los iconos ya salen en las rampas de estado de la 6.2.
+     * ================================================================== */
+    :is(:root, .dark) [x-data="wireui_notifications"] [id^="notification."] {
+        border: 1px solid rgb(var(--ui-border));
+        border-radius: 8px;
+        background-color: rgb(var(--ui-surface));
+        box-shadow: var(--ui-shadow-overlay);
+        --tw-ring-shadow: 0 0 #0000;
+    }
+    :is(:root, .dark) [x-data="wireui_notifications"] [id^="timeout.bar."] { background-color: rgb(var(--ui-border-strong)); }
+    :is(:root, .dark) [x-data="wireui_notifications"] p[x-html="notification.title"] { font-size: 14px; line-height: 20px; font-weight: 600; color: rgb(var(--ui-on-surface)); }
+    :is(:root, .dark) [x-data="wireui_notifications"] p[x-html="notification.description"] { font-size: 13px; line-height: 18px; color: rgb(var(--ui-on-surface-muted)); }
+    :is(:root, .dark) [x-data="wireui_notifications"] button[x-on\:click="closeNotification(notification)"] { border-radius: 4px; color: rgb(var(--ui-on-surface-muted)); }
+    :is(:root, .dark) [x-data="wireui_notifications"] button[x-on\:click="closeNotification(notification)"]:hover { color: rgb(var(--ui-on-surface)); }
+    :is(:root, .dark) [x-data="wireui_notifications"] button:focus-visible { box-shadow: 0 0 0 2px rgb(var(--ui-primary)); }
+    :is(:root, .dark) [x-data="wireui_notifications"] button:is([x-on\:click="accept(notification)"]) { color: rgb(var(--ui-primary-text)); background-color: transparent; }
+    :is(:root, .dark) [x-data="wireui_notifications"] button:is([x-on\:click="reject(notification)"]) { color: rgb(var(--ui-on-surface-muted)); background-color: transparent; }
+
+    /* ==================================================================
+     * Editorial Sand · diálogo de confirmación de WireUI (fase 6.3.6)
+     *
+     * <x-wire-dialog> sin reemplazarlo: velo del sistema sin desenfoque,
+     * panel como los modales y «Cancelar» como botón secundario. El botón
+     * de aceptar conserva el color que pide cada confirmación.
+     * ================================================================== */
+    :is(:root, .dark) [x-data^="wireui_dialog"] > div:first-child {
+        background-color: rgb(var(--ui-overlay) / 0.4);
+        --tw-backdrop-blur: ;
+        backdrop-filter: none;
+    }
+    :is(:root, .dark) [x-data^="wireui_dialog"] > div:nth-child(2) > div {
+        border: 1px solid rgb(var(--ui-border));
+        border-radius: 12px;
+        background-color: rgb(var(--ui-surface));
+        box-shadow: var(--ui-shadow-overlay);
+        overflow: hidden;
+    }
+    :is(:root, .dark) [x-data^="wireui_dialog"] h3 { font-size: 18px; line-height: 24px; letter-spacing: -0.2px; font-weight: 600; color: rgb(var(--ui-on-surface)); }
+    :is(:root, .dark) [x-data^="wireui_dialog"] h3 + p { font-size: 13px; line-height: 18px; color: rgb(var(--ui-on-surface-muted)); }
+    :is(:root, .dark) [x-data^="wireui_dialog"] [x-ref="iconContainer"] > * { border-radius: 9999px; }
+    /* Pie del estilo «inline»: filete superior en lugar de franja gris. */
+    @media (min-width: 640px) {
+        :is(:root, .dark) [x-data^="wireui_dialog"] div:has(> [x-ref="accept"]) {
+            border-top: 1px solid rgb(var(--ui-border));
+            background-color: rgb(var(--ui-surface));
+        }
+    }
+    :is(:root, .dark) [x-data^="wireui_dialog"] :is([x-ref="accept"], [x-ref="reject"]) > button {
+        height: 36px; padding: 0 16px; border-radius: 6px;
+        font-size: 13px; line-height: 18px; font-weight: 500;
+    }
+    :is(:root, .dark) [x-data^="wireui_dialog"] [x-ref="reject"] > button {
+        border: 1px solid rgb(var(--ui-border));
+        background-color: rgb(var(--ui-surface));
+        color: rgb(var(--ui-on-surface));
+        --tw-ring-shadow: 0 0 #0000;
+    }
+    :is(:root, .dark) [x-data^="wireui_dialog"] [x-ref="reject"] > button:hover { background-color: rgb(var(--ui-surface-secondary)); }
+    :is(:root, .dark) [x-data^="wireui_dialog"] [x-ref="close"] > button { color: rgb(var(--ui-on-surface-muted)); }
+    :is(:root, .dark) [x-data^="wireui_dialog"] button[class*="-button-close"] { color: rgb(var(--ui-on-surface-muted)); }
+    :is(:root, .dark) [x-data^="wireui_dialog"] button:focus-visible {
+        outline: none; box-shadow: 0 0 0 2px rgb(var(--ui-surface)), 0 0 0 4px rgb(var(--ui-primary));
+    }
+
+    /* Textos que acompañan al campo */
+    .ui-label { display: block; font-size: 13px; line-height: 18px; font-weight: 500; color: rgb(var(--ui-on-surface)); }
+    .ui-label-requerido { color: rgb(var(--ui-error)); }
+    .ui-ayuda { font-size: 12px; line-height: 16px; color: rgb(var(--ui-on-surface-muted)); }
+    .ui-error { font-size: 12px; line-height: 16px; font-weight: 500; color: rgb(var(--ui-error)); }
 }
 
 /*
@@ -150,10 +548,10 @@
  * separadas por línea). El selector con «tr» pesa más que las clases que pone
  * el paquete, también en oscuro.
  */
-tr.rappasoft-striped-row { background-color: #fff; }
-tr.rappasoft-striped-row:hover { background-color: rgb(248 250 252); }
-.dark tr.rappasoft-striped-row { background-color: rgb(15 23 42); color: inherit; }
-.dark tr.rappasoft-striped-row:hover { background-color: rgb(30 41 59 / 0.4); }
+tr.rappasoft-striped-row { background-color: rgb(var(--ui-surface)); }
+tr.rappasoft-striped-row:hover { background-color: rgb(var(--ui-surface-secondary)); }
+.dark tr.rappasoft-striped-row { background-color: rgb(var(--ui-surface)); color: inherit; }
+.dark tr.rappasoft-striped-row:hover { background-color: rgb(var(--ui-surface-secondary)); }
 
 [x-cloak] {
     display: none !important;
@@ -164,16 +562,14 @@ tr.rappasoft-striped-row:hover { background-color: rgb(248 250 252); }
  * (el de los modales). Windows dibuja la suya con botoncitos de flecha
  * arriba y abajo, y en una caja corta eso parece un control del
  * formulario en vez de una barra. Aquí se queda en una línea fina.
+ * Colores de Editorial Sand (fase 6.3.6): el mismo token en los dos modos.
  */
-.barra-discreta { scrollbar-width: thin; scrollbar-color: rgb(203 213 225) transparent; }
+.barra-discreta { scrollbar-width: thin; scrollbar-color: rgb(var(--ui-border-strong) / 0.5) transparent; }
 .barra-discreta::-webkit-scrollbar { width: 8px; }
 .barra-discreta::-webkit-scrollbar-button { display: none; height: 0; }
 .barra-discreta::-webkit-scrollbar-track { background: transparent; }
-.barra-discreta::-webkit-scrollbar-thumb { background-color: rgb(203 213 225); border-radius: 9999px; border: 2px solid transparent; background-clip: content-box; }
-.barra-discreta:hover::-webkit-scrollbar-thumb { background-color: rgb(148 163 184); }
-.dark .barra-discreta { scrollbar-color: rgb(51 65 85) transparent; }
-.dark .barra-discreta::-webkit-scrollbar-thumb { background-color: rgb(51 65 85); }
-.dark .barra-discreta:hover::-webkit-scrollbar-thumb { background-color: rgb(71 85 105); }
+.barra-discreta::-webkit-scrollbar-thumb { background-color: rgb(var(--ui-border-strong) / 0.5); border-radius: 9999px; border: 2px solid transparent; background-clip: content-box; }
+.barra-discreta:hover::-webkit-scrollbar-thumb { background-color: rgb(var(--ui-border-strong)); }
 
 /*
  * Sin barra de desplazamiento, para las filas de pestañas.
