@@ -13,10 +13,10 @@
 
 | | |
 |---|---|
-| **Fase en curso** | 6.4 terminada el 29/11/2026. **Esperando la validación de Alberto.** La 6.5 no está autorizada |
+| **Fase en curso** | 6.5.1 (Panel) terminada el 29/11/2026. **Esperando la validación de Alberto.** La 6.5.2 (Clientes) no está autorizada |
 | **Rama** | `crea-contenido` |
-| **Último commit** | `314d621` «nuevo diseño etapa 6.3 ok» (hecho por Alberto). Los cambios de la 6.4 están **sin commit** |
-| **Pruebas** | Antes y después de la 6.4: **453 pasan, 10 se omiten (1 361 aserciones)** |
+| **Último commit** | `b489e21` «nuevo diseño etapa 6.4 ok» (hecho por Alberto). Los cambios de la 6.5.1 están **sin commit** |
+| **Pruebas** | Antes y después de la 6.5.1: **453 pasan, 10 se omiten (1 361 aserciones)** |
 | **Compilación** | `npm run build` ✔ (en la copia aislada) |
 
 ## Decisiones
@@ -361,6 +361,72 @@ Autorizadas por Alberto el 27/11/2026.
 3. Migrar los controles que cada módulo pone en `x-studio.campo` (slot) a `ui-control`.
 4. Pasar los 4 modales de `x-wire-modal-card` a `x-studio.modal` en su módulo (T-04).
 5. Usar `ui-menu` en los menús de la estructura (`$menuCaja`) cuando toque ese módulo.
+
+### 29/11/2026: fase 6.5.1, Panel
+
+**Decisiones de Alberto sobre la 6.4 (29/11):** aprobadas las medidas centralizadas, las reglas R-34 y R-35, el arreglo del buscador en celular y ocultar ADMINISTRACIÓN sin opciones. T-11 se resuelve módulo por módulo; los tooltips del menú plegado se revisan en la validación final; el desenfoque del panel «Cómo escribir» se quita en la 6.5.6; el puente se mantiene. La 6.5 se divide en seis entregas (ver el plan).
+
+**Antes de empezar (verificado):** rama `crea-contenido`, último commit `b489e21`, árbol limpio, sin `.lock`; la copia aislada coincide con el repositorio. Pruebas aisladas: 453 / 10 / 1 361, sin cambios desde la 6.4. Componentes de la 6.3 y la 6.4 disponibles. 20 capturas «antes» del Panel (`_capturas/6.5.1-antes`) con el texto de cada una (`datos.json`).
+
+**Qué cambió (`admin/dashboard.blade.php` y `app.css`):**
+
+- **Encabezado:** saludo en `font-ui-display` `display-lg` (`display-lg-mobile` en celular), descripción `body-md`, y «Nuevo cliente» / «Nuevo proyecto» con `x-button` (secundario y primario), con los mismos permisos y eventos.
+- **Métricas:** las 4 de siempre (Clientes, Proyectos, Contenido, Construcciones) en `ui-tarjeta`, con `ui-icono-caja`, rótulo `label-sm`, cifra `headline-lg` tabular, unidad y pie `body-sm`, e insignia del color de la referencia (nuevos este mes: marca; en edición: aviso; en borrador: neutra; en disco: info). Toda la tarjeta sigue siendo el enlace. Si el rótulo y la insignia no caben juntos, la insignia baja de renglón.
+- **Avance del contenido:** las 4 cifras, porcentajes y barras de siempre, agrupadas como en Stitch en «Páginas» y «Proyectos», cada grupo con su total. Barras `ui-progreso` con `role="progressbar"`; el estado también se lee en el texto y en el porcentaje, no solo en el color.
+- **Proyectos recientes:** mismas pestañas por estado (ahora `ui-segmentado`, con `aria-pressed`), mismo filtro por texto (`ui-control`), mismas columnas, enlaces, acciones (`ui-accion`) y permisos. Encabezados en mayúsculas de oración. Estado con `ui-insignia` y punto; tipo con `ui-etiqueta`; versión y fecha en `font-ui-mono`. Se ajustaron anchos y rellenos para que la tabla quepa sin desplazamiento desde 1366 px con el menú abierto (antes se desplazaba dentro de la tarjeta).
+- **Acciones rápidas:** las 4 mismas (con sus variantes según permisos y si hay algo que continuar), como tarjetas de acción `ui-tarjeta-interior` con filete `primary` al pasar el cursor.
+- **Actividad reciente:** mismos registros, enlaces y descargas; lista separada por filetes como en Stitch, con el punto de color por tipo (el título ya dice qué pasó). Resumen «Construcciones guardadas» al pie.
+- **Estados vacíos** (`ui-vacio`): sin proyectos (con «Crear el primero» si hay permiso) y sin actividad.
+- **Patrones nuevos en `app.css`:** `ui-tarjeta`, `ui-tarjeta-interior`, `ui-icono-caja(-md)`, `ui-insignia(-*)` con `ui-insignia-punto`, `ui-etiqueta`, `ui-progreso`, `ui-segmentado`, `ui-enlace` y `ui-vacio`. Reglas nuevas R-36 y R-37.
+
+**Diferencias justificadas respecto a Stitch:**
+
+- Se conservan los textos e iconos del aplicativo («organizaciones», `ri-building-2-line`…) donde Stitch usaba otros equivalentes.
+- El total de cada grupo dice «n páginas en total» / «n proyectos en total». Stitch decía «proyectos activos», que no es lo que cuenta el dato.
+- El buscador del bloque mide 36 px (control estándar, D-07); Stitch dibujaba 32.
+- Las acciones de fila miden 32 px (`ui-accion`, igual que en las tablas de la 6.3); Stitch dibujaba 28.
+- Los encabezados de tabla van en mayúsculas de oración (D-06). Stitch los traía en versalitas.
+- La filigrana del icono gigante de cada métrica (decorativa) se quitó: Stitch no la tiene y no aportaba información.
+- Sin tope de 1 600 px (`max-w` de Stitch): área de trabajo fluida (D-09).
+
+**T-11 en el Panel:** resuelto. El Panel ya no tiene ninguna clase `slate`, `indigo`, `amber`, `green`, `blue` ni pares `dark:`, y no depende del puente.
+
+**Verificaciones:**
+
+| Comprobación | Resultado |
+|---|---|
+| `npm run build` | ✔ |
+| Pruebas | ✔ 453 pasan, 10 se omiten (1 361), igual que antes |
+| Datos | ✔ Los números de las 20 capturas (todas las cifras, porcentajes, conteos de pestañas, fechas y tamaños) coinciden antes y después en las 20 combinaciones (admin y creador, claro y oscuro, 6 anchos y plegado). Solo se agregaron los totales de grupo, que repiten un dato que ya estaba |
+| Pestañas | ✔ Todos / En edición / Listo para entregar / Entregado muestran tantas filas como dice su contador; `aria-pressed` correcto. Con datos temporales se vieron las tres insignias de estado |
+| Filtro de texto | ✔ Con coincidencia (1 fila) y sin coincidencias (0) |
+| Enlaces | ✔ Los 25 enlaces del Panel responden 200 (admin y creador); la descarga de la actividad entrega el archivo |
+| Acciones rápidas | ✔ «Nuevo cliente» y «Crear proyecto» abren su modal; «Continuar edición» lleva al contenido del proyecto; la tarjeta de Clientes navega |
+| Estados vacíos | ✔ Revisados con datos vacíos en claro y oscuro (incluye «Todo el contenido publicado») |
+| Permisos | ✔ Admin y creador ven lo mismo que antes (el creador puede crear clientes y proyectos según sus políticas, igual que antes); no cambió ninguna regla |
+| Resoluciones | ✔ 1366, 1440, 1920, 2560, 3840 y 390 px, claro y oscuro, menú abierto y plegado: sin desbordes horizontales |
+| Contraste (WCAG 2.1) | Porcentajes de color: 5.37 a 6.64 (claro) y 7.22 a 8.15 (oscuro). Insignias: 7.52 a 9.14 (claro) y 8.28 a 9.44 (oscuro). Control segmentado inactivo: 5.24 y 6.46 |
+| Errores de JavaScript | 0 |
+| Otros módulos | ✔ Sin cambios de diseño (84 capturas comparadas con la 6.4; las diferencias son de datos: tiempos relativos, orden por fecha y construcciones nuevas) |
+| CSS compilado | 0 reglas cambiadas; las nuevas son las clases `ui-*` y utilidades del Panel. Ninguna alcanza a `.documento` |
+| Entregable | HTML idéntico (sin fechas) y PDF idéntico página por página (8 de 8) |
+| Comparación con Stitch y el PNG | `_capturas/6.5.1-despues/comparativa-panel-*.png`: PNG anterior, HTML de Stitch y resultado, lado a lado. El HTML de Stitch se dibujó compilando su configuración de Tailwind con el Tailwind local (sin CDN), sin modificar el archivo original |
+
+**Riesgos y pendientes:**
+
+- En 3840 px las tarjetas se estiran mucho (área fluida por D-09). Si se quiere, en la validación final puede ponerse un tope de lectura solo al Panel.
+- Por debajo de 1366 px (o con 1280 y el menú abierto) la tabla de recientes vuelve a desplazarse dentro de su tarjeta, como antes.
+- `ui-tarjeta` y compañía todavía no las usa ningún otro módulo: las heredarán en la 6.5.2 en adelante.
+
+**Pasos que tiene que dar Alberto:** `npm run build` y `php artisan view:clear`.
+
+**Recomendaciones para la 6.5.2 (Clientes):**
+
+1. Título en `headline-lg` y acciones con `x-button`.
+2. Las 4 métricas de `livewire/clients/resumen` con el mismo patrón de tarjeta de métrica del Panel.
+3. Las celdas de la tabla (`partials/nombre`, `contacto`, `proyectos`, `estado`) con `ui-insignia`, `ui-etiqueta` e `ui-icono-caja`.
+4. `admin/clients/show` y el formulario del cliente (controles del slot a `ui-control`).
+5. Pasar `livewire/paquete/constructor` de `x-wire-modal-card` a `x-studio.modal` (T-04).
 
 ## Vistas de rappasoft publicadas
 

@@ -98,6 +98,8 @@ Ya costaron tiempo; no hay que redescubrirlas.
 - **R-24. Clases nuevas de Tailwind** exigen `npm run build`. Si una clase «no hace nada», lo primero es recompilar.
 - **R-34. Medidas del shell en un solo lugar** (fase 6.4). El ancho del menú lateral, el del plegado y el alto de la barra superior salen **solo** de `tailwind.config.js` (`spacing.ui-sidebar`, `ui-sidebar-plegado`, `ui-topbar`). Todo lo que dependa de ellos usa esos tokens (`pt-ui-topbar`, `lg:left-ui-sidebar`, `top-ui-topbar`) o `theme(spacing.ui-topbar)` dentro de un `calc()`. Nunca 52, 260 o 68 escritos a mano.
 - **R-35. Con clases de posición, cuidado con el orden de Tailwind.** `relative` sale después de `fixed` y le gana aunque la otra se agregue con Alpine. Si un elemento cambia de posición según el estado, la clase fija no puede ser `relative` (caso del buscador en celular, 6.4).
+- **R-36. `display-lg` solo donde lo pide la referencia** (decisión de Alberto, 6.5.1). Hoy: el saludo del Panel. Los títulos de módulo usan `headline-lg`.
+- **R-37. Patrones de módulo antes que clases sueltas** (6.5.1). Tarjetas, insignias de estado, etiquetas, barras de progreso, control segmentado, enlaces de marca y estados vacíos usan las clases `ui-tarjeta`, `ui-insignia-*`, `ui-etiqueta`, `ui-progreso`, `ui-segmentado`, `ui-enlace` y `ui-vacio` (`DESIGN_SYSTEM.md` §14.4), no combinaciones de utilidades que repitan lo mismo.
 - **R-25. El script del layout** que aplica `dark` y `menu-plegado` antes de pintar se conserva tal cual, con sus claves de `localStorage` (`portal-tema`, `portal-menu`).
 
 ## E. Modo oscuro

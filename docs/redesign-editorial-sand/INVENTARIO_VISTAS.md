@@ -91,6 +91,8 @@ Se cuentan las **pantallas y modales** del portal que tienen operación propia.
 
 ### 4.2 Panel
 
+> **Migrado en la 6.5.1 (29/11/2026).** Mismas métricas, datos, pestañas, filtro, acciones, enlaces y permisos. Establece los patrones de módulo de `DESIGN_SYSTEM.md` §14.4.
+
 | Stitch | Blade | Livewire | Funciones que hay que conservar | Diferencias | Tipo | Compl. | Riesgos |
 |---|---|---|---|---|---|---|---|
 | `03-dashboard/fase_3.1_dashboard_real_*` (6) | `admin/dashboard.blade.php` (450 líneas, 262 colores) | Ninguno: datos de `ResumenDelPanel` en la ruta | Métricas, avance del contenido, proyectos recientes con pestañas y filtro, acciones rápidas, actividad reciente | Mismo contenido; el saludo va en `display-lg` (Playfair) | V | M | Vista grande y sin componentes: hay que reescribir las clases a mano |

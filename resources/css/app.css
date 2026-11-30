@@ -540,6 +540,78 @@
         outline: none; box-shadow: 0 0 0 2px rgb(var(--ui-surface)), 0 0 0 4px rgb(var(--ui-primary));
     }
 
+    /* ==================================================================
+     * Editorial Sand · patrones de módulo (fase 6.5.1, DESIGN_SYSTEM §14.4)
+     *
+     * Nacen en el Panel y los reutilizan Clientes, Proyectos y
+     * Construcciones. Son opcionales por clase y solo usan tokens.
+     * ================================================================== */
+
+    /* Contenedores */
+    .ui-tarjeta { border: 1px solid rgb(var(--ui-border)); border-radius: 8px; background-color: rgb(var(--ui-surface)); }
+    .ui-tarjeta-interior { border: 1px solid rgb(var(--ui-border)); border-radius: 10px; background-color: rgb(var(--ui-background)); }
+
+    /* Icono de sección o de métrica: cuadro de 28 px en surface-secondary */
+    .ui-icono-caja {
+        display: inline-flex; flex: none; align-items: center; justify-content: center;
+        width: 28px; height: 28px; border-radius: 6px;
+        background-color: rgb(var(--ui-surface-secondary)); color: rgb(var(--ui-primary));
+    }
+    .ui-icono-caja > i { font-size: 14px; line-height: 1; }
+    .ui-icono-caja-md { width: 32px; height: 32px; }
+    .ui-icono-caja-md > i { font-size: 16px; }
+
+    /* Insignias de estado (píldora con punto opcional) */
+    .ui-insignia {
+        display: inline-flex; align-items: center; gap: 6px; flex: none;
+        padding: 2px 8px; border-radius: 9999px; white-space: nowrap;
+        font-size: 12px; line-height: 16px; font-weight: 500;
+        background-color: rgb(var(--ui-surface-secondary)); color: rgb(var(--ui-on-surface-secondary));
+        --ui-insignia-punto: var(--ui-on-surface-muted);
+    }
+    .ui-insignia-punto { width: 6px; height: 6px; flex: none; border-radius: 9999px; background-color: rgb(var(--ui-insignia-punto)); }
+    .ui-insignia-marca { background-color: rgb(var(--ui-primary-soft)); color: rgb(var(--ui-on-primary-soft)); --ui-insignia-punto: var(--ui-primary); }
+    .ui-insignia-exito { background-color: rgb(var(--ui-success-soft)); color: rgb(var(--ui-on-success-soft)); --ui-insignia-punto: var(--ui-success); }
+    .ui-insignia-aviso { background-color: rgb(var(--ui-warning-soft)); color: rgb(var(--ui-on-warning-soft)); --ui-insignia-punto: var(--ui-warning); }
+    .ui-insignia-error { background-color: rgb(var(--ui-error-soft)); color: rgb(var(--ui-on-error-soft)); --ui-insignia-punto: var(--ui-error); }
+    .ui-insignia-info { background-color: rgb(var(--ui-info-soft)); color: rgb(var(--ui-on-info-soft)); --ui-insignia-punto: var(--ui-info); }
+
+    /* Etiqueta neutra (tipo de documento, categoría) */
+    .ui-etiqueta {
+        display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; white-space: nowrap;
+        font-size: 12px; line-height: 16px; font-weight: 500;
+        background-color: rgb(var(--ui-surface-secondary)); color: rgb(var(--ui-on-surface-secondary));
+    }
+
+    /* Barra de progreso (§8.9): el relleno lleva su color con bg-ui-*. */
+    .ui-progreso { height: 6px; overflow: hidden; border-radius: 9999px; background-color: rgb(var(--ui-surface-secondary)); }
+    .ui-progreso > span { display: block; height: 100%; border-radius: 9999px; }
+
+    /* Control segmentado (§8.8): la opción activa se marca con aria-pressed. */
+    .ui-segmentado {
+        display: inline-flex; align-items: center; gap: 4px; padding: 3px;
+        border: 1px solid rgb(var(--ui-border)); border-radius: 6px; background-color: rgb(var(--ui-surface-secondary));
+    }
+    .ui-segmentado > button {
+        flex: none; padding: 4px 8px; border-radius: 4px; white-space: nowrap;
+        font-size: 12px; line-height: 16px; font-weight: 500; font-variant-numeric: tabular-nums;
+        color: rgb(var(--ui-on-surface-muted));
+        transition: background-color 120ms ease-out, color 120ms ease-out;
+    }
+    .ui-segmentado > button:hover { color: rgb(var(--ui-on-surface)); }
+    .ui-segmentado > button[aria-pressed="true"] { background-color: rgb(var(--ui-surface)); color: rgb(var(--ui-on-surface)); box-shadow: var(--ui-shadow-card); }
+    .ui-segmentado > button:focus { outline: none; }
+    .ui-segmentado > button:focus-visible { box-shadow: 0 0 0 2px rgb(var(--ui-primary)); }
+
+    /* Enlace de texto de marca («Ver todos») */
+    .ui-enlace { border-radius: 4px; font-size: 13px; line-height: 18px; font-weight: 500; color: rgb(var(--ui-primary-text)); }
+    .ui-enlace:hover { text-decoration: underline; }
+    .ui-enlace:focus { outline: none; }
+    .ui-enlace:focus-visible { box-shadow: 0 0 0 2px rgb(var(--ui-primary)); }
+
+    /* Estado vacío */
+    .ui-vacio { padding: 40px 16px; text-align: center; font-size: 13px; line-height: 18px; color: rgb(var(--ui-on-surface-muted)); }
+
     /* Textos que acompañan al campo */
     .ui-label { display: block; font-size: 13px; line-height: 18px; font-weight: 500; color: rgb(var(--ui-on-surface)); }
     .ui-label-requerido { color: rgb(var(--ui-error)); }

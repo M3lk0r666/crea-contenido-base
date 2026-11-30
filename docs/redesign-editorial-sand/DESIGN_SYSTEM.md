@@ -293,6 +293,7 @@ Base común: `font label-lg`, `rounded-sm` (6 px), `px-16 py-8`.
 ### 8.3 Insignias y píldoras
 
 - **Base:** `inline-flex gap-4 px-8 py-4 rounded-xs label-md`. Fondo `*-soft` y texto `on-*-soft`.
+- ✔ **Aplicado en la 6.5.1:** los HTML definitivos de `03-dashboard` dibujan las insignias de **estado** como píldora (`rounded-full`) y las **etiquetas** (tipo de documento) con `rounded-xs`. Se siguió esa referencia: `ui-insignia` es píldora y `ui-etiqueta` es rectangular (§14.4).
 - **Con punto:** un punto de 6 px en el color base antes del texto, para los estados en curso.
 - **Numérica:** `mono-sm` + `tabular-nums` sobre `surface-secondary`.
 - **De marca** (filtros activos, «Hoy: …»): `primary-soft` / `on-primary-soft`.
@@ -564,6 +565,28 @@ Todo está en `resources/css/app.css` (`@layer components`) y en los componentes
 | Buscador | `livewire/buscador.blade.php` | `ui-control ui-control-buscador ui-control-con-icono ui-control-con-atajo`; atajo en `font-ui-mono`. Resultados en `ui-menu` con `ui-menu-item` |
 | Campana | `livewire/notificaciones.blade.php` | Botón de icono; contador en `primary`. Panel `ui-menu` sin relleno; no leídas sobre `primary-soft/50` con punto `primary` |
 | Menú de usuario | `navigation.blade.php` | `ui-menu`, separadores `ui-menu-separador`, «Finalizar sesión» con `ui-menu-item-peligro` |
+
+**Patrones de módulo (fase 6.5.1)**
+
+Nacen en el Panel y son los que heredan Clientes, Proyectos y Construcciones (regla R-37). Están en `resources/css/app.css`.
+
+| Clase | Qué es | Cómo se usa |
+|---|---|---|
+| `ui-tarjeta` | Contenedor de sección o de métrica: `surface`, filete `border`, radio de 8 px | El relleno va con utilidades (`p-4 sm:p-5`) |
+| `ui-tarjeta-interior` | Bloque dentro de una tarjeta: `background`, filete, radio de 10 px | Grupos de métricas, tarjetas de acción, resúmenes al pie |
+| `ui-icono-caja` / `ui-icono-caja-md` | Cuadro de icono de 28 / 32 px en `surface-secondary` con icono `primary` | Métricas, encabezados de sección, filas de tabla |
+| `ui-insignia` + `ui-insignia-marca`, `-exito`, `-aviso`, `-error`, `-info` | Píldora de estado (`*-soft` / `on-*-soft`); sin variante es neutra | Con `<span class="ui-insignia-punto">` para el punto de color. El texto siempre dice el estado |
+| `ui-etiqueta` | Rótulo neutro rectangular | Tipo de documento, categorías |
+| `ui-progreso` | Riel de 6 px; el relleno es un `<span>` con `bg-ui-*` y `width` | Lleva `role="progressbar"` y `aria-valuenow` |
+| `ui-segmentado` | Control segmentado; la opción activa se marca con `aria-pressed="true"` | Pestañas por estado que filtran en el navegador |
+| `ui-enlace` | Enlace de texto de marca en `primary-text` | «Ver todos», «Todos los proyectos» |
+| `ui-vacio` | Estado vacío centrado en `on-surface-muted` | Tablas y listas sin registros |
+
+Correspondencia de estados del proyecto: **En edición** → `ui-insignia-aviso`, **Listo para entregar** → `ui-insignia-info`, **Entregado** → `ui-insignia-exito`. Barras: publicadas `success`, borradores `warning`, listos `info`, entregados `primary`.
+
+Encabezado de módulo: título `headline-lg` (el Panel usa `display-lg`, regla R-36), descripción `body-md` en `on-surface-muted` y acciones a la derecha con `x-button` (secundario + primario).
+
+Tabla simple (no rappasoft): encabezado en `bg-ui-background` con `label-md` en mayúsculas de oración, celdas `px-2.5 py-2.5`, filas separadas por `divide-ui-border` y hover en `surface-secondary`, acciones con `ui-accion`, cifras y fechas en `font-ui-mono` con `tabular-nums`.
 
 ### 14.5 Lo que **no** se toca
 

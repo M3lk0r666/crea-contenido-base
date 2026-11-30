@@ -12,8 +12,9 @@
 | 6.1 Validación | ✔ Terminada el 27/11/2026 |
 | 6.2 Tokens | ✔ Terminada el 27/11/2026. Validada por Alberto (commit `1d9a880`) |
 | 6.3 Componentes compartidos | ✔ Terminada el 29/11/2026. Validada por Alberto (commit `314d621`) |
-| 6.4 Shell y navegación | ✔ Terminada el 29/11/2026. **Pendiente de la validación de Alberto** |
-| 6.5 en adelante | Sin autorización todavía |
+| 6.4 Shell y navegación | ✔ Terminada el 29/11/2026. Validada por Alberto (commit `b489e21`) |
+| 6.5.1 Panel | ✔ Terminada el 29/11/2026. **Pendiente de la validación de Alberto** |
+| 6.5.2 a 6.5.6 y siguientes | Sin autorización todavía |
 
 El detalle está en `PROGRESO.md`.
 
@@ -169,6 +170,10 @@ El orden original se respeta, con tres ajustes justificados por dependencias té
 | Barra de ayuda de la estructura | fija abajo | Sin cambio: no depende de la barra superior |
 
 ### Fase 6.5: panel y módulos operativos
+
+**Entregas (decisión de Alberto, 29/11/2026):** la fase se divide en entregas independientes, cada una con su propia autorización: 6.5.1 Panel ✔, 6.5.2 Clientes, 6.5.3 Proyectos, 6.5.4 Estructura documental, 6.5.5 Construcciones y 6.5.6 Cómo escribir (que incluye quitar el desenfoque de su panel lateral).
+
+**Tipografía de los títulos (decisión de Alberto):** `display-lg` (Playfair) **solo** en el saludo del Panel. Los títulos de Clientes, Proyectos, Construcciones y demás van en `headline-lg` (Inter), salvo que una referencia definitiva justifique otra cosa (regla R-36).
 
 **Orden y alcance:**
 
