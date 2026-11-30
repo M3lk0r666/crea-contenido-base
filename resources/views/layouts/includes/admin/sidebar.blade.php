@@ -35,7 +35,8 @@
             'href' => route('admin.ayuda.escribir'),
             'active' => request()->routeIs('admin.ayuda.*'),
         ],
-        ['header' => 'Administración'],
+        // El rótulo sigue la misma regla que sus opciones: sin ellas no se muestra.
+        ['header' => 'Administración', 'solo_admin' => true],
         [
             'name' => 'Usuarios',
             'icon' => 'ri-team-line',
@@ -66,71 +67,75 @@
     $usuario = auth()->user();
     $rol = $usuario?->getRoleNames()->first();
 
-    // Plegado: en escritorio el menú puede quedarse en 64px, solo iconos.
+    // Plegado: en escritorio el menú puede quedarse en 68 px, solo iconos.
     // Todo se resuelve con la clase «menu-plegado» en <html>, que se pone
     // antes de pintar; por eso aquí son variantes y no estado de Alpine.
     $soloAbierto = 'lg:[.menu-plegado_&]:hidden';
+    // Los nombres no se borran al plegar: quedan para el lector de pantalla.
+    $nombrePlegado = 'lg:[.menu-plegado_&]:sr-only';
 @endphp
 
+{{-- Menú lateral de Editorial Sand (fase 6.4, DESIGN_SYSTEM §8.8) --}}
 <aside id="top-bar-sidebar"
-    class="fixed left-0 top-0 z-50 flex h-full w-60 flex-col border-r border-slate-200 bg-white transition-[transform,width] duration-200 lg:translate-x-0 lg:[.menu-plegado_&]:w-16 dark:border-slate-800 dark:bg-slate-900"
+    class="fixed left-0 top-0 z-50 flex h-full w-ui-sidebar flex-col border-r border-ui-border bg-ui-surface transition-[transform,width] duration-200 lg:translate-x-0 lg:[.menu-plegado_&]:w-ui-sidebar-plegado"
     :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
     aria-label="Menú lateral">
 
-    {{-- Marca y botón para plegar --}}
-    <div class="flex h-16 flex-none items-center justify-between gap-2 border-b border-slate-200 px-4 lg:[.menu-plegado_&]:justify-center lg:[.menu-plegado_&]:px-0 dark:border-slate-800">
-        <a href="{{ route('admin.dashboard') }}" class="flex min-w-0 items-center gap-2.5 {{ $soloAbierto }}">
+    {{-- Marca y botón para plegar: misma altura que la barra superior --}}
+    <div class="flex h-ui-topbar flex-none items-center justify-between gap-2 border-b border-ui-border px-4 lg:[.menu-plegado_&]:justify-center lg:[.menu-plegado_&]:px-0">
+        <a href="{{ route('admin.dashboard') }}" class="flex min-w-0 items-center gap-3 rounded-ui-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary {{ $soloAbierto }}">
             @if ($logoEmpresa)
-                <img src="{{ $logoEmpresa }}" alt="" class="h-8 w-8 flex-none rounded-lg object-contain">
+                <img src="{{ $logoEmpresa }}" alt="" class="h-7 w-7 flex-none rounded-ui-sm object-contain">
             @else
-                <span class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-indigo-600 text-white">
-                    <i class="ri-book-2-line"></i>
+                <span class="flex h-7 w-7 flex-none items-center justify-center rounded-ui-sm bg-ui-primary text-ui-on-primary" aria-hidden="true">
+                    <i class="ri-book-open-line text-sm"></i>
                 </span>
             @endif
-            <span class="line-clamp-2 min-w-0 text-sm font-semibold leading-tight tracking-tight text-slate-900 dark:text-slate-100">{{ config('app.name') }}</span>
+            <span class="line-clamp-2 min-w-0 font-ui-display text-ui-title-md text-ui-on-surface">{{ config('app.name') }}</span>
         </a>
 
         <button type="button" @click="plegar()"
-            class="hidden h-8 w-8 flex-none items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-900 lg:flex dark:hover:bg-slate-800 dark:hover:text-slate-100"
-            :title="plegado ? 'Desplegar menú' : 'Plegar menú'">
+            class="ui-btn ui-btn-terciario ui-btn-icono ui-btn-compacto hidden lg:inline-flex"
+            :title="plegado ? 'Desplegar menú' : 'Plegar menú'"
+            :aria-expanded="plegado ? 'false' : 'true'" aria-controls="top-bar-sidebar">
             <span class="sr-only">Plegar o desplegar el menú</span>
-            <i class="ri-arrow-left-double-line text-lg lg:[.menu-plegado_&]:hidden"></i>
-            <i class="ri-arrow-right-double-line hidden text-lg lg:[.menu-plegado_&]:block"></i>
+            <i class="ri-sidebar-fold-line lg:[.menu-plegado_&]:hidden" aria-hidden="true"></i>
+            <i class="ri-sidebar-unfold-line hidden lg:[.menu-plegado_&]:inline" aria-hidden="true"></i>
         </button>
     </div>
 
     {{-- Navegación --}}
-    <nav class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 lg:[.menu-plegado_&]:px-2">
-        <ul class="space-y-1">
+    <nav class="barra-discreta flex-1 overflow-y-auto overflow-x-hidden px-3 py-3 lg:[.menu-plegado_&]:px-0" aria-label="Navegación principal">
+        <ul class="flex flex-col gap-0.5">
             @foreach ($links as $link)
                 @continue(($link['solo_admin'] ?? false) && !auth()->user()?->hasRole('admin'))
                 <li>
                     @isset($link['header'])
-                        <div class="px-2 pb-1 pt-4 text-xs font-medium uppercase tracking-wider text-slate-500 {{ $soloAbierto }} dark:text-slate-400">
+                        <div class="px-3 pb-1 pt-4 text-ui-label-sm uppercase text-ui-on-surface-muted {{ $soloAbierto }}">
                             {{ $link['header'] }}
                         </div>
-                        <div class="mx-2 my-3 hidden border-t border-slate-200 lg:[.menu-plegado_&]:block dark:border-slate-800"></div>
+                        <div class="mx-auto my-2 hidden h-px w-8 bg-ui-border lg:[.menu-plegado_&]:block" aria-hidden="true"></div>
                     @else
                         @php
-                            $clases = 'flex h-9 w-full items-center gap-3 rounded-lg px-2 text-sm font-medium transition-colors lg:[.menu-plegado_&]:justify-center lg:[.menu-plegado_&]:px-0 '
+                            $clases = 'flex h-9 w-full items-center gap-3 rounded-ui-sm px-3 text-ui-label-lg transition-colors duration-ui-state focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-primary lg:[.menu-plegado_&]:mx-auto lg:[.menu-plegado_&]:h-10 lg:[.menu-plegado_&]:w-10 lg:[.menu-plegado_&]:justify-center lg:[.menu-plegado_&]:px-0 '
                                 .($link['active']
-                                    ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300'
-                                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100');
+                                    ? 'bg-ui-primary-soft text-ui-on-primary-soft'
+                                    : 'text-ui-on-surface-muted hover:bg-ui-surface-secondary hover:text-ui-on-surface');
                         @endphp
                         @if (! empty($link['evento']))
                             {{-- Abre algo en la misma pantalla en vez de navegar --}}
                             <button type="button" title="{{ $link['name'] }}"
                                 x-on:click="sidebarOpen = false; $dispatch('{{ $link['evento'] }}')"
                                 class="{{ $clases }}">
-                                <i class="{{ $link['icon'] }} flex-none text-lg"></i>
-                                <span class="truncate {{ $soloAbierto }}">{{ $link['name'] }}</span>
+                                <i class="{{ $link['icon'] }} flex-none text-lg" aria-hidden="true"></i>
+                                <span class="truncate {{ $nombrePlegado }}">{{ $link['name'] }}</span>
                             </button>
                         @else
                             <a href="{{ $link['href'] }}" @click="sidebarOpen = false" title="{{ $link['name'] }}"
                                 @if ($link['active']) aria-current="page" @endif
                                 class="{{ $clases }}">
-                                <i class="{{ $link['icon'] }} flex-none text-lg"></i>
-                                <span class="truncate {{ $soloAbierto }}">{{ $link['name'] }}</span>
+                                <i class="{{ $link['icon'] }} flex-none text-lg" aria-hidden="true"></i>
+                                <span class="truncate {{ $nombrePlegado }}">{{ $link['name'] }}</span>
                             </a>
                         @endif
                     @endisset
@@ -141,27 +146,27 @@
 
     {{-- Quién está dentro --}}
     @if ($usuario)
-        <div class="flex-none border-t border-slate-200 p-2 dark:border-slate-800">
+        <div class="flex-none border-t border-ui-border p-3 lg:[.menu-plegado_&]:px-0">
             <a href="{{ route('profile.show') }}" title="{{ $usuario->name }}"
-                class="flex items-center gap-2.5 rounded-lg p-1.5 transition-colors hover:bg-slate-100 lg:[.menu-plegado_&]:justify-center dark:hover:bg-slate-800">
-                <img src="{{ $usuario->profile_photo_url }}" alt="" class="h-8 w-8 flex-none rounded-full object-cover">
-                <span class="flex min-w-0 flex-col {{ $soloAbierto }}">
+                class="flex items-center gap-3 rounded-ui-sm p-1.5 transition-colors duration-ui-state hover:bg-ui-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-primary lg:[.menu-plegado_&]:mx-auto lg:[.menu-plegado_&]:w-10 lg:[.menu-plegado_&]:justify-center lg:[.menu-plegado_&]:p-1">
+                <img src="{{ $usuario->profile_photo_url }}" alt="" class="h-8 w-8 flex-none rounded-full border border-ui-border object-cover">
+                <span class="flex min-w-0 flex-col {{ $nombrePlegado }}">
                     <span class="flex items-center gap-1.5">
-                        <span class="truncate text-[13px] font-medium text-slate-900 dark:text-slate-100">{{ $usuario->name }}</span>
+                        <span class="truncate text-ui-title-sm text-ui-on-surface">{{ $usuario->name }}</span>
                         @if ($rol)
-                            <span class="flex-none rounded-full bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-none text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">{{ $rol }}</span>
+                            <span class="flex-none rounded-ui-xs bg-ui-primary-soft px-1.5 py-0.5 text-ui-label-sm uppercase text-ui-on-primary-soft">{{ $rol }}</span>
                         @endif
                     </span>
-                    <span class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $usuario->email }}</span>
+                    <span class="truncate text-ui-body-sm text-ui-on-surface-muted">{{ $usuario->email }}</span>
                 </span>
             </a>
 
             <form method="POST" action="{{ route('logout') }}" class="mt-1">
                 @csrf
                 <button type="submit" title="Cerrar sesión"
-                    class="flex h-8 w-full items-center gap-3 rounded-lg px-2 text-[13px] font-medium text-red-600 transition-colors hover:bg-red-50 lg:[.menu-plegado_&]:justify-center lg:[.menu-plegado_&]:px-0 dark:text-red-400 dark:hover:bg-red-500/10">
-                    <i class="ri-logout-box-r-line flex-none text-lg"></i>
-                    <span class="{{ $soloAbierto }}">Cerrar sesión</span>
+                    class="flex h-9 w-full items-center gap-3 rounded-ui-sm px-3 text-ui-label-lg text-ui-error transition-colors duration-ui-state hover:bg-ui-error-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-primary lg:[.menu-plegado_&]:mx-auto lg:[.menu-plegado_&]:h-10 lg:[.menu-plegado_&]:w-10 lg:[.menu-plegado_&]:justify-center lg:[.menu-plegado_&]:px-0">
+                    <i class="ri-logout-box-r-line flex-none text-lg" aria-hidden="true"></i>
+                    <span class="{{ $nombrePlegado }}">Cerrar sesión</span>
                 </button>
             </form>
         </div>

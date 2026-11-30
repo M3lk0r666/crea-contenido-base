@@ -82,6 +82,8 @@ Se cuentan las **pantallas y modales** del portal que tienen operación propia.
 
 ### 4.1 Shell y navegación
 
+> **Migrado en la 6.4 (29/11/2026).** Ver `DESIGN_SYSTEM.md` §14.4 y `PROGRESO.md`. El panel de notificaciones y el de resultados del buscador, que no tenían diseño en Stitch, se resolvieron con `ui-menu`. Sin opciones nuevas: no se agregaron «Nuevo proyecto», «Biblioteca de temas» ni el selector de dos botones de tema de la referencia.
+
 | Stitch | Blade | Livewire | Compartidos | Diferencias | Tipo | Compl. | Riesgos |
 |---|---|---|---|---|---|---|---|
 | `02-app-shell/…expandido_*`, `…contra_do_*`, `03-dashboard/…men_de_perfil_*` | `layouts/admin.blade.php`, `layouts/includes/admin/sidebar.blade.php` (43 colores), `navigation.blade.php` (46), `breadcrumbs.blade.php` (14) | `Buscador`, `Notificaciones` | `x-banner`, `x-wire-notifications`, `x-wire-dialog`, `livewire:ayuda.panel` | Menú lateral de 240 → 260 px, plegado de 64 → 68 px y barra superior de 64 → 52 px. Mismos grupos y elementos. Se quita el `backdrop-blur` del velo. Panel de resultados del buscador y panel de la campana sin diseño | V | M | Lo usan **todas** las pantallas. El plegado y el tema se guardan en `localStorage` antes de pintar: no romper ese script |

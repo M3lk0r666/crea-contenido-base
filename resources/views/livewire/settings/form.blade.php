@@ -35,7 +35,7 @@
 
     <div class="grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
         {{-- Navegación de apartados --}}
-        <nav aria-label="Apartados de configuración" class="{{ $tarjeta }} p-2 lg:sticky lg:top-6">
+        <nav aria-label="Apartados de configuración" class="{{ $tarjeta }} p-2 lg:sticky lg:top-[calc(theme(spacing.ui-topbar)+1.5rem)]">
             <ul class="flex gap-1 overflow-x-auto lg:flex-col" role="tablist">
                 @foreach ($pestanas as $clave => [$nombre, $icono, $resumen])
                     <li class="flex-1 lg:flex-none">

@@ -41,7 +41,13 @@
     @stack('styles')
 </head>
 
-<body class="bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+{{--
+    Shell de Editorial Sand (fase 6.4). Medidas en tailwind.config.js:
+    menú lateral ui-sidebar (260) / ui-sidebar-plegado (68), barra superior
+    ui-topbar (52). Los colores salen de los tokens ui-*, que cambian solos
+    con .dark.
+--}}
+<body class="bg-ui-background font-sans text-ui-on-background antialiased">
     <x-banner />
 
     <x-wire-notifications />
@@ -59,11 +65,11 @@
         @include('layouts.includes.admin.sidebar')
         @include('layouts.includes.admin.navigation')
 
-        <!-- Fondo oscuro al abrir el menú en pantallas chicas -->
+        <!-- Velo al abrir el menú en pantallas chicas (sin desenfoque, DESIGN_SYSTEM §6) -->
         <div x-show="sidebarOpen" x-cloak x-transition.opacity @click="sidebarOpen = false"
-            class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm lg:hidden"></div>
+            class="fixed inset-0 z-40 bg-ui-overlay/40 lg:hidden"></div>
 
-        <main class="min-h-screen pt-16 transition-[padding] duration-200 lg:pl-60 lg:[.menu-plegado_&]:pl-16">
+        <main class="min-h-screen pt-ui-topbar transition-[padding] duration-200 lg:pl-ui-sidebar lg:[.menu-plegado_&]:pl-ui-sidebar-plegado">
             <div class="p-4 sm:p-6 xl:p-8">
                 {{ $slot }}
             </div>

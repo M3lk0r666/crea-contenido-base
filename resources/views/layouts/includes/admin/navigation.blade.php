@@ -1,10 +1,11 @@
-{{-- Barra superior: ruta, buscador, avisos, tema y cuenta --}}
-<header class="fixed right-0 top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 transition-[left] duration-200 left-0 sm:px-6 lg:left-60 lg:[.menu-plegado_&]:left-16 xl:px-8 dark:border-slate-800 dark:bg-slate-900">
+{{-- Barra superior de Editorial Sand (fase 6.4): ruta, buscador, avisos, tema y cuenta --}}
+<header class="fixed left-0 right-0 top-0 z-30 flex h-ui-topbar items-center justify-between gap-4 border-b border-ui-border bg-ui-surface px-4 transition-[left] duration-200 sm:px-6 lg:left-ui-sidebar lg:[.menu-plegado_&]:left-ui-sidebar-plegado">
     <div class="flex min-w-0 items-center gap-2">
         <button type="button" @click="sidebarOpen = ! sidebarOpen"
-            class="-ml-1 flex h-9 w-9 flex-none items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 lg:hidden dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100">
+            class="ui-btn ui-btn-terciario ui-btn-icono -ml-2 flex-none lg:hidden"
+            :aria-expanded="sidebarOpen ? 'true' : 'false'" aria-controls="top-bar-sidebar">
             <span class="sr-only">Abrir menú</span>
-            <i class="ri-menu-line text-xl"></i>
+            <i class="ri-menu-line" aria-hidden="true"></i>
         </button>
 
         @include('layouts.includes.admin.breadcrumbs')
@@ -23,40 +24,43 @@
                     try { localStorage.setItem('portal-tema', oscuro ? 'oscuro' : 'claro'); } catch (e) {}
                 "
                 x-bind:title="oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
-                class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100">
+                class="ui-btn ui-btn-terciario ui-btn-icono">
                 <span class="sr-only">Cambiar tema</span>
-                <i class="ri-moon-line text-lg" x-show="! oscuro"></i>
-                <i class="ri-sun-line text-lg" x-show="oscuro" x-cloak></i>
+                <i class="ri-moon-line" x-show="! oscuro" aria-hidden="true"></i>
+                <i class="ri-sun-line" x-show="oscuro" x-cloak aria-hidden="true"></i>
             </button>
 
-        <span class="mx-1 hidden h-5 w-px bg-slate-200 sm:block dark:bg-slate-700" aria-hidden="true"></span>
+        <span class="mx-1 hidden h-5 w-px bg-ui-border sm:block" aria-hidden="true"></span>
 
         {{-- Cuenta --}}
         <div class="relative" x-data="{ abierto: false }" @click.outside="abierto = false" @keydown.escape="abierto = false">
             <button type="button" @click="abierto = ! abierto"
-                class="flex items-center gap-1.5 rounded-lg p-1 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:bg-slate-800">
-                <img class="h-8 w-8 rounded-full object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}">
-                <i class="ri-arrow-down-s-line hidden text-slate-400 sm:block"></i>
+                :aria-expanded="abierto ? 'true' : 'false'" aria-haspopup="menu"
+                class="flex h-ui-control items-center gap-1 rounded-ui-sm px-1 transition-colors duration-ui-state hover:bg-ui-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary">
+                <img class="h-7 w-7 rounded-full border border-ui-border object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}">
+                <i class="ri-arrow-down-s-line hidden text-ui-on-surface-muted sm:block" aria-hidden="true"></i>
             </button>
 
             <div x-show="abierto" x-cloak x-transition.origin.top.right
-                class="absolute right-0 z-50 mt-2 w-56 rounded-lg border border-slate-200 bg-white py-1 shadow-[0_10px_15px_-3px_rgba(15,23,42,0.08),0_4px_6px_-4px_rgba(15,23,42,0.04)] dark:border-slate-700 dark:bg-slate-800">
-                <div class="border-b border-slate-100 px-3 py-2 dark:border-slate-700">
-                    <p class="truncate text-sm font-medium text-slate-900 dark:text-slate-100">{{ Auth::user()->name }}</p>
-                    <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ Auth::user()->email }}</p>
+                class="ui-menu absolute right-0 z-50 mt-2 w-60">
+                <div class="px-2.5 py-2">
+                    <p class="truncate text-ui-title-sm text-ui-on-surface">{{ Auth::user()->name }}</p>
+                    <p class="truncate text-ui-body-sm text-ui-on-surface-muted">{{ Auth::user()->email }}</p>
                 </div>
-                <a href="{{ route('profile.show') }}" class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700">
-                    <i class="ri-user-settings-line text-slate-400"></i> {{ __('Profile') }}
+                <div class="ui-menu-separador" aria-hidden="true"></div>
+                <a href="{{ route('profile.show') }}" class="ui-menu-item">
+                    <i class="ri-user-settings-line" aria-hidden="true"></i> {{ __('Profile') }}
                 </a>
                 @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
-                    <a href="{{ route('api-tokens.index') }}" class="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700">
-                        <i class="ri-key-2-line text-slate-400"></i> {{ __('API Tokens') }}
+                    <a href="{{ route('api-tokens.index') }}" class="ui-menu-item">
+                        <i class="ri-key-2-line" aria-hidden="true"></i> {{ __('API Tokens') }}
                     </a>
                 @endif
-                <form method="POST" action="{{ route('logout') }}" class="border-t border-slate-100 dark:border-slate-700">
+                <div class="ui-menu-separador" aria-hidden="true"></div>
+                <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10">
-                        <i class="ri-logout-box-r-line"></i> {{ __('Log Out') }}
+                    <button type="submit" class="ui-menu-item ui-menu-item-peligro">
+                        <i class="ri-logout-box-r-line" aria-hidden="true"></i> {{ __('Log Out') }}
                     </button>
                 </form>
             </div>

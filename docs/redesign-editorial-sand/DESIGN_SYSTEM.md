@@ -222,7 +222,7 @@ Ritmo estricto de 4 / 8 px.
 | Tarjetas | `shadow-ui-card` | el nivel de tarjeta de la tabla |
 | Velo del modal | `bg-ui-overlay/40` | **sin** `backdrop-blur` |
 
-Hoy el layout usa `backdrop-blur-sm` en el velo del menú móvil (`layouts/admin.blade.php`). Se quita al migrar el shell (fase 6.4).
+El velo del menú móvil ya no usa `backdrop-blur-sm` (fase 6.4): es `bg-ui-overlay/40`. Queda un desenfoque de 1 px en el velo del panel «Cómo escribir», que es del módulo (fase 6.5/6.6).
 
 ---
 
@@ -489,7 +489,7 @@ Todos llevan el prefijo `ui-` y sirven con cualquier utilidad de color de Tailwi
 | Tamaños | `text-ui-display-lg`, `text-ui-display-lg-mobile`, `text-ui-headline-lg`, `text-ui-headline-md`, `text-ui-title-md`, `text-ui-title-sm`, `text-ui-body-md`, `text-ui-body-sm`, `text-ui-label-lg`, `text-ui-label-md`, `text-ui-label-sm`, `text-ui-mono-sm` |
 | Radios | `rounded-ui-xs` (4), `rounded-ui-sm` (6), `rounded-ui` (8), `rounded-ui-md` (10), `rounded-ui-lg` (12) |
 | Sombras | `shadow-ui-card`, `shadow-ui-overlay` (cambian solas en oscuro) |
-| Medidas | `h-ui-control` / `min-h-ui-control` (36 px), `w-ui-sidebar` (260), `w-ui-sidebar-plegado` (68), `*-ui-topbar` (52, en el espaciado: `h-`, `pt-`, `top-`) |
+| Medidas | `h-ui-control` / `min-h-ui-control` (36 px). En el espaciado, para usarse con `w-`, `pl-`, `left-`, `h-`, `pt-`, `top-`…: `ui-sidebar` (260), `ui-sidebar-plegado` (68) y `ui-topbar` (52). Dentro de un `calc()`: `theme(spacing.ui-topbar)` (regla R-34) |
 | Movimiento | `duration-ui-state` (120 ms), `duration-ui-enter` (180 ms), `ease-ui-enter` |
 
 ### 14.3 Rampas de WireUI
@@ -553,6 +553,17 @@ Todo está en `resources/css/app.css` (`@layer components`) y en los componentes
 **Menú desplegable:** `ui-menu`, `ui-menu-item`, `ui-menu-item-peligro`, `ui-menu-separador`. Listo para los menús que se migren; hoy no lo usa ninguna vista.
 
 **WireUI:** toasts (`x-wire-notifications`) y diálogo de confirmación (`x-wire-dialog`) se reestilizan con CSS acotado a su `x-data`, sin reemplazarlos.
+
+**Shell (fase 6.4)** (§8.8)
+
+| Pieza | Archivo | Cómo quedó |
+|---|---|---|
+| Fondo del portal | `layouts/admin.blade.php` | `bg-ui-background`, texto `on-background`. Velo del cajón móvil `bg-ui-overlay/40`, sin desenfoque |
+| Menú lateral | `layouts/includes/admin/sidebar.blade.php` | 260 / 68 px, `surface` con filete. Marca de 28 px (logo de la empresa o cuadro `primary`) y nombre en `font-ui-display title-md`. Rótulos `label-sm` en versalitas. Elemento de 36 px (40 × 40 plegado), `label-lg`, icono de 18 px. Activo en `primary-soft`; hover en `surface-secondary`. Plegado: el nombre queda `sr-only` y el `title` hace de ayuda. Pie con avatar, nombre, rol en `primary-soft` y «Cerrar sesión» en `error` |
+| Barra superior | `navigation.blade.php`, `breadcrumbs.blade.php` | 52 px, `surface` con filete. Botones de icono con `ui-btn ui-btn-terciario ui-btn-icono`. Migas en `label-lg`: la página actual en `on-surface` y las anteriores en `on-surface-muted` |
+| Buscador | `livewire/buscador.blade.php` | `ui-control ui-control-buscador ui-control-con-icono ui-control-con-atajo`; atajo en `font-ui-mono`. Resultados en `ui-menu` con `ui-menu-item` |
+| Campana | `livewire/notificaciones.blade.php` | Botón de icono; contador en `primary`. Panel `ui-menu` sin relleno; no leídas sobre `primary-soft/50` con punto `primary` |
+| Menú de usuario | `navigation.blade.php` | `ui-menu`, separadores `ui-menu-separador`, «Finalizar sesión» con `ui-menu-item-peligro` |
 
 ### 14.5 Lo que **no** se toca
 

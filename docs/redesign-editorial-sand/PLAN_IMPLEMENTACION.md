@@ -11,8 +11,9 @@
 | 6.0 Auditoría | ✔ Terminada |
 | 6.1 Validación | ✔ Terminada el 27/11/2026 |
 | 6.2 Tokens | ✔ Terminada el 27/11/2026. Validada por Alberto (commit `1d9a880`) |
-| 6.3 Componentes compartidos | ✔ Terminada el 29/11/2026. **Pendiente de la validación de Alberto** |
-| 6.4 en adelante | Sin autorización todavía |
+| 6.3 Componentes compartidos | ✔ Terminada el 29/11/2026. Validada por Alberto (commit `314d621`) |
+| 6.4 Shell y navegación | ✔ Terminada el 29/11/2026. **Pendiente de la validación de Alberto** |
+| 6.5 en adelante | Sin autorización todavía |
 
 El detalle está en `PROGRESO.md`.
 
@@ -124,7 +125,7 @@ El orden original se respeta, con tres ajustes justificados por dependencias té
 | T-04 | Los modales que todavía usan `x-wire-modal-card` (lanzador, duplicar, traer páginas, paquete) **no** heredan `x-studio.modal`. Pasarlos a `x-studio.modal` es V, pero toca su marcado: se hace en la vista de su módulo, respetando la regla R-16 |
 | T-09 | ✔ **Resuelto en la 6.3.1.** En oscuro, `oscuro-puente.css` pinta de slate **todo** `input`, `select` y `textarea` sin `bg-transparent`. **Corrección:** en la 6.2 se anotó que su regla pesa (0,1,1); en realidad pesa **(0,2,1)** (`.dark :is(input…)` más el `:where`, que no suma). La regla de casillas también pesa (0,2,1). **Solución, sin tocar el puente (regla R-27):** los controles migrados usan `:is(:root, .dark) :is(input, select, textarea).ui-control`, que pesa (0,2,1) y sale después en la hoja, así que gana en los dos modos. Verificado con capturas en claro y oscuro |
 | T-10 | ✔ **Resuelto en la 6.3.3.** Los 12 `x-wire-button` se cambiaron por `<x-button variante="…">`. El terciario usa `on-surface-muted`: 6.47:1 en claro y 7.24:1 en oscuro (antes 3.1:1) |
-| T-11 | **Encontrado en la 6.3.** Hasta que se migren el shell (6.4) y los módulos, en oscuro las piezas migradas (campos, modales, tablas) muestran superficies cálidas (`#211F1C`) sobre las tarjetas azul marino del puente. En claro la diferencia casi no se nota. Es transitorio |
+| T-11 | **Parte del shell resuelta en la 6.4.** El fondo, el menú lateral, la barra superior y sus menús ya son cálidos. Queda la parte de los módulos (6.5): sus tarjetas azul marino del puente se notan sobre el fondo cálido en oscuro. **Origen:** hasta que se migren el shell (6.4) y los módulos, en oscuro las piezas migradas (campos, modales, tablas) muestran superficies cálidas (`#211F1C`) sobre las tarjetas azul marino del puente. En claro la diferencia casi no se nota. Es transitorio |
 | T-12 | **Encontrado en la 6.3.** Para no publicar vistas de rappasoft, lo que el paquete deja fijo (botón «Filtros», paginación, la «x» del buscador, tabla vacía, etiquetas y selectores de filtros) se pinta con CSS acotado a `.ui-tabla`, apoyado en atributos de su marcado de la **3.7.3**. Al actualizar el paquete hay que revisar esas capturas |
 | T-13 | **Anterior al rediseño.** Al abrir un modal de WireUI por evento, el foco se queda en la página; la trampa de foco empieza cuando el foco ya está dentro. No se cambió (sería una función nueva) |
 
@@ -149,6 +150,23 @@ El orden original se respeta, con tres ajustes justificados por dependencias té
 - Capturas del panel con menú expandido, plegado y menú de perfil frente a los 6 HTML de `03-dashboard`.
 
 **Riesgo:** T-05. El cambio de 64 a 52 px de la barra mueve los elementos fijos y pegajosos de varias vistas: la barra de ayuda de estructura, la barra de estado del editor y el índice de «Cómo escribir», cuyo seguimiento del scroll usa un umbral de 170 px. Hay que revisarlos uno por uno.
+
+**Resultado de la 6.4 (T-05 resuelto):** se revisaron todos los elementos que dependían de los 64 px y se ajustaron con los tokens (detalle en `PROGRESO.md`, sesión 6.4):
+
+| Elemento | Antes | Ahora |
+|---|---|---|
+| `main` (layout) | `pt-16`, `lg:pl-60`, plegado `pl-16` | `pt-ui-topbar`, `lg:pl-ui-sidebar`, plegado `pl-ui-sidebar-plegado` |
+| Barra superior | `h-16`, `lg:left-60`, plegado `left-16` | `h-ui-topbar`, `lg:left-ui-sidebar`, plegado `left-ui-sidebar-plegado` |
+| Menú lateral | `w-60` / `w-16`, marca `h-16` | `w-ui-sidebar` / `w-ui-sidebar-plegado`, marca `h-ui-topbar` |
+| Editor (`page-editor`) | `lg:h-[calc(100vh-4rem)]` | `lg:h-[calc(100vh-theme(spacing.ui-topbar))]`: ocupa justo el alto disponible en las 4 resoluciones |
+| «Cómo escribir», índice lateral | `sticky top-24` (64 + 32) | `top-[calc(theme(spacing.ui-topbar)+2rem)]`: conserva los 32 px de aire |
+| «Cómo escribir», selector del índice en celular | `sticky top-16` | `sticky top-ui-topbar` |
+| «Cómo escribir», umbral de 170 px | — | Sin cambio: los títulos quedan a 112 px (escritorio) y 144 px (celular), dentro del umbral. Verificado |
+| Buscador en celular | campo `top-3`, resultados `top-16` | campo `top-2` (centrado en 52), resultados `top-ui-topbar` |
+| Buscador en escritorio | resultados `md:top-12` | `md:top-11` (campo de 36 px) |
+| Panel de notificaciones en celular | `top-16` | `top-ui-topbar` |
+| Configuración, índice pegajoso | `lg:top-6`: quedaba **debajo** de la barra (anterior al rediseño) | `lg:top-[calc(theme(spacing.ui-topbar)+1.5rem)]` |
+| Barra de ayuda de la estructura | fija abajo | Sin cambio: no depende de la barra superior |
 
 ### Fase 6.5: panel y módulos operativos
 
@@ -261,4 +279,4 @@ En sesiones de trabajo. Es orientativa.
 
 ## Punto de partida recomendado
 
-**Siguiente:** la fase 6.4, cuando Alberto valide la 6.3. Las recomendaciones para empezarla están en `PROGRESO.md`, en la sesión del 29/11.
+**Siguiente:** la fase 6.5, cuando Alberto valide la 6.4. Las recomendaciones para empezarla están en `PROGRESO.md`, en la sesión 6.4 del 29/11.

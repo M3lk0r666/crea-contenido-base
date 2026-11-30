@@ -47,7 +47,7 @@
         class="grid items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
 
         {{-- Índice, fijo al desplazarse --}}
-        <aside class="sticky top-24 hidden space-y-4 lg:block">
+        <aside class="sticky top-[calc(theme(spacing.ui-topbar)+2rem)] hidden space-y-4 lg:block">
             <nav class="rounded-xl border border-slate-200 bg-white p-3 shadow-[0_1px_2px_0_rgba(15,23,42,0.05)] dark:border-slate-800 dark:bg-slate-900"
                 aria-label="En esta guía">
                 <p class="mb-2 flex items-center justify-between px-2 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -111,7 +111,7 @@
 
             {{-- En pantallas chicas el índice es un selector --}}
             @if ($indice)
-                <div class="sticky top-16 z-10 border-b border-slate-200 bg-white/95 px-6 py-3 backdrop-blur lg:hidden dark:border-slate-800 dark:bg-slate-900/95">
+                <div class="sticky top-ui-topbar z-10 border-b border-slate-200 bg-white/95 px-6 py-3 backdrop-blur lg:hidden dark:border-slate-800 dark:bg-slate-900/95">
                     <label for="guia-apartado" class="sr-only">Ir al apartado</label>
                     <div class="relative">
                         <i class="ri-list-check pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>

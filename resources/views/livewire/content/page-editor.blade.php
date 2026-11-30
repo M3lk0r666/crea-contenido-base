@@ -28,7 +28,7 @@
 
 <div x-data="editorMarkdown()" x-on:insertar-en-editor.window="insertar($event.detail.texto)"
     x-on:keydown.ctrl.s.prevent.window="$wire.guardar()" x-on:keydown.meta.s.prevent.window="$wire.guardar()"
-    class="-m-4 flex flex-col sm:-m-6 lg:h-[calc(100vh-4rem)] xl:-m-8">
+    class="-m-4 flex flex-col sm:-m-6 lg:h-[calc(100vh-theme(spacing.ui-topbar))] xl:-m-8">
 
     {{-- Barra de trabajo: qué página es, cómo va y las acciones principales --}}
     <div class="z-20 flex flex-none flex-wrap items-center gap-x-4 gap-y-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6 dark:border-slate-800 dark:bg-slate-900">

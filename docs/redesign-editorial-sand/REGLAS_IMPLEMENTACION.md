@@ -96,6 +96,8 @@ Ya costaron tiempo; no hay que redescubrirlas.
 - **R-22. SortableJS** depende de `data-ordenable`, `data-padre`, `data-id` y `data-asa` en la estructura documental. No se tocan.
 - **R-23. `[hidden]` y `x-cloak`.** Cualquier `display` propio pisa el atributo `hidden`: hay que conservar `[x-cloak]{display:none !important}` y revisar los filtros que ocultan con `hidden`.
 - **R-24. Clases nuevas de Tailwind** exigen `npm run build`. Si una clase «no hace nada», lo primero es recompilar.
+- **R-34. Medidas del shell en un solo lugar** (fase 6.4). El ancho del menú lateral, el del plegado y el alto de la barra superior salen **solo** de `tailwind.config.js` (`spacing.ui-sidebar`, `ui-sidebar-plegado`, `ui-topbar`). Todo lo que dependa de ellos usa esos tokens (`pt-ui-topbar`, `lg:left-ui-sidebar`, `top-ui-topbar`) o `theme(spacing.ui-topbar)` dentro de un `calc()`. Nunca 52, 260 o 68 escritos a mano.
+- **R-35. Con clases de posición, cuidado con el orden de Tailwind.** `relative` sale después de `fixed` y le gana aunque la otra se agregue con Alpine. Si un elemento cambia de posición según el estado, la clase fija no puede ser `relative` (caso del buscador en celular, 6.4).
 - **R-25. El script del layout** que aplica `dark` y `menu-plegado` antes de pintar se conserva tal cual, con sus claves de `localStorage` (`portal-tema`, `portal-menu`).
 
 ## E. Modo oscuro

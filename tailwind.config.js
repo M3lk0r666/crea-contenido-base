@@ -116,8 +116,13 @@ export default {
             },
             height: { "ui-control": "36px" },
             minHeight: { "ui-control": "36px" },
-            width: { "ui-sidebar": "260px", "ui-sidebar-plegado": "68px" },
-            spacing: { "ui-topbar": "52px" },
+            // Medidas del shell (fase 6.4): una sola fuente para anchos,
+            // márgenes y desplazamientos (w-, pl-, left-, top-, h-…).
+            spacing: {
+                "ui-topbar": "52px",
+                "ui-sidebar": "260px",
+                "ui-sidebar-plegado": "68px",
+            },
             transitionDuration: { "ui-state": "120ms", "ui-enter": "180ms" },
             transitionTimingFunction: { "ui-enter": "cubic-bezier(0.2, 0, 0, 1)" },
         },

@@ -1,0 +1,1100 @@
+{
+ "panel-claro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "clientes-claro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "contenido-claro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "editor-claro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "como-escribir-claro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "construcciones-claro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "usuarios-claro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "buscador-claro-1366": "campo",
+ "panel-claro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "clientes-claro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "contenido-claro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "editor-claro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "como-escribir-claro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "construcciones-claro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "usuarios-claro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "panel-claro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "clientes-claro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "contenido-claro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "editor-claro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "como-escribir-claro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "construcciones-claro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "usuarios-claro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "panel-claro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "clientes-claro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "contenido-claro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "editor-claro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "como-escribir-claro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "construcciones-claro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "usuarios-claro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "panel-claro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "clientes-claro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "contenido-claro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "editor-claro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "como-escribir-claro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "construcciones-claro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "usuarios-claro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "drawer-cierra-esc-claro-390": true,
+ "buscador-claro-390": "campo",
+ "panel-claro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "clientes-claro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "contenido-claro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "editor-claro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "como-escribir-claro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "construcciones-claro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "usuarios-claro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "panel-oscuro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "clientes-oscuro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "contenido-oscuro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "editor-oscuro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "como-escribir-oscuro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "construcciones-oscuro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "usuarios-oscuro-1366": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "buscador-oscuro-1366": "campo",
+ "panel-oscuro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "clientes-oscuro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "contenido-oscuro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "editor-oscuro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "como-escribir-oscuro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "construcciones-oscuro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "usuarios-oscuro-1920": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "panel-oscuro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "clientes-oscuro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "contenido-oscuro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "editor-oscuro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "como-escribir-oscuro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "construcciones-oscuro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "usuarios-oscuro-2560": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "panel-oscuro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "clientes-oscuro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "contenido-oscuro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "editor-oscuro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "como-escribir-oscuro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "construcciones-oscuro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "usuarios-oscuro-3840": {
+  "header": [
+   240,
+   64
+  ],
+  "aside": [
+   240,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "240px",
+  "overflowX": false
+ },
+ "panel-oscuro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "clientes-oscuro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "contenido-oscuro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "editor-oscuro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "como-escribir-oscuro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "construcciones-oscuro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "usuarios-oscuro-390": {
+  "header": [
+   0,
+   64
+  ],
+  "aside": [
+   240,
+   -240
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "0px",
+  "overflowX": false
+ },
+ "drawer-cierra-esc-oscuro-390": true,
+ "buscador-oscuro-390": "campo",
+ "panel-oscuro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "clientes-oscuro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "contenido-oscuro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "editor-oscuro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "como-escribir-oscuro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "construcciones-oscuro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ },
+ "usuarios-oscuro-1366-plegado": {
+  "header": [
+   64,
+   64
+  ],
+  "aside": [
+   64,
+   0
+  ],
+  "mainPadTop": "64px",
+  "mainPadLeft": "64px",
+  "overflowX": false
+ }
+}

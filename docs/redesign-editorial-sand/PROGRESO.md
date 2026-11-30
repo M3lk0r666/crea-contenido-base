@@ -13,10 +13,10 @@
 
 | | |
 |---|---|
-| **Fase en curso** | 6.3 terminada el 29/11/2026. **Esperando la validación de Alberto.** La 6.4 no está autorizada |
+| **Fase en curso** | 6.4 terminada el 29/11/2026. **Esperando la validación de Alberto.** La 6.5 no está autorizada |
 | **Rama** | `crea-contenido` |
-| **Último commit** | `1d9a880` «nuevo diseño etapa 6.1 y 6.2 ok» (hecho por Alberto). Los cambios de la 6.3 están **sin commit**, junto con trabajo propio de Alberto que también está sin commit y se conservó |
-| **Pruebas** | Antes de la 6.3: 453 pasan, 10 se omiten (1 361 aserciones) · Después: **453 pasan, 10 se omiten (1 361)** |
+| **Último commit** | `314d621` «nuevo diseño etapa 6.3 ok» (hecho por Alberto). Los cambios de la 6.4 están **sin commit** |
+| **Pruebas** | Antes y después de la 6.4: **453 pasan, 10 se omiten (1 361 aserciones)** |
 | **Compilación** | `npm run build` ✔ (en la copia aislada) |
 
 ## Decisiones
@@ -252,6 +252,116 @@ Autorizadas por Alberto el 27/11/2026.
 4. Revisar la búsqueda global con `ui-control-buscador`.
 5. Pasar los 4 modales de `x-wire-modal-card` a `x-studio.modal` cuando se migre su módulo (T-04).
 
+### 29/11/2026: fase 6.4, shell y navegación
+
+**Decisiones de Alberto sobre la 6.3 (29/11):** aprobados la ampliación de `x-button`, el CSS acotado a `.ui-tabla` y los indicadores de carga. Los demás componentes de Jetstream pasan a la 6.7; los modales de WireUI, a sus módulos. T-11 se resuelve en la 6.4 y la 6.5; T-12 queda documentado; T-13 será una corrección de accesibilidad aparte (no se tocó el foco de los modales). Las clases obsoletas se borran en la limpieza final. El puente se mantiene.
+
+**Antes de empezar (verificado):**
+
+- Rama `crea-contenido`, último commit `314d621`, árbol limpio (0 cambios) y sin `.lock`.
+- La copia aislada coincide con el repositorio en todos los archivos que toca la fase.
+- Pruebas aisladas (SQLite propio; no se usó la base operativa): 453 pasan, 10 se omiten, 1 361 aserciones.
+- **Origen del aumento respecto de la 6.2 (407 → 453, +46 pruebas; 1 226 → 1 361, +135 aserciones):** las 46 pruebas son de 4 archivos nuevos que agregó Alberto entre la 6.2 y la 6.3: `AutorDelProyectoTest` (7 pruebas, 17 aserciones), `DisenoDelCorreoTest` (16, 34), `EmisoresTest` (12, 38) y `PlantillaDeProyectoTest` (11, 45). Suman 134 aserciones; la que falta para llegar a 135 está en las pruebas existentes que él modificó (`BienvenidaTest`, `CorreoTest`, `IdentidadTest`), que conservan el mismo número de pruebas. Ninguna viene del rediseño.
+- Tokens y componentes de la 6.2 y la 6.3 presentes (`ui-*`, `ui-btn*`, `ui-control*`, `ui-menu*`).
+- 108 capturas «antes» del shell (`_capturas/6.4-antes`) con sus medidas (`medidas.json`).
+
+**Dependencias de los 64 px (revisadas una por una antes de cambiar):** `main` del layout, barra superior, marca del menú lateral, editor (`calc(100vh-4rem)`), dos elementos pegajosos de «Cómo escribir» y su umbral de 170 px, campo y resultados del buscador en celular y escritorio, panel de notificaciones en celular y el índice pegajoso de Configuración. Los menús de la estructura (`top-full`) y los modales no dependen de la barra. La tabla con el antes y el ahora está en `PLAN_IMPLEMENTACION.md`, fase 6.4.
+
+#### 6.4.1 Fundamentos
+
+- Medidas en `tailwind.config.js` (`spacing`): `ui-sidebar` 260, `ui-sidebar-plegado` 68, `ui-topbar` 52. Se quitaron de `width`, donde estaban duplicadas en la 6.2: ahora sirven para `w-`, `pl-`, `left-`, `h-`, `pt-` y `top-`. Los controles siguen en `h-ui-control` (36). Regla nueva R-34.
+- Área de trabajo fluida: **sin** tope de 1440 px. Verificado sin desbordes horizontales en 1366, 1920, 2560, 3840 y 390 px, en claro y oscuro, con el menú abierto y plegado.
+
+#### 6.4.2 Fondos y superficies
+
+- `body` en `bg-ui-background` y `text-ui-on-background`. Menú lateral, barra superior y menús en `surface` con filete `border`.
+- Ninguna regla global sobre las tarjetas de los módulos: siguen como estaban (T-11, parte de módulos, para la 6.5).
+- Sin interferencias con el puente: el shell no usa ninguna clase que el puente traduzca.
+
+#### 6.4.3 Menú lateral
+
+- Misma estructura, rutas, condiciones y eventos: Panel; CONTENIDO (Clientes, Proyectos); ENTREGA (Construcciones); AYUDA (Cómo escribir, que sigue abriendo el panel lateral); ADMINISTRACIÓN (Usuarios, Roles y permisos, Configuración), solo para administradores.
+- Se conservan el logo de la empresa (o el cuadro de marca), el nombre del portal, la tarjeta del usuario con su rol, «Cerrar sesión», el activo con `aria-current`, el plegado guardado en `localStorage` (`portal-menu`) y el script que lo aplica antes de pintar.
+- Icono de plegar: `ri-sidebar-fold-line` / `ri-sidebar-unfold-line` (verificados en Remix 4.6.0), con `aria-expanded`.
+- Plegado: los nombres pasan a `sr-only` (antes `hidden`), así que siguen siendo el nombre accesible; el `title` existente es la ayuda visual. No se agregó un tooltip propio: sería un comportamiento nuevo.
+- **Arreglo menor:** el rótulo ADMINISTRACIÓN aparecía vacío para el rol creador. Ahora sigue la misma regla que sus opciones (`solo_admin`). No cambia ningún permiso.
+- **No se agregaron** «Nuevo proyecto», «Biblioteca de temas» ni el subtítulo «Content Studio» de la referencia.
+
+#### 6.4.4 Barra superior
+
+- 52 px. Se conservan los mismos controles: menú en celular, migas, buscador, campana, tema y cuenta. Botones de icono con `ui-btn ui-btn-terciario ui-btn-icono` (36 px).
+- Se agregaron `aria-expanded` y `aria-controls` al botón del cajón y `aria-expanded`/`aria-haspopup` al de la cuenta (accesibilidad, sin cambiar el comportamiento).
+- El selector de tema sigue siendo un botón: no se cambió al control de dos botones de la referencia (sería otro control).
+
+#### 6.4.5 Buscador
+
+- Campo `ui-control ui-control-buscador ui-control-con-icono ui-control-con-atajo` (clases nuevas `ui-control-buscador` general y `ui-control-con-atajo`). Atajo en `font-ui-mono`. Resultados con `ui-menu` y `ui-menu-item`; el estado de carga lleva el spinner de §9.
+- **Arreglo de compatibilidad:** en celular el campo no se abría sobre la barra, porque `relative` le ganaba a `fixed` (ya pasaba antes; ver la captura `estado-buscador-*-390` de «antes»). Ahora `relative` solo aplica desde `md`, y `md:inset-auto` evita el desplazamiento en escritorio. Regla nueva R-35.
+- No cambió `App\Livewire\Buscador` ni lo que se busca.
+
+#### 6.4.6 Notificaciones y menú del usuario
+
+- Campana: contador en `primary` y panel `ui-menu` con no leídas en `primary-soft/50` y punto `primary`; «Marcar todas como leídas» en `primary-text`.
+- Menú del usuario: `ui-menu`, nombre y correo, separadores, «Perfil», «API Tokens» (si la API está activa, como antes) y «Finalizar sesión» como opción de peligro.
+- Mismos textos, contadores, acciones y sondeo cada 60 s.
+
+#### 6.4.7 Modo claro, oscuro y adaptación
+
+- Mismo mecanismo de tema (`portal-tema` y la clase `dark`); sin sistemas paralelos.
+- Velo del cajón móvil sin desenfoque.
+
+**Archivos cambiados en la 6.4:**
+
+- `tailwind.config.js`, `resources/css/app.css`
+- `resources/views/layouts/admin.blade.php` y `layouts/includes/admin/{sidebar,navigation,breadcrumbs}.blade.php`
+- `resources/views/livewire/buscador.blade.php`, `livewire/notificaciones.blade.php`
+- Solo por compatibilidad con la nueva altura: `livewire/content/page-editor.blade.php` (1 clase), `admin/ayuda/escribir.blade.php` (2 clases) y `livewire/settings/form.blade.php` (1 clase)
+- En `app.css`, el selector de la paginación de `.ui-tabla` cambió `span.relative.items-center` por `span[class~="relative"][class~="items-center"]`, que equivale. Con clases, Tailwind generaba copias de la regla para `md:relative` en cuanto esa clase apareció en el buscador.
+- Los 5 documentos de esta carpeta, `_capturas/6.4-antes` y `_capturas/6.4-despues` (con la subcarpeta `paginas`)
+
+**No modificados (comprobado):** `oscuro-puente.css`, `resources/deliverable/**`, los 7 estilos, rutas, permisos, consultas, base de datos, `package.json`, `App\Livewire\Buscador`, `App\Livewire\Notificaciones`, bienvenida, acceso y la vista del perfil.
+
+**Verificaciones:**
+
+| Comprobación | Resultado |
+|---|---|
+| `npm run build` | ✔ |
+| Pruebas | ✔ 453 pasan, 10 se omiten (1 361), igual que antes |
+| Errores de JavaScript | 0 en todas las corridas |
+| Medidas | Barra de 52 px, menú de 260 / 68 px, `main` con 52 px arriba y 260 / 68 a la izquierda; en celular, menú fuera de pantalla y `main` sin margen |
+| Desbordes horizontales | Ninguno en 7 pantallas × 5 resoluciones × 2 temas, ni plegado |
+| Editor | Ocupa justo el alto disponible (716 de 768, 1 028 de 1 080, 2 108 de 2 160) sin desplazar la página; con y sin vista previa |
+| Cómo escribir | Índice lateral pegado a 84 px; selector del índice en celular a 52 px; el apartado actual se marca bien (títulos a 112 y 144 px, umbral de 170) |
+| Panel «Cómo escribir», estructura, modales, selector de estilo, construcciones y vista previa | Sin regresiones (capturas comparadas). La vista previa del documento sigue igual al píxel |
+| Navegación por rol | Administrador: los 4 grupos. Creador: sin ADMINISTRACIÓN, y `/admin/usuarios`, `/admin/roles` y `/admin/configuracion` siguen dando 403 |
+| Buscador | `Ctrl K` enfoca; sin resultados («Nada coincide con…»); con resultados; flechas mueven el foco; Enter navega; Esc cierra. En celular se abre sobre la barra |
+| Notificaciones | Contador «2 sin leer»; abrir un aviso lo marca leído y navega; «Marcar todas» deja el contador en cero; Esc cierra |
+| Menú del usuario | Abre con teclado; Esc cierra; «Perfil» navega; «Finalizar sesión» y «Cerrar sesión» cierran la sesión |
+| Menú lateral | Plegar y desplegar persisten al recargar; en celular, el cajón abre con teclado y se cierra con Esc, con clic en el velo y al navegar |
+| Tema | Oscuro y claro persisten al recargar |
+| Foco | Anillo `primary` visible en el menú lateral, la barra, los menús y el buscador |
+| Contraste (WCAG 2.1) | Activo 7.68 (claro) y 9.44 (oscuro); inactivo 6.47 y 7.24; «Cerrar sesión» 6.41 y 6.88; marcador del buscador 5.74 y 7.96; contador 4.65 y 8.96 |
+| Entregable | HTML idéntico (sin fechas) y PDF idéntico página por página (8 de 8) |
+| CSS compilado | Ninguna regla nueva ni cambiada alcanza a `.documento`. 0 reglas cambiadas |
+| Pantallas fuera del shell | Bienvenida, login, recuperación, restablecer y vista previa: idénticas al píxel |
+
+**Riesgos y pendientes:**
+
+- **T-11:** queda la parte de los módulos. En oscuro, sus tarjetas azul marino del puente se notan más sobre el fondo cálido del shell. Se resuelve en la 6.5.
+- En el plegado, la ayuda visual es el `title` del navegador, no el tooltip invertido de §8.10.
+- El velo del panel «Cómo escribir» conserva un desenfoque de 1 px: es del módulo.
+- El perfil se ve dentro del shell nuevo, pero su contenido no cambió (fase 6.7).
+
+**Pasos que tiene que dar Alberto:** `npm run build` y `php artisan view:clear`.
+
+**Recomendaciones para la 6.5:**
+
+1. Empezar por las tarjetas de métricas y los contenedores de Panel, Clientes, Proyectos y Construcciones: son las superficies azul marino más visibles (T-11).
+2. Pasar los encabezados de página a `display-lg` y las insignias de estado a `*-soft`.
+3. Migrar los controles que cada módulo pone en `x-studio.campo` (slot) a `ui-control`.
+4. Pasar los 4 modales de `x-wire-modal-card` a `x-studio.modal` en su módulo (T-04).
+5. Usar `ui-menu` en los menús de la estructura (`$menuCaja`) cuando toque ese módulo.
+
 ## Vistas de rappasoft publicadas
 
 **Ninguna** (regla R-20). Paquete: `rappasoft/laravel-livewire-tables` **3.7.3**.
@@ -265,7 +375,7 @@ En su lugar, `resources/css/app.css` pinta con reglas acotadas a `.ui-tabla` las
 | Etiquetas de filtros | `components/tools/filter-label` | `label[for*="-filter-"]` |
 | Selectores de filtros y «por página» | `components/tools/filters/select`, `toolbar/items/pagination-dropdown` | `.ui-tabla select`, `id$="-perPage"` |
 | «Mostrando n resultados» | `components/pagination` | `.paged-pagination-results`, `.total-pagination-results` |
-| Paginación | `specific/tailwind/pagination` | `nav[aria-label="Pagination Navigation"]`, `aria-current`, `aria-disabled` |
+| Paginación | `specific/tailwind/pagination` | `nav[aria-label="Pagination Navigation"]`, `aria-current`, `aria-disabled` y las clases `relative` e `items-center` (como atributo `class~=` desde la 6.4) |
 | Tabla vacía | `components/table/empty` | `wire:key^="empty-message-"` |
 
 ## Excepciones deliberadas a «sin colores sueltos»

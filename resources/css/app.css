@@ -177,6 +177,11 @@
 
     :is(:root, .dark) textarea.ui-control { min-height: 72px; resize: vertical; }
     :is(:root, .dark) :is(select.ui-control, .ui-tabla select) { padding-right: 36px; background-position: right 10px center; }
+    /* Buscador (tablas y barra superior, DESIGN_SYSTEM §8.2): fondo background y filete border. */
+    :is(:root, .dark) input.ui-control.ui-control-buscador { background-color: rgb(var(--ui-background)); border-color: rgb(var(--ui-border)); }
+    :is(:root, .dark) input.ui-control.ui-control-buscador:focus { background-color: rgb(var(--ui-surface)); border-color: rgb(var(--ui-primary)); }
+    /* Hueco a la derecha para el atajo de teclado (Ctrl K). */
+    :is(:root, .dark) input.ui-control.ui-control-con-atajo { padding-right: 56px; }
     /* Variantes de forma (las utilidades de Tailwind no pesan lo suficiente). */
     :is(:root, .dark) input.ui-control.ui-control-con-icono { padding-left: 36px; }
     :is(:root, .dark) input.ui-control.ui-control-con-prefijo { border-top-left-radius: 0; border-bottom-left-radius: 0; }
@@ -340,7 +345,6 @@
      * configuración. Todo va acotado a .ui-tabla, que pone EstiloDeTabla:
      * una tabla sin el trait no cambia. No se publicó ninguna vista.
      * ================================================================== */
-    :is(:root, .dark) .ui-tabla input.ui-control.ui-control-buscador { background-color: rgb(var(--ui-background)); border-color: rgb(var(--ui-border)); }
     @media (min-width: 640px) {
         :is(:root, .dark) .ui-tabla input.ui-control.ui-control-buscador { width: 20rem; }
     }
@@ -399,7 +403,7 @@
 
     /* Paginación: botones compactos rounded-xs; la página actual en primary. */
     :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] .shadow-sm { box-shadow: none; gap: 4px; }
-    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] :is(button, span.relative.items-center) {
+    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] :is(button, span[class~="relative"][class~="items-center"]) {
         min-width: 28px;
         height: 28px;
         margin-left: 0;
@@ -416,8 +420,8 @@
     }
     :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] button:hover { background-color: rgb(var(--ui-surface-secondary)); color: rgb(var(--ui-on-surface)); }
     :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] button:focus-visible { outline: none; box-shadow: 0 0 0 2px rgb(var(--ui-surface)), 0 0 0 4px rgb(var(--ui-primary)); }
-    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] [aria-disabled="true"] > span.relative.items-center { color: rgb(var(--ui-on-surface-muted)); background-color: rgb(var(--ui-surface-secondary)); }
-    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] [aria-current="page"] > span.relative.items-center {
+    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] [aria-disabled="true"] > span[class~="relative"][class~="items-center"] { color: rgb(var(--ui-on-surface-muted)); background-color: rgb(var(--ui-surface-secondary)); }
+    :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] [aria-current="page"] > span[class~="relative"][class~="items-center"] {
         border-color: rgb(var(--ui-primary)); background-color: rgb(var(--ui-primary)); color: rgb(var(--ui-on-primary));
     }
     :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] svg { width: 16px; height: 16px; }

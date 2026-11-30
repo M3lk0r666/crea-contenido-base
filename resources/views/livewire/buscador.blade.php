@@ -1,4 +1,8 @@
-{{-- Buscador de la barra superior. Ctrl+K (⌘K en Mac) lo enfoca desde cualquier parte. --}}
+{{--
+    Buscador de la barra superior. Ctrl+K (⌘K en Mac) lo enfoca desde cualquier parte.
+    Editorial Sand (fase 6.4.5): campo ui-control y resultados con ui-menu. El
+    motor de búsqueda (App\Livewire\Buscador) no cambió.
+--}}
 <div class="relative"
     x-data="{
         abierto: false,
@@ -18,49 +22,53 @@
 
     {{-- En pantallas chicas, solo el icono --}}
     <button type="button" x-on:click="enfocar()"
-        class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 md:hidden dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100">
+        class="ui-btn ui-btn-terciario ui-btn-icono md:hidden">
         <span class="sr-only">Buscar</span>
-        <i class="ri-search-line text-lg"></i>
+        <i class="ri-search-line" aria-hidden="true"></i>
     </button>
 
-    <div class="relative items-center md:flex"
-        x-bind:class="abierto ? 'fixed inset-x-4 top-3 z-50 flex md:static' : 'hidden'">
-        <i class="ri-search-line pointer-events-none absolute left-3 text-slate-400"></i>
+    {{-- En celular el campo se abre sobre la barra, centrado en sus 52 px --}}
+    {{-- «relative» solo desde md: en celular, si estuviera siempre, le ganaría a «fixed» y el campo no se abriría sobre la barra --}}
+    <div class="items-center md:relative md:flex md:w-64 lg:w-72"
+        x-bind:class="abierto ? 'fixed inset-x-4 top-2 z-50 flex md:inset-auto' : 'hidden'">
+        <i class="ri-search-line pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-base text-ui-on-surface-muted" aria-hidden="true"></i>
         <input type="search" x-ref="campo" wire:model.live.debounce.250ms="q"
             x-on:focus="abierto = true"
             x-on:keydown.down.prevent="mover(1)"
-            placeholder="Buscar clientes, proyectos o páginas…" autocomplete="off"
-            class="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-14 [&::-webkit-search-cancel-button]:hidden text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-indigo-600 focus:bg-white focus:ring-[3px] focus:ring-indigo-600/15 md:w-64 lg:w-72 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900">
-        <kbd x-show="! $wire.q" class="pointer-events-none absolute right-3 hidden rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] text-slate-500 md:block dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
+            placeholder="Buscar clientes, proyectos o páginas…" autocomplete="off" aria-label="Buscar clientes, proyectos o páginas"
+            class="ui-control ui-control-buscador ui-control-con-icono ui-control-con-atajo [&::-webkit-search-cancel-button]:hidden">
+        <kbd x-show="! $wire.q" class="pointer-events-none absolute right-2 hidden rounded-ui-xs border border-ui-border bg-ui-surface px-1.5 py-0.5 font-ui-mono text-ui-mono-sm text-ui-on-surface-muted md:block"
             x-text="mac ? '⌘K' : 'Ctrl K'">Ctrl K</kbd>
     </div>
 
     {{-- Resultados --}}
     <div x-show="abierto && $wire.q.trim().length >= 2" x-cloak x-ref="lista"
         x-on:keydown.down.prevent="mover(1)" x-on:keydown.up.prevent="mover(-1)"
-        class="fixed inset-x-4 top-16 z-50 max-h-[70vh] overflow-y-auto rounded-lg border border-slate-200 bg-white p-1.5 shadow-[0_10px_15px_-3px_rgba(15,23,42,0.08),0_4px_6px_-4px_rgba(15,23,42,0.04)] md:absolute md:inset-x-auto md:right-0 md:top-12 md:w-[26rem] dark:border-slate-700 dark:bg-slate-800">
+        class="ui-menu barra-discreta fixed inset-x-4 top-ui-topbar z-50 max-h-[70vh] overflow-y-auto md:absolute md:inset-x-auto md:right-0 md:top-11 md:w-[26rem]">
 
-        <div wire:loading.delay class="px-3 py-2 text-xs text-slate-400">Buscando…</div>
+        <div wire:loading.delay class="flex items-center gap-2 px-2.5 py-2 text-ui-body-sm text-ui-on-surface-muted">
+            <i class="ri-loader-4-line animate-spin" aria-hidden="true"></i> Buscando…
+        </div>
 
         <div wire:loading.remove.delay>
             @forelse ($grupos as $grupo => $items)
-                <p class="px-2.5 pb-1 pt-2 text-xs font-medium uppercase tracking-wider text-slate-400">{{ $grupo }}</p>
+                <p class="px-2.5 pb-1 pt-2 text-ui-label-sm uppercase text-ui-on-surface-muted">{{ $grupo }}</p>
                 @foreach ($items as $item)
                     <a href="{{ $item['url'] }}" wire:key="r-{{ $grupo }}-{{ $loop->index }}"
-                        class="flex items-center gap-3 rounded-md px-2.5 py-2 text-sm outline-none hover:bg-slate-50 focus:bg-indigo-50 dark:hover:bg-slate-700 dark:focus:bg-indigo-500/10">
-                        <span class="flex h-8 w-8 flex-none items-center justify-center rounded-md bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-300">
+                        class="ui-menu-item gap-3 py-2 focus:bg-ui-surface-secondary">
+                        <span class="flex h-8 w-8 flex-none items-center justify-center rounded-ui-sm bg-ui-surface-secondary text-ui-on-surface-muted" aria-hidden="true">
                             <i class="{{ $item['icono'] }}"></i>
                         </span>
                         <span class="min-w-0">
-                            <span class="block truncate font-medium text-slate-900 dark:text-slate-100">{{ $item['titulo'] }}</span>
+                            <span class="block truncate text-ui-label-lg text-ui-on-surface">{{ $item['titulo'] }}</span>
                             @if ($item['detalle'])
-                                <span class="block truncate text-xs text-slate-500 dark:text-slate-400">{{ $item['detalle'] }}</span>
+                                <span class="block truncate text-ui-body-sm text-ui-on-surface-muted">{{ $item['detalle'] }}</span>
                             @endif
                         </span>
                     </a>
                 @endforeach
             @empty
-                <p class="px-3 py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+                <p class="px-3 py-6 text-center text-ui-body-sm text-ui-on-surface-muted">
                     Nada coincide con «{{ $q }}».
                 </p>
             @endforelse
