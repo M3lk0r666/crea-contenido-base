@@ -13,8 +13,10 @@
 | 6.2 Tokens | ✔ Terminada el 27/11/2026. Validada por Alberto (commit `1d9a880`) |
 | 6.3 Componentes compartidos | ✔ Terminada el 29/11/2026. Validada por Alberto (commit `314d621`) |
 | 6.4 Shell y navegación | ✔ Terminada el 29/11/2026. Validada por Alberto (commit `b489e21`) |
-| 6.5.1 Panel | ✔ Terminada el 29/11/2026. **Pendiente de la validación de Alberto** |
-| 6.5.2 a 6.5.6 y siguientes | Sin autorización todavía |
+| 6.5.1 Panel | ✔ Terminada el 29/11/2026. Validada por Alberto (commit `9770350`) |
+| 6.5.2 Clientes | ✔ Terminada el 30/11/2026. Aprobada por Alberto el 30/11/2026 (commit pendiente) |
+| 6.5.3 Proyectos | ✔ Terminada el 30/11/2026. **Pendiente de la validación de Alberto** |
+| 6.5.4 a 6.5.6 y siguientes | Sin autorización todavía |
 
 El detalle está en `PROGRESO.md`.
 
@@ -123,11 +125,13 @@ El orden original se respeta, con tres ajustes justificados por dependencias té
 | # | Riesgo |
 |---|---|
 | T-03 | Las vistas publicadas de rappasoft dejan de recibir arreglos del paquete. Se registra cuáles se publicaron |
-| T-04 | Los modales que todavía usan `x-wire-modal-card` (lanzador, duplicar, traer páginas, paquete) **no** heredan `x-studio.modal`. Pasarlos a `x-studio.modal` es V, pero toca su marcado: se hace en la vista de su módulo, respetando la regla R-16 |
+| T-04 | **Paquete resuelto en la 6.5.2** (solo lo usa el expediente del cliente). **Duplicar resuelto en la 6.5.3** (`livewire/projects/duplicar` usa `x-studio.modal`; la importación desde Word ya lo usaba). Quedan lanzador (6.5.5) y traer páginas (6.5.4). Los modales que todavía usan `x-wire-modal-card` **no** heredan `x-studio.modal`. Pasarlos a `x-studio.modal` es V, pero toca su marcado: se hace en la vista de su módulo, respetando la regla R-16 |
 | T-09 | ✔ **Resuelto en la 6.3.1.** En oscuro, `oscuro-puente.css` pinta de slate **todo** `input`, `select` y `textarea` sin `bg-transparent`. **Corrección:** en la 6.2 se anotó que su regla pesa (0,1,1); en realidad pesa **(0,2,1)** (`.dark :is(input…)` más el `:where`, que no suma). La regla de casillas también pesa (0,2,1). **Solución, sin tocar el puente (regla R-27):** los controles migrados usan `:is(:root, .dark) :is(input, select, textarea).ui-control`, que pesa (0,2,1) y sale después en la hoja, así que gana en los dos modos. Verificado con capturas en claro y oscuro |
 | T-10 | ✔ **Resuelto en la 6.3.3.** Los 12 `x-wire-button` se cambiaron por `<x-button variante="…">`. El terciario usa `on-surface-muted`: 6.47:1 en claro y 7.24:1 en oscuro (antes 3.1:1) |
-| T-11 | **Parte del shell resuelta en la 6.4.** El fondo, el menú lateral, la barra superior y sus menús ya son cálidos. Queda la parte de los módulos (6.5): sus tarjetas azul marino del puente se notan sobre el fondo cálido en oscuro. **Origen:** hasta que se migren el shell (6.4) y los módulos, en oscuro las piezas migradas (campos, modales, tablas) muestran superficies cálidas (`#211F1C`) sobre las tarjetas azul marino del puente. En claro la diferencia casi no se nota. Es transitorio |
+| T-11 | **Panel (6.5.1), Clientes (6.5.2) y Proyectos (6.5.3) resueltos**: listado, tabla (también la del expediente del cliente), expediente, formulario, duplicar e importar quedan sin azul marino ni índigo (0 colores sueltos en sus vistas). Quedan Estructura, Construcciones, Cómo escribir, editor y administración. **Parte del shell resuelta en la 6.4.** El fondo, el menú lateral, la barra superior y sus menús ya son cálidos. Queda la parte de los módulos (6.5): sus tarjetas azul marino del puente se notan sobre el fondo cálido en oscuro. **Origen:** hasta que se migren el shell (6.4) y los módulos, en oscuro las piezas migradas (campos, modales, tablas) muestran superficies cálidas (`#211F1C`) sobre las tarjetas azul marino del puente. En claro la diferencia casi no se nota. Es transitorio |
 | T-12 | **Encontrado en la 6.3.** Para no publicar vistas de rappasoft, lo que el paquete deja fijo (botón «Filtros», paginación, la «x» del buscador, tabla vacía, etiquetas y selectores de filtros) se pinta con CSS acotado a `.ui-tabla`, apoyado en atributos de su marcado de la **3.7.3**. Al actualizar el paquete hay que revisar esas capturas |
+| T-14 | **Registrado en la 6.5.3 para la fase 7.0, sin implementar (decisión de Alberto).** Posible token `logo-surface` (blanco fijo en los dos modos) para el fondo de los logotipos de cliente en `.ui-identidad`: hoy usan `surface`, que en oscuro es oscuro y algunos logos con transparencia pierden contraste |
+| T-15 | **Fase 7.0.** Ajustes de 4K (3840 px): los módulos migrados son fluidos y a 4K las tarjetas y tablas se estiran a todo lo ancho. No se tocó en la 6.5.3 por decisión de Alberto |
 | T-13 | **Anterior al rediseño.** Al abrir un modal de WireUI por evento, el foco se queda en la página; la trampa de foco empieza cuando el foco ya está dentro. No se cambió (sería una función nueva) |
 
 ### Fase 6.4: shell y navegación
@@ -171,7 +175,7 @@ El orden original se respeta, con tres ajustes justificados por dependencias té
 
 ### Fase 6.5: panel y módulos operativos
 
-**Entregas (decisión de Alberto, 29/11/2026):** la fase se divide en entregas independientes, cada una con su propia autorización: 6.5.1 Panel ✔, 6.5.2 Clientes, 6.5.3 Proyectos, 6.5.4 Estructura documental, 6.5.5 Construcciones y 6.5.6 Cómo escribir (que incluye quitar el desenfoque de su panel lateral).
+**Entregas (decisión de Alberto, 29/11/2026):** la fase se divide en entregas independientes, cada una con su propia autorización: 6.5.1 Panel ✔, 6.5.2 Clientes ✔, 6.5.3 Proyectos ✔, 6.5.4 Estructura documental, 6.5.5 Construcciones y 6.5.6 Cómo escribir (que incluye quitar el desenfoque de su panel lateral).
 
 **Tipografía de los títulos (decisión de Alberto):** `display-lg` (Playfair) **solo** en el saludo del Panel. Los títulos de Clientes, Proyectos, Construcciones y demás van en `headline-lg` (Inter), salvo que una referencia definitiva justifique otra cosa (regla R-36).
 

@@ -100,6 +100,10 @@ Ya costaron tiempo; no hay que redescubrirlas.
 - **R-35. Con clases de posición, cuidado con el orden de Tailwind.** `relative` sale después de `fixed` y le gana aunque la otra se agregue con Alpine. Si un elemento cambia de posición según el estado, la clase fija no puede ser `relative` (caso del buscador en celular, 6.4).
 - **R-36. `display-lg` solo donde lo pide la referencia** (decisión de Alberto, 6.5.1). Hoy: el saludo del Panel. Los títulos de módulo usan `headline-lg`.
 - **R-37. Patrones de módulo antes que clases sueltas** (6.5.1). Tarjetas, insignias de estado, etiquetas, barras de progreso, control segmentado, enlaces de marca y estados vacíos usan las clases `ui-tarjeta`, `ui-insignia-*`, `ui-etiqueta`, `ui-progreso`, `ui-segmentado`, `ui-enlace` y `ui-vacio` (`DESIGN_SYSTEM.md` §14.4), no combinaciones de utilidades que repitan lo mismo.
+- **R-38. En un mismo archivo Blade, `@php` siempre como bloque** (6.5.2). Si un archivo tiene `@php(...)` en línea y también un bloque `@php … @endphp`, Blade compila mal y la vista da error 500. Pasó en `paquete/constructor`.
+- **R-39. Diálogos destructivos en rojo** (6.5.2). Las confirmaciones de borrado de WireUI llevan `'icon' => 'error'` y `'color' => 'negative'` en `accept`: es solo presentación y no cambia el método que se ejecuta.
+- **R-40. Las reglas de un patrón sobre sus hijos ganan a las utilidades** (6.5.3). `.ui-progreso > span` pesa (0,1,1) y una utilidad como `rounded-none` en el hijo (0,1,0) no la vence aunque salga después. Para ajustar a los hijos se usa la variante arbitraria en el contenedor (`[&>span]:rounded-none`), que pesa lo mismo y sale después.
+- **R-41. Un `<details>` con `.ui-aviso` lleva `block`** (6.5.3). `.ui-aviso` es `display:flex` (icono + texto); en un desplegable, el `summary` y la lista van uno debajo del otro, así que se añade `block`, que sí gana porque es la misma propiedad en una utilidad posterior de igual peso.
 - **R-25. El script del layout** que aplica `dark` y `menu-plegado` antes de pintar se conserva tal cual, con sus claves de `localStorage` (`portal-tema`, `portal-menu`).
 
 ## E. Modo oscuro

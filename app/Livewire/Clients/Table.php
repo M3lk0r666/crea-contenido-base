@@ -100,11 +100,13 @@ class Table extends DataTableComponent
         $this->dialog()->confirm([
             'title' => "¿Eliminar a {$cliente->name}?",
             'description' => $aviso,
-            'icon' => 'warning',
+            // Solo presentación (fase 6.5.2): icono y botón en el color destructivo.
+            'icon' => 'error',
             'accept' => [
                 'label' => 'Sí, eliminar',
                 'method' => 'eliminar',
                 'params' => $id,
+                'color' => 'negative',
             ],
             'reject' => ['label' => 'Cancelar'],
         ]);

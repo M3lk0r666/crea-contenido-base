@@ -165,11 +165,10 @@ class Table extends DataTableComponent
             Column::make('Tipo', 'type')
                 ->sortable()
                 ->format(fn ($valor) => $valor
-                    ? '<span class="inline-block h-6 max-w-[8.5rem] truncate whitespace-nowrap rounded-md bg-slate-100 px-2 text-xs font-medium leading-6 text-slate-700 dark:bg-slate-800 dark:text-slate-300" title="'.e($valor->label()).'">'.e($valor->label()).'</span>'
+                    ? '<span class="ui-etiqueta max-w-[8.5rem]" title="'.e($valor->label()).'"><span class="truncate">'.e($valor->label()).'</span></span>'
                     : '—')
                 ->html()
                 ->collapseOnTablet(),
-
 
             Column::make('Estado', 'status')
                 ->sortable()
@@ -179,7 +178,7 @@ class Table extends DataTableComponent
             Column::make('Modificado', 'updated_at')
                 ->sortable()
                 ->format(fn ($valor) => $valor
-                    ? '<span class="whitespace-nowrap text-[13px] text-slate-600 dark:text-slate-400" title="'.e($valor->format('d/m/Y H:i')).'">'.e($valor->diffForHumans(short: true)).'</span>'
+                    ? '<span class="whitespace-nowrap text-ui-body-sm text-ui-on-surface-muted" title="'.e($valor->format('d/m/Y H:i')).'">'.e($valor->diffForHumans(short: true)).'</span>'
                     : '—')
                 ->html()
                 ->collapseOnTablet(),
@@ -198,9 +197,11 @@ class Table extends DataTableComponent
         $this->dialog()->confirm([
             'title' => "¿Eliminar «{$proyecto->name}»?",
             'description' => 'Se borrará el proyecto con todo su contenido. Esta acción no se puede deshacer.',
-            'icon' => 'warning',
+            // Destructivo: icono y botón en rojo (R-39).
+            'icon' => 'error',
             'accept' => [
                 'label' => 'Sí, eliminar',
+                'color' => 'negative',
                 'method' => 'eliminar',
                 'params' => $id,
             ],

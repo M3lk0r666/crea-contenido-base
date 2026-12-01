@@ -586,7 +586,48 @@ Correspondencia de estados del proyecto: **En edición** → `ui-insignia-aviso`
 
 Encabezado de módulo: título `headline-lg` (el Panel usa `display-lg`, regla R-36), descripción `body-md` en `on-surface-muted` y acciones a la derecha con `x-button` (secundario + primario).
 
+**Patrones de gestión (fase 6.5.2)**
+
+Nacen en Clientes y los heredan Proyectos, Construcciones y Usuarios. También están en `resources/css/app.css`.
+
+| Clase | Qué es | Dónde se usa hoy |
+|---|---|---|
+| `ui-identidad` / `ui-identidad-lg` | Cuadro de 40 / 56 px con el logotipo (`<img>` adentro, sin filtros) o las iniciales | Tabla y expediente de clientes. Para Proyectos (cliente de cada proyecto) |
+| `ui-pestanas` | Pestañas de formulario con subrayado `primary`; la activa se marca con `aria-selected="true"` en cada `[role=tab]` | Formulario de cliente. Para el de proyecto y Configuración |
+| `ui-aviso` + `ui-aviso-info`, `-exito`, `-aviso`, `-error` | Aviso dentro de un formulario o modal: fondo `*-soft`, texto `on-*-soft`, filete del color base al 25 % | Identidad del cliente (info) y estados del paquete (en marcha, cola detenida, fallida, listo) |
+
+Además, `ui-segmentado` ahora marca también `aria-checked="true"`, para usarlo como grupo de radios (estado Activo / Inactivo del cliente).
+
+Encabezado de gestión: título `headline-lg`, insignia de estado y etiqueta del identificador en `font-ui-mono` en la misma línea; descripción `body-md`; acciones con `x-button` (secundario + primario).
+
+Expediente: una sola `ui-tarjeta` en tres columnas separadas por filetes (`divide-ui-border`), cada una con un rótulo `label-sm` en versalitas: identidad, contacto, notas y cifras. En celular las columnas se apilan con filete horizontal.
+
+Formulario con pestañas: `x-studio.modal` + `ui-pestanas` + `x-studio.seccion` + `x-studio.campo`, con los controles del slot en `ui-control` / `ui-check`. El punto de error de cada pestaña es `bg-ui-error` y lleva texto para el lector de pantalla.
+
+Tabla de registros asociados (dentro de un expediente): `ui-tarjeta overflow-hidden` con un encabezado (`title-md` + conteo en `ui-insignia` + acción secundaria) separado por filete, y la tabla de rappasoft dentro.
+
 Tabla simple (no rappasoft): encabezado en `bg-ui-background` con `label-md` en mayúsculas de oración, celdas `px-2.5 py-2.5`, filas separadas por `divide-ui-border` y hover en `surface-secondary`, acciones con `ui-accion`, cifras y fechas en `font-ui-mono` con `tabular-nums`.
+
+**Proyectos (fase 6.5.3)**
+
+Proyectos reutiliza los patrones del Panel y de Clientes. Solo se añadió una variante:
+
+| Clase | Qué es | Por qué |
+|---|---|---|
+| `ui-identidad-sm` | `ui-identidad` de 28 px (radio 6, iniciales a 11 px) | La columna «Cliente» de la tabla de proyectos es secundaria: el cuadro de 40 px competía con el icono del proyecto en la misma fila. Mismo patrón, menor tamaño; no es una pieza nueva |
+
+Cómo quedó cada pieza (para Construcciones y Estructura):
+
+- **Pestañas por estado de una tabla de rappasoft:** `ui-pestanas` con el conteo en `ui-insignia` (la activa en `ui-insignia-marca`). Es el mismo patrón de las pestañas de formulario; se descartó `ui-segmentado` porque la referencia dibuja subrayado.
+- **Celdas de personas:** el autor en `ui-insignia-marca`; colaboradores, «+N» y «Sin registrar» en `ui-insignia` neutra. «Sin colaboradores» es texto `on-surface-muted`. El aviso «sin creadores» es `ui-insignia-aviso`.
+- **Versión:** `ui-etiqueta` en `font-ui-mono`.
+- **Métricas del listado:** la tarjeta de métrica del Panel (`ui-tarjeta` + `ui-icono-caja` + rótulo `label-sm`) con su nota en `body-sm` `on-surface-muted`. Van **encima** de la tabla, como en Clientes.
+- **Expediente de un registro:** cabecera sin tarjeta (título `headline-lg`, insignia de estado, subtítulo `body-md`, acciones secundarias); datos en «chips» con filete `border` sobre `surface` (etiqueta atenuada + valor en `on-surface`); tres tarjetas de acción (`ui-icono-caja-md`, `title-md`, dato en `primary-soft` / `background` con filete / `success-soft`, botón a todo lo ancho); bloque de indicadores con `ui-tarjeta-interior` y cifras en `headline-md`; diagnósticos como `<details class="ui-aviso ui-aviso-aviso block">` con filas en `surface` y enlace `ui-enlace` (regla R-41).
+- **Barra de dos tramos:** `ui-progreso flex [&>span]:rounded-none` con un `<span>` por tramo (regla R-40) y `role="img"` con el resumen en `aria-label`.
+- **Tarjetas de opción en formularios** (tipo de documento, formato de entrega): `rounded-ui border` con radio `ui-check`; la elegida en `border-ui-primary bg-ui-primary-soft`, la libre en `border-ui-border bg-ui-surface`.
+- **Hallazgos de una revisión** (importar Word): `ui-aviso` según el nivel (error, aviso, neutro para «mejora») con la etiqueta del nivel en `label-sm` versalitas: el texto dice el nivel, el color lo refuerza.
+- **Selector de archivo:** `ui-control` con el botón en `file:bg-ui-primary-soft file:text-ui-on-primary-soft`.
+- **«Construir documento»:** la referencia lo dibuja en verde lleno. Se dejó `x-button` primario: no hay variante de éxito y crear una sería una pieza nueva para un solo botón.
 
 ### 14.5 Lo que **no** se toca
 

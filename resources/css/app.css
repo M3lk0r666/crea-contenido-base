@@ -426,6 +426,14 @@
     }
     :is(:root, .dark) .ui-tabla nav[aria-label="Pagination Navigation"] svg { width: 16px; height: 16px; }
 
+    /* Columna del botón para desplegar la fila en celular (fase 6.5.2):
+       el paquete le pone fondo gris oscuro y colores verde y amarillo fijos. */
+    :is(:root, .dark) .ui-tabla thead th[class~="dark:bg-gray-800"] { background-color: transparent; }
+    :is(:root, .dark) .ui-tabla td[wire\:key*="collapsingIcon"] button { border-radius: 9999px; color: rgb(var(--ui-on-surface-muted)); }
+    :is(:root, .dark) .ui-tabla td[wire\:key*="collapsingIcon"] button:hover { color: rgb(var(--ui-on-surface)); }
+    :is(:root, .dark) .ui-tabla td[wire\:key*="collapsingIcon"] button:focus-visible { outline: none; box-shadow: 0 0 0 2px rgb(var(--ui-primary)); }
+    :is(:root, .dark) .ui-tabla td[wire\:key*="collapsingIcon"] svg { width: 20px; height: 20px; color: inherit; }
+
     /* Tabla vacía. */
     :is(:root, .dark) .ui-tabla tr[wire\:key^="empty-message-"] > td > div { background-color: transparent; }
     :is(:root, .dark) .ui-tabla tr[wire\:key^="empty-message-"] span { padding: 32px 0; font-size: 14px; line-height: 21px; font-weight: 400; color: rgb(var(--ui-on-surface-muted)); }
@@ -599,7 +607,7 @@
         transition: background-color 120ms ease-out, color 120ms ease-out;
     }
     .ui-segmentado > button:hover { color: rgb(var(--ui-on-surface)); }
-    .ui-segmentado > button[aria-pressed="true"] { background-color: rgb(var(--ui-surface)); color: rgb(var(--ui-on-surface)); box-shadow: var(--ui-shadow-card); }
+    .ui-segmentado > button:is([aria-pressed="true"], [aria-checked="true"]) { background-color: rgb(var(--ui-surface)); color: rgb(var(--ui-on-surface)); box-shadow: var(--ui-shadow-card); }
     .ui-segmentado > button:focus { outline: none; }
     .ui-segmentado > button:focus-visible { box-shadow: 0 0 0 2px rgb(var(--ui-primary)); }
 
@@ -611,6 +619,52 @@
 
     /* Estado vacío */
     .ui-vacio { padding: 40px 16px; text-align: center; font-size: 13px; line-height: 18px; color: rgb(var(--ui-on-surface-muted)); }
+
+    /* ==================================================================
+     * Editorial Sand · patrones de gestión (fase 6.5.2, DESIGN_SYSTEM §14.4)
+     * Nacen en Clientes; los heredan Proyectos, Construcciones y Usuarios.
+     * ================================================================== */
+
+    /* Identificación de un registro: logotipo o iniciales en un cuadro */
+    .ui-identidad {
+        display: inline-flex; flex: none; align-items: center; justify-content: center; overflow: hidden;
+        width: 40px; height: 40px; border: 1px solid rgb(var(--ui-border)); border-radius: 8px;
+        background-color: rgb(var(--ui-surface-secondary)); color: rgb(var(--ui-on-surface-secondary));
+        font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2px;
+    }
+    .ui-identidad > img { width: 100%; height: 100%; object-fit: contain; padding: 4px; background-color: rgb(var(--ui-surface)); }
+    .ui-identidad-lg { width: 56px; height: 56px; border-radius: 10px; font-size: 16px; line-height: 20px; }
+    .ui-identidad-lg > img { padding: 6px; }
+    /* Fase 6.5.3: versión compacta para columnas secundarias de tabla (cliente de un proyecto) */
+    .ui-identidad-sm { width: 28px; height: 28px; border-radius: 6px; font-size: 11px; line-height: 14px; }
+    .ui-identidad-sm > img { padding: 2px; }
+
+    /* Pestañas de formulario (§8.8): la activa se marca con aria-selected */
+    .ui-pestanas { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid rgb(var(--ui-border)); scrollbar-width: none; }
+    .ui-pestanas::-webkit-scrollbar { display: none; }
+    .ui-pestanas > [role="tab"] {
+        display: flex; flex: none; align-items: center; gap: 8px; margin-bottom: -1px;
+        padding: 10px 12px; border-bottom: 2px solid transparent; white-space: nowrap;
+        font-size: 13px; line-height: 18px; font-weight: 500; color: rgb(var(--ui-on-surface-muted));
+        transition: color 120ms ease-out, border-color 120ms ease-out;
+    }
+    .ui-pestanas > [role="tab"] > i { font-size: 16px; line-height: 1; }
+    .ui-pestanas > [role="tab"]:hover { color: rgb(var(--ui-on-surface)); border-bottom-color: rgb(var(--ui-border-strong)); }
+    .ui-pestanas > [role="tab"][aria-selected="true"] { color: rgb(var(--ui-primary-text)); border-bottom-color: rgb(var(--ui-primary)); }
+    .ui-pestanas > [role="tab"]:focus { outline: none; }
+    .ui-pestanas > [role="tab"]:focus-visible { box-shadow: inset 0 0 0 2px rgb(var(--ui-primary)); border-radius: 4px 4px 0 0; }
+
+    /* Aviso dentro de un formulario o un modal (§8.9) */
+    .ui-aviso {
+        display: flex; gap: 10px; padding: 12px 14px; border: 1px solid transparent; border-radius: 8px;
+        font-size: 13px; line-height: 18px;
+        background-color: rgb(var(--ui-surface-secondary)); color: rgb(var(--ui-on-surface-secondary));
+    }
+    .ui-aviso > i { flex: none; font-size: 16px; line-height: 18px; }
+    .ui-aviso-info { background-color: rgb(var(--ui-info-soft)); border-color: rgb(var(--ui-info) / 0.25); color: rgb(var(--ui-on-info-soft)); }
+    .ui-aviso-exito { background-color: rgb(var(--ui-success-soft)); border-color: rgb(var(--ui-success) / 0.25); color: rgb(var(--ui-on-success-soft)); }
+    .ui-aviso-aviso { background-color: rgb(var(--ui-warning-soft)); border-color: rgb(var(--ui-warning) / 0.25); color: rgb(var(--ui-on-warning-soft)); }
+    .ui-aviso-error { background-color: rgb(var(--ui-error-soft)); border-color: rgb(var(--ui-error) / 0.25); color: rgb(var(--ui-on-error-soft)); }
 
     /* Textos que acompañan al campo */
     .ui-label { display: block; font-size: 13px; line-height: 18px; font-weight: 500; color: rgb(var(--ui-on-surface)); }

@@ -1,32 +1,27 @@
-{{-- Lista de clientes. Diseño «Creador Studio», con sus propias clases dark: --}}
+{{-- Lista de clientes. Editorial Sand (fase 6.5.2): tokens ui-* y patrones de módulo. --}}
 <x-admin-layout title="Clientes | {{ config('app.name') }}" :breadcrumbs="[['name' => 'Clientes']]">
-    <div class="space-y-6">
+    <div class="min-w-0 space-y-6">
+        {{-- Encabezado de módulo: título headline-lg (R-36) y acciones --}}
         <header class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div class="space-y-1">
-                <h1 class="text-[22px] font-semibold leading-7 tracking-tight text-slate-900 sm:text-[26px] sm:leading-[34px] dark:text-slate-50">Clientes</h1>
-                <p class="text-sm text-slate-500 dark:text-slate-400">Cada cliente agrupa sus manuales, guías y tutoriales.</p>
+                <h1 class="text-ui-headline-lg text-ui-on-background">Clientes</h1>
+                <p class="text-ui-body-md text-ui-on-surface-muted">Cada cliente agrupa sus manuales, guías y tutoriales.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <a href="{{ route('admin.clients.export') }}"
-                    class="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 dark:focus-visible:ring-offset-slate-950">
-                    <i class="ri-download-2-line text-slate-500 dark:text-slate-400"></i>
-                    Exportar
-                </a>
+                <x-button variante="secundario" icono="ri-download-2-line" etiqueta="Exportar"
+                    href="{{ route('admin.clients.export') }}" />
 
                 @can('create', App\Models\Client::class)
-                    <button type="button" x-on:click="$dispatch('cliente-crear')"
-                        class="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
-                        <i class="ri-add-line text-base"></i>
-                        Nuevo cliente
-                    </button>
+                    <x-button type="button" variante="primario" icono="ri-add-line" etiqueta="Nuevo cliente"
+                        x-on:click="$dispatch('cliente-crear')" />
                 @endcan
             </div>
         </header>
 
         <livewire:clients.resumen />
 
-        <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_0_rgba(15,23,42,0.05)] sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+        <section class="ui-tarjeta p-4 sm:p-5" aria-label="Lista de clientes">
             <livewire:clients.table />
         </section>
     </div>

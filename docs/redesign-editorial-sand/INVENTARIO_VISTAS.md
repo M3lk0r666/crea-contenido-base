@@ -99,6 +99,8 @@ Se cuentan las **pantallas y modales** del portal que tienen operación propia.
 
 ### 4.3 Clientes
 
+> **Migrado en la 6.5.2 (30/11/2026).** Listado, cifras, tabla, formulario de dos pestañas, expediente, entrega en un archivo (`paquete/constructor`, ahora `x-studio.modal`) y confirmación de eliminación. La tabla de proyectos del expediente es del módulo Proyectos: solo cambió su marco (6.5.3).
+
 | Stitch | Blade | Livewire | Funciones que hay que conservar | Diferencias | Tipo | Compl. | Riesgos |
 |---|---|---|---|---|---|---|---|
 | `04-clientes/…listado_de_clientes_con_filtros_*` | `admin/clients/index.blade.php`, `partials/*` (6) | `Clients\Table`, `Clients\Resumen` | Buscar, filtro de estado, ordenar, exportar, resumen, acciones | Tarjetas de resumen arriba y franja de filtros | V | M | Tabla de rappasoft: `setAdditionalSelects` y piezas internas del paquete (sección 6) |
@@ -107,6 +109,8 @@ Se cuentan las **pantallas y modales** del portal que tienen operación propia.
 | `04-clientes/…expediente_del_cliente_*` | `admin/clients/show.blade.php` (182 líneas, 107 colores) | `Projects\Table` incrustada, `Paquete\Constructor` | Datos y contacto, notas, cifras, proyectos con pestañas y filtros, «Entregar todo en un archivo» | Ninguna funcional | V | M | `Paquete\Constructor` usa `x-wire-modal-card` sin diseño propio |
 
 ### 4.4 Proyectos
+
+> **Migrado en la 6.5.3 (30/11/2026).** Listado (cifras encima de la tabla, como Clientes), tabla de rappasoft con sus 6 celdas (también dentro del expediente del cliente), expediente, formulario de 5 pestañas (Documento, **Equipo**, Apariencia, Variables, Entrega), duplicar (ahora `x-studio.modal`), importar desde Word y confirmación de eliminación en rojo. Funciones posteriores a Stitch conservadas: autor («Creador») y colaboradores en la tabla, pestaña «Equipo» con creadores asignados, «Empezar con contenido de ejemplo» (plantilla de proyecto, solo en el alta) y aviso «sin creadores». El emisor no es un dato del proyecto: se elige en Configuración (`DOS-EMPRESAS-EMISORAS`), así que no aparece en este módulo. El lanzador de construcción solo se integró (6.5.5).
 
 | Stitch | Blade | Livewire | Funciones que hay que conservar | Diferencias | Tipo | Compl. | Riesgos |
 |---|---|---|---|---|---|---|---|

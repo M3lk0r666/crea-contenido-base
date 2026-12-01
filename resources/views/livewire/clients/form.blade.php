@@ -1,5 +1,6 @@
 {{--
-    Alta y edición de un cliente. Diseño «Creador Studio».
+    Alta y edición de un cliente. Editorial Sand (fase 6.5.2): pestañas
+    ui-pestanas y controles ui-control dentro de x-studio.campo.
 
     Va en pestañas, como el de proyectos: los datos de la organización por un
     lado y lo que se ve en sus documentos por otro. Se cambian en el navegador,
@@ -27,19 +28,16 @@
             x-on:ir-a-pestana.window="pestana = $event.detail.pestana">
 
             {{-- Pestañas. El punto rojo aparece donde hay algo que revisar. --}}
-            <nav class="sin-barra -mt-2 mb-6 flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-slate-800" role="tablist">
+            <nav class="ui-pestanas -mt-2 mb-6" role="tablist">
                 @foreach ($pestanas as $id => $pestana)
                     @php($conError = $errors->hasAny($pestana['campos']))
                     <button type="button" role="tab" x-on:click="pestana = '{{ $id }}'"
-                        x-bind:aria-selected="pestana === '{{ $id }}'"
-                        x-bind:class="pestana === '{{ $id }}'
-                            ? 'border-indigo-600 text-indigo-700 dark:border-indigo-400 dark:text-indigo-300'
-                            : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'"
-                        class="-mb-px flex flex-none items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-                        <i class="{{ $pestana['icono'] }} text-base"></i>
+                        x-bind:aria-selected="pestana === '{{ $id }}'">
+                        <i class="{{ $pestana['icono'] }}" aria-hidden="true"></i>
                         {{ $pestana['nombre'] }}
                         @if ($conError)
-                            <span class="h-1.5 w-1.5 rounded-full bg-red-500" title="Hay algo que revisar aquí"></span>
+                            <span class="h-1.5 w-1.5 rounded-full bg-ui-error" title="Hay algo que revisar aquí"></span>
+                            <span class="sr-only">(hay algo que revisar)</span>
                         @endif
                     </button>
                 @endforeach
@@ -65,18 +63,14 @@
                     <x-studio.campo etiqueta="Teléfono" modelo="contact_phone" tipo="tel"
                         icono="ri-phone-line" placeholder="+52 (55) 0000-0000 ext. 000" />
 
-                    {{-- Estado: dos botones en lugar del interruptor --}}
+                    {{-- Estado: dos botones en lugar del interruptor (ui-segmentado a todo lo ancho) --}}
                     <x-studio.campo etiqueta="Estado" modelo="is_active">
-                        <div class="grid h-11 grid-cols-2 gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-800" role="radiogroup" aria-label="Estado del cliente">
-                            @foreach ([true => ['Activo', 'bg-green-600'], false => ['Inactivo', 'bg-slate-400']] as $valor => [$texto, $punto])
+                        <div class="ui-segmentado grid h-ui-control w-full grid-cols-2" role="radiogroup" aria-label="Estado del cliente">
+                            @foreach ([true => ['Activo', 'bg-ui-success'], false => ['Inactivo', 'bg-ui-on-surface-muted']] as $valor => [$texto, $punto])
                                 <button type="button" role="radio" aria-checked="{{ $is_active === (bool) $valor ? 'true' : 'false' }}"
                                     wire:click="$set('is_active', {{ $valor ? 'true' : 'false' }})"
-                                    @class([
-                                        'flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
-                                        'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100' => $is_active === (bool) $valor,
-                                        'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100' => $is_active !== (bool) $valor,
-                                    ])>
-                                    <span class="h-1.5 w-1.5 rounded-full {{ $punto }}"></span> {{ $texto }}
+                                    class="flex h-full items-center justify-center gap-2 text-ui-label-lg">
+                                    <span class="h-1.5 w-1.5 rounded-full {{ $punto }}" aria-hidden="true"></span> {{ $texto }}
                                 </button>
                             @endforeach
                         </div>
@@ -86,7 +80,8 @@
                         ayuda="Solo las ve el equipo; no salen en los documentos.">
                         <textarea id="campo-notas" wire:model="notes" rows="3"
                             placeholder="Datos útiles del cliente, sedes, acuerdos…"
-                            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-shadow focus:border-indigo-600 focus:ring-[3px] focus:ring-indigo-600/15 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"></textarea>
+                            @error('notes') aria-invalid="true" @enderror
+                            class="ui-control"></textarea>
                     </x-studio.campo>
                 </div>
             </x-studio.seccion>
@@ -97,29 +92,32 @@
                 descripcion="Lo que este cliente aporta a lo que se le entrega: su nombre y su logotipo.">
                 <div class="grid gap-5 sm:grid-cols-2">
                     {{-- Logo --}}
-                    <x-studio.campo etiqueta="Logo del cliente" modelo="logo">
-                        <div class="flex items-center gap-4 rounded-xl border border-dashed border-slate-300 p-4 dark:border-slate-700">
-                            <div class="flex h-16 w-24 flex-none items-center justify-center rounded-lg border border-slate-200 bg-white p-2 dark:border-slate-700">
+                    <x-studio.campo etiqueta="Logo del cliente" modelo="logo" class="sm:col-span-2">
+                        <div class="flex items-center gap-4 rounded-ui border border-dashed border-ui-border-strong bg-ui-background p-4">
+                            {{-- La imagen se muestra tal cual: sin filtros ni recoloreado --}}
+                            <div class="flex h-16 w-24 flex-none items-center justify-center rounded-ui-sm border border-ui-border bg-ui-surface p-2">
                                 @if ($logo && $logo->isPreviewable())
                                     <img src="{{ $logo->temporaryUrl() }}" alt="Logo por guardar" class="max-h-full max-w-full object-contain">
                                 @elseif ($urlLogo)
                                     <img src="{{ $urlLogo }}" alt="Logo del cliente" class="max-h-full max-w-full object-contain">
                                 @else
-                                    <i class="ri-image-line text-2xl text-slate-300"></i>
+                                    <i class="ri-image-line text-2xl text-ui-on-surface-muted" aria-hidden="true"></i>
                                 @endif
                             </div>
 
                             <div class="min-w-0 flex-1 space-y-1.5">
-                                <label class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[13px] font-medium text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-within:ring-2 focus-within:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
-                                    <i class="ri-upload-2-line text-slate-500"></i>
+                                <label class="ui-btn ui-btn-secundario ui-btn-compacto cursor-pointer focus-within:ring-2 focus-within:ring-ui-primary">
+                                    <i class="ri-upload-2-line" aria-hidden="true"></i>
                                     {{ $logo || $urlLogo ? 'Cambiar imagen' : 'Elegir imagen' }}
                                     <input type="file" wire:model="logo" accept="image/png,image/jpeg,image/webp" class="sr-only">
                                 </label>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">PNG, JPG o WEBP, hasta 2 MB.</p>
-                                <p wire:loading wire:target="logo" class="text-xs text-indigo-600">Subiendo…</p>
+                                <p class="ui-ayuda">PNG, JPG o WEBP, hasta 2 MB.</p>
+                                <p wire:loading wire:target="logo" class="flex items-center gap-1 text-ui-label-md text-ui-primary-text">
+                                    <i class="ri-loader-4-line animate-spin" aria-hidden="true"></i> Subiendo…
+                                </p>
                                 @if ($logoActual)
                                     <button type="button" wire:click="quitarLogo"
-                                        class="text-xs font-medium text-red-600 hover:text-red-700 dark:text-red-400">Quitar logo</button>
+                                        class="rounded-ui-xs text-ui-label-md text-ui-error hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary">Quitar logo</button>
                                 @endif
                             </div>
                         </div>
@@ -130,8 +128,8 @@
                         documento. Una guía de teléfonos y un manual del mismo
                         cliente son cosas distintas y pueden verse distinto.
                     --}}
-                    <div class="flex gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-[13px] text-slate-600 sm:col-span-2 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">
-                        <i class="ri-palette-line text-lg leading-5 text-slate-400"></i>
+                    <div class="ui-aviso ui-aviso-info sm:col-span-2">
+                        <i class="ri-palette-line" aria-hidden="true"></i>
                         <p>
                             El estilo se elige en cada documento, no aquí: una guía de teléfonos y
                             un manual del mismo cliente pueden verse distinto. Lo que este cliente
@@ -144,16 +142,10 @@
         </div>
 
         <x-slot name="pie">
-            <button type="button" x-on:click="close"
-                class="inline-flex h-10 items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
-                Cancelar
-            </button>
-            <button type="button" wire:click="guardar" wire:loading.attr="disabled" wire:target="guardar,logo"
-                class="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:opacity-60 dark:focus-visible:ring-offset-slate-900">
-                <i class="ri-loader-4-line animate-spin" wire:loading wire:target="guardar"></i>
-                <i class="ri-check-line" wire:loading.remove wire:target="guardar"></i>
-                {{ $clientId ? 'Guardar cambios' : 'Guardar cliente' }}
-            </button>
+            <x-button type="button" variante="secundario" etiqueta="Cancelar" x-on:click="close" />
+            <x-button type="button" variante="primario" icono="ri-check-line" cargando="guardar"
+                :etiqueta="$clientId ? 'Guardar cambios' : 'Guardar cliente'"
+                wire:click="guardar" wire:loading.attr="disabled" wire:target="guardar,logo" />
         </x-slot>
     </x-studio.modal>
 </div>
