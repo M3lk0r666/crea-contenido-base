@@ -183,7 +183,8 @@
     /* Hueco a la derecha para el atajo de teclado (Ctrl K). */
     :is(:root, .dark) input.ui-control.ui-control-con-atajo { padding-right: 56px; }
     /* Variantes de forma (las utilidades de Tailwind no pesan lo suficiente). */
-    :is(:root, .dark) input.ui-control.ui-control-con-icono { padding-left: 36px; }
+    /* También el selector de apartados de Cómo escribir en el celular (6.5.6). */
+    :is(:root, .dark) :is(input, select).ui-control.ui-control-con-icono { padding-left: 36px; }
     :is(:root, .dark) input.ui-control.ui-control-con-prefijo { border-top-left-radius: 0; border-bottom-left-radius: 0; }
 
     :is(:root, .dark) :is(:is(input, select, textarea).ui-control, .ui-tabla select):hover:not(:disabled, [readonly]) {
@@ -712,3 +713,18 @@ tr.rappasoft-striped-row:hover { background-color: rgb(var(--ui-surface-secondar
  */
 .sin-barra { scrollbar-width: none; -ms-overflow-style: none; }
 .sin-barra::-webkit-scrollbar { display: none; }
+
+/*
+ * Editorial Sand · arrastre de la estructura del documento (fase 6.5.4).
+ *
+ * SortableJS marca el hueco donde caerá el elemento con la clase
+ * «arrastrando» (ghostClass, en resources/js/app.js; no se tocó). La clase
+ * la pone el JavaScript, así que va fuera de @layer para que Tailwind no la
+ * purgue. Solo pinta: no cambia tamaño, posición ni eventos del puntero.
+ */
+[data-ordenable] > .arrastrando {
+    outline: 2px dashed rgb(var(--ui-primary));
+    outline-offset: -2px;
+    background-color: rgb(var(--ui-primary-soft));
+    opacity: 0.7;
+}

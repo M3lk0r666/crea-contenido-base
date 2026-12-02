@@ -1,0 +1,640 @@
+{
+ "estructura-admin-claro-1366": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 20 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 20 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-claro-1366": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "estructura-admin-claro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 21 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 21 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-claro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "vacia-admin-claro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv0.1\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n0 secciones\n·\n0 páginas\nVer el documento\nEtiquetas\nNueva sección\n\nEste documento todavía no tiene contenido.\n\nEmpieza por una sección: es cada uno de los botones que verá el cliente en el menú, como «Zoom Phone» o «Uso de teléfonos».\n\nCrear la primera sección",
+  "orden": []
+ },
+ "estructura-admin-claro-1920": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 21 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 21 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-claro-1920": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "estructura-admin-claro-2560": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 22 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 22 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-claro-2560": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "estructura-admin-claro-3840": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 22 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 22 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-claro-3840": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "estructura-admin-claro-390": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir todo\nColapsar todo\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 22 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\nAlta de usuario\nEscribir\nDatos\nEliminar página\nBaja de usuario\nEscribir\nDatos\nEliminar página\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\nAsignar teléfono\nEscribir\nDatos\nEliminar página\nReiniciar teléfono\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\nPágina suelta A\nEscribir\nDatos\nEliminar página\nPágina suelta B\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 22 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\nGlosario\nEscribir\nDatos\nEliminar página\nPreguntas frecuentes\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-claro-390": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir todo\nColapsar todo\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\nEntrar al portal de administración\nEscribir\nDatos\nEliminar página\nRecuperar el acceso\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\nDar de alta un usuario\nEscribir\nDatos\nEliminar página\nCambiar la extensión\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\nTransferir una llamada\nEscribir\nDatos\nEliminar página",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "vacia-admin-claro-390": {
+  "overflowX": false,
+  "texto": "Contenido\nv0.1\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n0 secciones\n·\n0 páginas\nVer el documento\nEtiquetas\nNueva sección\n\nEste documento todavía no tiene contenido.\n\nEmpieza por una sección: es cada uno de los botones que verá el cliente en el menú, como «Zoom Phone» o «Uso de teléfonos».\n\nCrear la primera sección",
+  "orden": []
+ },
+ "estructura-admin-claro-1366-plegado": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 22 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 22 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-claro-1366-plegado": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "estructura-creador-claro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 22 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 22 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-creador-claro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "vacia-creador-claro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv0.1\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n0 secciones\n·\n0 páginas\nVer el documento\nEtiquetas\nNueva sección\n\nEste documento todavía no tiene contenido.\n\nEmpieza por una sección: es cada uno de los botones que verá el cliente en el menú, como «Zoom Phone» o «Uso de teléfonos».\n\nCrear la primera sección",
+  "orden": []
+ },
+ "estructura-admin-oscuro-1366": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 22 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 22 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-oscuro-1366": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "estructura-admin-oscuro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 23 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 23 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-oscuro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "vacia-admin-oscuro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv0.1\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n0 secciones\n·\n0 páginas\nVer el documento\nEtiquetas\nNueva sección\n\nEste documento todavía no tiene contenido.\n\nEmpieza por una sección: es cada uno de los botones que verá el cliente en el menú, como «Zoom Phone» o «Uso de teléfonos».\n\nCrear la primera sección",
+  "orden": []
+ },
+ "estructura-admin-oscuro-1920": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 23 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 23 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-oscuro-1920": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "estructura-admin-oscuro-2560": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 23 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 23 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-oscuro-2560": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "estructura-admin-oscuro-3840": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 23 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 23 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-oscuro-3840": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "estructura-admin-oscuro-390": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir todo\nColapsar todo\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 23 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\nAlta de usuario\nEscribir\nDatos\nEliminar página\nBaja de usuario\nEscribir\nDatos\nEliminar página\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\nAsignar teléfono\nEscribir\nDatos\nEliminar página\nReiniciar teléfono\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\nPágina suelta A\nEscribir\nDatos\nEliminar página\nPágina suelta B\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 23 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\nGlosario\nEscribir\nDatos\nEliminar página\nPreguntas frecuentes\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-oscuro-390": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir todo\nColapsar todo\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\nEntrar al portal de administración\nEscribir\nDatos\nEliminar página\nRecuperar el acceso\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\nDar de alta un usuario\nEscribir\nDatos\nEliminar página\nCambiar la extensión\nEscribir\nDatos\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\nTransferir una llamada\nEscribir\nDatos\nEliminar página",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "vacia-admin-oscuro-390": {
+  "overflowX": false,
+  "texto": "Contenido\nv0.1\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n0 secciones\n·\n0 páginas\nVer el documento\nEtiquetas\nNueva sección\n\nEste documento todavía no tiene contenido.\n\nEmpieza por una sección: es cada uno de los botones que verá el cliente en el menú, como «Zoom Phone» o «Uso de teléfonos».\n\nCrear la primera sección",
+  "orden": []
+ },
+ "estructura-admin-oscuro-1366-plegado": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 24 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 24 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-admin-oscuro-1366-plegado": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "estructura-creador-oscuro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n3 secciones\n·\n9 páginas\n·\n3\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 9\nPublicadas 6\nBorradores 3\nSin capturas\n(3)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Administración del portal\nActiva\n\n7 páginas · 2 en borrador · /administracion-del-portal · Actualizado hace 24 minutos\n\nTareas diarias del administrador\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Usuarios\n(3 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nAlta de usuario\nResumen de Alta de usuario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nBaja de usuario\nResumen de Baja de usuario\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.3\nCambiar contraseña de un usuario con un título extenso que debe recortarse\nResumen de Cambiar contraseña de un usuario con un título extenso que debe recortarse\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Teléfonos\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nAsignar teléfono\nResumen de Asignar teléfono\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nReiniciar teléfono\nResumen de Reiniciar teléfono\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.3 Categoría sin páginas\n(0 páginas)\nPágina\nEditar categoría\nEliminar categoría\nSin páginas todavía.\n\nSin categoría\n\n—\nPágina suelta A\nResumen de Página suelta A\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n—\nPágina suelta B\nResumen de Página suelta B\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Sección con un nombre muy largo para comprobar que la jerarquía sigue legible en pantallas pequeñas\nEn preparación\n\n2 páginas · 1 en borrador · /seccion-con-un-nombre-muy-largo-para-comprobar-que-la-jerarquia-sigue-legible-en-pantallas-pequenas · Actualizado hace 24 minutos\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Referencia\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nGlosario\nResumen de Glosario\nPublicada\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n2.1.2\nPreguntas frecuentes\nResumen de Preguntas frecuentes\nBorrador\n1 captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n3. Sección vacía\nActiva\n\n0 páginas · /seccion-vacia\n\nCategoría\nPágina\nMás acciones\n\nSección vacía. Agrega una categoría o una página.\n\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:5",
+   "categoria:7",
+   "pagina:11",
+   "pagina:12",
+   "pagina:13",
+   "categoria:8",
+   "pagina:14",
+   "pagina:15",
+   "categoria:9",
+   "pagina:16",
+   "pagina:17",
+   "seccion:6",
+   "categoria:10",
+   "pagina:18",
+   "pagina:19",
+   "seccion:7"
+  ]
+ },
+ "estructura1-creador-oscuro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv1.0\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n2 secciones\n·\n5 páginas\n·\n2\nen borrador\nVer el documento\nEtiquetas\nNueva sección\nTodas 5\nPublicadas 3\nBorradores 2\nSin capturas\n(5)\nExpandir\nColapsar\nMostrar u ocultar la sección\n1. Zoom Phone\nActiva\n\n4 páginas · 2 en borrador · /zoom-phone · Actualizado hace 2 días\n\nAdministración diaria de Zoom Phone.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n1.1 Acceso al portal\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.1.1\nEntrar al portal de administración\nProcedimiento para entrar al portal de administración.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.1.2\nRecuperar el acceso\nProcedimiento para recuperar el acceso.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la categoría\n1.2 Usuarios\n(2 páginas)\nPágina\nEditar categoría\nEliminar categoría\n1.2.1\nDar de alta un usuario\nProcedimiento para dar de alta un usuario.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\n1.2.2\nCambiar la extensión\nProcedimiento para cambiar la extensión.\nBorrador\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nMostrar u ocultar la sección\n2. Uso de teléfonos\nActiva\n\n1 página · /uso-de-telefonos · Actualizado hace 2 días\n\nAdministración diaria de Uso de teléfonos.\n\nCategoría\nPágina\nMás acciones\nMostrar u ocultar la categoría\n2.1 Llamadas\n(1 página)\nPágina\nEditar categoría\nEliminar categoría\n2.1.1\nTransferir una llamada\nProcedimiento para transferir una llamada.\nPublicada\nSin captura\nEscribir\nDatos\nDuplicar página\nEliminar página\nArrastra desde el asa para reordenar secciones, categorías y páginas\n·\nEl orden se guarda al soltar",
+  "orden": [
+   "seccion:1",
+   "categoria:1",
+   "pagina:1",
+   "pagina:2",
+   "categoria:2",
+   "pagina:3",
+   "pagina:4",
+   "seccion:2",
+   "categoria:3",
+   "pagina:5"
+  ]
+ },
+ "vacia-creador-oscuro-1440": {
+  "overflowX": false,
+  "texto": "Contenido\nv0.1\n\nOrganiza las secciones, categorías y páginas en el orden en que las leerá el cliente.\n\n0 secciones\n·\n0 páginas\nVer el documento\nEtiquetas\nNueva sección\n\nEste documento todavía no tiene contenido.\n\nEmpieza por una sección: es cada uno de los botones que verá el cliente en el menú, como «Zoom Phone» o «Uso de teléfonos».\n\nCrear la primera sección",
+  "orden": []
+ }
+}

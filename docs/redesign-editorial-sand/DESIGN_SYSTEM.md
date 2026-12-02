@@ -629,6 +629,61 @@ Cómo quedó cada pieza (para Construcciones y Estructura):
 - **Selector de archivo:** `ui-control` con el botón en `file:bg-ui-primary-soft file:text-ui-on-primary-soft`.
 - **«Construir documento»:** la referencia lo dibuja en verde lleno. Se dejó `x-button` primario: no hay variante de éxito y crear una sería una pieza nueva para un solo botón.
 
+**Estructura documental (fase 6.5.4)**
+
+Sin patrones nuevos. La jerarquía se arma con los existentes:
+
+| Nivel | Contenedor | Tipografía e icono | Superficie |
+|---|---|---|---|
+| Sección | `ui-tarjeta` (sin `overflow-hidden`, para no recortar el menú) | `title-md`, número atenuado, `ui-icono-caja-md`, estado en `ui-insignia-exito` / `-aviso` | Cabecera en `background` con filete inferior |
+| Categoría | Fila dentro de la tarjeta, separada por `divide-ui-border` | `title-sm`, número atenuado, icono `ri-folder-open-line` atenuado | `surface` |
+| Página | Fila con filete y `rounded-ui`, sangrada bajo su categoría | `label-lg`, número en `font-ui-mono`, icono `ri-article-line` (publicada) o `ri-draft-line` (borrador) | `background` |
+| Sin categoría | Caja con filete discontinuo `border-ui-border-strong` | Rótulo `label-md` | — |
+
+- **Estados de página:** `ui-insignia-exito` «Publicada» y `ui-insignia-aviso` «Borrador»; capturas en `ui-etiqueta` y «Sin captura» en `ui-insignia-aviso` (como el diagnóstico del expediente del proyecto). El icono también cambia entre publicada y borrador, para no depender del color.
+- **Acciones de fila:** «Escribir» es un `ui-btn ui-btn-compacto` en `primary-soft` (acceso principal al editor); «Datos» terciario compacto; duplicar y eliminar con `ui-accion` / `ui-accion-peligro`.
+- **Asa de arrastre:** icono `ri-draggable` en `on-surface-muted`, `cursor-grab`. El hueco donde caerá el elemento (clase `arrastrando` de SortableJS) se pinta con contorno discontinuo `primary` sobre `primary-soft` (regla R-42).
+- **Menú contextual:** `ui-menu` con `ui-menu-item`, `ui-menu-separador` y `ui-menu-item-peligro`. Es su primer uso en un módulo.
+- **Barra de filtros:** buscador `ui-control-buscador`, estados con `ui-segmentado` (radios), «Sin capturas» como botón secundario compacto que pasa a `warning-soft` cuando está activo (`aria-pressed`).
+- **Ayuda fija:** píldora en `surface` con filete y `shadow-ui-overlay`, centrada en el área de trabajo con las medidas del shell. Stitch la dibuja oscura en modo claro: no hay un token de superficie invertida y dos clases por modo irían contra D-02.
+
+**Construcciones (fase 6.5.5)**
+
+Sin patrones nuevos. Primer uso de `ui-insignia-error` (antes purgada por no usarse).
+
+| Estado real (`BuildStatus` + avisos) | Insignia | Texto |
+|---|---|---|
+| `en_cola`, `construyendo` | `ui-insignia-info` con spinner | «En cola» / «Construyendo» |
+| `fallida` | `ui-insignia-error` con icono | «Falló» (el motivo, en el título) |
+| `lista` con avisos | `ui-insignia-aviso` con icono | «N avisos» |
+| `lista` sin avisos | `ui-insignia-exito` con punto | «Sin avisos» |
+| Archivo que ya no está | `ui-insignia` neutra | «Archivo borrado» / «Archivo depurado» (el nombre, tachado y atenuado) |
+
+- **Celda de archivo:** `ui-icono-caja-md` con el icono del formato (PDF, ZIP, HTML), nombre en `font-ui-mono`, datos en `body-sm`; «Imágenes reducidas» en `primary-text`.
+- **Proyecto y cliente:** nombre como enlace en `primary-text`; cliente con sus iniciales en mono, como Stitch.
+- **Pestañas por formato:** `ui-pestanas` con icono por formato (sin puntos de color: el formato no es un estado) y «Con avisos» con icono en `warning`.
+- **Selector de proyecto:** `ui-menu` con `ui-menu-item` de dos líneas; en celular se abre hacia la derecha para no salirse de la pantalla.
+- **Lanzador:** resumen en `ui-tarjeta-interior`; impedimentos en `ui-aviso-error`, advertencias en `ui-aviso-aviso` con su lista desplazable, «Sin pendientes» en `ui-aviso-exito`, construyendo / en cola en `ui-aviso-info`, el aviso de `queue:work` como `ui-aviso-aviso` anidado, resultado en `ui-aviso-exito` con «Descargar»; formatos como tarjetas de opción; «Construcciones recientes» como lista con filetes y `ui-enlace`. El interruptor «Reducir las capturas grandes» sigue siendo `x-wire-toggle`, como en el paquete del cliente.
+- **Aviso de la cola:** `ui-aviso-aviso` con `php artisan queue:work` en un `code` sobre `surface`.
+
+**Cómo escribir (fase 6.5.6)**
+
+Sin patrones nuevos. `ui-control-con-icono` acepta también `select`.
+
+| Pieza | Página completa | Panel lateral |
+|---|---|---|
+| Contenedor | Índice, tip y artículo en `ui-tarjeta` | `surface`, filete `border`, `shadow-ui-overlay`, ancho máx. 520 px, a la izquierda |
+| Título | `headline-lg` (R-36) con `ui-etiqueta` encima | `headline-md` con `ui-icono-caja-md` |
+| Índice | Activo en `primary-soft` / `on-primary-soft` con barra `primary`; inactivo `on-surface-muted` | Selector en `surface-secondary`; lista en `ui-menu` / `ui-menu-item`, activo en `primary-soft`; números en mono |
+| Celular | Selector `ui-control ui-control-con-icono` fijo bajo la barra, sobre `surface`, sin desenfoque | Ocupa todo el ancho |
+| Acciones | Copiar enlace `ui-btn-secundario`, Abrir como panel y «Entendido» `ui-btn-primario` | Abrir en pestaña y cerrar `ui-btn-terciario ui-btn-icono`; anterior y siguiente `ui-btn-secundario ui-btn-icono` |
+| Atajo | `kbd` del buscador (filete, `font-ui-mono`, `mono-sm`) | Igual |
+| Velo | — | `bg-ui-overlay/20`, sin desenfoque (la mitad del velo de los modales) |
+
+- **Sintaxis rápida:** tarjeta con nombre (o insignia) y explicación arriba, y lo que se escribe debajo en una caja `font-ui-mono` sobre `background`; icono de copiar a la derecha (`success` al copiar). Insignias de las notas con las rampas del sistema: consejo y comprobación `exito`, recuerda `info`, advertencia y pendiente `aviso`, detalle técnico neutra, para profundizar `marca`, paso importante `error`.
+- **La guía** (`.documento`) conserva el aspecto del entregable en las dos vistas (R-45). En oscuro se ve sobre papel blanco por el puente, como antes.
+- **Barras de desplazamiento** del cuerpo y del menú: `.barra-discreta`.
+
 ### 14.5 Lo que **no** se toca
 
 - Los nombres por omisión de Tailwind: `rounded-*`, el espaciado, `font-mono` y la paleta `slate`/`indigo`.

@@ -1,0 +1,232 @@
+{
+ "datos": {
+  "texto-panel": "Cómo escribir contenido\n\nConsulta rápida, sin salir de la página.\n\nAbrir en una pestaña\nCerrar\nCómo funciona\n1 de 11\nApartado anterior\nApartado siguiente\nCómo funciona\n\nTú escribes cada procedimiento como una página. El sistema arma solo el menú, las tarjetas de inicio, el buscador y los botones de anterior y siguiente. Al final, un botón genera el archivo que recibe el cliente: un HTML que abre con doble clic, sin instalar nada.\n\nLo que ves en la vista previa mientras escribes es exactamente lo que recibirá el cliente: las dos cosas salen del mismo motor.\n\nEl texto se escribe en Markdown, un formato de texto con marcas sencillas. No hace falta aprenderlo de memoria: esta guía tiene todo lo que se usa, y el editor trae botones para lo más común.\n\nNota: una página equivale a una tarea. Si un procedimiento se vuelve muy largo, suele ser señal de que son dos tareas distintas y conviene separarlas.\n\nSiguiente\nSintaxis rápida\nAtajo para abrirla:\nAlt + H\nGuía completa",
+  "contenido-panel": "\n                    <h2 id=\"como-funciona\">Cómo funciona</h2>\n<p>Tú escribes cada procedimiento como una <strong>página</strong>. El sistema arma solo el menú, las\ntarjetas de inicio, el buscador y los botones de anterior y siguiente. Al final, un botón\ngenera el archivo que recibe el cliente: un HTML que abre con doble clic, sin instalar nada.</p>\n<p>Lo que ves en la vista previa mientras escribes es exactamente lo que recibirá el cliente:\nlas dos cosas salen del mismo motor.</p>\n<p>El texto se escribe en <strong>Markdown</strong>, un formato de texto con marcas sencillas. No hace falta\naprenderlo de memoria: esta guía tiene todo lo que se usa, y el editor trae botones para lo\nmás común.</p>\n<blockquote class=\"nota nota-info\" data-tipo=\"info\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Nota:</strong> una página equivale a una tarea. Si un procedimiento se vuelve muy largo, suele\nser señal de que son dos tareas distintas y conviene separarlas.</p>\n</blockquote>\n<h2 id=\"crear-una-pagina\" style=\"display: none;\">Crear una página</h2>\n<p style=\"display: none;\"><strong>1. Entra al contenido del proyecto.</strong> En el menú lateral, abre <strong>Proyectos</strong>, elige el tuyo\ny da clic en el recuadro <strong>Contenido</strong>.</p>\n<p style=\"display: none;\"><strong>2. Elige dónde va.</strong> La estructura tiene tres niveles:</p>\n<div class=\"tabla\" style=\"display: none;\"><table>\n<thead>\n<tr>\n<th>Nivel</th>\n<th>Qué es</th>\n<th>Ejemplo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Sección</td>\n<td>Cada botón del menú que verá el cliente</td>\n<td>Zoom Phone, Uso de teléfonos</td>\n</tr>\n<tr>\n<td>Categoría</td>\n<td>Grupo de páginas dentro de la sección</td>\n<td>Usuarios, Teléfonos y aprovisionamiento</td>\n</tr>\n<tr>\n<td>Página</td>\n<td>Un procedimiento</td>\n<td>Dar de alta un usuario</td>\n</tr>\n</tbody>\n</table></div>\n<p style=\"display: none;\"><strong>3. Da clic en «+ Página»</strong> en la categoría donde va. Si todavía no existe la categoría,\nusa «+ Categoría» en la sección.</p>\n<p style=\"display: none;\"><strong>4. Llena los datos.</strong> Es la ventana que aparece:</p>\n<div class=\"tabla\" style=\"display: none;\"><table>\n<thead>\n<tr>\n<th>Campo</th>\n<th>Para qué sirve</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Título</td>\n<td>Empieza con un verbo: «Dar de alta un usuario», «Cambiar la extensión».</td>\n</tr>\n<tr>\n<td>Resumen</td>\n<td>Una línea. Aparece en la tarjeta de inicio y en los resultados de búsqueda.</td>\n</tr>\n<tr>\n<td>Categoría</td>\n<td>El grupo del menú.</td>\n</tr>\n<tr>\n<td>Ruta en el portal</td>\n<td>El camino de menús donde se hace, separado con <code>&gt;</code>. Se muestra como la ruta a seguir.</td>\n</tr>\n<tr>\n<td>Etiquetas de búsqueda</td>\n<td>Palabras con las que alguien buscaría esto, separadas por coma. Incluye sinónimos y términos en inglés.</td>\n</tr>\n<tr>\n<td>Estado</td>\n<td>Mientras escribes déjala en <strong>borrador</strong>; al terminar, cámbiala a <strong>publicada</strong>.</td>\n</tr>\n</tbody>\n</table></div>\n<p style=\"display: none;\"><strong>5. Escribe el contenido.</strong> Da clic en el título de la página para abrir el editor.</p>\n<p style=\"display: none;\"><strong>6. Revisa y publica.</strong> Comprueba en la vista previa que las capturas coincidan con sus pasos\ny que el recuadro de avisos esté vacío. Luego cambia el estado a <strong>publicada</strong>.</p>\n<h3 style=\"display: none;\">Cómo organizar una página</h3>\n<p style=\"display: none;\">Conviene que todas sigan la misma estructura, para que el lector siempre encuentre las cosas\nen el mismo lugar:</p>\n<pre style=\"display: none;\"><code>## Antes de empezar\nQué datos o permisos hacen falta, y qué hay que hacer antes.\n\n## Pasos\nLas capturas con sus pasos numerados.\n\n## Verificar\nCómo saber que quedó bien.\n\n## Siguiente paso\nEnlaces a lo que normalmente se hace después.\n</code></pre>\n<h2 id=\"capturas-y-pasos\" style=\"display: none;\">Capturas y pasos</h2>\n<p style=\"display: none;\">Es la regla más importante de todas.</p>\n<p style=\"display: none;\">Una captura sola en su línea, y <strong>los pasos que van justo debajo</strong> se muestran juntos, en una\nmisma tarjeta:</p>\n<pre style=\"display: none;\"><code>\n![Agregar usuarios](imagenes/zoom/alta-usuario-1.png)\n\n1. Abrir **Administración de usuario** y entrar a Usuarios.\n2. Dar clic en **Agregar usuarios**.\n3. Escribir el correo del usuario.\n</code></pre>\n<p style=\"display: none;\">Reglas:</p>\n<ul style=\"display: none;\">\n<li>La captura va <strong>sola en su línea</strong>, sin texto antes ni después.</li>\n<li><strong>Cada captura reinicia la numeración en 1</strong>, igual que los marcadores que dibujaste encima\nde la imagen. Si necesitas continuar, escribe el número que toca: <code>4.</code></li>\n<li>La tarjeta se cierra con la siguiente captura, un título, una nota o una tabla.</li>\n<li>Las capturas verticales, como las fotos de un teléfono, se acomodan solas a la derecha de los pasos.</li>\n</ul>\n<h3 style=\"display: none;\">Preparar las capturas</h3>\n<ol style=\"display: none;\">\n<li>Marca los clics con números (1, 2, 3…) sobre la imagen. Los pasos escritos van a coincidir\ncon esos números.</li>\n<li>Recorta lo que no aporte: barras del navegador, espacios vacíos.</li>\n<li>Usa PNG para capturas de pantalla y JPG para fotos. Ancho recomendado: hasta 1900 px.</li>\n<li><strong>Una captura por pantalla del proceso.</strong> Si se abre una ventana o cambia la página, es otra captura.</li>\n</ol>\n<h3 style=\"display: none;\">Insertarlas</h3>\n<p style=\"display: none;\">En el editor, el botón de imagen de la barra de herramientas abre <strong>Capturas del proyecto</strong>\na la derecha. Sube los archivos con el botón «Subir» y luego da clic en la miniatura: se\ninserta donde tengas el cursor.</p>\n<p style=\"display: none;\">Si dos archivos se llaman igual, el segundo se guarda como <code>nombre-2.png</code> en vez de pisar al\nprimero.</p>\n<h2 id=\"que-puedes-escribir\" style=\"display: none;\">Qué puedes escribir</h2>\n<p style=\"display: none;\">Esta es la referencia completa. A la izquierda lo que se escribe, a la derecha cómo se ve.</p>\n<h3 style=\"display: none;\">Títulos</h3>\n<pre style=\"display: none;\"><code>## Pasos\n### Opción A\n</code></pre>\n<p style=\"display: none;\">Usa <code>##</code> para las secciones de la página y <code>###</code> para subdivisiones. Ojo: un título <strong>cierra</strong>\nla tarjeta de una captura. Si quieres un subtítulo dentro de la tarjeta, usa negritas en su\npropia línea.</p>\n<h3 style=\"display: none;\">Texto</h3>\n<div class=\"tabla\" style=\"display: none;\"><table>\n<thead>\n<tr>\n<th>Para</th>\n<th>Se escribe</th>\n<th>Se ve</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Negritas, para botones y menús</td>\n<td><code>Dar clic en **Guardar**</code></td>\n<td>Dar clic en <strong>Guardar</strong></td>\n</tr>\n<tr>\n<td>Cursiva, para ejemplos</td>\n<td><code>*Recepción PB*</code></td>\n<td><em>Recepción PB</em></td>\n</tr>\n<tr>\n<td>Código o valores</td>\n<td><code>`extension 1001`</code></td>\n<td><code>extension 1001</code></td>\n</tr>\n</tbody>\n</table></div>\n<h3 style=\"display: none;\">Listas</h3>\n<pre style=\"display: none;\"><code>- Primer punto\n- Segundo punto\n   - Sub-punto (tres espacios antes del guion)\n</code></pre>\n<ul style=\"display: none;\">\n<li>Primer punto</li>\n<li>Segundo punto\n<ul>\n<li>Sub-punto (tres espacios antes del guion)</li>\n</ul>\n</li>\n</ul>\n<p style=\"display: none;\">Para pasos numerados:</p>\n<pre style=\"display: none;\"><code>1. Primer paso\n2. Segundo paso\n</code></pre>\n<ol style=\"display: none;\">\n<li>Primer paso</li>\n<li>Segundo paso</li>\n</ol>\n<p style=\"display: none;\">Cuando la pantalla muestra sub-pasos tipo 4.1 y 4.2, escríbelos como viñetas:</p>\n<pre style=\"display: none;\"><code>- 4.1 Seleccionar la llamada.\n- 4.2 Tocar Recuperar.\n</code></pre>\n<h3 style=\"display: none;\">Notas de aviso</h3>\n<p style=\"display: none;\">Hay ocho, según lo que quieras decir. El tipo que elijas se guarda con el contenido, así que\nla nota se seguirá viendo como lo que es aunque el documento cambie de estilo.</p>\n<pre style=\"display: none;\"><code>&gt; **Consejo:** un atajo o una buena práctica. No es obligatorio.\n&gt; **Recuerda:** algo que ya se dijo y conviene tener presente aquí.\n&gt; **Advertencia:** si se hace mal, algo se rompe o se pierde.\n&gt; **Detalle técnico:** el fondo del asunto. Se puede saltar.\n&gt; **Pendiente:** algo que falta por confirmar o por escribir.\n&gt; **Comprobación:** cómo saber que lo anterior salió bien.\n&gt; **Para profundizar:** una lectura o un dato extra para quien quiera más.\n&gt; **Paso importante:** el paso del que depende todo lo que sigue.\n</code></pre>\n<blockquote class=\"nota nota-consejo\" data-tipo=\"consejo\" data-etiqueta=\"Consejo\" style=\"display: none;\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Consejo:</strong> un atajo o una buena práctica. No es obligatorio.</p>\n</blockquote>\n<blockquote class=\"nota nota-recuerda\" data-tipo=\"recuerda\" data-etiqueta=\"Recuerda\" style=\"display: none;\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Recuerda:</strong> algo que ya se dijo y conviene tener presente aquí.</p>\n</blockquote>\n<blockquote class=\"nota nota-advertencia\" data-tipo=\"advertencia\" data-etiqueta=\"Advertencia\" style=\"display: none;\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Advertencia:</strong> si se hace mal, algo se rompe o se pierde.</p>\n</blockquote>\n<blockquote class=\"nota nota-tecnico\" data-tipo=\"tecnico\" data-etiqueta=\"Detalle técnico\" style=\"display: none;\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Detalle técnico:</strong> el fondo del asunto. Se puede saltar.</p>\n</blockquote>\n<blockquote class=\"nota nota-pendiente\" data-tipo=\"pendiente\" data-etiqueta=\"Pendiente\" style=\"display: none;\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Pendiente:</strong> algo que falta por confirmar o por escribir.</p>\n</blockquote>\n<blockquote class=\"nota nota-comprobacion\" data-tipo=\"comprobacion\" data-etiqueta=\"Comprobación\" style=\"display: none;\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Comprobación:</strong> cómo saber que lo anterior salió bien.</p>\n</blockquote>\n<blockquote class=\"nota nota-profundizar\" data-tipo=\"profundizar\" data-etiqueta=\"Para profundizar\" style=\"display: none;\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Para profundizar:</strong> una lectura o un dato extra para quien quiera más.</p>\n</blockquote>\n<blockquote class=\"nota nota-paso-importante\" data-tipo=\"paso-importante\" data-etiqueta=\"Paso importante\" style=\"display: none;\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Paso importante:</strong> el paso del que depende todo lo que sigue.</p>\n</blockquote>\n<p style=\"display: none;\">Cualquier otra cita sale como nota informativa. <strong>Importante:</strong> y <strong>Atención:</strong> siguen valiendo:\ncuentan como advertencia, así que no hay que corregir nada de lo ya escrito.</p>\n<h3 style=\"display: none;\">Tablas</h3>\n<pre style=\"display: none;\"><code>| Sede | Sitio en Zoom | Extensiones |\n|---|---|---|\n| GaDi | Sitio GaDi | 17000 – 17999 |\n| Centro | Sitio Centro | 18000 – 18099 |\n</code></pre>\n<div class=\"tabla\" style=\"display: none;\"><table>\n<thead>\n<tr>\n<th>Sede</th>\n<th>Sitio en Zoom</th>\n<th>Extensiones</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>GaDi</td>\n<td>Sitio GaDi</td>\n<td>17000 – 17999</td>\n</tr>\n<tr>\n<td>Centro</td>\n<td>Sitio Centro</td>\n<td>18000 – 18099</td>\n</tr>\n</tbody>\n</table></div>\n<h3 style=\"display: none;\">Iconos dentro del texto</h3>\n<p style=\"display: none;\">Para los botones de un teléfono, inserta la imagen dentro de la línea, sin dejarla sola:</p>\n<pre style=\"display: none;\"><code>Presione el botón ![Altavoz](imagenes/telefonos/altavoz.png) para contestar.\n</code></pre>\n<p style=\"display: none;\">Así se ve pequeño, a la altura del texto, en lugar de convertirse en una tarjeta.</p>\n<h2 id=\"enlaces-entre-paginas\" style=\"display: none;\">Enlaces entre páginas</h2>\n<p style=\"display: none;\">Para mandar al lector a otro procedimiento:</p>\n<pre style=\"display: none;\"><code>Antes hay que [dar de alta el teléfono](#zoom/agregar-telefono).\n</code></pre>\n<p style=\"display: none;\">El formato es <code>#identificador-de-la-sección/identificador-de-la-página</code>. Los identificadores\nse ven en el editor, bajo el título de la página, así: <code>#zoom/alta-usuario</code>.</p>\n<p style=\"display: none;\">Si el enlace no lleva a ninguna página, el editor te avisa en el recuadro ámbar mientras\nescribes. También avisa de las imágenes que no existen.</p>\n<p style=\"display: none;\">Para enlaces fuera de la guía, escribe la dirección completa:</p>\n<pre style=\"display: none;\"><code>Ver la [documentación de Zoom](https://support.zoom.com).\n</code></pre>\n<p style=\"display: none;\">Se abren en otra pestaña.</p>\n<h2 id=\"varias-sedes-en-un-mismo-documento\" style=\"display: none;\">Varias sedes en un mismo documento</h2>\n<p style=\"display: none;\">Algunos procedimientos son iguales en todas las sedes y otros cambian. Recomendación:</p>\n<div class=\"tabla\" style=\"display: none;\"><table>\n<thead>\n<tr>\n<th>Tipo</th>\n<th>Cómo documentarlo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Igual en todas</td>\n<td>Una sola página. Si hay que elegir la sede, dilo en un paso: «Seleccionar el <strong>sitio</strong> de la sede».</td>\n</tr>\n<tr>\n<td>Cambia por sede</td>\n<td>Una página por sede, con la sede en el título: <code>Sede Centro · Dar de alta un área común</code>.</td>\n</tr>\n<tr>\n<td>Datos de cada sede</td>\n<td>Una página de referencia con una tabla: número principal, rango de extensiones, sitio, contactos. Enlázala desde los procedimientos.</td>\n</tr>\n</tbody>\n</table></div>\n<p style=\"display: none;\"><strong>Truco del título.</strong> Si el título lleva un punto medio (<code>·</code>), en el menú solo se ve lo que\nva después, pero el buscador encuentra el título completo. Así, <code>Sede Centro · Dar de alta un área común</code> aparece en el menú como «Dar de alta un área común» y de todos modos se encuentra\nbuscando «Centro». Lo mismo sirve para los modelos de teléfono: <code>GRP2670 · Transferir</code>.</p>\n<h2 id=\"ordenar-mover-y-eliminar\" style=\"display: none;\">Ordenar, mover y eliminar</h2>\n<div class=\"tabla\" style=\"display: none;\"><table>\n<thead>\n<tr>\n<th>Quiero</th>\n<th>Cómo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Cambiar el orden</td>\n<td>Arrastra la página, categoría o sección con el asa <code>⠿</code> que aparece al pasar el cursor.</td>\n</tr>\n<tr>\n<td>Cambiar de categoría</td>\n<td>Abre «Datos» de la página y elige otra.</td>\n</tr>\n<tr>\n<td>Ocultar sin borrar</td>\n<td>Cámbiala a estado <strong>borrador</strong>: no sale en el archivo entregado.</td>\n</tr>\n<tr>\n<td>Eliminar</td>\n<td>El botón del bote de basura. Revisa antes si otras páginas la enlazan.</td>\n</tr>\n<tr>\n<td>Cambiar el identificador</td>\n<td>En «Datos», el campo del final. Si lo cambias, actualiza los enlaces <code>#…</code> que apuntaban a él.</td>\n</tr>\n</tbody>\n</table></div>\n<h2 id=\"secciones-categorias-y-tareas-frecuentes\" style=\"display: none;\">Secciones, categorías y tareas frecuentes</h2>\n<p style=\"display: none;\">Una <strong>sección</strong> es cada botón del menú del cliente. Al crearla puedes indicar:</p>\n<ul style=\"display: none;\">\n<li><strong>Descripción:</strong> se muestra bajo el buscador, en el inicio de la sección.</li>\n<li><strong>Estado:</strong> si la pones <em>en preparación</em>, aparece marcada así para el cliente.</li>\n<li><strong>Ejemplo del buscador:</strong> el texto gris dentro del campo de búsqueda.</li>\n</ul>\n<p style=\"display: none;\">Las <strong>categorías</strong> agrupan páginas dentro de una sección y son los encabezados del menú.</p>\n<h2 id=\"si-algo-no-se-ve-como-esperabas\" style=\"display: none;\">Si algo no se ve como esperabas</h2>\n<div class=\"tabla\" style=\"display: none;\"><table>\n<thead>\n<tr>\n<th>Lo que pasa</th>\n<th>Por qué</th>\n<th>Cómo se arregla</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>La captura sale pegada al texto de arriba</td>\n<td>No está sola en su línea</td>\n<td>Déjale una línea vacía antes y después.</td>\n</tr>\n<tr>\n<td>Los pasos no salen junto a su captura</td>\n<td>Hay un título, una nota o una tabla entre la captura y los pasos</td>\n<td>Quítalo, o usa <strong>negritas</strong> en vez del título.</td>\n</tr>\n<tr>\n<td>La numeración vuelve a empezar en 1</td>\n<td>Cada captura reinicia la cuenta</td>\n<td>Escribe el número real: <code>4.</code></td>\n</tr>\n<tr>\n<td>Una sub-viñeta sale al mismo nivel</td>\n<td>Falta la sangría</td>\n<td>Pon tres espacios antes del guion.</td>\n</tr>\n<tr>\n<td>Aparece el recuadro ámbar de avisos</td>\n<td>Falta una imagen o un enlace no lleva a ninguna página</td>\n<td>Revisa el nombre; los identificadores se ven bajo el título de cada página.</td>\n</tr>\n<tr>\n<td>La tabla sale como texto corrido</td>\n<td>Falta la línea de guiones bajo los encabezados</td>\n<td>Agrega `</td>\n</tr>\n<tr>\n<td>Un acento se ve raro</td>\n<td>El texto se pegó desde Word</td>\n<td>Vuelve a escribir esa palabra, o pega sin formato.</td>\n</tr>\n</tbody>\n</table></div>\n<h2 id=\"antes-de-entregar\" style=\"display: none;\">Antes de entregar</h2>\n<ul style=\"display: none;\">\n<li>Todas las páginas que deban verse, en estado <strong>publicada</strong>.</li>\n<li>Ningún aviso pendiente en el editor.</li>\n<li>El buscador encuentra cada página con dos o tres palabras distintas. Si no, agrega etiquetas.</li>\n<li>Las capturas corresponden a la versión actual del portal. Las interfaces cambian seguido.</li>\n</ul>\n<blockquote class=\"nota nota-advertencia\" data-tipo=\"advertencia\" data-etiqueta=\"Advertencia\" style=\"display: none;\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Importante:</strong> el archivo que recibe el cliente <strong>no está cifrado</strong>. Si incluyes accesos o\ncontraseñas, trátalo como información confidencial. Otra opción es dejar en la guía solo las\ndirecciones y los usuarios, y entregar las contraseñas por un canal aparte.</p>\n</blockquote>\n                ",
+  "atajos": [
+   "Negritas\nBotones, menús y opciones\n**Guardar**",
+   "Cursiva\nEjemplos y nombres\n*Recepción PB*",
+   "Código\nValores exactos\n`extension 1001`",
+   "Consejo\nUn atajo o una buena práctica. No es obligatorio seguirlo.\n> **Consejo:** ",
+   "Recuerda\nAlgo que ya se dijo antes y conviene tener presente aquí.\n> **Recuerda:** ",
+   "Advertencia\nSi se hace mal, algo se rompe o se pierde. Es lo más fuerte.\n> **Advertencia:** ",
+   "Detalle técnico\nPara quien quiera el fondo del asunto. Se puede saltar.\n> **Detalle técnico:** ",
+   "Pendiente\nQueda por confirmar o por escribir. Sale en el documento.\n> **Pendiente:** ",
+   "Comprobación\nCómo saber que lo anterior salió bien. Se hace, no solo se lee.\n> **Comprobación:** ",
+   "Para profundizar\nLecturas o contexto adicional para quien quiera ir más lejos.\n> **Para profundizar:** ",
+   "Paso importante\nEl paso del que depende el resto. Si falla, lo que sigue no sirve.\n> **Paso importante:** ",
+   "Enlace\nA otra página del documento\n[texto](#seccion/pagina)",
+   "Captura con pasos\nSola en su línea, con los pasos debajo\n![Descripción](imagenes/archivo.png)\n1. Primer paso",
+   "Tabla\nLa línea de guiones es obligatoria\n| Columna | Columna |\n|---|---|\n| Dato | Dato |"
+  ],
+  "focos-panel": [
+   [
+    "BUTTON",
+    "Cómo funciona\n1 de 1",
+    true
+   ],
+   [
+    "BUTTON",
+    "Apartado siguiente",
+    true
+   ],
+   [
+    "BUTTON",
+    "Siguiente\nSintaxis r",
+    true
+   ],
+   [
+    "A",
+    "Guía completa",
+    true
+   ],
+   [
+    "BODY",
+    "Creador de Contenido",
+    false
+   ],
+   [
+    "A",
+    "Creador de Contenido",
+    true
+   ],
+   [
+    "BUTTON",
+    "Plegar menú",
+    true
+   ],
+   [
+    "A",
+    "Panel",
+    true
+   ]
+  ]
+ },
+ "chk": [
+  [
+   "Esc cierra primero el menú de apartados (claro-1440)",
+   true,
+   ""
+  ],
+  [
+   "panel: desplazamiento interno sin desborde de página (claro-1440)",
+   true,
+   "[True, True, False]"
+  ],
+  [
+   "panel: botón cerrar visible (claro-1440)",
+   true,
+   ""
+  ],
+  [
+   "Esc cierra el panel (claro-1440)",
+   true,
+   ""
+  ],
+  [
+   "Esc cierra primero el menú de apartados (claro-390)",
+   true,
+   ""
+  ],
+  [
+   "panel: desplazamiento interno sin desborde de página (claro-390)",
+   true,
+   "[True, True, False]"
+  ],
+  [
+   "panel: botón cerrar visible (claro-390)",
+   true,
+   ""
+  ],
+  [
+   "Esc cierra el panel (claro-390)",
+   true,
+   ""
+  ],
+  [
+   "Esc cierra primero el menú de apartados (oscuro-1440)",
+   true,
+   ""
+  ],
+  [
+   "panel: desplazamiento interno sin desborde de página (oscuro-1440)",
+   true,
+   "[True, True, False]"
+  ],
+  [
+   "panel: botón cerrar visible (oscuro-1440)",
+   true,
+   ""
+  ],
+  [
+   "Esc cierra el panel (oscuro-1440)",
+   true,
+   ""
+  ],
+  [
+   "Esc cierra primero el menú de apartados (oscuro-390)",
+   true,
+   ""
+  ],
+  [
+   "panel: desplazamiento interno sin desborde de página (oscuro-390)",
+   true,
+   "[True, True, False]"
+  ],
+  [
+   "panel: botón cerrar visible (oscuro-390)",
+   true,
+   ""
+  ],
+  [
+   "Esc cierra el panel (oscuro-390)",
+   true,
+   ""
+  ],
+  [
+   "acceso: menú lateral",
+   true,
+   ""
+  ],
+  [
+   "sintaxis rápida: copia al portapapeles",
+   true,
+   ""
+  ],
+  [
+   "velo: clic fuera cierra",
+   true,
+   ""
+  ],
+  [
+   "botón cerrar",
+   true,
+   ""
+  ],
+  [
+   "al abrir, foco en el buscador",
+   true,
+   ""
+  ],
+  [
+   "acceso: botón de la página completa",
+   true,
+   ""
+  ],
+  [
+   "creador: acceso a la guía (menú lateral)",
+   true,
+   ""
+  ],
+  [
+   "creador: página completa 200",
+   true,
+   ""
+  ],
+  [
+   "acceso: menú lateral en celular",
+   true,
+   ""
+  ],
+  [
+   "acceso: editor (claro)",
+   true,
+   ""
+  ],
+  [
+   "editor: contenido intacto tras abrir y cerrar (claro)",
+   true,
+   ""
+  ],
+  [
+   "editor: Alt+H con el cursor en el texto no escribe nada (claro)",
+   true,
+   ""
+  ],
+  [
+   "editor: velo cierra y el contenido sigue igual (claro)",
+   true,
+   ""
+  ],
+  [
+   "acceso: editor (oscuro)",
+   true,
+   ""
+  ],
+  [
+   "editor: contenido intacto tras abrir y cerrar (oscuro)",
+   true,
+   ""
+  ],
+  [
+   "editor: Alt+H con el cursor en el texto no escribe nada (oscuro)",
+   true,
+   ""
+  ],
+  [
+   "editor: velo cierra y el contenido sigue igual (oscuro)",
+   true,
+   ""
+  ]
+ ],
+ "errores": []
+}

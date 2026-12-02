@@ -122,6 +122,8 @@ Se cuentan las **pantallas y modales** del portal que tienen operación propia.
 
 ### 4.5 Estructura documental
 
+> **Migrado en la 6.5.4 (01/12/2026).** Pantalla (`livewire/content/structure`), fila de página (`admin/content/partials/pagina`), modales de sección, categoría, página y etiquetas, «Traer páginas» (ahora `x-studio.modal`), menú de la sección, ayuda fija y diálogos de eliminación en rojo. **Compartido con el editor:** `livewire/content/page-form` («Datos» de la barra del editor) se ve migrado también allí. Los demás componentes del editor (`page-editor`, `capturas`, `historial-pagina`, `comentarios-pagina`) no se tocaron. «Cómo escribir» no tiene acceso desde la estructura; se llega por el menú lateral, sin cambios.
+
 | Stitch | Blade | Livewire | Funciones que hay que conservar | Diferencias | Tipo | Compl. | Riesgos |
 |---|---|---|---|---|---|---|---|
 | `06-…/estructura_documental_expandida_*`, `…en_reordenamiento_*` | `livewire/content/structure.blade.php` (360 líneas, 194 colores), `admin/content/partials/pagina.blade.php` | `Content\Structure` | Filtros (todas, publicadas, borradores, sin capturas), expandir y colapsar, buscar, arrastrar para reordenar, menús ⋮, barra de ayuda fija | Ninguna funcional | V | A | **SortableJS** depende de `data-ordenable`, `data-padre`, `data-id` y `data-asa`: no tocarlos. El estado de Alpine (plegados, filtros) va en el elemento raíz |
@@ -131,12 +133,16 @@ Se cuentan las **pantallas y modales** del portal que tienen operación propia.
 
 ### 4.6 Cómo escribir
 
+> **Migrado en la 6.5.6 (01/12/2026).** Página completa (`admin/ayuda/escribir`) y panel lateral (`livewire/ayuda/panel`), sin desenfoque en el velo. La guía (`.documento`) conserva el aspecto del entregable. **Efecto fuera de Cómo escribir:** el panel se monta en el layout, así que se ve migrado desde el editor, el Panel, la estructura y cualquier pantalla (Alt + H). El editor en sí no cambió. El panel sigue a la izquierda (Stitch lo dibuja a la derecha).
+
 | Stitch | Blade | Livewire | Funciones que hay que conservar | Diferencias | Tipo | Compl. | Riesgos |
 |---|---|---|---|---|---|---|---|
 | `07-…/gu_a_completa_*` | `admin/ayuda/escribir.blade.php` (154 líneas) | — (`GuiaDeEscritura`) | Índice fijo con seguimiento del scroll, copiar enlace, abrir como panel y selector en móvil | Ninguna funcional | V | M | El contenido sale de un `.md` renderizado con la clase `.documento`. Ver la regla R-08 |
 | `07-…/panel_lateral_*` (5) | `livewire/ayuda/panel.blade.php` (289 líneas, 188 colores) | `Ayuda\Panel` | Apartados por h2, sintaxis rápida, buscador, Alt+H, selector vertical con flechas y Escape | Ninguna funcional | V | M | Panel de 460 px. Escape con `stopPropagation` cuando la lista está abierta |
 
 ### 4.7 Construcciones
+
+> **Migrado en la 6.5.5 (01/12/2026).** Listado (cifras encima de la tabla, después del aviso de la cola), aviso de la cola, tabla de rappasoft con sus celdas y pestañas, selector «Nueva construcción», lanzador (ahora `x-studio.modal`, el último que quedaba con `x-wire-modal-card`) y confirmación de eliminación en rojo. El lanzador se abre desde el expediente del proyecto (botón «Construir documento» y `?construir=1`, al que lleva el selector del listado); no tiene otros usos.
 
 | Stitch | Blade | Livewire | Funciones que hay que conservar | Diferencias | Tipo | Compl. | Riesgos |
 |---|---|---|---|---|---|---|---|

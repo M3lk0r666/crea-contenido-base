@@ -13,10 +13,10 @@
 
 | | |
 |---|---|
-| **Fase en curso** | 6.5.3 (Proyectos) terminada el 30/11/2026. **Esperando la validación de Alberto.** La 6.5.4 (Estructura documental) no está autorizada |
+| **Fase en curso** | Corrección de T-16 (6.5.4.9) y 6.5.5 (Construcciones) terminadas el 01/12/2026. **Esperando la validación de Alberto.** La 6.5.6 (Cómo escribir) no está autorizada |
 | **Rama** | `crea-contenido` |
-| **Último commit** | `9770350` «nuevo diseño etapa 6.5.1 ok» (hecho por Alberto). Los cambios de la 6.5.2 (aprobada) y de la 6.5.3 están **sin commit** |
-| **Pruebas** | Antes y después de la 6.5.3: **453 pasan, 10 se omiten (1 361 aserciones)** |
+| **Último commit** | `ac04841` «nuevo diseño etapas 6.5.2 y 6.5.3 ok» (hecho por Alberto). Los cambios de la 6.5.4 (aprobada), de la 6.5.4.9 y de la 6.5.5 están **sin commit** |
+| **Pruebas** | Antes y después de la 6.5.5: **453 pasan, 10 se omiten (1 361 aserciones)**. No se añadió prueba automática de T-16 (ver la sesión) |
 | **Compilación** | `npm run build` ✔ (en la copia aislada) |
 
 ## Decisiones
@@ -629,6 +629,336 @@ Funciones posteriores a Stitch: autor («Creador», `created_by`) y colaboradore
 **Pasos que tiene que dar Alberto:** `npm run build` y `php artisan view:clear`.
 
 **Recomendaciones para la 6.5.4 (Estructura documental):** reutilizar `ui-pestanas`, `ui-aviso`, `ui-tarjeta-interior` y la tarjeta de opción; `traer-paginas` a `x-studio.modal` (T-04); cuidar SortableJS (R-22) y la barra de ayuda fija (T-05).
+
+### 01/12/2026: fase 6.5.4, Estructura documental
+
+**Decisiones de Alberto sobre la 6.5.3 (01/12):** aprobados Proyectos, `ui-identidad-sm`, R-40 y R-41. Se mantienen la pestaña Equipo y las funciones posteriores a Stitch, y rappasoft sin vistas publicadas. T-11 queda resuelto en Proyectos y en la tabla del expediente de Clientes. T-13, T-14 y T-15 siguen para la revisión final. **Registrado como comportamiento anterior:** al duplicar, las variables solo se copian cuando el contenido las usa. **Registrado para revisión funcional posterior, sin tocar permisos:** `veTodoElContenido()` devuelve `true` también para el creador.
+
+**Antes de empezar (verificado):** rama `crea-contenido`, último commit `ac04841`, árbol limpio y sin `.lock`; la copia aislada coincide con el repositorio (426 archivos de `app`, `resources`, `routes`, `config`, migraciones y pruebas). Pruebas: 453 / 10 / 1 361. Se creó en la base aislada un proyecto desechable (5, «Desechable 654») con 3 secciones (una en preparación, una con nombre muy largo, una vacía), 4 categorías (una sin páginas), páginas publicadas y en borrador, con y sin capturas, y dos sin categoría. 138 capturas «antes» (`_capturas/6.5.4-antes`, con `datos.json`): estructura del desechable y del proyecto 1, documento vacío, filtros, menú, los 8 modales, los 3 diálogos y el editor, en 6 anchos, claro y oscuro, plegado y creador. Los 7 HTML de `06-estructura-documental` se dibujaron con el Tailwind local.
+
+**Inventario:**
+
+| Vista | Componente | Dónde se usa |
+|---|---|---|
+| `admin/content/index` | — | Ruta `admin.projects.content` |
+| `livewire/content/structure` | `Content\Structure` (`reordenar`, duplicar, confirmar y eliminar) | Solo la estructura |
+| `admin/content/partials/pagina` | (incluida en `structure`) | Solo la estructura |
+| `livewire/content/section-form` | `Content\SectionForm` (`seccion-crear` / `seccion-editar`) | Solo la estructura |
+| `livewire/content/category-form` | `Content\CategoryForm` (`categoria-crear` / `categoria-editar`) | Solo la estructura |
+| `livewire/content/page-form` | `Content\PageForm` (`pagina-crear` / `pagina-editar`) | Estructura **y editor** («Datos de la página») |
+| `livewire/content/traer-paginas` | `Content\TraerPaginas` (`paginas-traer`) | Solo la estructura |
+| `livewire/content/etiquetas` | `Content\Etiquetas` (`etiquetas-abrir`) | Solo la estructura |
+
+**Contrato de SortableJS (R-22), sin cambios:** `resources/js/app.js` crea un Sortable por cada `[data-ordenable]` (`seccion`, `categoria`, `pagina`) con `handle: '[data-asa]'`, `animation: 150`, `ghostClass: 'arrastrando'`, sin `group` (no se puede pasar un elemento de una lista a otra) y `onEnd` que envía `reordenar` con `tipo`, `padre` (`data-padre`) e `ids`. Se reinicia en `morphed` (script de la vista), `livewire:navigated` y `DOMContentLoaded`. El servidor (`Structure::reordenar` → `TieneOrden::reordenarHermanos`) solo actualiza los hermanos del grupo. Se conservaron todos los `data-id`, `data-ordenable`, `data-padre`, `data-asa`, `data-plegable`, `data-buscar`, `data-estado`, `data-capturas`, los `wire:key` y el orden de los nodos (verificado comparando la lista de atributos antes y después).
+
+#### 6.5.4.1 Pantalla principal
+
+- Título `headline-lg` con la versión en `ui-etiqueta` mono; descripción `body-md`; conteo (secciones, páginas, en borrador) en una caja con filete; «Ver el documento», «Etiquetas» y «Nueva sección» con `x-button` (mismos permisos y eventos).
+- Documento vacío: tarjeta con filete discontinuo, `ui-icono-caja-md` y «Crear la primera sección».
+- Barra de filtros en `ui-tarjeta`: buscador `ui-control-buscador`, estados en `ui-segmentado` (radios con `aria-checked` de Alpine), «Sin capturas» (`aria-pressed`), Expandir y Colapsar. Sin coincidencias: tarjeta discontinua con `ui-enlace` «Quitar filtros».
+
+#### 6.5.4.2 Secciones y jerarquía
+
+- Sección en `ui-tarjeta` con cabecera en `background`, asa, plegar, `ui-icono-caja-md`, número, nombre `title-md`, estado en `ui-insignia` con punto, datos (páginas, borradores, identificador mono, última actualización) y descripción. «Categoría» y «Página» en `x-button` secundario compacto; menú «⋮».
+- Categorías como filas separadas por filete, con su número y conteo; páginas sangradas debajo. Sin categoría en una caja discontinua. «Sin páginas todavía» y «Sección vacía» se conservan.
+
+#### 6.5.4.3 Páginas, categorías y etiquetas
+
+- Fila de página: asa, icono (artículo o borrador), número mono, título (enlace al editor si tiene permiso), resumen, estado, capturas y acciones (Escribir, Datos, duplicar, eliminar). Mismos `data-*` para el buscador y los filtros.
+
+#### 6.5.4.4 Arrastre y reordenamiento
+
+- JavaScript y métodos de persistencia **sin tocar**. Solo se pintó el hueco de arrastre (`.arrastrando`, fuera de `@layer`, regla R-42). La ayuda fija tiene el contenedor con `pointer-events: none`: no intercepta el puntero.
+
+#### 6.5.4.5 Formularios y modales
+
+- Sección, categoría y página: `ui-segmentado` para el estado, `ui-control` / `ui-control-con-icono`, `ui-ayuda`, sugerencias de etiquetas como píldoras, plantillas como tarjetas de opción con `ui-check`, pie con `x-button` y aviso de errores en `ui-error`. Mismos campos y validaciones.
+- Etiquetas: `ui-aviso-info`, lista con filetes, etiqueta en `ui-insignia-marca`, conteo en `ui-insignia`, renombrar y quitar con `ui-accion`. «Quitar» sigue sin confirmación, como antes.
+- Eliminación: `Structure.php` cambió solo la presentación de los 3 diálogos (`'icon' => 'error'`, `'color' => 'negative'`, R-39). Textos y consecuencias iguales.
+
+#### 6.5.4.6 Traer páginas
+
+- Lo usa solo la estructura (evento `paginas-traer` desde el menú de la sección). Pasó de `x-wire-modal-card` a `x-studio.modal`: origen con `x-studio.campo` + `ui-control`, buscador, lista con `ui-check`, vacío con `ui-vacio`, contador, botones con `x-button`. La copia sigue siendo del `Duplicador`.
+
+#### 6.5.4.7 Menús
+
+- Menú de la sección con `ui-menu`, `ui-menu-item`, `ui-menu-separador` y `ui-menu-item-peligro` (primer uso en un módulo). Mismas opciones, posición (abajo a la derecha), apertura con clic o Enter y cierre con clic fuera o Escape.
+
+#### 6.5.4.8 Barra de ayuda e integración
+
+- Ahora usa `lg:left-ui-sidebar` y `lg:[.menu-plegado_&]:left-ui-sidebar-plegado` (antes `lg:left-60` / `left-16`, de antes del shell). Aspecto: píldora en `surface` con filete y sombra.
+
+**Patrones nuevos:** ninguno. Reglas nuevas R-42 y R-43.
+
+**Diferencias justificadas respecto a Stitch:**
+
+- Título `headline-lg` (R-36); Stitch usa Playfair.
+- Ayuda fija clara en modo claro (Stitch la dibuja oscura): no hay token de superficie invertida (D-02).
+- El hueco de arrastre es el de SortableJS (contorno discontinuo sobre `primary-soft`). Stitch dibuja además una línea de inserción y el rótulo «Posición original», que no existen en el aplicativo.
+- Se conserva el campo «Ejemplo del buscador» del modal de sección, que Stitch no dibuja.
+
+**Comportamientos anteriores encontrados (sin corregir, ver T-16 y T-17):**
+
+- **T-16:** el orden de secciones puede guardarse mal cuando una categoría o página tiene el mismo número que una sección, porque el JavaScript envía también los `data-id` anidados. Reproducido en la base aislada.
+- **T-17:** el orden de las páginas «Sin categoría» no se guarda; la lista vuelve a su orden al soltar. Mismo resultado con el código anterior.
+
+**T-11 en Estructura documental:** resuelto en la pantalla, la barra, las filas, el menú, los 5 modales y la ayuda fija: 0 clases de color sueltas.
+
+**T-05:** la ayuda fija ya usa las medidas del shell; no tapa la barra superior (queda a 16 px del borde inferior), queda centrada en el área de trabajo con el menú abierto y plegado, y no tapa la última sección al final del desplazamiento (el `pb-16` de la lista se conserva). En celular sigue oculta, como antes.
+
+**Verificaciones:**
+
+| Comprobación | Resultado |
+|---|---|
+| `npm run build` | ✔ |
+| Pruebas | ✔ 453 / 10 / 1 361, igual que antes |
+| Estructura y datos | ✔ En las 38 pantallas capturadas, mismo texto numérico (sin los tiempos relativos) y el mismo orden de `data-id` antes y después |
+| Secciones | ✔ Valida el nombre; crea con descripción, estado «En preparación», ejemplo del buscador e identificador automático; edita; duplica desde el menú |
+| Categorías | ✔ Crea, edita (identificador automático) |
+| Páginas | ✔ Valida el título; categoría preseleccionada; crea con estado, etiquetas (escritas y sugeridas), plantilla y ruta; «Datos» precarga y pasa a «Sin categoría»; duplica; «Escribir» abre el editor (200) |
+| Etiquetas | ✔ Renombra en todas las páginas y quita |
+| Arrastre | ✔ Página dentro de su categoría (11,12,13 → 12,13,11), categoría dentro de su sección (7,8,9 → 9,7,8) y sección (5,6,7 → 5,7,6): cambia el orden visual, aparece «Orden actualizado», persiste al recargar, sin duplicados ni pérdidas. No se puede pasar una página a otra categoría (la base no cambia). Páginas sin categoría: ver T-17 |
+| Filtros | ✔ Buscar, sin coincidencias + «Quitar filtros», Borradores, Sin capturas, Colapsar y Expandir |
+| Menú | ✔ Abre con Enter, 4 opciones, dentro de la ventana, Escape lo cierra; no queda recortado |
+| Eliminación | ✔ Página, categoría y sección: botón rojo, textos iguales, cancelar no borra, confirmar borra (solo desechables) |
+| Traer páginas | ✔ Sin elegir avisa «Nada que traer»; lista las 5 páginas del proyecto 1; el buscador filtra; trae 2 al final de la sección, sin categoría, con el aviso «2 páginas traídas»; las páginas de origen quedan idénticas (id, título, sección, categoría, posición, contenido y fecha). El contador de elegidas aparece hasta la siguiente petición (`wire:model` diferido, anterior) |
+| Accesos | ✔ Editor (Escribir, 200), Vista previa (200), Cómo escribir por el menú lateral (200) |
+| Permisos | ✔ Admin y creador asignado ven asas, «Nueva sección» y menú; sin cambios de reglas |
+| Teclado y contraste | ✔ Menú, segmentado, plegar, filtros y modales con teclado; foco visible. Contrastes 5.4 a 12.6 en claro y oscuro. Las asas no se enfocan con teclado (anterior: no hay reordenamiento por teclado) |
+| Resoluciones | ✔ 1366, 1440, 1920, 2560, 3840 y 390, claro y oscuro, plegado y creador: sin desbordes; nombres largos recortados con «…»; modales con desplazamiento interno y pie a la vista. 4K, fluido (T-15) |
+| Errores de JavaScript | 0 |
+| Otros módulos | ✔ Pruebas funcionales del Panel y de Proyectos sin fallos. El modal «Datos de la página» del editor se ve migrado (es el mismo componente) |
+| CSS compilado | 0 reglas cambiadas; 14 nuevas (tokens y `.arrastrando`), 30 utilidades viejas quitadas. Ninguna alcanza a `.documento` |
+| Entregable | Con los datos y el orden originales (base restaurada): HTML idéntico byte a byte y PDF igual página por página, con y sin los cambios |
+| Comparación | `_capturas/6.5.4-despues/comparativa-*.webp`: PNG anterior, Stitch, antes y después |
+
+**Base de datos:** la copia aislada se restauró al terminar; se borraron los archivos de medios, construcciones e importaciones de prueba.
+
+**Pasos que tiene que dar Alberto:** `npm run build` y `php artisan view:clear`.
+
+**Recomendaciones para la 6.5.5 (Construcciones):** lanzador a `x-studio.modal` (último `x-wire-modal-card`, T-04); tabla con `EstiloDeTabla` y los patrones de Proyectos; decidir antes T-16 (una línea de JS) si se autoriza.
+
+### 01/12/2026: corrección de T-16 (6.5.4.9) y fase 6.5.5, Construcciones
+
+**Decisiones de Alberto sobre la 6.5.4 (01/12):** aprobada la migración de Estructura documental, R-42 y R-43; T-05 y T-11 resueltos en Estructura; aprobado el efecto sobre «Datos de la página» del editor. Autorizada **solo** la corrección de T-16. T-17: investigar sin corregir. Registrar el contador de «Traer páginas» (T-22) y la falta de reordenamiento con teclado (T-23). T-13, T-14 y T-15 siguen pendientes; `oscuro-puente.css` se conserva.
+
+**Antes de empezar (verificado):** rama `crea-contenido`, último commit `ac04841`, con los 16 cambios de la 6.5.4 sin commit (se conservaron); la copia aislada coincide con el repositorio. Pruebas: 453 / 10 / 1 361.
+
+#### 6.5.4.9 Corrección de T-16 (excepción funcional autorizada)
+
+**Comprobaciones previas:**
+
+1. Las secciones son hijos directos de `<ol data-ordenable="seccion">` (cada `<li data-id>`).
+2. El selector está en un solo sitio: el `onEnd` compartido de `window.iniciarOrdenables` en `resources/js/app.js`, que usan las tres listas (secciones, categorías y páginas). No hay otros usos.
+3. Para no tocar categorías ni páginas, la corrección se condiciona a `lista.dataset.ordenable === 'seccion'`.
+4. Datos de prueba en la base aislada: un proyecto desechable con secciones 5 a 8, categorías 7, 8, 9, 11 y 12 (las 7 y 8 coinciden con secciones; las 11 y 12 con páginas) y páginas 11 a 20.
+
+**Cambio (una condición en `resources/js/app.js`):**
+
+```js
+const filas = lista.dataset.ordenable === 'seccion'
+    ? lista.querySelectorAll(':scope > [data-id]')
+    : lista.querySelectorAll('[data-id]');
+const ids = [...filas].map((fila) => fila.dataset.id);
+```
+
+**Reproducción antes y después** (el DOM se reordena como lo deja SortableJS y se ejecuta el `onEnd` real de la instancia; se capturan los ids que recibe Livewire y el orden guardado tras recargar; más un arrastre real con el ratón):
+
+| Caso | Esperado | Antes: guardado | Después: enviado = guardado |
+|---|---|---|---|
+| Última sección al principio | 8,5,6,7 | ✘ 5,8,6,7 | ✔ 8,5,6,7 |
+| Primera sección al final | 6,7,8,5 | ✘ 6,5,7,8 | ✔ 6,7,8,5 |
+| Intermedias (B ↔ C) | 6,8,7,5 | ✘ 6,5,7,8 | ✔ 6,8,7,5 |
+| Sección 7 (= categoría 7) al principio | 7,5,6,8 | ✘ 5,7,6,8 | ✔ 7,5,6,8 |
+| Arrastre real: C sobre B | 5,7,6,8 | ✔ (por casualidad) | ✔ |
+| Categorías de A: A5 (12 = página 12) al principio | 12,7,8,9,11 | ✘ 7,12,8,9,11 | ✘ igual: **T-18**, fuera del alcance autorizado |
+| Páginas de A1: invertir | 13,12,11 | ✔ | ✔ |
+| Páginas sin categoría | 17,16 | ✘ 16,17 | ✘ igual: **T-17** |
+
+Antes se enviaban 20 ids para 4 secciones; ahora solo los 4 de las secciones. En todos los reordenamientos de secciones, cada sección conserva sus categorías y páginas (comparado en la base). Sin duplicados ni pérdidas; no se puede pasar un elemento de una lista a otra. 0 errores de JavaScript. Resultados en `_capturas/6.5.5-antes/t16-reproduccion.json` y `_capturas/6.5.5-despues/t16-*.json`.
+
+**Prueba de regresión:** la infraestructura de pruebas es solo PHP (PHPUnit); no hay ejecutor de JavaScript ni navegador en las pruebas, y añadirlos sería una dependencia nueva. **Procedimiento reproducible en navegador:** con un proyecto que tenga una categoría con el mismo número que una sección, arrastrar la última sección al principio y recargar: el orden debe mantenerse. El script usado está descrito arriba (DOM + `onEnd` real + recarga).
+
+**T-17 (investigado, sin corregir):** causa, archivos y riesgos en `PLAN_IMPLEMENTACION.md`, riesgo T-17. La corrección de T-16 no lo resuelve.
+
+Suite completa después de la corrección: 453 / 10 / 1 361. Pruebas funcionales de la estructura (6.5.4) sin fallos. Una de sus comprobaciones se ajustó: «no se puede pasar una página a otra categoría» ahora compara a qué categoría pertenece cada página; antes comparaba también el orden, y SortableJS deja la página al final de su propia lista cuando se suelta fuera.
+
+#### 6.5.5 Construcciones
+
+**Inventario:** `admin/builds/index` (cabecera, selector «Nueva construcción», orden aviso → cifras → tabla); `livewire/builds/aviso-de-la-cola` (`AvisoDeLaCola`, rescata al montarse); `livewire/builds/resumen`; `Builds\Table` con `admin/builds/partials/{archivo,proyecto,cuando,diagnostico,acciones,pestanas}`; `livewire/builds/launcher` (`Builds\Launcher`, evento `construccion-abrir`), que solo se monta en el expediente del proyecto (botón «Construir documento» y `?construir=1`).
+
+**Estados reales:** `BuildStatus` = `en_cola`, `construyendo`, `lista`, `fallida`; más los avisos de cada construcción y si el archivo existe o se depuró.
+
+**Datos de prueba (base aislada):** con el motor real se construyeron en un proyecto desechable los 4 formatos, una construcción a la que se borró el archivo y otra depurada (`depurar()`); con la cola en `database` se encolaron dos, una con `created_at` envejecido 15 minutos y los trabajos con `available_at` envejecido 5 minutos (para reproducir el rescate y la cola detenida sin esperar). 70 capturas «antes» con la cola síncrona y 6 con la cola en `database` (`_capturas/6.5.5-antes`).
+
+##### 6.5.5.1 a 6.5.5.3 Listado, tabla y selector
+
+- Título `headline-lg` con el conteo en `ui-insignia`; descripción; «Nueva construcción» con `x-button` y el desplegable en `ui-menu` (mismo filtro a partir de 7 proyectos, mismo enlace `?construir=1`). En celular el desplegable se salía por la izquierda (anterior): ahora se abre hacia la derecha.
+- Cifras encima de la tabla con la tarjeta de métrica (mismos datos y notas), montadas **después** del aviso de la cola, que sigue antes de la tabla.
+- Celdas y estados según la tabla de `DESIGN_SYSTEM.md` (Construcciones). Acciones de fila sin cambios (ya eran `ui-accion`). Consultas, filtros, orden, paginación, columnas y permisos, iguales. `Builds/Table.php`: solo la confirmación en rojo (R-39). Sin vistas de rappasoft publicadas.
+
+##### 6.5.5.4 a 6.5.5.8 Lanzador, formatos, avisos, recientes y acciones
+
+- Lanzador en `x-studio.modal` (2xl): Escape, clic en el velo, cerrar, mismo sondeo cada 2 s mientras hay una construcción en proceso, mismos enlaces (`modo`, `comprimirImagenes`, `construir`, `refrescar`) y el botón deshabilitado si no se puede construir o hay una en marcha. «Ver todas las construcciones» a la izquierda del pie.
+- Formatos con sus nombres y descripciones reales, como tarjetas de opción; formato inicial el del proyecto; «Reducir las capturas grandes» solo en los formatos para el cliente que no son PDF; en PDF, el texto «se reducen siempre»; en Markdown, el aviso de que lleva borradores.
+- Avisos con `ui-aviso` (textos y condiciones iguales). Construcciones recientes como lista con «Descargar».
+
+**Ya no queda ningún `x-wire-modal-card`** en las vistas (solo se menciona en comentarios).
+
+**Diferencias justificadas respecto a Stitch:**
+
+- Título `headline-lg` (R-36).
+- Sin las etiquetas «HTML / ZIP / PDF / MD» de las tarjetas de formato del lanzador: no existen en el aplicativo.
+- Pestañas por formato con iconos en lugar de puntos de color.
+- El icono del lanzador junto al título y el interruptor reestilizado no se añadieron (el modal compartido no lleva icono; el interruptor es el de WireUI).
+
+**T-11 en Construcciones:** resuelto (0 clases de color sueltas en sus vistas).
+
+**Verificaciones:**
+
+| Comprobación | Resultado |
+|---|---|
+| `npm run build` y pruebas | ✔ / ✔ 453 / 10 / 1 361 |
+| T-16 de nuevo al final | ✔ Mismos resultados que después de la corrección |
+| Listado | ✔ Aviso de rescate y la construcción rescatada en «Falló»; 10 filas; búsqueda; las 5 pestañas con su conteo; filtro por cliente; orden por fecha; página 2; 25 por página |
+| Filas sin archivo | ✔ Sin descargar ni copiar enlace, con eliminar; descargarlas responde 404 (como antes) |
+| Selector de proyecto | ✔ 5 proyectos construibles, Escape lo cierra, el enlace abre el expediente con el lanzador abierto; con teclado (Tab + Enter) |
+| Accesos al lanzador | ✔ `?construir=1` y el botón del expediente; Escape y velo lo cierran |
+| Formatos y opciones | ✔ Se construyó con el lanzador en los 4 formatos: HTML (abre, sin las páginas en borrador), ZIP con imágenes (`index.html`), PDF (`%PDF`), Markdown en ZIP (con borradores); «Reducir» se guarda; formato inicial correcto; flechas del teclado cambian el formato |
+| Solo lo publicado | ✔ El resumen cuenta 7 de 10 páginas; el HTML no lleva la página en borrador |
+| Avisos | ✔ Advertencias (9 puntos), impedimentos con el botón deshabilitado (proyecto sin publicar), «Sin pendientes», en cola, aviso de `queue:work` a los 25 s, cola detenida, construcción dada por perdida. **«Construyendo» solo se revisó en el código y en la insignia:** el worker terminó antes de poder verlo |
+| Recientes y expediente | ✔ Recientes con «Descargar»; el bloque «Construcción y entrega» muestra la última y «Descargar la última» |
+| Eliminación | ✔ Botón rojo, mismo texto; cancelar no toca registro ni archivo; confirmar borra registro y archivo (desechables) |
+| Permisos | ✔ Sin cambios: el creador ve el listado, «Nueva construcción», descargar y eliminar, como antes |
+| Teclado, contraste | ✔ Foco visible en el desplegable, en las tarjetas de formato y en los modales. Contrastes 5.9 a 14.6 |
+| Resoluciones | ✔ 6 anchos, claro y oscuro, plegado y creador: sin desbordes; nombres de archivo recortados con «…» y tabla con desplazamiento propio en celular |
+| Errores de JavaScript | 0 |
+| Otros módulos | ✔ Pruebas funcionales del Panel, Clientes, Proyectos y Estructura sin fallos |
+| CSS compilado | 0 reglas cambiadas; 2 nuevas (`ui-insignia-error`, `border-ui-warning/25`), 23 utilidades viejas quitadas |
+
+**Entregables, con los mismos datos y opciones, antes y después:**
+
+| Archivo | Resultado |
+|---|---|
+| HTML autocontenido (normal y con capturas reducidas) | Idéntico byte a byte |
+| HTML + imágenes (ZIP) | Mismos archivos y mismo contenido; el ZIP en bruto difiere solo por la fecha de cada entrada (2 s de diferencia) |
+| Markdown (ZIP) | Ídem: 9 archivos (11 con imágenes) con el mismo contenido; difieren solo las fechas internas |
+| PDF | Mismas páginas, sin diferencias al compararlas como imagen |
+| Imágenes | Con dos imágenes de prueba (2400 y 800 px): incrustadas en el HTML, copiadas al ZIP y en el PDF, iguales antes y después; con «Reducir», la de 2400 px pasa a 1600 px en ambos casos |
+| 7 estilos | Netjer corporativo, Blueprint, Handbook, Knowledge Studio, Neo-brutalism, OpenDocs y Rexten corporativo: HTML idéntico byte a byte y PDF igual página por página en los 7. No se comprobaron ZIP ni Markdown por estilo (no dependen del estilo) |
+
+**Base de datos y archivos:** la copia aislada se restauró y se borraron las construcciones, imágenes e importaciones de prueba. El podado del motor (3 por formato) borró durante las pruebas los archivos antiguos del proyecto 1 **en la copia aislada**; no afecta al repositorio ni a la base operativa.
+
+**Pasos que tiene que dar Alberto:** `npm run build` (incluye el cambio de `app.js`) y `php artisan view:clear`.
+
+**Recomendaciones para la 6.5.6 (Cómo escribir):** quitar el desenfoque del panel lateral (decisión ya tomada); usar `ui-tarjeta`, `ui-aviso` y `ui-enlace`; vigilar el índice pegajoso y su umbral de 170 px (T-05) y no tocar el editor.
+
+### 01/12/2026: corrección de T-18 (6.5.5.9) y fase 6.5.6, Cómo escribir
+
+**Decisiones de Alberto sobre la 6.5.5 (01/12/2026):** aprueba Construcciones; T-16 resuelto; T-11 resuelto en Construcciones; aprueba la migración del lanzador a `x-studio.modal` (**`x-wire-modal-card` ya no tiene ningún uso en las vistas**); autoriza únicamente la corrección funcional de T-18; T-17 sigue documentado sin corregir; T-19 a T-23 pendientes; T-24 para la 7.0; T-21 pasa a **riesgo de prioridad alta**; se registra como propuesta la **fase 8.0 «estabilidad y correcciones funcionales»**, después de la validación integral, sin iniciarla.
+
+#### 6.5.5.9: corrección de T-18 (excepción funcional autorizada, regla R-44)
+
+**Comprobaciones previas:** reproducido con el proyecto desechable 5 (categorías 7, 8, 9, 11 y 12 en la sección A; páginas 11 a 20, de modo que hay categorías y páginas con el mismo número). Las categorías son hijas directas de `<ol data-ordenable="categoria" data-padre="{sección}">`. La condición de T-16 admite añadir `categoria` sin tocar otra cosa.
+
+**Corrección:** `resources/js/app.js`, en el `onEnd`: `['seccion', 'categoria'].includes(lista.dataset.ordenable)` usa `:scope > [data-id]`; la lista de páginas sigue con el selector de siempre. Comentario con la fecha de autorización. Sin cambios en el servidor, la base de datos ni el contrato del evento `reordenar`.
+
+| Caso | Esperado | Enviado antes | Guardado antes | Enviado después | Guardado después |
+|---|---|---|---|---|---|
+| A5 (id 12 = página 12) al principio | 12,7,8,9,11 | 12,7,11,12,13,8,14,15,9,11 | 7,12,8,9,11 ✘ | 12,7,8,9,11 | 12,7,8,9,11 ✔ |
+| A1 (con páginas 11-13) al final | 8,9,11,12,7 | 8,14,15,9,11,12,7,11,12,13 | 8,9,7,11,12 ✘ | 8,9,11,12,7 | 8,9,11,12,7 ✔ |
+| A4 (id 11) entre A1 y A2 | 7,11,8,9,12 | (con páginas) | ✔ por casualidad | 7,11,8,9,12 | ✔ |
+| Orden inicial | 7,8,9,11,12 | (con páginas) | ✔ | 7,8,9,11,12 | ✔ |
+| Sección B (una sola categoría) | 10 | 10,18,19 | ✔ | 10 | ✔ |
+| Secciones (T-16): primera al final, intermedia, id 7 al principio | — | — | ✔ | — | ✔ |
+| Páginas de A1: invertir | 13,12,11 | — | ✔ | 13,12,11 | ✔ |
+| Páginas sin categoría (T-17, no autorizado) | 17,16 | 17,16 | 16,17 ✘ | 17,16 | 16,17 ✘ (sin cambios, esperado) |
+| Arrastre real con el ratón | 5,7,6,8 | — | ✔ | — | ✔ |
+
+El orden se comprobó **después de recargar**. Tras la prueba, las 10 páginas siguen en su categoría y sección, las 6 categorías en su sección, sin duplicados ni pérdidas. `func654` (arrastres, restricciones entre categorías, traer páginas, etiquetas, permisos) sin fallos. 0 errores JS. Se repitió al final de la 6.5.6 con el mismo resultado.
+
+**Prueba automática:** el proyecto no tiene infraestructura de pruebas de JavaScript (ni Dusk ni Jest) y no se añadieron dependencias. **Procedimiento en el navegador** (repetible): restaurar la base con el proyecto desechable, abrir su estructura, mover una categoría con el asa al principio y otra al final, recargar y comprobar el orden. En la copia de trabajo se automatizó con Playwright (`t18.py`): reordena el DOM, llama al `onEnd` real de SortableJS, captura el evento `reordenar` y compara tras recargar.
+
+#### 6.5.6.1: inventario
+
+| Pieza | Archivo | Notas |
+|---|---|---|
+| Página completa | `admin/ayuda/escribir.blade.php` | Ruta `admin.ayuda.escribir` (`routes/admin.php`, `GuiaDeEscritura::contenido()`). Índice fijo (`sticky`, 84 px), apartado activo por desplazamiento (umbral **170 px**), selector en el celular, copiar enlace, abrir como panel, volver arriba |
+| Panel lateral | `livewire/ayuda/panel.blade.php` + `App\Livewire\Ayuda\Panel` | Vive en el layout (`<livewire:ayuda.panel />`). Se carga la primera vez que se abre. Apartados como pestañas, «Sintaxis rápida» (clic para copiar), búsqueda en el navegador, anterior y siguiente |
+| Contenido | `resources/ayuda/escribir-contenido.md` → `MarkdownRenderer` | Igual en las dos vistas, dentro de `.documento` con la hoja del entregable base. No se tocó |
+| Notas | `TiposDeNota` | El panel arma la sintaxis de las 8 notas desde ahí; solo su color es del portal |
+
+- **Compartido:** el HTML de la guía, los iconos (`GuiaDeEscritura::ICONOS`) y el evento `ayuda-abrir`. **Exclusivo de la página:** índice fijo, umbral, selector, copiar enlace. **Exclusivo del panel:** pestañas, sintaxis rápida, búsqueda, velo.
+- **Accesos:** menú lateral (escritorio y celular; botón con evento, no enlace), tarjeta del Panel (solo si no hay página para continuar), botón «Abrir como panel» de la página completa, botón «?» de la barra del editor y **Alt + H** desde cualquier pantalla. El parámetro `ancla` de `abrir()` no lo usa ningún acceso hoy.
+- **Teclado:** Alt + H abre; Esc cierra primero el menú de apartados y luego el panel; al abrir, el foco va al buscador.
+- **Dependencias del puente:** en oscuro, `.documento` conserva el papel blanco por `oscuro-puente.css` (deliberado, no se tocó). Las vistas no usaban otras reglas del puente.
+- **Contratos registrados antes de modificar:** ids de los `h2`, `href="#id"` del índice, `x-ref` (`documento`, `cuerpo`, `buscador`), `#guia-apartado`, `aria-current`, `aria-labelledby="guia-titulo"`, títulos de los botones, eventos y atajos.
+
+#### 6.5.6.2 a 6.5.6.7: migración
+
+**Página completa:** índice y tip en `ui-tarjeta`; apartado activo en `primary-soft` con la barra en `primary`; artículo en `ui-tarjeta`; etiqueta «Guía para quien redacta» en `ui-etiqueta`; título `headline-lg` (R-36); botones `ui-btn` (Copiar enlace secundario, Abrir como panel primario, como en Stitch); selector del celular con `ui-control` sobre `surface`, **sin transparencia ni desenfoque**; pie en `surface-secondary` con `kbd` del patrón del buscador. Se conservan el orden, el layout fluido, el ancho de lectura `max-w-3xl` y todas las clases que llevaba `.documento`.
+
+**Panel:** superficie `surface`, filete `border`, sombra `shadow-ui-overlay`; cabecera con `ui-icono-caja-md` y título `headline-md`; botones `ui-btn-terciario ui-btn-icono`; buscador `ui-control-buscador`; selector de apartados en `surface-secondary`; anterior y siguiente `ui-btn-secundario ui-btn-icono`; menú de apartados con `ui-menu` y `ui-menu-item`; «Regla de oro» con `ui-aviso-info`; estado vacío con `ui-vacio`; enlaces con `ui-enlace`; barras de desplazamiento `.barra-discreta`. **Velo:** `bg-ui-overlay/20`, **sin desenfoque** (antes `bg-slate-900/20 backdrop-blur-[1px]`); se dejó a la mitad del velo de los modales para no tapar lo que se escribe, como pedía su comentario. Posición (izquierda), ancho (`max-w-[520px]`), desplazamiento interno, eventos y atajos sin cambios.
+
+**Contenido y ejemplos (sintaxis rápida):** cada tarjeta separa **qué es y para qué** (arriba: nombre o insignia y explicación) de **lo que se escribe** (debajo: caja en `font-ui-mono`). Se conservaron los botones de copiar existentes; no se añadió ninguno. Las insignias de las notas pasan a las rampas del sistema, como en Stitch: consejo y comprobación `exito`, recuerda `info`, advertencia y pendiente `aviso`, detalle técnico neutra, para profundizar `marca`, paso importante `error`. El resultado visual de la guía (`.documento`) no cambió.
+
+**Patrón compartido ampliado:** `ui-control-con-icono` acepta también `select` (`:is(input, select).ui-control.ui-control-con-icono`), para el selector del celular. Todos sus usos actuales son `input`; no cambian. No hay patrones nuevos.
+
+**T-11:** página y panel sin azul marino ni índigo (0 colores sueltos en las dos vistas). El editor, que abre el panel, conserva su diseño anterior hasta la 6.6.
+
+#### 6.5.6.8: validación
+
+**Archivos modificados (4):** `resources/js/app.js` (T-18), `resources/css/app.css` (selector de `ui-control-con-icono`), `resources/views/admin/ayuda/escribir.blade.php`, `resources/views/livewire/ayuda/panel.blade.php`. Ninguno creado. Sin cambios en rutas, permisos, consultas, base de datos, `oscuro-puente.css`, estilos documentales, `MarkdownRenderer`, motor, jobs ni contenido de la guía.
+
+| Comprobación | Resultado |
+|---|---|
+| Build | ✔ |
+| Suite | ✔ 453 pasan, 10 omitidas, 1361 aserciones |
+| T-16 y T-18 al final | ✔ (tabla de arriba) |
+| Contenido de la guía antes y después | ✔ Idéntico: HTML de `.documento` en la página (16 068 caracteres) y en el panel (17 908), texto visible de la página y textos de las 14 tarjetas de sintaxis rápida (cambió su orden visual, no su texto) |
+| Índice | ✔ 10 enlaces = 10 apartados, con el menú abierto y plegado |
+| Anclas | ✔ El título queda bajo la barra superior (~112 px) en 9 de 10. El último: ver T-25 (anterior al rediseño, igual antes y después) |
+| Apartado activo al desplazar | ✔ Coincide con el último título que pasa el umbral, en todo el recorrido, abierto y plegado |
+| Umbral de 170 px | Revisado y **sin cambios**: con la barra de 52 px y `scroll-mt-28` (112 px) el título queda por encima del umbral al saltar. Solo falla en el último apartado (T-25); cambiarlo es de comportamiento y necesita autorización |
+| Índice fijo | ✔ A 84 px (barra + 2rem), no lo tapa la barra; el final de la guía se alcanza |
+| Celular | ✔ Selector con los 10 apartados; al elegir uno, el título queda bajo el selector fijo (144 px contra 104 px) |
+| Copiar enlace y Volver arriba | ✔ |
+| Accesos al panel | ✔ Menú lateral (escritorio y celular), botón de la página completa, Alt + H, barra del editor; tarjeta del Panel con el creador. Para admin la tarjeta no aparece porque hay una página para continuar (comportamiento de siempre) |
+| Teclado | ✔ Alt + H abre (también con el cursor en el editor, sin escribir una «h»); Esc cierra el menú y luego el panel; foco al buscador. Ver T-26 (sin trampa de foco, anterior) |
+| Velo y cerrar | ✔ Clic fuera y botón X cierran |
+| Desplazamiento interno | ✔ Sin desborde de la página, a 390, 1366, 1440, 1920, 2560 y 3840 px; el botón cerrar siempre visible |
+| Editor | ✔ El texto del editor no cambia al abrir y cerrar el panel (botón, Alt + H, velo), en claro y oscuro |
+| Contraste | ✔ Mínimo 4,65:1 en claro (botones primarios) y 6,46:1 en oscuro, fuera de `.documento` |
+| Foco visible | ✔ En todos los controles del panel |
+| Resoluciones | 1366×768, 1440, 1920×1080, 2560×1440, 3840×2160 y 390; claro y oscuro; menú abierto y plegado (1366). Sin desborde horizontal |
+| Errores JS | 0 |
+| Módulos anteriores | ✔ `func651`, `func652`, `func653`, `func654` sin fallos. `func655` (sobre la base de estados): un solo fallo, «construcciones recientes con Descargar» en el proyecto 1, porque los archivos de sus construcciones 11 y 12 ya no existen en el disco de la copia aislada (los podó el motor durante las pruebas de la 6.5.5). No tiene relación con esta fase |
+| Entregables | ✔ HTML autocontenido idéntico al de la 6.5.5 (normalizando fechas) y PDF con el mismo texto y las mismas 8 páginas |
+
+**Diferencias con Stitch:** el panel sigue a la **izquierda** (Stitch lo pone a la derecha; se pidió conservar la posición); el título de la página va en `headline-lg` Inter (R-36), no en Playfair; la guía conserva el aspecto del entregable (títulos con filete azul, notas de colores) porque `.documento` no se toca; la página mantiene su distribución (índice + artículo en tarjeta) en lugar de cabecera suelta sobre el fondo; no se añadieron funciones de Stitch («Copiado al portapapeles» como insignia, «Temas y bibliotecas»).
+
+**Capturas:** `_capturas/6.5.6-antes`, `6.5.6-despues` (75 capturas cada una, con sus datos en JSON) y `6.5.6-comparativas` (antes / Stitch / después: página en claro y oscuro, panel en claro y oscuro, índice desplegado y panel desde el editor).
+
+**Base de datos y archivos:** restaurada la copia aislada; borradas las construcciones, imágenes e importaciones de prueba.
+
+**Pasos que tiene que dar Alberto:** `npm run build` (incluye `app.js` y `app.css`) y `php artisan view:clear`.
+
+#### Cierre de la fase 6.5
+
+| Módulo | Estado | Pendientes que quedan |
+|---|---|---|
+| Panel (6.5.1) | Migrado, validado (`9770350`) | T-15 (4K) |
+| Clientes (6.5.2) | Migrado, validado (`ac04841`) | T-14, T-15 |
+| Proyectos (6.5.3) | Migrado, validado (`ac04841`) | T-14, T-15, `veTodoElContenido()` para revisión |
+| Estructura documental (6.5.4) | Migrado, aprobado (commit pendiente) | T-17, T-22, T-23 |
+| Construcciones (6.5.5) | Migrado, aprobado (commit pendiente) | T-19, T-20, T-21 (alta), T-24 |
+| Cómo escribir (6.5.6) | Migrado, pendiente de validación | T-25, T-26, T-27 |
+
+- **Componentes compartidos que usan los seis:** `x-button` / `ui-btn`, `ui-tarjeta`, `ui-tarjeta-interior`, `ui-insignia`, `ui-etiqueta`, `ui-enlace`, `ui-aviso`, `ui-control`, `ui-menu`, `ui-vacio`, `ui-icono-caja`, `x-studio.modal` / `seccion` / `campo`, `.ui-tabla`. `x-wire-modal-card` ya no se usa en ninguna vista.
+- **Correcciones funcionales hechas como excepción:** T-16 y T-18 (solo `app.js`).
+- **Regresiones:** ninguna detectada en las pruebas de cada módulo repetidas al cierre.
+- **Colores sueltos:** quedan en el editor (6.6) y en administración, autenticación y perfil (6.7).
+- **Recomendación para la 6.6 (editor):** dividirla en ocho entregas (ver `PLAN_IMPLEMENTACION.md`, fase 6.6). Riesgos: la vista previa (R-08, T-06), el contenido Markdown y la inserción en el cursor, las capturas, el historial (restaurar sobrescribe), los estados de guardado y el aviso de salida, y la distribución del área de trabajo (dividido y cajón con desenfoque propio).
 
 ## Vistas de rappasoft publicadas
 

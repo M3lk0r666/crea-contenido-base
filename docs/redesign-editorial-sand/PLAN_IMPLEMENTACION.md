@@ -14,9 +14,15 @@
 | 6.3 Componentes compartidos | ✔ Terminada el 29/11/2026. Validada por Alberto (commit `314d621`) |
 | 6.4 Shell y navegación | ✔ Terminada el 29/11/2026. Validada por Alberto (commit `b489e21`) |
 | 6.5.1 Panel | ✔ Terminada el 29/11/2026. Validada por Alberto (commit `9770350`) |
-| 6.5.2 Clientes | ✔ Terminada el 30/11/2026. Aprobada por Alberto el 30/11/2026 (commit pendiente) |
-| 6.5.3 Proyectos | ✔ Terminada el 30/11/2026. **Pendiente de la validación de Alberto** |
-| 6.5.4 a 6.5.6 y siguientes | Sin autorización todavía |
+| 6.5.2 Clientes | ✔ Terminada el 30/11/2026. Validada por Alberto (commit `ac04841`) |
+| 6.5.3 Proyectos | ✔ Terminada el 30/11/2026. Validada por Alberto (commit `ac04841`) |
+| 6.5.4 Estructura documental | ✔ Terminada el 01/12/2026. Aprobada por Alberto el 01/12/2026 (commit pendiente) |
+| 6.5.4.9 Corrección de T-16 | ✔ 01/12/2026. **Excepción funcional autorizada expresamente.** Aprobada por Alberto el 01/12/2026 |
+| 6.5.5 Construcciones | ✔ Terminada el 01/12/2026. Aprobada por Alberto el 01/12/2026 (commit pendiente) |
+| 6.5.5.9 Corrección de T-18 | ✔ 01/12/2026. **Excepción funcional autorizada expresamente.** Pendiente de la validación de Alberto |
+| 6.5.6 Cómo escribir | ✔ Terminada el 01/12/2026. **Pendiente de la validación de Alberto.** Cierra la fase 6.5 |
+| 6.6 y siguientes | Sin autorización todavía |
+| 8.0 Estabilidad y correcciones funcionales | **Propuesta** (01/12/2026), después de la validación integral del rediseño. No iniciada |
 
 El detalle está en `PROGRESO.md`.
 
@@ -125,13 +131,25 @@ El orden original se respeta, con tres ajustes justificados por dependencias té
 | # | Riesgo |
 |---|---|
 | T-03 | Las vistas publicadas de rappasoft dejan de recibir arreglos del paquete. Se registra cuáles se publicaron |
-| T-04 | **Paquete resuelto en la 6.5.2** (solo lo usa el expediente del cliente). **Duplicar resuelto en la 6.5.3** (`livewire/projects/duplicar` usa `x-studio.modal`; la importación desde Word ya lo usaba). Quedan lanzador (6.5.5) y traer páginas (6.5.4). Los modales que todavía usan `x-wire-modal-card` **no** heredan `x-studio.modal`. Pasarlos a `x-studio.modal` es V, pero toca su marcado: se hace en la vista de su módulo, respetando la regla R-16 |
+| T-04 | **Paquete resuelto en la 6.5.2** (solo lo usa el expediente del cliente). **Duplicar resuelto en la 6.5.3** (`livewire/projects/duplicar` usa `x-studio.modal`; la importación desde Word ya lo usaba). **Traer páginas resuelto en la 6.5.4. Lanzador resuelto en la 6.5.5:** ya no queda ningún `x-wire-modal-card` en las vistas (T-04 cerrado). Los modales que todavía usan `x-wire-modal-card` **no** heredan `x-studio.modal`. Pasarlos a `x-studio.modal` es V, pero toca su marcado: se hace en la vista de su módulo, respetando la regla R-16 |
 | T-09 | ✔ **Resuelto en la 6.3.1.** En oscuro, `oscuro-puente.css` pinta de slate **todo** `input`, `select` y `textarea` sin `bg-transparent`. **Corrección:** en la 6.2 se anotó que su regla pesa (0,1,1); en realidad pesa **(0,2,1)** (`.dark :is(input…)` más el `:where`, que no suma). La regla de casillas también pesa (0,2,1). **Solución, sin tocar el puente (regla R-27):** los controles migrados usan `:is(:root, .dark) :is(input, select, textarea).ui-control`, que pesa (0,2,1) y sale después en la hoja, así que gana en los dos modos. Verificado con capturas en claro y oscuro |
 | T-10 | ✔ **Resuelto en la 6.3.3.** Los 12 `x-wire-button` se cambiaron por `<x-button variante="…">`. El terciario usa `on-surface-muted`: 6.47:1 en claro y 7.24:1 en oscuro (antes 3.1:1) |
-| T-11 | **Panel (6.5.1), Clientes (6.5.2) y Proyectos (6.5.3) resueltos**: listado, tabla (también la del expediente del cliente), expediente, formulario, duplicar e importar quedan sin azul marino ni índigo (0 colores sueltos en sus vistas). Quedan Estructura, Construcciones, Cómo escribir, editor y administración. **Parte del shell resuelta en la 6.4.** El fondo, el menú lateral, la barra superior y sus menús ya son cálidos. Queda la parte de los módulos (6.5): sus tarjetas azul marino del puente se notan sobre el fondo cálido en oscuro. **Origen:** hasta que se migren el shell (6.4) y los módulos, en oscuro las piezas migradas (campos, modales, tablas) muestran superficies cálidas (`#211F1C`) sobre las tarjetas azul marino del puente. En claro la diferencia casi no se nota. Es transitorio |
+| T-11 | **Panel (6.5.1), Clientes (6.5.2), Proyectos (6.5.3) Estructura documental (6.5.4), Construcciones (6.5.5) y Cómo escribir (6.5.6) resueltos**: en Cómo escribir, página completa y panel lateral, sin azul marino ni índigo (la guía, `.documento`, conserva el aspecto del entregable a propósito). en Proyectos, listado, tabla (también la del expediente del cliente), expediente, formulario, duplicar e importar; en Estructura, la pantalla, sus filas, menús, los 5 modales y la ayuda fija (0 colores sueltos en sus vistas). En Construcciones, listado, cifras, aviso de la cola, tabla, selector de proyecto y lanzador. Quedan el editor y administración. **Parte del shell resuelta en la 6.4.** El fondo, el menú lateral, la barra superior y sus menús ya son cálidos. Queda la parte de los módulos (6.5): sus tarjetas azul marino del puente se notan sobre el fondo cálido en oscuro. **Origen:** hasta que se migren el shell (6.4) y los módulos, en oscuro las piezas migradas (campos, modales, tablas) muestran superficies cálidas (`#211F1C`) sobre las tarjetas azul marino del puente. En claro la diferencia casi no se nota. Es transitorio |
 | T-12 | **Encontrado en la 6.3.** Para no publicar vistas de rappasoft, lo que el paquete deja fijo (botón «Filtros», paginación, la «x» del buscador, tabla vacía, etiquetas y selectores de filtros) se pinta con CSS acotado a `.ui-tabla`, apoyado en atributos de su marcado de la **3.7.3**. Al actualizar el paquete hay que revisar esas capturas |
 | T-14 | **Registrado en la 6.5.3 para la fase 7.0, sin implementar (decisión de Alberto).** Posible token `logo-surface` (blanco fijo en los dos modos) para el fondo de los logotipos de cliente en `.ui-identidad`: hoy usan `surface`, que en oscuro es oscuro y algunos logos con transparencia pierden contraste |
 | T-15 | **Fase 7.0.** Ajustes de 4K (3840 px): los módulos migrados son fluidos y a 4K las tarjetas y tablas se estiran a todo lo ancho. No se tocó en la 6.5.3 por decisión de Alberto |
+| T-16 | ✔ **Corregido en la 6.5.4.9 (excepción funcional autorizada por Alberto el 01/12/2026).** El `onEnd` de `resources/js/app.js` enviaba todos los `data-id` de dentro de la lista, también los de categorías y páginas anidadas; un número repetido desordenaba las secciones (reproducido: se pedía `8,5,6,7` y se guardaba `5,8,6,7`). Ahora, **solo para la lista de secciones**, se envían sus hijos directos (`:scope > [data-id]`). Categorías y páginas siguen con el selector de antes. Servidor, base de datos y demás funciones sin cambios. Validación en `PROGRESO.md` |
+| T-17 | **Investigado en la 6.5.4.9, sin corregir.** El JavaScript sí envía el evento y los ids correctos (`tipo: pagina`, `padre: ''`, solo las páginas sueltas). El servidor (`Structure::reordenar`) busca `Page::where('category_id', (int) '')`, es decir `category_id = 0`, no encuentra ninguna página y sale sin guardar ni avisar; al volver a dibujarse, la lista recupera su orden. El método de persistencia sí serviría (`Page::consultaDelGrupo` agrupa por sección y categoría nula), pero el servidor no sabe de qué sección son, porque `data-padre` va vacío. **Corrección posible:** en `livewire/content/structure.blade.php`, dar a la lista suelta un identificador de su sección (por ejemplo `data-ordenable="pagina-suelta" data-padre="{id de la sección}"`), y en `Content/Structure.php` añadir ese caso: `Page::whereNull('category_id')->where('section_id', $padre)`, comprobando que la sección es del proyecto. **Riesgos:** cambia el contrato de SortableJS (R-22, R-43) y la autorización (hoy `reordenar` no comprueba que el padre sea del proyecto). La corrección de T-16 no lo resuelve |
+| T-18 | ✔ **Corregido en la 6.5.5.9 (excepción funcional autorizada por Alberto el 01/12/2026).** La lista de **categorías** enviaba también los `data-id` de sus páginas; con un número repetido se pedía `12,7,8,9,11` y se guardaba `7,12,8,9,11`. Corrección mínima en `resources/js/app.js`: la condición de `:scope > [data-id]` incluye ahora `categoria` además de `seccion`. La lista de páginas no cambió. Reproducción antes y después en `PROGRESO.md` |
+| T-19 | **Encontrado en la 6.5.5, anterior al rediseño.** La tabla de construcciones nunca dice «Archivo depurado»: `setAdditionalSelects` de `Builds/Table.php` no pide `purged_at`, así que `fueDepurada()` da siempre falso y toda construcción sin archivo sale como «Archivo borrado». Corrección posible: añadir `'builds.purged_at as purged_at'` (cambia la consulta; necesita autorización) |
+| T-20 | **Observado en la 6.5.5, anterior al rediseño.** Una construcción que el vigilante dio por perdida («Falló») sigue con su trabajo en la cola; si después se enciende el worker, la construye y queda «Lista». No se tocó el job |
+| T-21 | **Prioridad alta (decisión de Alberto, 01/12/2026): posible colisión y borrado de archivos.** **Observado en la 6.5.5 con un script de construcciones en ráfaga, anterior al rediseño.** Dos construcciones del mismo proyecto y formato en el mismo segundo comparten nombre de archivo; al podar las antiguas (se conservan 3 por formato), se borró el archivo compartido y faltaron 3 de 19 copias. Repetidas con un segundo de separación salieron bien. Causa probable, no investigada a fondo; desde la interfaz es improbable |
+| T-22 | **Registrado en la 6.5.4 para revisión funcional.** En «Traer páginas», el contador de páginas elegidas solo se actualiza con la siguiente petición (`wire:model` diferido) |
+| T-23 | **Registrado en la 6.5.4 para la revisión de accesibilidad.** No hay reordenamiento con teclado en la estructura: las asas no se enfocan |
+| T-24 | **Fase 7.0.** En el lanzador, al construir, el resultado («En cola…», el aviso de `queue:work`, «Descargar») queda al final del cuerpo desplazable del modal; con 900 px de alto hay que desplazarse para verlo (antes el modal crecía con la página). Se valoró desplazarlo solo, pero sería una función nueva |
+| T-25 | **Encontrado en la 6.5.6, anterior al rediseño, sin corregir (cambio de comportamiento).** En la página completa de Cómo escribir, al elegir en el índice el **último** apartado («Antes de entregar»), al terminar el desplazamiento el índice marca el anterior: el último título no llega al umbral de 170 px porque la página ya no puede bajar más (queda a ~458 px). Con desplazamiento manual también. Corregirlo exige cambiar la regla del apartado activo (por ejemplo, marcar el último al llegar al final): necesita autorización |
+| T-26 | **Encontrado en la 6.5.6, anterior al rediseño.** El panel lateral de Cómo escribir declara `aria-modal="true"` pero no atrapa el foco: con Tab, después de «Guía completa» el foco sale a la página de atrás. Al abrir, el foco sí va al buscador y Esc cierra. Mismo tipo que T-13; para la revisión de accesibilidad |
+| T-27 | **Decisión pendiente de la 6.5.6.** Los bloques de código de la guía se ajustan a la línea (`[&_pre]:whitespace-pre-wrap` puesto en la vista antes del rediseño) en lugar de desplazarse dentro del bloque. No desbordan la página. Cambiarlo a desplazamiento interno tocaría reglas sobre `.documento`; se dejó como estaba |
 | T-13 | **Anterior al rediseño.** Al abrir un modal de WireUI por evento, el foco se queda en la página; la trampa de foco empieza cuando el foco ya está dentro. No se cambió (sería una función nueva) |
 
 ### Fase 6.4: shell y navegación
@@ -171,11 +189,11 @@ El orden original se respeta, con tres ajustes justificados por dependencias té
 | Buscador en escritorio | resultados `md:top-12` | `md:top-11` (campo de 36 px) |
 | Panel de notificaciones en celular | `top-16` | `top-ui-topbar` |
 | Configuración, índice pegajoso | `lg:top-6`: quedaba **debajo** de la barra (anterior al rediseño) | `lg:top-[calc(theme(spacing.ui-topbar)+1.5rem)]` |
-| Barra de ayuda de la estructura | fija abajo | Sin cambio: no depende de la barra superior |
+| Barra de ayuda de la estructura | fija abajo, centrada con `lg:left-60` / plegado `left-16` | **6.5.4:** `lg:left-ui-sidebar` / plegado `lg:left-ui-sidebar-plegado` (R-34): queda centrada en el área de trabajo exacta (antes se desviaba 10 / 2 px) |
 
 ### Fase 6.5: panel y módulos operativos
 
-**Entregas (decisión de Alberto, 29/11/2026):** la fase se divide en entregas independientes, cada una con su propia autorización: 6.5.1 Panel ✔, 6.5.2 Clientes ✔, 6.5.3 Proyectos ✔, 6.5.4 Estructura documental, 6.5.5 Construcciones y 6.5.6 Cómo escribir (que incluye quitar el desenfoque de su panel lateral).
+**Entregas (decisión de Alberto, 29/11/2026):** la fase se divide en entregas independientes, cada una con su propia autorización: 6.5.1 Panel ✔, 6.5.2 Clientes ✔, 6.5.3 Proyectos ✔, 6.5.4 Estructura documental ✔, 6.5.5 Construcciones ✔ y 6.5.6 Cómo escribir ✔ (que incluye quitar el desenfoque de su panel lateral).
 
 **Tipografía de los títulos (decisión de Alberto):** `display-lg` (Playfair) **solo** en el saludo del Panel. Los títulos de Clientes, Proyectos, Construcciones y demás van en `headline-lg` (Inter), salvo que una referencia definitiva justifique otra cosa (regla R-36).
 
@@ -202,6 +220,21 @@ El orden original se respeta, con tres ajustes justificados por dependencias té
 - SortableJS (regla R-22).
 
 ### Fase 6.6: editor de contenido
+
+**Recomendación al cerrar la 6.5 (01/12/2026, sin implementar):** dividir el editor en entregas con autorización propia, en este orden:
+
+| Entrega | Alcance | Riesgo principal |
+|---|---|---|
+| 6.6.1 Inventario | Vistas, estado de Alpine (`editorMarkdown`, `conVista`), atajos (Ctrl+S, Alt+H), eventos (`ayuda-abrir`, `historial-abrir`, `notas`), guardado y avisos de salida | Contratos que no se ven: el estado de guardado y el aviso de cambios sin guardar |
+| 6.6.2 Marco y cabecera | Encabezado, migas, insignias de estado (Guardado, Publicada), botones Ver en el documento, Datos y Guardar | El botón Guardar y sus estados (cargando, guardado, error) |
+| 6.6.3 Área de trabajo | Distribución en tres paneles, control segmentado Edición / Dividido / Vista previa, cajón en pantallas chicas (hoy usa `backdrop-blur-[2px]`) | Cambiar anchos rompe el dividido; el velo propio del editor |
+| 6.6.4 Barra de herramientas y escritura | Botones de formato, textarea, contadores, aviso «Hay que revisar» | Que los botones dejen de insertar Markdown en el lugar del cursor |
+| 6.6.5 Vista previa | Solo el marco: la vista previa conserva el estilo del proyecto (R-08, T-06) | Que una regla del portal alcance a `.documento` |
+| 6.6.6 Capturas | Cajón de capturas del proyecto, subir, insertar | Subidas y el nombre de archivo insertado |
+| 6.6.7 Historial y notas | Modales de historial (restaurar) y notas de revisión | Restaurar una versión sobrescribe el texto |
+| 6.6.8 Validación | Resoluciones, claro y oscuro, entregables, Ctrl+S y aviso al salir | — |
+
+El panel de Cómo escribir ya está migrado (6.5.6) y se abre desde el editor sin tocarlo.
 
 **Archivos:** `livewire/content/page-editor`, `capturas`, `historial-pagina`, `comentarios-pagina`, `admin/content/editor`.
 
@@ -270,6 +303,21 @@ El orden original se respeta, con tres ajustes justificados por dependencias té
 - Revisión de accesibilidad: foco, contraste y navegación con teclado.
 - **Prueba de humo del entregable:** construir un documento en cada uno de los 7 estilos y comparar con una construcción anterior. Debe ser idéntico (regla R-08).
 - Alberto valida y decide la integración con `main` (merge o Pull Request). **No es parte de este plan sin su autorización.**
+
+### Fase 8.0: estabilidad y correcciones funcionales (propuesta)
+
+**Registrada como propuesta por decisión de Alberto (01/12/2026). No iniciada.** Va después de la validación integral del rediseño (fase 7). Reúne los defectos funcionales encontrados durante el rediseño que quedaron documentados sin corregir:
+
+- **T-21 (prioridad alta):** colisión de nombre de archivo de dos construcciones en el mismo segundo y borrado al podar.
+- T-17: el orden de las páginas sin categoría no se guarda.
+- T-19: la tabla de construcciones no distingue «Archivo depurado».
+- T-20: una construcción dada por perdida se construye después.
+- T-22: contador diferido en «Traer páginas».
+- T-23 y T-26: teclado y foco (reordenar con teclado; foco del panel de Cómo escribir).
+- T-25: apartado activo del último apartado de Cómo escribir.
+- T-13: foco de los modales abiertos por evento.
+
+Cada corrección seguirá la regla R-44: autorización expresa, reproducción antes y después, corrección mínima.
 
 ## Estimación
 

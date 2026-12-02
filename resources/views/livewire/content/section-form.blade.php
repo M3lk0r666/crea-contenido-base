@@ -1,10 +1,10 @@
 {{--
-    Nueva / editar sección (diseño «Creador Studio», como el modal de proyecto).
-    Sin selectores de WireUI dentro del modal: el estado va en botones segmentados.
+    Nueva / editar sección. Editorial Sand (fase 6.5.4), como el modal de proyecto.
+    Sin selectores de WireUI dentro del modal: el estado va en ui-segmentado.
+    Mismos campos, valores iniciales, validaciones y eventos.
 --}}
 @php
-    $control = 'w-full rounded-lg border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 transition-shadow focus:border-indigo-600 focus:ring-[3px] focus:ring-indigo-600/15 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100';
-    $puntos = ['activa' => 'bg-green-600', 'preparacion' => 'bg-amber-500'];
+    $puntos = ['activa' => 'bg-ui-success', 'preparacion' => 'bg-ui-warning'];
 @endphp
 <div>
     <x-studio.modal wire:model="abierto" ancho="2xl"
@@ -24,16 +24,12 @@
             <x-studio.seccion letra="B" titulo="En el documento" descripcion="Cómo aparece y cómo se enlaza.">
                 <x-studio.campo etiqueta="Estado" modelo="status"
                     ayuda="«En preparación» se muestra al cliente con esa leyenda junto al nombre.">
-                    <div class="grid h-11 grid-cols-2 gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-800" role="radiogroup">
+                    <div class="ui-segmentado grid h-ui-control w-full grid-cols-2" role="radiogroup" aria-label="Estado de la sección">
                         @foreach ($estados as $estado)
                             <button type="button" role="radio" aria-checked="{{ $status === $estado['id'] ? 'true' : 'false' }}"
                                 wire:click="$set('status', '{{ $estado['id'] }}')"
-                                @class([
-                                    'flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
-                                    'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100' => $status === $estado['id'],
-                                    'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100' => $status !== $estado['id'],
-                                ])>
-                                <span class="h-1.5 w-1.5 flex-none rounded-full {{ $puntos[$estado['id']] ?? 'bg-slate-400' }}"></span>
+                                class="flex h-full min-w-0 items-center justify-center gap-1.5 text-ui-label-lg">
+                                <span class="h-1.5 w-1.5 flex-none rounded-full {{ $puntos[$estado['id']] ?? 'bg-ui-on-surface-muted' }}" aria-hidden="true"></span>
                                 <span class="truncate">{{ $estado['name'] }}</span>
                             </button>
                         @endforeach
@@ -51,21 +47,15 @@
         </div>
 
         <x-slot name="pie">
-            <p class="mr-auto text-[13px] text-red-600 dark:text-red-400">
+            <p class="ui-error mr-auto" role="status">
                 @if ($errors->any())
-                    <i class="ri-error-warning-line"></i> Revisa lo marcado en rojo.
+                    <i class="ri-error-warning-line" aria-hidden="true"></i> Revisa lo marcado en rojo.
                 @endif
             </p>
-            <button type="button" x-on:click="close"
-                class="inline-flex h-10 items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
-                Cancelar
-            </button>
-            <button type="button" wire:click="guardar" wire:loading.attr="disabled" wire:target="guardar"
-                class="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:opacity-60 dark:focus-visible:ring-offset-slate-900">
-                <i class="ri-loader-4-line animate-spin" wire:loading wire:target="guardar"></i>
-                <i class="ri-check-line" wire:loading.remove wire:target="guardar"></i>
-                {{ $sectionId ? 'Guardar cambios' : 'Crear sección' }}
-            </button>
+            <x-button type="button" variante="secundario" etiqueta="Cancelar" x-on:click="close" />
+            <x-button type="button" variante="primario" icono="ri-check-line" cargando="guardar"
+                :etiqueta="$sectionId ? 'Guardar cambios' : 'Crear sección'"
+                wire:click="guardar" wire:loading.attr="disabled" wire:target="guardar" />
         </x-slot>
     </x-studio.modal>
 </div>

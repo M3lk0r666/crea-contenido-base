@@ -188,8 +188,8 @@ class Table extends DataTableComponent
         $this->dialog()->confirm([
             'title' => '¿Eliminar esta construcción?',
             'description' => 'Se borra el archivo del servidor. Lo que ya se entregó al cliente no se toca.',
-            'icon' => 'warning',
-            'accept' => ['label' => 'Sí, eliminar', 'method' => 'eliminar', 'params' => $id],
+            'icon' => 'error', // destructivo en rojo (R-39)
+            'accept' => ['label' => 'Sí, eliminar', 'color' => 'negative', 'method' => 'eliminar', 'params' => $id],
             'reject' => ['label' => 'Cancelar'],
         ]);
     }

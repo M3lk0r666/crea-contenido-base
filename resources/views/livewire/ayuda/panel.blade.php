@@ -1,5 +1,5 @@
 {{--
-    «Cómo escribir contenido»: la guía en un panel a la izquierda (diseño «Creador Studio»).
+    «Cómo escribir contenido»: la guía en un panel a la izquierda (Editorial Sand, fase 6.5.6).
 
     El contenido sigue saliendo de resources/ayuda/escribir-contenido.md, con
     el mismo motor del documento. Aquí cada apartado (##) se vuelve una
@@ -10,18 +10,19 @@
     $iconos = \App\Services\Ayuda\GuiaDeEscritura::ICONOS;
 
     /*
-     * Color de cada nota dentro del panel. Vive aquí y no en TiposDeNota
-     * porque son clases de Tailwind del portal, no del entregable.
+     * Insignia de cada nota dentro del panel. Vive aquí y no en TiposDeNota
+     * porque son clases del portal, no del entregable. Rampas de estado del
+     * sistema, como en la referencia de Stitch (fase 6.5.6).
      */
     $colorDeNota = [
-        'consejo' => 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
-        'recuerda' => 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300',
-        'advertencia' => 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300',
-        'tecnico' => 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-        'pendiente' => 'bg-yellow-50 text-yellow-800 dark:bg-yellow-500/10 dark:text-yellow-300',
-        'comprobacion' => 'bg-teal-50 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300',
-        'profundizar' => 'bg-violet-50 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300',
-        'paso-importante' => 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300',
+        'consejo' => 'ui-insignia ui-insignia-exito',
+        'recuerda' => 'ui-insignia ui-insignia-info',
+        'advertencia' => 'ui-insignia ui-insignia-aviso',
+        'tecnico' => 'ui-insignia',
+        'pendiente' => 'ui-insignia ui-insignia-aviso',
+        'comprobacion' => 'ui-insignia ui-insignia-exito',
+        'profundizar' => 'ui-insignia ui-insignia-marca',
+        'paso-importante' => 'ui-insignia ui-insignia-error',
     ];
 
     /*
@@ -34,7 +35,7 @@
             ltrim(\App\Services\Markdown\TiposDeNota::markdown($id), "\n"),
             $tipo['etiqueta'],
             $tipo['ayuda'],
-            $colorDeNota[$id] ?? 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+            $colorDeNota[$id] ?? 'ui-insignia',
         ])
         ->values()
         ->all();
@@ -62,11 +63,12 @@
 
 <div x-data x-on:keydown.alt.h.window.prevent="$wire.abrir()">
     @if ($abierto)
-        {{-- Velo: cierra al hacer clic fuera, sin tapar del todo lo que se escribía --}}
-        <div class="fixed inset-0 z-40 bg-slate-900/20 backdrop-blur-[1px]" wire:click="cerrar" aria-hidden="true"></div>
+        {{-- Velo: cierra al hacer clic fuera, sin tapar del todo lo que se escribía.
+             Color del velo del sistema a la mitad de su opacidad y sin desenfoque. --}}
+        <div class="fixed inset-0 z-40 bg-ui-overlay/20" wire:click="cerrar" aria-hidden="true"></div>
 
         <aside role="dialog" aria-modal="true" aria-labelledby="guia-titulo"
-            class="fixed inset-y-0 left-0 z-50 flex w-full max-w-[520px] flex-col border-r border-slate-200 bg-white shadow-[0_20px_25px_-5px_rgba(15,23,42,0.1),0_8px_10px_-6px_rgba(15,23,42,0.04)] dark:border-slate-700 dark:bg-slate-900"
+            class="fixed inset-y-0 left-0 z-50 flex w-full max-w-[520px] flex-col border-r border-ui-border bg-ui-surface text-ui-on-surface shadow-ui-overlay"
             x-data="{
                 actual: @js($primera),
                 menu: false,
@@ -143,107 +145,107 @@
             "
             x-on:keydown.escape.window="$wire.cerrar()">
 
-            <header class="flex-none space-y-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+            <header class="flex-none space-y-3 border-b border-ui-border px-5 py-4">
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex min-w-0 items-center gap-3">
-                        <span class="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300">
-                            <i class="ri-book-open-line text-lg"></i>
+                        <span class="ui-icono-caja ui-icono-caja-md">
+                            <i class="ri-book-open-line" aria-hidden="true"></i>
                         </span>
                         <div class="min-w-0">
-                            <h2 id="guia-titulo" class="truncate text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">Cómo escribir contenido</h2>
-                            <p class="truncate text-[13px] text-slate-500 dark:text-slate-400">Consulta rápida, sin salir de la página.</p>
+                            <h2 id="guia-titulo" class="truncate text-ui-headline-md text-ui-on-surface">Cómo escribir contenido</h2>
+                            <p class="truncate text-ui-body-sm text-ui-on-surface-muted">Consulta rápida, sin salir de la página.</p>
                         </div>
                     </div>
 
                     <div class="flex flex-none items-center gap-1">
                         <a href="{{ route('admin.ayuda.escribir') }}" target="_blank" rel="noopener" title="Abrir en una pestaña"
-                            class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100">
-                            <span class="sr-only">Abrir en una pestaña</span><i class="ri-external-link-line text-lg"></i>
+                            class="ui-btn ui-btn-terciario ui-btn-icono">
+                            <span class="sr-only">Abrir en una pestaña</span><i class="ri-external-link-line" aria-hidden="true"></i>
                         </a>
                         <button type="button" wire:click="cerrar" title="Cerrar (Esc)"
-                            class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100">
-                            <span class="sr-only">Cerrar</span><i class="ri-close-line text-xl"></i>
+                            class="ui-btn ui-btn-terciario ui-btn-icono">
+                            <span class="sr-only">Cerrar</span><i class="ri-close-line" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
 
                 <div class="relative">
-                    <i class="ri-search-line pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <i class="ri-search-line pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ui-on-surface-muted" aria-hidden="true"></i>
                     <input type="search" x-ref="buscador" x-model.debounce.200ms="buscar" placeholder="Buscar en la guía: capturas, tabla, enlace…" aria-label="Buscar en la guía"
-                        class="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 transition-shadow focus:border-indigo-600 focus:bg-white focus:ring-[3px] focus:ring-indigo-600/15 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900">
+                        class="ui-control ui-control-buscador ui-control-con-icono">
                 </div>
             </header>
 
             {{-- Apartados: un selector vertical en vez de una tira que obliga a desplazarse de lado --}}
             @if ($indice)
-                <div x-show="buscar.trim() === ''" class="relative flex flex-none items-center gap-2 border-b border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-800/40"
+                <div x-show="buscar.trim() === ''" class="relative flex flex-none items-center gap-2 border-b border-ui-border bg-ui-surface-secondary px-3 py-2"
                     x-on:click.outside="menu = false"
                     x-on:keydown.escape="if (menu) { menu = false; $event.stopPropagation() }">
                     <button type="button" x-on:click="menu = ! menu" x-bind:aria-expanded="menu" aria-haspopup="true"
-                        class="flex h-10 min-w-0 flex-1 items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3 text-left shadow-sm transition-colors hover:border-slate-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600">
-                        <i class="text-base text-indigo-600 dark:text-indigo-400" x-bind:class="apartado().icono"></i>
-                        <span class="min-w-0 flex-1 truncate text-sm font-medium text-slate-900 dark:text-slate-100" x-text="apartado().titulo"></span>
-                        <span class="flex-none text-xs tabular-nums text-slate-400" x-text="(posicion() + 1) + ' de ' + apartados.length"></span>
-                        <i class="ri-arrow-down-s-line flex-none text-lg text-slate-400 transition-transform" x-bind:class="menu ? 'rotate-180' : ''"></i>
+                        class="flex h-9 min-w-0 flex-1 items-center gap-2.5 rounded-ui-sm border border-ui-border bg-ui-surface px-3 text-left transition-colors duration-ui-state hover:border-ui-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary">
+                        <i class="text-base text-ui-primary-text" aria-hidden="true" x-bind:class="apartado().icono"></i>
+                        <span class="min-w-0 flex-1 truncate text-ui-label-lg text-ui-on-surface" x-text="apartado().titulo"></span>
+                        <span class="flex-none font-ui-mono text-ui-mono-sm tabular-nums text-ui-on-surface-muted" x-text="(posicion() + 1) + ' de ' + apartados.length"></span>
+                        <i class="ri-arrow-down-s-line flex-none text-lg text-ui-on-surface-muted transition-transform" aria-hidden="true" x-bind:class="menu ? 'rotate-180' : ''"></i>
                     </button>
 
                     <button type="button" x-on:click="mover(-1)" x-bind:disabled="posicion() === 0" title="Apartado anterior"
-                        class="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:opacity-40 disabled:hover:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800">
-                        <span class="sr-only">Apartado anterior</span><i class="ri-arrow-left-s-line text-lg"></i>
+                        class="ui-btn ui-btn-secundario ui-btn-icono">
+                        <span class="sr-only">Apartado anterior</span><i class="ri-arrow-left-s-line" aria-hidden="true"></i>
                     </button>
                     <button type="button" x-on:click="mover(1)" x-bind:disabled="posicion() === apartados.length - 1" title="Apartado siguiente"
-                        class="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:opacity-40 disabled:hover:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800">
-                        <span class="sr-only">Apartado siguiente</span><i class="ri-arrow-right-s-line text-lg"></i>
+                        class="ui-btn ui-btn-secundario ui-btn-icono">
+                        <span class="sr-only">Apartado siguiente</span><i class="ri-arrow-right-s-line" aria-hidden="true"></i>
                     </button>
 
                     {{-- La lista completa, de arriba abajo --}}
                     <div x-show="menu" x-cloak x-transition.opacity.duration.100ms
-                        class="absolute inset-x-3 top-full z-20 mt-1 max-h-[65vh] overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 shadow-[0_10px_15px_-3px_rgba(15,23,42,0.08),0_4px_6px_-4px_rgba(15,23,42,0.04)] dark:border-slate-700 dark:bg-slate-900"
+                        class="ui-menu barra-discreta absolute inset-x-3 top-full z-20 mt-1 max-h-[65vh] overflow-y-auto"
                         role="menu" aria-label="Apartados de la guía">
                         <template x-for="(a, i) in apartados" :key="a.id">
                             <button type="button" role="menuitem" x-on:click="ir(a.id); menu = false"
                                 x-bind:aria-current="actual === a.id"
-                                x-bind:class="actual === a.id
-                                    ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
-                                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'"
-                                class="flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left text-[13px] transition-colors">
-                                <span class="w-5 flex-none text-right text-xs tabular-nums text-slate-400" x-text="i + 1"></span>
-                                <i class="flex-none text-base" x-bind:class="a.icono"></i>
-                                <span class="min-w-0 flex-1 truncate font-medium" x-text="a.titulo"></span>
-                                <i x-show="actual === a.id" class="ri-check-line flex-none text-base"></i>
+                                x-bind:class="actual === a.id ? 'bg-ui-primary-soft text-ui-on-primary-soft [&>i]:text-ui-on-primary-soft' : ''"
+                                class="ui-menu-item gap-3 py-2">
+                                <span class="w-5 flex-none text-right font-ui-mono text-ui-mono-sm tabular-nums text-ui-on-surface-muted" x-text="i + 1"></span>
+                                <i class="flex-none" aria-hidden="true" x-bind:class="a.icono"></i>
+                                <span class="min-w-0 flex-1 truncate" x-text="a.titulo"></span>
+                                <i x-show="actual === a.id" class="ri-check-line flex-none" aria-hidden="true"></i>
                             </button>
                         </template>
                     </div>
                 </div>
             @endif
 
-            <div class="min-h-0 flex-1 overflow-y-auto px-5 py-5" x-ref="cuerpo" tabindex="-1">
+            <div class="barra-discreta min-h-0 flex-1 overflow-y-auto px-5 py-5 focus:outline-none" x-ref="cuerpo" tabindex="-1">
                 {{-- Sintaxis rápida: clic para copiar --}}
                 <section x-show="actual === '__atajos' && buscar.trim() === ''" x-cloak class="space-y-3">
-                    <h3 class="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">Sintaxis rápida</h3>
-                    <div class="flex items-start gap-3 rounded-lg border border-indigo-100 bg-indigo-50/70 px-4 py-3 text-[13px] text-slate-700 dark:border-indigo-500/20 dark:bg-indigo-500/10 dark:text-slate-300">
-                        <i class="ri-information-line mt-0.5 text-base text-indigo-600 dark:text-indigo-300"></i>
-                        <p><strong class="font-semibold text-slate-900 dark:text-slate-100">Regla de oro:</strong> una página es una tarea. Da clic en un ejemplo para copiarlo y pégalo en el editor.</p>
+                    <h3 class="text-ui-title-md text-ui-on-surface">Sintaxis rápida</h3>
+                    <div class="ui-aviso ui-aviso-info">
+                        <i class="ri-information-line" aria-hidden="true"></i>
+                        <p><strong class="font-semibold">Regla de oro:</strong> una página es una tarea. Da clic en un ejemplo para copiarlo y pégalo en el editor.</p>
                     </div>
 
                     <ul class="space-y-2">
                         @foreach ($atajos as $i => [$codigo, $nombre, $para, $pildora])
                             <li>
                                 <button type="button" x-on:click="copiar(@js($codigo), {{ $i }})"
-                                    class="group flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-left transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-indigo-500/60 dark:hover:bg-indigo-500/5">
-                                    <code class="min-w-0 whitespace-pre-wrap break-words font-mono text-xs text-indigo-700 dark:text-indigo-300">{{ $codigo }}</code>
-                                    <span class="flex flex-none items-center gap-2">
-                                        <span class="text-right">
+                                    class="group flex w-full items-start justify-between gap-3 rounded-ui border border-ui-border bg-ui-surface px-3 py-2.5 text-left transition-colors duration-ui-state hover:border-ui-primary hover:bg-ui-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary">
+                                    <span class="min-w-0 flex-1 space-y-1.5">
+                                        {{-- Qué es y para qué se usa --}}
+                                        <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
                                             @if ($pildora)
-                                                <span class="inline-flex h-6 items-center rounded-full px-2.5 text-xs font-semibold {{ $pildora }}">{{ $nombre }}</span>
+                                                <span class="{{ $pildora }}">{{ $nombre }}</span>
                                             @else
-                                                <span class="block text-xs font-medium text-slate-900 dark:text-slate-100">{{ $nombre }}</span>
+                                                <span class="text-ui-title-sm text-ui-on-surface">{{ $nombre }}</span>
                                             @endif
-                                            <span class="block text-[11px] text-slate-500 dark:text-slate-400">{{ $para }}</span>
+                                            <span class="text-ui-body-sm text-ui-on-surface-muted">{{ $para }}</span>
                                         </span>
-                                        <i class="text-base transition-colors"
-                                            x-bind:class="copiado === {{ $i }} ? 'ri-check-line text-green-600' : 'ri-file-copy-line text-slate-300 group-hover:text-indigo-500'"></i>
+                                        {{-- Lo que se escribe: fuente mono en su caja --}}
+                                        <code class="block w-fit max-w-full whitespace-pre-wrap break-words rounded-ui-xs border border-ui-border bg-ui-background px-2 py-1 font-ui-mono text-ui-mono-sm text-ui-on-surface">{{ $codigo }}</code>
                                     </span>
+                                    <i class="flex-none self-start text-base transition-colors duration-ui-state" aria-hidden="true"
+                                        x-bind:class="copiado === {{ $i }} ? 'ri-check-line text-ui-success' : 'ri-file-copy-line text-ui-on-surface-muted group-hover:text-ui-primary-text'"></i>
                                 </button>
                             </li>
                         @endforeach
@@ -255,33 +257,33 @@
                     {!! $html !!}
                 </div>
 
-                <div x-show="buscar.trim() === '' && posicion() < apartados.length - 1" class="mt-8 border-t border-slate-200 pt-4 dark:border-slate-800">
+                <div x-show="buscar.trim() === '' && posicion() < apartados.length - 1" class="mt-8 border-t border-ui-border pt-4">
                     <button type="button" x-on:click="mover(1)"
-                        class="group flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 text-left transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-indigo-500/60">
+                        class="group flex w-full items-center justify-between gap-3 rounded-ui border border-ui-border bg-ui-surface px-4 py-3 text-left transition-colors duration-ui-state hover:border-ui-primary hover:bg-ui-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary">
                         <span class="min-w-0">
-                            <span class="block text-xs text-slate-500 dark:text-slate-400">Siguiente</span>
-                            <span class="block truncate text-sm font-medium text-slate-900 dark:text-slate-100" x-text="apartados[posicion() + 1]?.titulo"></span>
+                            <span class="block text-ui-label-md font-normal text-ui-on-surface-muted">Siguiente</span>
+                            <span class="block truncate text-ui-title-sm text-ui-on-surface" x-text="apartados[posicion() + 1]?.titulo"></span>
                         </span>
-                        <i class="ri-arrow-right-line text-lg text-slate-400 transition-colors group-hover:text-indigo-600"></i>
+                        <i class="ri-arrow-right-line text-lg text-ui-on-surface-muted transition-colors duration-ui-state group-hover:text-ui-primary-text" aria-hidden="true"></i>
                     </button>
                 </div>
 
-                <div x-show="! hayResultados" x-cloak class="rounded-xl border border-dashed border-slate-300 px-6 py-10 text-center dark:border-slate-700">
-                    <i class="ri-search-line text-2xl text-slate-400"></i>
-                    <p class="mt-2 text-sm font-medium text-slate-900 dark:text-slate-100">Nada en la guía coincide con la búsqueda.</p>
-                    <button type="button" x-on:click="buscar = ''" class="mt-2 text-[13px] font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">Limpiar búsqueda</button>
+                <div x-show="! hayResultados" x-cloak class="ui-vacio rounded-ui border border-dashed border-ui-border-strong">
+                    <i class="ri-search-line text-2xl" aria-hidden="true"></i>
+                    <p class="mt-2 text-ui-title-sm text-ui-on-surface">Nada en la guía coincide con la búsqueda.</p>
+                    <button type="button" x-on:click="buscar = ''" class="ui-enlace mt-2">Limpiar búsqueda</button>
                 </div>
             </div>
 
-            <footer class="flex flex-none items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-2.5 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-400">
+            <footer class="flex flex-none items-center justify-between gap-3 border-t border-ui-border bg-ui-surface-secondary px-5 py-2.5 text-ui-label-md font-normal text-ui-on-surface-muted">
                 <span class="flex items-center gap-1.5">
-                    <span class="h-1.5 w-1.5 rounded-full bg-green-600"></span>
+                    <span class="h-1.5 w-1.5 rounded-full bg-ui-success" aria-hidden="true"></span>
                     Atajo para abrirla:
-                    <kbd class="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[11px] text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">Alt + H</kbd>
+                    <kbd class="rounded-ui-xs border border-ui-border bg-ui-surface px-1.5 py-0.5 font-ui-mono text-ui-mono-sm text-ui-on-surface">Alt + H</kbd>
                 </span>
                 <a href="{{ route('admin.ayuda.escribir') }}" target="_blank" rel="noopener"
-                    class="inline-flex items-center gap-1 font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300">
-                    Guía completa <i class="ri-arrow-right-up-line"></i>
+                    class="ui-enlace inline-flex items-center gap-1">
+                    Guía completa <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
                 </a>
             </footer>
         </aside>

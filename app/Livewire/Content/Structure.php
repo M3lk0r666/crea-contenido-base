@@ -66,8 +66,8 @@ class Structure extends Component
             'description' => $seccion->pages_count > 0
                 ? "Se borrarán también sus {$seccion->pages_count} página(s)."
                 : 'La sección está vacía.',
-            'icon' => 'warning',
-            'accept' => ['label' => 'Sí, eliminar', 'method' => 'eliminarSeccion', 'params' => $id],
+            'icon' => 'error', // destructivo en rojo (R-39)
+            'accept' => ['label' => 'Sí, eliminar', 'color' => 'negative', 'method' => 'eliminarSeccion', 'params' => $id],
             'reject' => ['label' => 'Cancelar'],
         ]);
     }
@@ -92,8 +92,8 @@ class Structure extends Component
             'description' => $categoria->pages_count > 0
                 ? "Sus {$categoria->pages_count} página(s) quedarán sin categoría, no se borran."
                 : 'La categoría está vacía.',
-            'icon' => 'warning',
-            'accept' => ['label' => 'Sí, eliminar', 'method' => 'eliminarCategoria', 'params' => $id],
+            'icon' => 'error', // destructivo en rojo (R-39)
+            'accept' => ['label' => 'Sí, eliminar', 'color' => 'negative', 'method' => 'eliminarCategoria', 'params' => $id],
             'reject' => ['label' => 'Cancelar'],
         ]);
     }
@@ -116,8 +116,8 @@ class Structure extends Component
         $this->dialog()->confirm([
             'title' => "¿Eliminar «{$pagina->title}»?",
             'description' => 'Se borra la página con su contenido. Revisa antes si otras páginas la enlazan.',
-            'icon' => 'warning',
-            'accept' => ['label' => 'Sí, eliminar', 'method' => 'eliminarPagina', 'params' => $id],
+            'icon' => 'error', // destructivo en rojo (R-39)
+            'accept' => ['label' => 'Sí, eliminar', 'color' => 'negative', 'method' => 'eliminarPagina', 'params' => $id],
             'reject' => ['label' => 'Cancelar'],
         ]);
     }
