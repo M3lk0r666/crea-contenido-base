@@ -248,6 +248,79 @@ class HistorialYComentariosTest extends TestCase
         $this->assertDatabaseHas('page_comments', ['id' => $nota->id]);
     }
 
+    /**
+     * T-37 (fase 6.6.7): el botón ya no restaura de golpe; primero pregunta.
+     * Pedir la confirmación no cambia nada; solo aceptar llama a restaurar().
+     */
+    public function test_restaurar_pide_confirmacion_y_no_toca_nada_hasta_aceptar(): void
+    {
+        $pagina = $this->pagina();
+        app(HistorialDePaginas::class)->registrar($pagina, ['body_md' => 'cambiado']);
+        $pagina->update(['body_md' => 'cambiado']);
+
+        $componente = Livewire::actingAs($this->usuario('admin'))
+            ->test(HistorialPagina::class, ['page' => $pagina])
+            ->dispatch('historial-abrir')
+            ->assertSeeHtml('confirmarRestaurar(')
+            ->assertDontSeeHtml('wire:click="restaurar"')
+            ->call('confirmarRestaurar', false)
+            ->assertNotDispatched('pagina-restaurada')
+            ->assertSet('abierto', true)
+            ->assertDispatched('wireui:confirm-dialog', function (string $evento, array $datos) {
+                $opciones = $datos[0]['options'] ?? $datos['options'] ?? [];
+
+                return ($opciones['accept']['method'] ?? null) === 'restaurar'
+                    && str_contains($opciones['description'], 'se reemplazará')
+                    && str_contains($opciones['description'], 'historial')
+                    && ! str_contains($opciones['description'], 'sin guardar');
+            });
+
+        // Cancelar es no llamar a restaurar(): la página sigue igual y sin versiones nuevas.
+        $this->assertSame('cambiado', $pagina->fresh()->body_md);
+        $this->assertSame(1, PageVersion::where('page_id', $pagina->id)->count());
+
+        // Aceptar usa el mecanismo de siempre y archiva lo que había.
+        $componente->call('restaurar')->assertDispatched('pagina-restaurada');
+        $this->assertStringContainsString('Abrir el portal', $pagina->fresh()->body_md);
+        $this->assertSame(2, PageVersion::where('page_id', $pagina->id)->count());
+    }
+
+    public function test_con_cambios_sin_guardar_la_confirmacion_lo_advierte(): void
+    {
+        $pagina = $this->pagina();
+        app(HistorialDePaginas::class)->registrar($pagina, ['body_md' => 'cambiado']);
+        $pagina->update(['body_md' => 'cambiado']);
+
+        Livewire::actingAs($this->usuario('admin'))
+            ->test(HistorialPagina::class, ['page' => $pagina])
+            ->dispatch('historial-abrir')
+            ->call('confirmarRestaurar', true)
+            ->assertDispatched('wireui:confirm-dialog', function (string $evento, array $datos) {
+                $opciones = $datos[0]['options'] ?? $datos['options'] ?? [];
+
+                return str_contains($opciones['description'], 'cambios sin guardar')
+                    && str_contains($opciones['description'], 'se perderán')
+                    && ($opciones['accept']['color'] ?? null) === 'negative'
+                    && ($opciones['accept']['method'] ?? null) === 'restaurar';
+            });
+
+        $this->assertSame('cambiado', $pagina->fresh()->body_md);
+    }
+
+    public function test_sin_permiso_de_edicion_no_se_pide_restaurar(): void
+    {
+        $pagina = $this->pagina();
+        $version = app(HistorialDePaginas::class)->registrar($pagina, ['body_md' => 'cambiado']);
+        $usuario = $this->usuario('creador');
+        Role::findByName('creador', 'web')->syncPermissions(['proyectos.ver']);
+
+        Livewire::actingAs($usuario->fresh())
+            ->test(HistorialPagina::class, ['page' => $pagina])
+            ->set('versionId', $version->id)
+            ->call('confirmarRestaurar', false)
+            ->assertForbidden();
+    }
+
     /** Lo que decide es el permiso, no tener el proyecto asignado. */
     public function test_un_rol_sin_el_permiso_de_contenido_no_ve_el_historial(): void
     {

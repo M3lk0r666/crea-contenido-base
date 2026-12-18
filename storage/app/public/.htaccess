@@ -1,0 +1,36 @@
+# Archivos subidos por los usuarios (servidos en /storage). Fase 6.6.6.1, T-34.
+#
+# Aquí solo hay imágenes y PDF (capturas, logos, fotos de perfil). Tres capas:
+#  1) solo se entregan las extensiones legítimas; todo lo demás, 403;
+#  2) nada se ejecuta: sin manejador de PHP ni CGI, sea cual sea la extensión;
+#  3) el navegador no adivina tipos (nosniff).
+# Apache tiene que permitir .htaccess aquí (AllowOverride con al menos
+# FileInfo, AuthConfig, Options e Indexes, o All). Sin eso estas líneas no
+# hacen nada: compruébalo con el procedimiento de PROGRESO.md (6.6.6.1).
+
+# 1) Lista de permitidos (no de prohibidos)
+<IfModule mod_authz_core.c>
+    Require all denied
+    <FilesMatch "(?i)^[^.]+\.(png|jpe?g|gif|webp|pdf)$">
+        Require all granted
+    </FilesMatch>
+</IfModule>
+
+# 2) Ningún archivo se ejecuta
+<FilesMatch ".*">
+    SetHandler none
+</FilesMatch>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+Options -ExecCGI -Indexes -Includes
+RemoveHandler .php .phtml .phar .php3 .php4 .php5 .php7 .php8 .pht .phps .cgi .pl .py .sh .shtml
+RemoveType .php .phtml .phar .php3 .php4 .php5 .php7 .php8 .pht .phps
+
+# 3) Tipos explícitos y sin adivinar
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>

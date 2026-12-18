@@ -1,3 +1,3 @@
-<x-admin-layout title="Configuración | {{ config('app.name') }}" :breadcrumbs="[['name' => 'Configuración']]">
+<x-admin-layout title="Configuración" :breadcrumbs="[['name' => 'Configuración']]">
     <livewire:settings.form />
 </x-admin-layout>

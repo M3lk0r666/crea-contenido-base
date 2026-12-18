@@ -1,155 +1,190 @@
 {{--
-    Roles y permisos (diseño «Creador Studio»). La lógica no cambia: cada
-    casilla es un permiso que consultan las políticas.
+    Roles y permisos. Editorial Sand (fase 6.7.2): solo tokens --ui-*, tarjetas
+    de opción como el formulario de Usuarios, casillas .ui-check, avisos
+    .ui-aviso y tooltips data-tip (R-58). La lógica no cambia: cada casilla es
+    un permiso que consultan las políticas, y los 16 permisos son los de
+    PermisosDelSistema.
+
+    La cuenta Super Admin se muestra aparte, como cuenta protegida y de solo
+    lectura: no es un rol elegible, no entra en la matriz y no tiene controles.
 --}}
 @php
     $soloLectura = $this->soloLectura();
     $hayCambios = $this->hayCambios();
     $total = count(App\Support\PermisosDelSistema::todos());
-    $nombresRol = ['admin' => ['Administrador', 'ri-shield-user-line', 'Puede todo, siempre.'], 'creador' => ['Creador de contenido', 'ri-quill-pen-line', 'Lo que marques aquí, en sus proyectos asignados.']];
-    $iconosModulo = ['clientes' => 'ri-building-line', 'proyectos' => 'ri-folder-2-line', 'contenido' => 'ri-file-text-line', 'usuarios' => 'ri-team-line'];
+    $marcadosTotal = count(array_intersect($permisos, App\Support\PermisosDelSistema::todos()));
+    $nombreVisible = fn (string $nombre) => Str::ucfirst(str_replace('-', ' ', $nombre));
+
+    // Roles del sistema: nombre, icono y qué significan (T-53: todos los que
+    // entran al panel ven todos los clientes y proyectos; las casillas deciden
+    // qué pueden hacer).
+    $rolesDelSistema = [
+        'admin' => ['Administrador', 'ri-shield-user-line', 'Acceso total a la administración. Sus permisos no se editan.'],
+        'creador' => ['Creador de contenido', 'ri-quill-pen-line', 'Trabaja en todos los proyectos con lo que marques aquí.'],
+    ];
+    $iconosModulo = ['clientes' => 'ri-building-line', 'proyectos' => 'ri-folder-2-line', 'contenido' => 'ri-file-text-line'];
     $iconosEspecial = [
         'documentos.previsualizar' => 'ri-eye-line',
         'construcciones.generar' => 'ri-rocket-line',
         'construcciones.descargar' => 'ri-download-2-line',
         'proyectos.importar' => 'ri-folder-upload-line',
-        'configuracion.gestionar' => 'ri-settings-3-line',
-        'roles.gestionar' => 'ri-shield-keyhole-line',
     ];
-    $casilla = 'h-4 w-4 rounded border-[1.5px] border-slate-300 text-indigo-600 transition-colors focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600';
+
+    // Tarjetas de opción (mismo patrón que el formulario de Usuarios, 6.7.1).
+    $tarjetaOpcion = 'flex items-start gap-3 rounded-ui border p-4 transition-colors duration-ui-state has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ui-primary';
+    $tarjetaElegida = 'border-ui-primary bg-ui-primary-soft';
+    $tarjetaLibre = 'border-ui-border bg-ui-surface hover:border-ui-border-strong';
 @endphp
 <div class="min-w-0 space-y-6">
-    {{-- Encabezado --}}
-    <header class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+    {{-- Encabezado de módulo: headline-lg (R-36) y acciones --}}
+    <header class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-                <h1 class="text-[22px] font-semibold leading-7 tracking-tight text-slate-900 sm:text-[26px] sm:leading-[34px] dark:text-slate-50">Roles y permisos</h1>
-                <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">{{ count($roles) }} {{ count($roles) === 1 ? 'rol' : 'roles' }}</span>
+                <h1 class="text-ui-headline-lg text-ui-on-background">Roles y permisos</h1>
+                <span class="ui-insignia tabular-nums">{{ count($roles) }} {{ count($roles) === 1 ? 'rol' : 'roles' }}</span>
             </div>
-            <p class="max-w-2xl text-sm text-slate-500 dark:text-slate-400">Define qué puede ver y hacer cada rol en cada módulo.</p>
+            <p class="text-ui-body-md text-ui-on-surface-muted">Define qué puede ver y hacer cada rol en cada módulo.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+        <div class="flex flex-wrap items-center gap-2">
             @if ($hayCambios)
-                <span class="inline-flex h-7 items-center gap-1.5 rounded-full bg-amber-50 px-2.5 text-xs font-semibold text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
-                    <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span> Cambios sin guardar
+                <span class="ui-insignia ui-insignia-aviso" role="status">
+                    <i class="ri-edit-circle-line" aria-hidden="true"></i>
+                    Cambios sin guardar
                 </span>
             @endif
             @unless ($soloLectura)
-                <button type="button" wire:click="restablecer"
-                    class="inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-indigo-600 transition-colors hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-indigo-400 dark:hover:bg-indigo-500/10">
-                    <i class="ri-magic-line text-base"></i> Valores sugeridos
-                </button>
+                <x-button type="button" variante="terciario" icono="ri-magic-line" etiqueta="Valores sugeridos"
+                    wire:click="restablecer" />
             @endunless
             @if ($this->sePuedeBorrar())
-                <button type="button" wire:click="confirmarEliminacion"
-                    class="inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:text-red-400 dark:hover:bg-red-500/10">
-                    <i class="ri-delete-bin-line text-base"></i> Eliminar rol
-                </button>
+                <x-button type="button" variante="secundario" icono="ri-delete-bin-line" etiqueta="Eliminar rol"
+                    wire:click="confirmarEliminacion" />
             @endif
-            <button type="button" wire:click="guardar" wire:loading.attr="disabled" wire:target="guardar" @disabled($soloLectura)
-                class="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-slate-950">
-                <i class="ri-loader-4-line animate-spin" wire:loading wire:target="guardar"></i>
-                <i class="ri-check-line text-base" wire:loading.remove wire:target="guardar"></i>
-                Guardar permisos
-            </button>
+            <x-button type="button" variante="primario" icono="ri-check-line" etiqueta="Guardar permisos"
+                cargando="guardar" wire:click="guardar" :disabled="$soloLectura" />
         </div>
     </header>
 
-    {{-- Rol: tarjetas en vez de lista desplegable --}}
-    <section aria-label="Rol" class="grid gap-3 sm:grid-cols-2 lg:max-w-3xl">
-        @foreach ($roles as $nombre)
-            @php
-                [$etiqueta, $icono, $resumen] = $nombresRol[$nombre] ?? [ucfirst($nombre), 'ri-user-line', ''];
-                $elegido = $rol === $nombre;
-                $personas = (int) ($personasPorRol[$nombre] ?? 0);
-            @endphp
-            <label wire:key="rol-{{ $nombre }}" @class([
-                'flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-indigo-500',
-                'border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-500/10' => $elegido,
-                'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600' => ! $elegido,
-            ])>
-                <input type="radio" value="{{ $nombre }}" wire:model.live="rol" class="sr-only">
-                <span @class([
-                    'flex h-10 w-10 flex-none items-center justify-center rounded-lg',
-                    'bg-indigo-600 text-white' => $elegido,
-                    'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400' => ! $elegido,
-                ])><i class="{{ $icono }} text-lg"></i></span>
-                <span class="min-w-0 flex-1">
-                    <span class="flex flex-wrap items-center gap-2">
-                        <span class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ $etiqueta }}</span>
-                        <span class="inline-flex h-5 items-center rounded-full bg-white/70 px-2 text-[11px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:ring-slate-700">
+    {{-- Rol que se edita: tarjetas de opción --}}
+    <section aria-labelledby="roles-titulo" class="space-y-3">
+        <h2 id="roles-titulo" class="sr-only">Rol que se edita</h2>
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" role="radiogroup" aria-labelledby="roles-titulo">
+            @foreach ($roles as $nombre)
+                @php
+                    [$etiqueta, $icono, $resumen] = $rolesDelSistema[$nombre] ?? [$nombreVisible($nombre), 'ri-user-settings-line', 'Rol personalizado: lo que marques aquí.'];
+                    $delSistema = isset($rolesDelSistema[$nombre]);
+                    $elegido = $rol === $nombre;
+                    $personas = (int) ($personasPorRol[$nombre] ?? 0);
+                @endphp
+                <label wire:key="rol-{{ $nombre }}" @class([$tarjetaOpcion, 'cursor-pointer', $elegido ? $tarjetaElegida : $tarjetaLibre])>
+                    <input type="radio" value="{{ $nombre }}" wire:model.live="rol" class="sr-only">
+                    <span @class([
+                        'flex h-9 w-9 flex-none items-center justify-center rounded-ui',
+                        'bg-ui-primary text-ui-on-primary' => $elegido,
+                        'bg-ui-surface-secondary text-ui-on-surface-muted' => ! $elegido,
+                    ]) aria-hidden="true">
+                        <i class="{{ $icono }} text-lg"></i>
+                    </span>
+                    <span class="min-w-0 flex-1 space-y-1">
+                        <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span class="text-ui-label-lg text-ui-on-surface">{{ $etiqueta }}</span>
+                            <span class="ui-etiqueta">{{ $delSistema ? 'Del sistema' : 'Personalizado' }}</span>
+                        </span>
+                        <span class="block text-ui-body-sm text-ui-on-surface-muted">{{ $resumen }}</span>
+                        <span class="flex items-center gap-1 text-ui-label-md text-ui-on-surface-muted">
+                            <i class="ri-user-line" aria-hidden="true"></i>
                             {{ $personas }} {{ $personas === 1 ? 'persona' : 'personas' }}
                         </span>
                     </span>
-                    <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{{ $resumen }}</span>
-                </span>
-            </label>
-        @endforeach
+                    @if ($elegido)
+                        <i class="ri-checkbox-circle-fill flex-none text-lg text-ui-primary-text" aria-hidden="true"></i>
+                    @endif
+                </label>
+            @endforeach
 
-        {{-- La misma tarjeta, en hueco --}}
-        <button type="button" wire:click="abrirNuevo"
-            class="flex items-center gap-3 rounded-xl border border-dashed border-slate-300 p-4 text-left transition-colors hover:border-indigo-400 hover:bg-indigo-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700 dark:hover:border-indigo-500 dark:hover:bg-indigo-500/5">
-            <span class="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                <i class="ri-add-line text-lg"></i>
-            </span>
-            <span class="min-w-0">
-                <span class="block text-sm font-semibold text-slate-900 dark:text-slate-100">Nuevo rol</span>
-                <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">Para quien no encaja en los de arriba.</span>
-            </span>
-        </button>
+            {{-- La misma tarjeta, en hueco --}}
+            <button type="button" wire:click="abrirNuevo" @class([
+                'flex items-center gap-3 rounded-ui border border-dashed p-4 text-left transition-colors duration-ui-state focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary',
+                'border-ui-primary bg-ui-primary-soft' => $creando,
+                'border-ui-border-strong hover:bg-ui-surface-secondary' => ! $creando,
+            ]) aria-expanded="{{ $creando ? 'true' : 'false' }}" aria-controls="nuevo-rol">
+                <span class="flex h-9 w-9 flex-none items-center justify-center rounded-ui bg-ui-surface-secondary text-ui-on-surface-muted" aria-hidden="true">
+                    <i class="ri-add-line text-lg"></i>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-ui-label-lg text-ui-on-surface">Nuevo rol</span>
+                    <span class="block text-ui-body-sm text-ui-on-surface-muted">Para quien no encaja en los de arriba.</span>
+                </span>
+            </button>
+        </div>
+
+        {{-- Super Admin: cuenta protegida, informativa y sin controles --}}
+        <div class="flex items-start gap-3 rounded-ui border border-ui-border bg-ui-surface-secondary p-4" aria-labelledby="super-admin-titulo" role="group">
+            <span class="ui-icono-caja ui-icono-caja-md" aria-hidden="true"><i class="ri-shield-star-line"></i></span>
+            <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h3 id="super-admin-titulo" class="font-ui-display text-ui-title-md text-ui-on-surface">{{ App\Support\CuentaProtegida::NOMBRE }}</h3>
+                    <span class="ui-insignia ui-insignia-marca">
+                        <i class="ri-lock-line" aria-hidden="true"></i>
+                        Cuenta protegida del sistema
+                    </span>
+                    <span tabindex="0" role="img" aria-label="Cuenta protegida del sistema" data-tip="Cuenta protegida del sistema"
+                        class="inline-flex h-6 w-6 items-center justify-center rounded-ui-sm text-ui-primary-text focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary">
+                        <i class="ri-information-line text-sm" aria-hidden="true"></i>
+                    </span>
+                </div>
+                <p class="text-ui-body-sm text-ui-on-surface-muted">
+                    Es una cuenta, no un rol que se asigne. Tiene acceso a toda la administración, cuenta también como administrador
+                    y no aparece en la matriz: sus permisos no se editan desde aquí. Se crea y se recupera desde la consola del servidor.
+                </p>
+                <p class="flex flex-wrap items-center gap-1.5 text-ui-label-md text-ui-on-surface">
+                    <i class="ri-user-star-line text-ui-on-surface-muted" aria-hidden="true"></i>
+                    @if ($cuentaProtegida)
+                        <span>{{ $cuentaProtegida->name }}</span>
+                        <span class="text-ui-on-surface-muted">· {{ $cuentaProtegida->email }}</span>
+                    @else
+                        <span class="text-ui-on-surface-muted">Todavía no hay una cuenta Super Admin.</span>
+                    @endif
+                </p>
+            </div>
+        </div>
     </section>
 
     @if ($creando)
-        <section class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 lg:max-w-3xl dark:border-indigo-500/30 dark:bg-indigo-500/5">
-            <p class="mb-3 text-sm font-semibold text-slate-900 dark:text-slate-100">Un rol nuevo</p>
+        <section id="nuevo-rol" class="ui-tarjeta space-y-4 p-4 sm:p-5" aria-labelledby="nuevo-rol-titulo">
+            <div class="flex items-center gap-2">
+                <span class="ui-icono-caja" aria-hidden="true"><i class="ri-user-add-line"></i></span>
+                <h2 id="nuevo-rol-titulo" class="text-ui-title-md text-ui-on-surface">Un rol nuevo</h2>
+            </div>
 
-            <div class="grid gap-3 sm:grid-cols-2">
-                <label class="block">
-                    <span class="mb-1 block text-[13px] font-medium text-slate-700 dark:text-slate-300">Cómo se llama</span>
-                    <input type="text" wire:model="nombreNuevo" maxlength="40" placeholder="Revisor"
-                        class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 transition-shadow focus:border-indigo-600 focus:ring-[3px] focus:ring-indigo-600/15 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
-                    @error('nombreNuevo')
-                        <span class="mt-1 block text-xs text-red-600 dark:text-red-400">{{ $message }}</span>
-                    @enderror
-                </label>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <x-studio.campo etiqueta="Cómo se llama" modelo="nombreNuevo" id="nuevo-rol-nombre" requerido
+                    maxlength="40" placeholder="Revisor" autocomplete="off"
+                    ayuda="Se guarda en minúsculas y sin espacios, como «admin» y «creador»." />
 
-                <label class="block">
-                    <span class="mb-1 block text-[13px] font-medium text-slate-700 dark:text-slate-300">Empieza con</span>
-                    <select wire:model="partirDe"
-                        class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 transition-shadow focus:border-indigo-600 focus:ring-[3px] focus:ring-indigo-600/15 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                <x-studio.campo etiqueta="Empieza con" id="nuevo-rol-partida" ayuda="Es solo el punto de partida: después ajustas las casillas una por una.">
+                    <select id="nuevo-rol-partida" wire:model="partirDe" class="ui-control">
                         <option value="_consulta">Solo lectura: ver sin poder cambiar nada</option>
                         <option value="_blanco">En blanco: sin ningún permiso</option>
                         @foreach ($rolesCopiables as $copiable)
-                            <option value="{{ $copiable }}">Una copia de «{{ $copiable }}»</option>
+                            <option value="{{ $copiable }}">Una copia de «{{ $nombreVisible($copiable) }}»</option>
                         @endforeach
                     </select>
-                </label>
+                </x-studio.campo>
             </div>
 
-            <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                El nombre se guarda en minúsculas y sin espacios, como «admin» y «creador». Lo que elijas
-                aquí es solo el punto de partida: después ajustas las casillas una por una.
-            </p>
-
-            <div class="mt-3 flex flex-wrap gap-2">
-                <button type="button" wire:click="crear" wire:loading.attr="disabled" wire:target="crear"
-                    class="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50">
-                    <i class="ri-loader-4-line animate-spin" wire:loading wire:target="crear"></i>
-                    <i class="ri-add-line text-base" wire:loading.remove wire:target="crear"></i>
-                    Crear rol
-                </button>
-                <button type="button" wire:click="cancelarNuevo"
-                    class="inline-flex h-10 items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
-                    Cancelar
-                </button>
+            <div class="flex flex-wrap gap-2">
+                <x-button type="button" variante="primario" icono="ri-add-line" etiqueta="Crear rol"
+                    cargando="crear" wire:click="crear" />
+                <x-button type="button" variante="secundario" etiqueta="Cancelar" wire:click="cancelarNuevo" />
             </div>
         </section>
     @endif
 
     @if ($soloLectura)
-        <div class="flex gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-[13px] text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-            <i class="ri-lock-line text-lg leading-5 text-amber-600"></i>
+        <div class="ui-aviso ui-aviso-info" role="note">
+            <i class="ri-lock-line" aria-hidden="true"></i>
             <p>
                 El administrador puede todo y no se edita desde aquí: si se le pudiera quitar algo,
                 un administrador podría dejarse fuera del sistema sin manera de volver a entrar.
@@ -159,60 +194,66 @@
     @endif
 
     {{-- Permisos por módulo --}}
-    <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_0_rgba(15,23,42,0.05)] dark:border-slate-800 dark:bg-slate-900">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
-            <div>
-                <h2 class="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">Permisos por módulo</h2>
-                @unless ($soloLectura)
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Da clic en el nombre de un módulo para marcar o desmarcar toda la fila.</p>
-                @endunless
+    <section class="ui-tarjeta overflow-hidden" aria-labelledby="matriz-titulo">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ui-border px-4 py-4 sm:px-5">
+            <div class="space-y-0.5">
+                <h2 id="matriz-titulo" class="text-ui-headline-md text-ui-on-surface">Permisos por módulo</h2>
+                <p class="text-ui-body-sm text-ui-on-surface-muted">
+                    {{ $soloLectura ? 'Solo lectura: el administrador tiene todos los permisos.' : 'Da clic en el nombre de un módulo para marcar o desmarcar toda la fila.' }}
+                </p>
             </div>
-            <span class="inline-flex h-6 items-center rounded-full bg-slate-100 px-2.5 text-xs font-medium tabular-nums text-slate-600 dark:bg-slate-800 dark:text-slate-400">
-                {{ count(array_intersect($permisos, App\Support\PermisosDelSistema::todos())) }} de {{ $total }} permisos
+            <span class="ui-insignia font-ui-mono tabular-nums" role="status">
+                <i class="ri-checkbox-multiple-line" aria-hidden="true"></i>
+                {{ $marcadosTotal }} de {{ $total }} permisos
             </span>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full min-w-[40rem] text-sm">
-                <thead>
-                    <tr class="bg-slate-50 dark:bg-slate-800/60">
-                        <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Módulo</th>
+        <div class="barra-discreta sm:overflow-x-auto">
+            <table class="w-full max-sm:block sm:min-w-[36rem]">
+                <caption class="sr-only">Permisos del rol por módulo y acción</caption>
+                <thead class="max-sm:hidden">
+                    <tr class="bg-ui-surface-secondary">
+                        <th scope="col" class="px-4 py-2.5 text-left text-ui-label-sm uppercase text-ui-on-surface-muted sm:px-5">Módulo</th>
                         @foreach ($acciones as $etiqueta)
-                            <th class="w-24 px-3 py-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{{ $etiqueta }}</th>
+                            <th scope="col" class="w-20 px-2 py-2.5 text-center text-ui-label-sm uppercase text-ui-on-surface-muted">{{ $etiqueta }}</th>
                         @endforeach
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody class="divide-y divide-ui-border max-sm:block">
                     @foreach ($modulos as $modulo => $datos)
                         @php
                             $marcados = count(array_filter(array_keys($acciones), fn ($a) => in_array("{$modulo}.{$a}", $permisos, true)));
+                            $completo = $marcados === count($acciones);
                         @endphp
-                        <tr wire:key="modulo-{{ $modulo }}" class="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                            <td class="px-5 py-3.5">
+                        <tr wire:key="modulo-{{ $modulo }}" class="transition-colors duration-ui-state hover:bg-ui-surface-secondary/50 max-sm:grid max-sm:grid-cols-4 max-sm:pb-3">
+                            <th scope="row" class="px-4 py-3 text-left font-normal max-sm:col-span-4 sm:px-5">
                                 <button type="button" wire:click="alternarModulo('{{ $modulo }}')" @disabled($soloLectura)
-                                    class="group flex items-start gap-3 text-left disabled:cursor-default"
-                                    title="{{ $soloLectura ? '' : 'Marcar o desmarcar toda la fila' }}">
-                                    <span class="mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-enabled:group-hover:bg-indigo-50 group-enabled:group-hover:text-indigo-600 dark:bg-slate-800 dark:text-slate-400">
-                                        <i class="{{ $iconosModulo[$modulo] ?? 'ri-apps-line' }} text-base"></i>
+                                    @unless ($soloLectura) data-tip="Marcar o desmarcar toda la fila" @endunless
+                                    class="group flex items-start gap-3 rounded-ui-sm text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ui-surface disabled:cursor-default">
+                                    <span class="ui-icono-caja ui-icono-caja-md transition-colors duration-ui-state group-enabled:group-hover:bg-ui-primary-soft" aria-hidden="true">
+                                        <i class="{{ $iconosModulo[$modulo] ?? 'ri-apps-line' }}"></i>
                                     </span>
-                                    <span class="min-w-0">
-                                        <span class="flex items-center gap-2">
-                                            <span class="font-medium text-slate-900 transition-colors group-enabled:group-hover:text-indigo-700 dark:text-slate-100 dark:group-enabled:group-hover:text-indigo-300">{{ $datos['etiqueta'] }}</span>
-                                            <span @class([
-                                                'text-[11px] font-medium tabular-nums',
-                                                'text-green-600 dark:text-green-400' => $marcados === count($acciones),
-                                                'text-slate-400' => $marcados < count($acciones),
-                                            ])>{{ $marcados }}/{{ count($acciones) }}</span>
+                                    <span class="min-w-0 space-y-0.5">
+                                        <span class="flex flex-wrap items-center gap-2">
+                                            <span class="text-ui-title-sm text-ui-on-surface group-enabled:group-hover:text-ui-primary-text">{{ $datos['etiqueta'] }}</span>
+                                            <span @class(['ui-insignia tabular-nums', 'ui-insignia-marca' => $completo])>
+                                                <i class="{{ $completo ? 'ri-checkbox-circle-line' : ($marcados === 0 ? 'ri-checkbox-blank-circle-line' : 'ri-indeterminate-circle-line') }}" aria-hidden="true"></i>
+                                                {{ $marcados }} de {{ count($acciones) }}
+                                            </span>
                                         </span>
-                                        <span class="block text-xs text-slate-500 dark:text-slate-400">{{ $datos['ayuda'] }}</span>
+                                        <span class="block text-ui-body-sm text-ui-on-surface-muted">{{ $datos['ayuda'] }}</span>
+                                        @unless ($soloLectura)
+                                            <span class="sr-only">Marcar o desmarcar toda la fila</span>
+                                        @endunless
                                     </span>
                                 </button>
-                            </td>
+                            </th>
 
                             @foreach ($acciones as $accion => $etiqueta)
-                                <td class="px-3 py-3.5 text-center">
+                                <td class="px-2 py-3 text-center max-sm:py-1">
+                                    <span class="mb-1.5 block text-ui-label-sm uppercase text-ui-on-surface-muted sm:hidden" aria-hidden="true">{{ $etiqueta }}</span>
                                     <input type="checkbox" value="{{ $modulo }}.{{ $accion }}" wire:model.live="permisos" @disabled($soloLectura)
-                                        aria-label="{{ $etiqueta }} {{ mb_strtolower($datos['etiqueta']) }}" class="{{ $casilla }}">
+                                        aria-label="{{ $etiqueta }} {{ mb_strtolower($datos['etiqueta']) }}" class="ui-check">
                                 </td>
                             @endforeach
                         </tr>
@@ -223,33 +264,36 @@
     </section>
 
     {{-- Permisos especiales --}}
-    <section class="space-y-3">
-        <h2 class="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">Permisos especiales</h2>
+    <section class="space-y-3" aria-labelledby="especiales-titulo">
+        <h2 id="especiales-titulo" class="text-ui-headline-md text-ui-on-surface">Permisos especiales</h2>
 
-        <div class="grid gap-2.5 md:grid-cols-2">
+        <div class="grid gap-3 md:grid-cols-2">
             @foreach ($especiales as $permiso => $etiqueta)
                 @php $activo = in_array($permiso, $permisos, true); @endphp
                 <label wire:key="especial-{{ $permiso }}" @class([
-                    'flex items-center gap-3 rounded-lg border px-4 py-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-indigo-500',
+                    $tarjetaOpcion, 'items-center py-3',
                     'cursor-pointer' => ! $soloLectura,
-                    'border-indigo-200 bg-indigo-50/60 dark:border-indigo-500/30 dark:bg-indigo-500/10' => $activo,
-                    'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600' => ! $activo,
+                    $activo ? $tarjetaElegida : 'border-ui-border bg-ui-surface',
+                    'hover:border-ui-border-strong' => ! $activo && ! $soloLectura,
                 ])>
-                    <input type="checkbox" value="{{ $permiso }}" wire:model.live="permisos" @disabled($soloLectura) class="{{ $casilla }}">
+                    <input type="checkbox" value="{{ $permiso }}" wire:model.live="permisos" @disabled($soloLectura) class="ui-check">
                     <i @class([
                         ($iconosEspecial[$permiso] ?? 'ri-checkbox-line').' text-base',
-                        'text-indigo-600 dark:text-indigo-400' => $activo,
-                        'text-slate-400' => ! $activo,
-                    ])></i>
-                    <span class="text-[13px] font-medium text-slate-800 dark:text-slate-200">{{ $etiqueta }}</span>
+                        'text-ui-primary-text' => $activo,
+                        'text-ui-on-surface-muted' => ! $activo,
+                    ]) aria-hidden="true"></i>
+                    <span class="text-ui-label-lg text-ui-on-surface">{{ $etiqueta }}</span>
                 </label>
             @endforeach
         </div>
     </section>
 
-    <p class="flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <i class="ri-information-line text-sm"></i>
-        Un creador necesita además tener el proyecto asignado: el permiso dice qué puede hacer,
-        la asignación dice sobre cuáles proyectos.
+    {{-- T-53: la asignación de proyectos no limita el acceso --}}
+    <p class="flex items-start gap-2 text-ui-body-sm text-ui-on-surface-muted">
+        <i class="ri-information-line mt-px text-base" aria-hidden="true"></i>
+        <span>
+            Quien entra al panel ve todos los clientes y proyectos; estas casillas deciden qué puede hacer con ellos.
+            Asignar un proyecto a un creador indica quién está a cargo y quién recibe sus avisos (notas de revisión y construcciones).
+        </span>
     </p>
 </div>

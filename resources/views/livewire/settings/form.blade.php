@@ -1,343 +1,492 @@
 {{--
-    Configuración (diseño «Creador Studio»).
+    Configuración. Editorial Sand (fase 6.7.3): pestañas ui-pestanas (Empresa
+    y Correo SMTP, con #correo en la dirección), tarjetas ui-tarjeta,
+    secciones x-studio.seccion, controles ui-control / ui-check y botones
+    x-button. Solo tokens --ui-*.
 
-    «Empresa» es la de siempre: mismos campos y la misma forma de guardar.
-    «Correo (SMTP)» guarda en la tabla de ajustes y la aplica antes de cada
-    envío, así que el buzón se cambia desde aquí sin tocar el servidor. La
-    contraseña se guarda cifrada y nunca se devuelve a la pantalla.
+    Lo que no cambia: los mismos campos, reglas y botones de guardado (uno por
+    pestaña). La contraseña SMTP se guarda cifrada y nunca vuelve a la
+    pantalla. Quitar un logotipo guardado pide confirmación (R-39) porque actúa
+    en el momento; descartar una imagen recién elegida no la pide.
+
+    T-14 en Configuración: la vista previa del logotipo puede verse sobre
+    fondo claro u oscuro (fijos, de la paleta) sin alterar la imagen.
 --}}
 @php
-    $control = 'h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition-shadow focus:border-indigo-600 focus:ring-[3px] focus:ring-indigo-600/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800/60';
-    $etiqueta = 'mb-1.5 block text-[13px] font-medium text-slate-900 dark:text-slate-200';
-    $ayuda = 'mt-1.5 text-xs text-slate-500 dark:text-slate-400';
-    $tarjeta = 'rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900';
-    $primario = 'inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-slate-950';
-    $secundario = 'inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800';
+    use App\Services\Ajustes\AjustesDelSistema;
+
+    $erroresEmpresa = $errors->has('emisores.*') || $errors->hasAny(['emisorActivo', 'logo1', 'logo2']);
+    $erroresCorreo = $errors->hasAny(['correo_servidor', 'correo_puerto', 'correo_cifrado', 'correo_usuario', 'correo_clave', 'correo_remitente', 'correo_remitente_nombre']);
     $pestanas = [
-        'empresa' => ['Empresa', 'ri-building-line', 'Datos y logo'],
-        'correo' => ['Correo (SMTP)', 'ri-mail-settings-line', 'Envío de avisos'],
+        'empresa' => ['Empresa', 'ri-building-line', $erroresEmpresa],
+        'correo' => ['Correo (SMTP)', 'ri-mail-settings-line', $erroresCorreo],
     ];
+
+    // Tarjetas de opción (mismo patrón que Usuarios y Roles y permisos).
+    $tarjetaOpcion = 'flex cursor-pointer items-start gap-3 rounded-ui border p-3.5 transition-colors duration-ui-state has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ui-primary';
+    $tarjetaElegida = 'border-ui-primary bg-ui-primary-soft';
+    $tarjetaLibre = 'border-ui-border bg-ui-surface hover:border-ui-border-strong';
 @endphp
 <div class="min-w-0 space-y-6"
     x-data="{
         pestana: window.location.hash === '#correo' ? 'correo' : 'empresa',
+        orden: ['empresa', 'correo'],
         ir(nombre) {
             this.pestana = nombre;
             history.replaceState(null, '', nombre === 'correo' ? '#correo' : window.location.pathname + window.location.search);
         },
+        mover(paso) {
+            const i = (this.orden.indexOf(this.pestana) + paso + this.orden.length) % this.orden.length;
+            this.ir(this.orden[i]);
+            this.$nextTick(() => document.getElementById('pestana-' + this.orden[i])?.focus());
+        },
     }">
 
-    {{-- Encabezado --}}
+    {{-- Encabezado de módulo: headline-lg (R-36) --}}
     <header class="space-y-1">
-        <h1 class="text-[22px] font-semibold leading-7 tracking-tight text-slate-900 sm:text-[26px] sm:leading-[34px] dark:text-slate-50">Configuración</h1>
-        <p class="max-w-2xl text-sm text-slate-500 dark:text-slate-400">Los datos con los que se firman los documentos entregados y el correo del sistema.</p>
+        <h1 class="text-ui-headline-lg text-ui-on-background">Configuración</h1>
+        <p class="text-ui-body-md text-ui-on-surface-muted">
+            Los datos con los que se firman los documentos entregados y el correo del sistema.
+        </p>
     </header>
 
-    <div class="grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
-        {{-- Navegación de apartados --}}
-        <nav aria-label="Apartados de configuración" class="{{ $tarjeta }} p-2 lg:sticky lg:top-[calc(theme(spacing.ui-topbar)+1.5rem)]">
-            <ul class="flex gap-1 overflow-x-auto lg:flex-col" role="tablist">
-                @foreach ($pestanas as $clave => [$nombre, $icono, $resumen])
-                    <li class="flex-1 lg:flex-none">
-                        <button type="button" role="tab" x-on:click="ir('{{ $clave }}')"
-                            x-bind:aria-selected="pestana === '{{ $clave }}'"
-                            x-bind:class="pestana === '{{ $clave }}'
-                                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300'
-                                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'"
-                            class="flex w-full items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2.5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-                            <i class="{{ $icono }} text-lg"></i>
-                            <span class="min-w-0">
-                                <span class="block text-sm font-medium">{{ $nombre }}</span>
-                                <span class="hidden text-xs text-slate-400 lg:block dark:text-slate-500">{{ $resumen }}</span>
-                            </span>
-                        </button>
-                    </li>
-                @endforeach
-            </ul>
-        </nav>
+    {{-- Pestañas: flechas, Inicio y Fin; solo la activa entra en el orden del Tab --}}
+    <nav class="ui-pestanas" role="tablist" aria-label="Apartados de configuración">
+        @foreach ($pestanas as $clave => [$nombre, $icono, $conError])
+            <button type="button" role="tab" id="pestana-{{ $clave }}" aria-controls="panel-{{ $clave }}"
+                x-on:click="ir('{{ $clave }}')"
+                x-on:keydown.arrow-right.prevent="mover(1)" x-on:keydown.arrow-left.prevent="mover(-1)"
+                x-on:keydown.home.prevent="pestana !== 'empresa' && mover(-1)" x-on:keydown.end.prevent="pestana !== 'correo' && mover(1)"
+                x-bind:aria-selected="pestana === '{{ $clave }}' ? 'true' : 'false'"
+                x-bind:tabindex="pestana === '{{ $clave }}' ? 0 : -1"
+                aria-selected="{{ $clave === 'empresa' ? 'true' : 'false' }}" tabindex="{{ $clave === 'empresa' ? 0 : -1 }}">
+                <i class="{{ $icono }}" aria-hidden="true"></i>
+                {{ $nombre }}
+                @if ($conError)
+                    <span class="h-1.5 w-1.5 rounded-full bg-ui-error" aria-hidden="true"></span>
+                    <span class="sr-only">(hay algo que revisar)</span>
+                @endif
+            </button>
+        @endforeach
+    </nav>
 
-        <div class="min-w-0">
-            {{-- ───────────── Empresa ───────────── --}}
-            <section x-show="pestana === 'empresa'" role="tabpanel" aria-label="Empresa" class="{{ $tarjeta }}">
-                <div class="space-y-8 p-5 sm:p-7">
+    {{-- ───────────── Empresa ───────────── --}}
+    <section id="panel-empresa" role="tabpanel" aria-labelledby="pestana-empresa" x-show="pestana === 'empresa'"
+        class="ui-tarjeta">
+        <div class="space-y-8 p-4 sm:p-6">
 
-                    {{--
-                        Dos empresas, un interruptor. Los datos de las dos se
-                        editan aquí mismo a propósito: si cambiar de emisor
-                        obligara a volver a capturar nombre, correo y color,
-                        nadie lo haría bien dos veces seguidas.
-                    --}}
-                    <x-studio.seccion letra="A" titulo="Quién emite"
-                        descripcion="La empresa marcada es la que se ve en el portal y la que firma los documentos que se construyan.">
-                        <div class="grid gap-3 sm:grid-cols-2" role="radiogroup">
-                            @foreach (\App\Services\Ajustes\AjustesDelSistema::EMISORES as $n)
-                                <label wire:key="emisor-activo-{{ $n }}"
-                                    @class(['flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors', 'border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-500/10' => $emisorActivo === $n, 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600' => $emisorActivo !== $n])>
-                                    <input type="radio" wire:model.live="emisorActivo" value="{{ $n }}"
-                                        class="mt-0.5 h-4 w-4 flex-none border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                                    <span class="min-w-0">
-                                        <span class="block truncate text-[13px] font-medium text-slate-900 dark:text-slate-100">{{ $emisores[$n]['nombre'] ?: 'Empresa '.$n.' (sin nombre)' }}</span>
-                                        <span class="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                                            <span class="inline-block h-2.5 w-2.5 flex-none rounded-full" style="background-color: {{ $emisores[$n]['color'] ?: '#0B57D0' }}"></span>
-                                            {{ $emisores[$n]['logo'] ? 'Con logo' : 'Sin logo' }}
-                                        </span>
+            {{--
+                Dos empresas, un interruptor. Los datos de las dos se editan
+                aquí mismo: cambiar de emisor no obliga a volver a capturar.
+            --}}
+            <x-studio.seccion letra="A" titulo="Quién emite"
+                descripcion="La empresa marcada firma los documentos que se construyan y aparece en la pantalla de acceso.">
+                <div class="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Empresa que emite">
+                    @foreach (AjustesDelSistema::EMISORES as $n)
+                        @php $elegida = $emisorActivo === $n; @endphp
+                        <label wire:key="emisor-activo-{{ $n }}" @class([$tarjetaOpcion, $elegida ? $tarjetaElegida : $tarjetaLibre])>
+                            <input type="radio" wire:model.live="emisorActivo" value="{{ $n }}" class="sr-only">
+                            <span @class([
+                                'flex h-9 w-9 flex-none items-center justify-center rounded-ui',
+                                'bg-ui-primary text-ui-on-primary' => $elegida,
+                                'bg-ui-surface-secondary text-ui-on-surface-muted' => ! $elegida,
+                            ]) aria-hidden="true"><i class="ri-building-line text-lg"></i></span>
+                            <span class="min-w-0 flex-1 space-y-1">
+                                <span class="block truncate text-ui-label-lg text-ui-on-surface">{{ $emisores[$n]['nombre'] ?: 'Empresa '.$n.' (sin nombre)' }}</span>
+                                <span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-ui-label-md text-ui-on-surface-muted">
+                                    <span class="inline-flex items-center gap-1.5">
+                                        {{-- Muestra del color capturado: es un dato del usuario, no un color del portal --}}
+                                        <span class="inline-block h-2.5 w-2.5 flex-none rounded-full border border-ui-border-strong" style="background-color: {{ preg_match('/^#[0-9A-Fa-f]{6}$/', $emisores[$n]['color'] ?? '') ? $emisores[$n]['color'] : '#0B57D0' }}" aria-hidden="true"></span>
+                                        <span class="font-ui-mono">{{ $emisores[$n]['color'] ?: '#0B57D0' }}</span>
                                     </span>
-                                </label>
-                            @endforeach
-                        </div>
-                    </x-studio.seccion>
-
-                    @foreach (\App\Services\Ajustes\AjustesDelSistema::EMISORES as $n)
-                        @php($archivo = ${'logo'.$n})
-                        <div class="border-t border-slate-100 dark:border-slate-800"></div>
-
-                        <x-studio.seccion :letra="chr(65 + $n)" wire:key="emisor-{{ $n }}"
-                            :titulo="($emisores[$n]['nombre'] ?: 'Empresa '.$n).($emisorActivo === $n ? ' · emite' : '')"
-                            descripcion="Nombre, contacto, color y logo. Aparecen en el pie de los documentos que firme esta empresa.">
-                            <div class="space-y-4">
-                                <x-studio.campo etiqueta="Nombre" modelo="emisores.{{ $n }}.nombre" :requerido="$emisorActivo === $n" icono="ri-building-line" placeholder="Ej. Netjer Networks México" />
-
-                                <div class="grid gap-4 sm:grid-cols-2">
-                                    <x-studio.campo etiqueta="Sitio web" modelo="emisores.{{ $n }}.sitio" icono="ri-global-line" placeholder="netjer.mx" />
-                                    <x-studio.campo etiqueta="Correo" modelo="emisores.{{ $n }}.correo" tipo="email" icono="ri-mail-line" placeholder="contacto@empresa.com" />
-                                </div>
-
-                                <div class="grid gap-4 sm:grid-cols-2">
-                                    <x-studio.campo etiqueta="Teléfono" modelo="emisores.{{ $n }}.telefono" icono="ri-phone-line" placeholder="55 0000 0000" />
-
-                                    <x-studio.campo etiqueta="Color de marca" modelo="emisores.{{ $n }}.color"
-                                        ayuda="El color de la banda de los correos. Los demás tonos se calculan solos.">
-                                        <div class="flex items-center gap-2">
-                                            <input type="color" wire:model.live="emisores.{{ $n }}.color" aria-label="Elegir el color"
-                                                class="h-11 w-14 flex-none cursor-pointer rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900">
-                                            <input type="text" wire:model="emisores.{{ $n }}.color" placeholder="#0B57D0" spellcheck="false"
-                                                class="{{ $control }} h-11 px-3.5 font-mono @error('emisores.'.$n.'.color') !border-red-500 @enderror">
-                                        </div>
-                                    </x-studio.campo>
-                                </div>
-
-                                <x-studio.campo etiqueta="Pie del documento" modelo="emisores.{{ $n }}.pie" placeholder="Ej. Netjer · Uso interno"
-                                    ayuda="Última línea de cada página del documento. Si se deja vacío, se usa el nombre de la empresa." />
-
-                                <x-studio.campo etiqueta="Logo" modelo="logo{{ $n }}"
-                                    ayuda="PNG, JPG o WebP. Va arriba a la izquierda del documento y en la barra del portal.">
-                                    <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
-                                        <div class="flex h-24 w-40 flex-none items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-2 dark:border-slate-700 dark:bg-slate-800">
-                                            @if ($archivo && $archivo->isPreviewable())
-                                                <img src="{{ $archivo->temporaryUrl() }}" alt="Logo por guardar" class="max-h-full max-w-full object-contain">
-                                            @elseif ($urlLogos[$n] ?? null)
-                                                <img src="{{ $urlLogos[$n] }}" alt="Logo de la empresa {{ $n }}" class="max-h-full max-w-full object-contain">
-                                            @else
-                                                <span class="flex flex-col items-center gap-1 text-xs text-slate-400">
-                                                    <i class="ri-image-line text-2xl"></i> Sin logo
-                                                </span>
-                                            @endif
-                                        </div>
-
-                                        <div class="min-w-0 flex-1 space-y-2">
-                                            <div class="flex flex-wrap items-center gap-2">
-                                                <label class="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-[13px] font-medium text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
-                                                    <i class="ri-upload-2-line"></i> {{ ($urlLogos[$n] ?? null) || $archivo ? 'Cambiar archivo' : 'Seleccionar archivo' }}
-                                                    <input type="file" wire:model="logo{{ $n }}" accept="image/png,image/jpeg,image/webp" class="sr-only">
-                                                </label>
-                                                <span class="min-w-0 truncate text-xs text-slate-500 dark:text-slate-400">
-                                                    <span wire:loading.remove wire:target="logo{{ $n }}">{{ $archivo ? $archivo->getClientOriginalName().' · sin guardar' : 'Sin archivos seleccionados' }}</span>
-                                                    <span wire:loading wire:target="logo{{ $n }}"><i class="ri-loader-4-line animate-spin"></i> Subiendo…</span>
-                                                </span>
-                                            </div>
-
-                                            @error('logo'.$n)
-                                                <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
-                                            @enderror
-
-                                            @if ($urlLogos[$n] ?? null)
-                                                <button type="button" wire:click="quitarLogo({{ $n }})"
-                                                    class="inline-flex items-center gap-1.5 text-xs font-medium text-red-600 transition-colors hover:text-red-700 dark:text-red-400">
-                                                    <i class="ri-delete-bin-line"></i> Quitar logo
-                                                </button>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </x-studio.campo>
-                            </div>
-                        </x-studio.seccion>
+                                    <span class="inline-flex items-center gap-1">
+                                        <i class="{{ $emisores[$n]['logo'] ? 'ri-image-line' : 'ri-image-2-line' }}" aria-hidden="true"></i>
+                                        {{ $emisores[$n]['logo'] ? 'Con logotipo' : 'Sin logotipo' }}
+                                    </span>
+                                </span>
+                            </span>
+                            @if ($elegida)
+                                <span class="inline-flex flex-none items-center gap-1 text-ui-label-md text-ui-primary-text">
+                                    <i class="ri-checkbox-circle-fill text-lg" aria-hidden="true"></i> Emite
+                                </span>
+                            @endif
+                        </label>
                     @endforeach
                 </div>
+                @error('emisorActivo') <p class="ui-error">{{ $message }}</p> @enderror
+            </x-studio.seccion>
 
-                <footer class="flex flex-col-reverse items-stretch justify-between gap-3 rounded-b-xl border-t border-slate-100 bg-slate-50/60 px-5 py-4 sm:flex-row sm:items-center sm:px-7 dark:border-slate-800 dark:bg-slate-900/60">
-                    <p class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                        <i class="ri-information-line"></i> Los documentos nuevos usan estos datos al construirse.
-                    </p>
-                    <button type="button" wire:click="guardar" wire:loading.attr="disabled" wire:target="guardar,logo1,logo2" class="{{ $primario }} justify-center">
-                        <i class="ri-loader-4-line animate-spin" wire:loading wire:target="guardar"></i>
-                        <i class="ri-check-line text-base" wire:loading.remove wire:target="guardar"></i>
-                        Guardar cambios
-                    </button>
-                </footer>
-            </section>
+            @foreach (AjustesDelSistema::EMISORES as $n)
+                @php $archivo = ${'logo'.$n}; @endphp
+                @php $guardado = $urlLogos[$n] ?? null; @endphp
+                <div class="border-t border-ui-border"></div>
 
-            {{-- ───────────── Correo (SMTP) ───────────── --}}
-            <section x-show="pestana === 'correo'" x-cloak role="tabpanel" aria-label="Correo (SMTP)" class="{{ $tarjeta }}"
-                x-data="{ verClave: false }">
-                <div class="space-y-6 p-5 sm:p-7">
-                    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                        <div class="space-y-1">
-                            <h2 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">Correo saliente</h2>
-                            <p class="max-w-xl text-sm text-slate-500 dark:text-slate-400">
-                                Con esto salen las invitaciones de alta y los enlaces para restablecer contraseñas.
-                            </p>
-                        </div>
-                        @if ($correo_activo)
-                            <span class="inline-flex h-6 flex-none items-center gap-1.5 self-start rounded-full bg-emerald-50 px-2.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
-                                <i class="ri-check-line"></i> Encendido
-                            </span>
-                        @else
-                            <span class="inline-flex h-6 flex-none items-center gap-1.5 self-start rounded-full bg-slate-100 px-2.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                                <i class="ri-pause-line"></i> Apagado
-                            </span>
-                        @endif
+                <x-studio.seccion :letra="chr(65 + $n)" wire:key="emisor-{{ $n }}"
+                    :titulo="$emisores[$n]['nombre'] ?: 'Empresa '.$n"
+                    :descripcion="$emisorActivo === $n
+                        ? 'Emite ahora. Nombre, contacto, color, pie y logotipo de los documentos que se construyan.'
+                        : 'No emite ahora. Sus datos se conservan para cuando se marque arriba.'">
+                    {{-- T-15 (7.0): en pantallas anchas, cuatro columnas en lugar de dos (campos de ~500 px) --}}
+                    <div class="grid gap-x-5 gap-y-5 sm:grid-cols-2 3xl:grid-cols-4">
+                        <x-studio.campo etiqueta="Nombre" modelo="emisores.{{ $n }}.nombre" id="campo-emisores-{{ $n }}-nombre"
+                            :requerido="$emisorActivo === $n" icono="ri-building-line" placeholder="Ej. Netjer Networks México"
+                            class="sm:col-span-2"
+                            :ayuda="$emisorActivo === $n ? 'Obligatorio en la empresa que emite.' : null" />
+
+                        <x-studio.campo etiqueta="Sitio web" modelo="emisores.{{ $n }}.sitio" id="campo-emisores-{{ $n }}-sitio"
+                            icono="ri-global-line" placeholder="netjer.mx" />
+                        <x-studio.campo etiqueta="Correo" modelo="emisores.{{ $n }}.correo" id="campo-emisores-{{ $n }}-correo"
+                            tipo="email" icono="ri-mail-line" placeholder="contacto@empresa.com" />
+
+                        <x-studio.campo etiqueta="Teléfono" modelo="emisores.{{ $n }}.telefono" id="campo-emisores-{{ $n }}-telefono"
+                            icono="ri-phone-line" placeholder="55 0000 0000" />
+
+                        <x-studio.campo etiqueta="Color de marca" modelo="emisores.{{ $n }}.color" id="campo-emisores-{{ $n }}-color"
+                            ayuda="Seis dígitos con #, como #0B57D0. Es el color de la banda de los correos; los demás tonos se calculan solos.">
+                            <div class="flex items-center gap-2">
+                                <input type="color" wire:model.live="emisores.{{ $n }}.color" aria-label="Elegir el color de marca de la empresa {{ $n }}"
+                                    class="h-9 w-12 flex-none cursor-pointer rounded-ui-sm border border-ui-border-strong bg-ui-surface p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary">
+                                <input type="text" id="campo-emisores-{{ $n }}-color" wire:model="emisores.{{ $n }}.color" placeholder="#0B57D0" spellcheck="false" maxlength="7"
+                                    @error('emisores.'.$n.'.color') aria-invalid="true" aria-describedby="campo-emisores-{{ $n }}-color-error" @enderror
+                                    class="ui-control font-ui-mono">
+                            </div>
+                        </x-studio.campo>
+
+                        <x-studio.campo etiqueta="Pie del documento" modelo="emisores.{{ $n }}.pie" id="campo-emisores-{{ $n }}-pie"
+                            placeholder="Ej. Netjer · Uso interno" class="sm:col-span-2"
+                            ayuda="Última línea de cada página del documento. Si se deja vacío, se usa el nombre de la empresa." />
                     </div>
 
-                    <label class="inline-flex cursor-pointer items-center gap-2.5">
-                        <input type="checkbox" wire:model.live="correo_activo"
-                            class="h-4 w-4 rounded border-[1.5px] border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600">
-                        <span class="text-sm font-medium text-slate-900 dark:text-slate-100">Correo encendido</span>
-                    </label>
-
-                    <fieldset class="space-y-4" @if (! $correo_activo) class="space-y-4 opacity-60" @endif>
-                        <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_140px_160px]">
-                            <div>
-                                <label for="correo-servidor" class="{{ $etiqueta }}">Servidor</label>
-                                <div class="relative">
-                                    <i class="ri-server-line pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                    <input id="correo-servidor" type="text" wire:model="correo_servidor"
-                                        class="{{ $control }} pl-10 @error('correo_servidor') !border-red-500 @enderror">
+                    {{-- Logotipo --}}
+                    <div class="space-y-2" x-data="{ fondo: 'claro' }">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <p class="ui-label" id="logo-{{ $n }}-etiqueta">Logotipo</p>
+                            <div class="flex items-center gap-2">
+                                <span class="text-ui-label-md text-ui-on-surface-muted" id="logo-{{ $n }}-fondo">Ver sobre</span>
+                                <div class="ui-segmentado" role="group" aria-labelledby="logo-{{ $n }}-fondo">
+                                    <button type="button" x-on:click="fondo = 'claro'" x-bind:aria-pressed="fondo === 'claro' ? 'true' : 'false'" aria-pressed="true">Fondo claro</button>
+                                    <button type="button" x-on:click="fondo = 'oscuro'" x-bind:aria-pressed="fondo === 'oscuro' ? 'true' : 'false'" aria-pressed="false">Fondo oscuro</button>
                                 </div>
-                                @error('correo_servidor') <p class="mt-1.5 text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
-                            </div>
-                            <div>
-                                <label for="correo-puerto" class="{{ $etiqueta }}">Puerto</label>
-                                <input id="correo-puerto" type="number" wire:model="correo_puerto" min="1" max="65535"
-                                    class="{{ $control }} @error('correo_puerto') !border-red-500 @enderror">
-                                @error('correo_puerto') <p class="mt-1.5 text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
-                            </div>
-                            <div>
-                                <label for="correo-cifrado" class="{{ $etiqueta }}">Cifrado</label>
-                                <select id="correo-cifrado" wire:model="correo_cifrado" class="{{ $control }} pr-9">
-                                    <option value="tls">STARTTLS (587)</option>
-                                    <option value="ssl">SSL/TLS (465)</option>
-                                </select>
                             </div>
                         </div>
 
-                        <div class="grid gap-4 sm:grid-cols-2">
-                            <div>
-                                <label for="correo-usuario" class="{{ $etiqueta }}">Usuario (cuenta)</label>
-                                <div class="relative">
-                                    <i class="ri-mail-line pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                    <input id="correo-usuario" type="email" wire:model="correo_usuario" autocomplete="off"
-                                        placeholder="cuenta@empresa.com"
-                                        class="{{ $control }} pl-10 @error('correo_usuario') !border-red-500 @enderror">
-                                </div>
-                                @error('correo_usuario') <p class="mt-1.5 text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
-                            </div>
-
-                            <div>
-                                <label for="correo-clave" class="{{ $etiqueta }}">Contraseña de aplicación</label>
-                                <div class="relative">
-                                    <i class="ri-key-2-line pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                    <input id="correo-clave" x-bind:type="verClave ? 'text' : 'password'" type="password"
-                                        wire:model="correo_clave" autocomplete="new-password"
-                                        placeholder="{{ $hayClaveGuardada ? 'Dejar vacío para conservar la actual' : '••••••••••••' }}"
-                                        class="{{ $control }} pl-10 pr-11 @error('correo_clave') !border-red-500 @enderror">
-                                    <button type="button" x-on:click="verClave = ! verClave"
-                                        class="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200">
-                                        <span class="sr-only">Mostrar u ocultar la contraseña</span>
-                                        <i class="text-base" x-bind:class="verClave ? 'ri-eye-off-line' : 'ri-eye-line'"></i>
-                                    </button>
-                                </div>
-                                @error('correo_clave')
-                                    <p class="mt-1.5 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                        <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+                            {{-- Vista previa: la imagen tal cual (object-contain, sin filtros ni recorte). Desde la 7.0
+                                 (T-14) empieza en la lámina que le dará el portal; el selector sigue igual. --}}
+                            <div class="relative flex h-28 w-full flex-none items-center justify-center overflow-hidden rounded-ui border border-ui-border p-3 transition-colors duration-ui-state sm:w-60"
+                                x-bind:class="fondo === 'oscuro' ? 'bg-secondary-900' : 'bg-secondary-50'"
+                                aria-live="polite">
+                                @if ($archivo && $archivo->isPreviewable())
+                                    <img src="{{ $archivo->temporaryUrl() }}" alt="Logotipo por guardar de la empresa {{ $n }}" class="max-h-full max-w-full object-contain"
+                                        x-init="fondo = window.fondoDeLogo($el)" x-on:load="fondo = window.fondoDeLogo($el)">
+                                @elseif ($guardado)
+                                    <img src="{{ $guardado }}" alt="Logotipo de la empresa {{ $n }}" class="max-h-full max-w-full object-contain"
+                                        x-init="fondo = window.fondoDeLogo($el)" x-on:load="fondo = window.fondoDeLogo($el)">
                                 @else
-                                    <p class="{{ $ayuda }}">
-                                        {{ $hayClaveGuardada
-                                            ? 'Ya hay una guardada. Escribe solo si quieres cambiarla.'
-                                            : 'En Office 365 es una contraseña de aplicación, no la de la cuenta.' }}
-                                    </p>
-                                @enderror
+                                    <span class="flex flex-col items-center gap-1 text-ui-label-md"
+                                        x-bind:class="fondo === 'oscuro' ? 'text-secondary-400' : 'text-secondary-600'">
+                                        <i class="ri-image-2-line text-xl" aria-hidden="true"></i> Sin logotipo
+                                    </span>
+                                @endif
+                                <span wire:loading.flex wire:target="logo{{ $n }}"
+                                    class="absolute inset-0 items-center justify-center gap-2 bg-ui-surface/90 text-ui-label-md text-ui-on-surface">
+                                    <i class="ri-loader-4-line animate-spin" aria-hidden="true"></i> Subiendo…
+                                </span>
                             </div>
-                        </div>
 
-                        <div class="grid gap-4 sm:grid-cols-2">
-                            <div>
-                                <label for="correo-remitente" class="{{ $etiqueta }}">Correo remitente</label>
-                                <input id="correo-remitente" type="email" wire:model="correo_remitente"
-                                    placeholder="{{ $correo_usuario ?: 'avisos@empresa.com' }}"
-                                    class="{{ $control }} @error('correo_remitente') !border-red-500 @enderror">
-                                <p class="{{ $ayuda }}">Si lo dejas vacío se usa la cuenta de arriba.</p>
-                                @error('correo_remitente') <p class="mt-1.5 text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
-                            </div>
-                            <div>
-                                <label for="correo-remitente-nombre" class="{{ $etiqueta }}">Nombre del remitente</label>
-                                <input id="correo-remitente-nombre" type="text" wire:model="correo_remitente_nombre"
-                                    placeholder="{{ $emisores[$emisorActivo]['nombre'] ?: config('app.name') }}"
-                                    class="{{ $control }} @error('correo_remitente_nombre') !border-red-500 @enderror">
-                                <p class="{{ $ayuda }}">Si lo dejas vacío se usa el nombre de la empresa.</p>
-                                @error('correo_remitente_nombre') <p class="mt-1.5 text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
+                            <div class="min-w-0 flex-1 space-y-3">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    @if ($archivo)
+                                        <span class="ui-insignia ui-insignia-aviso">
+                                            <i class="ri-time-line" aria-hidden="true"></i> Sin guardar
+                                        </span>
+                                        <span class="min-w-0 truncate text-ui-body-sm text-ui-on-surface-muted">{{ $archivo->getClientOriginalName() }}</span>
+                                    @elseif ($guardado)
+                                        <span class="ui-insignia">
+                                            <i class="ri-check-line" aria-hidden="true"></i> Guardado
+                                        </span>
+                                    @endif
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label class="ui-btn ui-btn-secundario cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ui-primary">
+                                        <i class="ri-upload-2-line" aria-hidden="true"></i>
+                                        {{ $guardado || $archivo ? 'Cambiar imagen' : 'Seleccionar imagen' }}
+                                        <input type="file" wire:model="logo{{ $n }}" accept="image/png,image/jpeg,image/webp" class="sr-only"
+                                            aria-describedby="logo-{{ $n }}-ayuda" @error('logo'.$n) aria-invalid="true" @enderror>
+                                    </label>
+
+                                    @if ($archivo)
+                                        {{-- Solo deja de usar la imagen elegida: no toca lo guardado --}}
+                                        <x-button type="button" variante="terciario" icono="ri-close-line" etiqueta="Descartar selección"
+                                            wire:click="$set('logo{{ $n }}', null)" />
+                                    @elseif ($guardado)
+                                        <button type="button" wire:click="confirmarQuitarLogo({{ $n }})"
+                                            class="ui-btn ui-btn-terciario text-ui-error hover:bg-ui-error-soft hover:text-ui-error">
+                                            <i class="ri-delete-bin-line" aria-hidden="true"></i> Quitar logotipo
+                                        </button>
+                                    @endif
+                                </div>
+
+                                @error('logo'.$n)
+                                    <p class="ui-error" id="logo{{ $n }}-error" role="alert">{{ $message }}</p>
+                                @enderror
+                                <p class="ui-ayuda" id="logo-{{ $n }}-ayuda">
+                                    PNG, JPG o WebP de hasta 2 MB (SVG no). Se guarda como PNG de 96 px de alto, con su proporción y su transparencia.
+                                    Va arriba a la izquierda de los documentos y en la pantalla de acceso.
+                                    @if ($archivo) La imagen elegida se aplica al pulsar «Guardar cambios». @endif
+                                </p>
                             </div>
                         </div>
-                    </fieldset>
-                    {{--
-                        Informativo, no configurable. Sin esta nota alguien
-                        configura el SMTP esperando que le lleguen las alertas
-                        al buzón, y no le llega ninguna: las alertas son de la
-                        aplicación, no del correo.
-                    --}}
-                    <div class="mt-6 rounded-lg border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-900/40">
-                        <div class="flex items-center gap-2">
-                            <i class="ri-notification-3-line text-base text-slate-400"></i>
-                            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Destinatarios de alertas</h3>
-                        </div>
-                        <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                            Las alertas de asignación, notas de revisión y construcciones terminadas
-                            <strong class="font-medium text-slate-700 dark:text-slate-300">no salen por correo</strong>:
-                            aparecen en la campana de la aplicación. Llegan a los creadores del proyecto y a
-                            los administradores, nunca a quien hizo la acción, y no hay lista que configurar.
-                        </p>
-                        <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                            Por correo salen solo tres cosas: la invitación al dar de alta un usuario, el
-                            restablecimiento de contraseña y la prueba de aquí abajo.
+                    </div>
+                </x-studio.seccion>
+            @endforeach
+        </div>
+
+        <footer class="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-ui-border px-4 py-4 sm:flex-row sm:items-center sm:px-6">
+            <p class="flex items-start gap-1.5 text-ui-body-sm text-ui-on-surface-muted">
+                <i class="ri-information-line mt-px" aria-hidden="true"></i>
+                <span>Los documentos que se construyan desde ahora usan estos datos; los ya construidos no cambian.</span>
+            </p>
+            <x-button type="button" variante="primario" icono="ri-check-line" etiqueta="Guardar cambios" cargando="guardar"
+                wire:click="guardar" wire:loading.attr="disabled" wire:target="guardar,logo1,logo2" class="justify-center" />
+        </footer>
+    </section>
+
+    {{-- ───────────── Correo (SMTP) ───────────── --}}
+    <div id="panel-correo" role="tabpanel" aria-labelledby="pestana-correo" x-show="pestana === 'correo'" x-cloak
+        class="space-y-6" x-data="{ verClave: false }">
+
+        <section class="ui-tarjeta" aria-labelledby="correo-titulo">
+            <div class="space-y-8 p-4 sm:p-6">
+                <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                    <div class="space-y-1">
+                        <h2 id="correo-titulo" class="text-ui-headline-md text-ui-on-surface">Correo saliente</h2>
+                        <p class="text-ui-body-sm text-ui-on-surface-muted">
+                            Con esto salen las invitaciones de alta, los enlaces para restablecer contraseñas y la prueba de envío.
                         </p>
                     </div>
+                    {{-- Estado de lo guardado (no de lo escrito ni de la conexión, que no se comprueba aquí) --}}
+                    @if ($correoListo)
+                        <span class="ui-insignia ui-insignia-exito self-start"><i class="ri-checkbox-circle-line" aria-hidden="true"></i> Guardado: encendido</span>
+                    @elseif ($correoGuardadoActivo)
+                        <span class="ui-insignia ui-insignia-aviso self-start"><i class="ri-error-warning-line" aria-hidden="true"></i> Guardado: encendido, incompleto</span>
+                    @else
+                        <span class="ui-insignia self-start"><i class="ri-pause-circle-line" aria-hidden="true"></i> Guardado: apagado</span>
+                    @endif
                 </div>
 
-                <footer class="flex flex-col gap-4 rounded-b-xl border-t border-slate-100 bg-slate-50/60 px-5 py-4 sm:flex-row sm:items-end sm:justify-between sm:px-7 dark:border-slate-800 dark:bg-slate-900/60">
-                    <div class="min-w-0 flex-1 sm:max-w-md">
-                        <label for="correo-prueba" class="{{ $etiqueta }}">Enviar una prueba a</label>
-                        <div class="flex gap-2">
-                            <input id="correo-prueba" type="email" wire:model="correoDePrueba" placeholder="tu@correo.com"
-                                class="{{ $control }} @error('correoDePrueba') !border-red-500 @enderror">
-                            <button type="button" wire:click="probarCorreo" wire:loading.attr="disabled" wire:target="probarCorreo"
-                                class="{{ $secundario }} flex-none">
-                                <i class="ri-mail-send-line text-base" wire:loading.remove wire:target="probarCorreo"></i>
-                                <i class="ri-loader-4-line animate-spin text-base" wire:loading wire:target="probarCorreo"></i>
-                                Probar
-                            </button>
-                        </div>
-                        @error('correoDePrueba')
-                            <p class="mt-1.5 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
-                        @else
-                            <p class="{{ $ayuda }}">Se manda en el momento, para que cualquier error del servidor se lea aquí.</p>
-                        @enderror
+                @if ($claveIlegible)
+                    <div class="ui-aviso ui-aviso-error" role="alert">
+                        <i class="ri-key-2-line" aria-hidden="true"></i>
+                        <p>
+                            Hay una contraseña guardada que no se puede descifrar con la clave actual de la aplicación
+                            (<code class="font-ui-mono">APP_KEY</code>), así que el portal no la usa. Escribe la contraseña de nuevo y guarda.
+                        </p>
                     </div>
-                    <button type="button" wire:click="guardarCorreo" wire:loading.attr="disabled" wire:target="guardarCorreo"
-                        class="{{ $primario }} justify-center">
-                        <i class="ri-check-line text-base" wire:loading.remove wire:target="guardarCorreo"></i>
-                        <i class="ri-loader-4-line animate-spin text-base" wire:loading wire:target="guardarCorreo"></i>
-                        Guardar correo
-                    </button>
-                </footer>
-            </section>
+                @endif
+
+                <div class="space-y-1.5">
+                    <label class="inline-flex cursor-pointer items-center gap-2.5">
+                        <input type="checkbox" wire:model.live="correo_activo" class="ui-check" aria-describedby="correo-activo-ayuda">
+                        <span class="text-ui-label-lg text-ui-on-surface">Usar este correo</span>
+                    </label>
+                    <p class="ui-ayuda" id="correo-activo-ayuda">
+                        Encendido y completo, todo correo del portal sale con estos datos. Apagado, se guardan pero no se usan:
+                        el correo sale con la configuración del servidor (archivo <code class="font-ui-mono">.env</code>), si la tiene.
+                    </p>
+                </div>
+
+                <x-studio.seccion letra="A" titulo="Servidor y conexión"
+                    descripcion="Los datos del servidor de correo saliente (SMTP) que da tu proveedor.">
+                    <div class="grid gap-x-5 gap-y-5 sm:grid-cols-[minmax(0,1fr)_8rem] lg:grid-cols-[minmax(0,1fr)_8rem_12rem]">
+                        <x-studio.campo etiqueta="Servidor" modelo="correo_servidor" id="correo-servidor" icono="ri-server-line"
+                            :requerido="$correo_activo" placeholder="smtp.empresa.com" autocomplete="off"
+                            ayuda="El nombre del servidor SMTP, por ejemplo smtp.office365.com." />
+                        <x-studio.campo etiqueta="Puerto" modelo="correo_puerto" id="correo-puerto" tipo="number"
+                            :requerido="$correo_activo" min="1" max="65535" ayuda="Suele ser 587 o 465." />
+                        <x-studio.campo etiqueta="Cifrado" id="correo-cifrado" class="sm:col-span-2 lg:col-span-1"
+                            ayuda="Siempre cifrado y con el certificado verificado.">
+                            <select id="correo-cifrado" wire:model="correo_cifrado" class="ui-control"
+                                @error('correo_cifrado') aria-invalid="true" @enderror>
+                                <option value="tls">STARTTLS obligatorio</option>
+                                <option value="ssl">TLS implícito</option>
+                            </select>
+                            @error('correo_cifrado') <p class="ui-error mt-1.5">{{ $message }}</p> @enderror
+                        </x-studio.campo>
+                    </div>
+                    <p class="mt-4 flex items-start gap-2 text-ui-body-sm text-ui-on-surface-muted">
+                        <i class="ri-shield-check-line mt-0.5" aria-hidden="true"></i>
+                        <span><strong class="font-medium text-ui-on-surface">STARTTLS obligatorio</strong> (habitual: 587): la conexión empieza sin cifrar y el portal exige pasar a cifrado antes de enviar el usuario o la contraseña; si el servidor no lo ofrece, no se envía nada.
+                            <strong class="font-medium text-ui-on-surface">TLS implícito</strong> (habitual: 465): cifrado desde el inicio. Vale el puerto que indique tu proveedor.
+                            Sin cifrado no se puede elegir aquí: solo se admite en el servidor de desarrollo, desde su configuración, y nunca con contraseña en producción.</span>
+                    </p>
+                </x-studio.seccion>
+
+                <div class="border-t border-ui-border"></div>
+
+                <x-studio.seccion letra="B" titulo="Autenticación"
+                    descripcion="La cuenta con la que el portal entra al servidor para enviar.">
+                    <div class="grid gap-x-5 gap-y-5 sm:grid-cols-2">
+                        <x-studio.campo etiqueta="Usuario (cuenta)" modelo="correo_usuario" id="correo-usuario" tipo="email"
+                            :requerido="$correo_activo" icono="ri-mail-line" placeholder="cuenta@empresa.com" autocomplete="off"
+                            ayuda="La dirección completa de la cuenta." />
+
+                        <div>
+                            <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                                <label for="correo-clave" class="ui-label">{{ $hayClaveGuardada ? 'Nueva contraseña' : 'Contraseña' }}</label>
+                                @if ($hayClaveGuardada)
+                                    <span class="ui-insignia"><i class="ri-lock-line" aria-hidden="true"></i> Contraseña configurada</span>
+                                @endif
+                            </div>
+                            <div class="relative">
+                                <i class="ri-key-2-line pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-base text-ui-on-surface-muted" aria-hidden="true"></i>
+                                <input id="correo-clave" type="password" x-bind:type="verClave ? 'text' : 'password'"
+                                    wire:model="correo_clave" autocomplete="new-password" spellcheck="false"
+                                    placeholder="{{ $hayClaveGuardada ? 'Escríbela solo si quieres cambiarla' : '' }}"
+                                    aria-describedby="correo-clave-ayuda" @error('correo_clave') aria-invalid="true" @enderror
+                                    class="ui-control ui-control-con-icono pr-11">
+                                <button type="button" x-on:click="verClave = ! verClave" x-bind:aria-pressed="verClave ? 'true' : 'false'" aria-pressed="false"
+                                    data-tip="Mostrar lo escrito" x-bind:data-tip="verClave ? 'Ocultar lo escrito' : 'Mostrar lo escrito'"
+                                    class="ui-accion absolute right-1 top-1/2 -translate-y-1/2">
+                                    <span class="sr-only" x-text="verClave ? 'Ocultar la contraseña escrita' : 'Mostrar la contraseña escrita'">Mostrar la contraseña escrita</span>
+                                    <i x-bind:class="verClave ? 'ri-eye-off-line' : 'ri-eye-line'" class="ri-eye-line" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            @error('correo_clave')
+                                <p class="ui-error mt-1.5" id="correo-clave-error">{{ $message }}</p>
+                            @enderror
+                            <p class="ui-ayuda mt-1.5" id="correo-clave-ayuda">
+                                @if ($hayClaveGuardada)
+                                    La guardada nunca se muestra. Si dejas este campo vacío, se conserva.
+                                @else
+                                    Se guarda cifrada. Algunos proveedores, como Office 365, piden una contraseña de aplicación en lugar de la de la cuenta.
+                                @endif
+                            </p>
+                        </div>
+                    </div>
+                </x-studio.seccion>
+
+                <div class="border-t border-ui-border"></div>
+
+                <x-studio.seccion letra="C" titulo="Remitente"
+                    descripcion="Cómo aparece quien envía en la bandeja de quien recibe.">
+                    <div class="grid gap-x-5 gap-y-5 sm:grid-cols-2">
+                        <x-studio.campo etiqueta="Correo remitente" modelo="correo_remitente" id="correo-remitente" tipo="email"
+                            :placeholder="$correo_usuario ?: 'avisos@empresa.com'"
+                            ayuda="Si lo dejas vacío se usa la cuenta de autenticación. Muchos servidores solo permiten esa." />
+                        <x-studio.campo etiqueta="Nombre del remitente" modelo="correo_remitente_nombre" id="correo-remitente-nombre"
+                            :placeholder="$emisores[$emisorActivo]['nombre'] ?: config('app.name')"
+                            ayuda="Si lo dejas vacío se usa el nombre de la empresa que emite." />
+                    </div>
+                </x-studio.seccion>
+            </div>
+
+            <footer class="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-ui-border px-4 py-4 sm:flex-row sm:items-center sm:px-6">
+                <p class="flex items-start gap-1.5 text-ui-body-sm text-ui-on-surface-muted">
+                    <i class="ri-information-line mt-px" aria-hidden="true"></i>
+                    <span>Guardar no comprueba la conexión: para eso está la prueba de envío.</span>
+                </p>
+                <x-button type="button" variante="primario" icono="ri-check-line" etiqueta="Guardar correo" cargando="guardarCorreo"
+                    wire:click="guardarCorreo" wire:loading.attr="disabled" wire:target="guardarCorreo" class="justify-center" />
+            </footer>
+        </section>
+
+        {{-- Prueba de envío: usa lo guardado, no lo escrito sin guardar --}}
+        <section class="ui-tarjeta space-y-4 p-4 sm:p-6" aria-labelledby="prueba-titulo">
+            <div class="flex items-start gap-3">
+                <span class="ui-icono-caja ui-icono-caja-md" aria-hidden="true"><i class="ri-mail-send-line"></i></span>
+                <div class="space-y-0.5">
+                    <h2 id="prueba-titulo" class="text-ui-title-md text-ui-on-surface">Prueba de envío</h2>
+                    <p class="text-ui-body-sm text-ui-on-surface-muted">
+                        Manda un correo en el momento con la configuración <strong class="font-medium text-ui-on-surface">guardada</strong>;
+                        lo que esté escrito sin guardar no se usa. Cualquier error del servidor se muestra aquí.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+                <x-studio.campo etiqueta="Enviar una prueba a" modelo="correoDePrueba" id="correo-prueba" tipo="email"
+                    icono="ri-at-line" placeholder="tu@correo.com" class="min-w-0 flex-1 sm:max-w-md" />
+                <x-button type="button" variante="secundario" icono="ri-send-plane-line" etiqueta="Enviar prueba" cargando="probarCorreo"
+                    wire:click="probarCorreo" wire:loading.attr="disabled" wire:target="probarCorreo" class="justify-center sm:mt-[26px]" />
+            </div>
+
+            <div aria-live="polite" wire:loading.remove wire:target="probarCorreo">
+                @if ($resultadoPrueba)
+                    @php
+                        $tipo = $resultadoPrueba['tipo'];
+                        $diag = $resultadoPrueba['diagnostico'] ?? [];
+                        $recomendacion = $diag['recomendacion'] ?? null;
+                        [$clase, $icono, $titulo, $texto] = match ($tipo) {
+                            'aceptado' => ['ui-aviso-exito', 'ri-checkbox-circle-line', 'El servidor aceptó el mensaje',
+                                'Se entregó al servidor de correo para '.$resultadoPrueba['para'].'. Eso no garantiza que llegue: revisa la bandeja de entrada y la de no deseados.'],
+                            'sin-configurar' => ['ui-aviso-aviso', 'ri-error-warning-line', 'No se envió: el correo no está listo',
+                                'Enciende «Usar este correo» y guarda el servidor, el usuario y la contraseña antes de probar.'],
+                            'seguridad' => ['ui-aviso-error', 'ri-shield-cross-line', 'Envío cancelado por seguridad',
+                                $recomendacion ?? 'La conexión no quedó cifrada y verificada. No se envió la contraseña.'],
+                            'autenticacion' => ['ui-aviso-error', 'ri-lock-unlock-line', 'El servidor rechazó el usuario o la contraseña',
+                                'Revisa la cuenta y la contraseña guardadas. Algunos proveedores exigen una contraseña de aplicación.'],
+                            'conexion' => ['ui-aviso-error', 'ri-wifi-off-line', 'No se pudo conectar con el servidor',
+                                $recomendacion ?? 'Revisa el servidor, el puerto y el cifrado, y que el servidor del portal pueda salir a ese puerto.'],
+                            default => ['ui-aviso-error', 'ri-close-circle-line', 'No se pudo enviar',
+                                $recomendacion ?? 'El servidor de correo devolvió un error.'],
+                        };
+                        $etapas = ['configuracion' => 'Configuración', 'conexion' => 'Conexión', 'tls' => 'Cifrado (TLS)',
+                            'autenticacion' => 'Autenticación', 'envio' => 'Envío', 'desconocida' => 'Sin identificar'];
+                        $modalidad = \App\Services\Correo\DiagnosticoDeCorreo::MODALIDADES[$diag['modalidad'] ?? '-'] ?? '—';
+                    @endphp
+                    <div class="ui-aviso {{ $clase }}" role="status">
+                        <i class="{{ $icono }}" aria-hidden="true"></i>
+                        <div class="min-w-0 space-y-1">
+                            <p class="font-medium">{{ $titulo }}</p>
+                            <p>{{ $texto }}</p>
+                            @if ($tipo === 'aceptado')
+                                <p class="text-ui-body-sm">Conexión: {{ $modalidad }}, certificado verificado.</p>
+                            @elseif (filled($diag['categoria'] ?? null) && $tipo !== 'sin-configurar')
+                                {{-- Fase 6.7.3.1 (T-55): solo datos estructurados; nunca el mensaje ni la traza. --}}
+                                <details class="pt-1">
+                                    <summary class="cursor-pointer text-ui-label-md">Detalle técnico</summary>
+                                    <dl class="mt-1 space-y-0.5 text-ui-body-sm">
+                                        @foreach (array_filter([
+                                            'Categoría' => $diag['etiqueta'],
+                                            'Código SMTP' => $diag['codigo'] ?? '—',
+                                            'Etapa' => $etapas[$diag['etapa']] ?? '—',
+                                            'Seguridad' => $modalidad,
+                                            // Si la recomendación ya está arriba, no se repite.
+                                            'Qué hacer' => $diag['recomendacion'] === $texto ? null : $diag['recomendacion'],
+                                        ]) as $nombre => $valor)
+                                            <div class="flex flex-wrap gap-x-2"><dt class="font-medium">{{ $nombre }}:</dt><dd>{{ $valor }}</dd></div>
+                                        @endforeach
+                                    </dl>
+                                </details>
+                            @endif
+                        </div>
+                    </div>
+                @else
+                    <p class="text-ui-body-sm text-ui-on-surface-muted">Todavía no se ha hecho ninguna prueba en esta visita.</p>
+                @endif
+            </div>
+            <p class="items-center gap-2 text-ui-body-sm text-ui-on-surface-muted" wire:loading.flex wire:target="probarCorreo">
+                <i class="ri-loader-4-line animate-spin" aria-hidden="true"></i> Enviando la prueba…
+            </p>
+        </section>
+
+        {{--
+            Informativo, no configurable: sin esta nota alguien configura el
+            SMTP esperando que le lleguen las alertas al buzón.
+        --}}
+        <div class="ui-aviso ui-aviso-info" role="note">
+            <i class="ri-notification-3-line" aria-hidden="true"></i>
+            <div class="space-y-1.5">
+                <h3 class="font-medium">Destinatarios de alertas</h3>
+                <p>
+                    Las alertas de asignación, notas de revisión y construcciones terminadas <strong class="font-medium">no salen por correo</strong>:
+                    aparecen en la campana de la aplicación. Llegan a los creadores del proyecto y a los administradores, nunca a quien hizo la acción,
+                    y no hay lista que configurar.
+                </p>
+                <p>Por correo salen solo tres cosas: la invitación al dar de alta un usuario, el restablecimiento de contraseña y la prueba de envío.</p>
+            </div>
         </div>
     </div>
 </div>

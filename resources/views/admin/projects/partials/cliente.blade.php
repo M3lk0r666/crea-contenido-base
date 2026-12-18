@@ -1,16 +1,16 @@
 {{-- Celda «Cliente» en la tabla de proyectos: logo o iniciales (ui-identidad) y nombre (Editorial Sand, 6.5.3) --}}
 @if ($cliente)
     @php
-        $logo = filled($cliente->logo_path) ? app(App\Services\Media\AlmacenDeLogos::class)->url($cliente->logo_path) : null;
+        $logo = app(App\Services\Media\AlmacenDeLogos::class)->urlSiExiste($cliente->logo_path);
         $iniciales = collect(preg_split('/\s+/', trim($cliente->name)))
             ->reject(fn ($p) => mb_strlen($p) < 3 && ! ctype_upper($p))
             ->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
     @endphp
     <a href="{{ route('admin.clients.show', $cliente->getRouteKey()) }}"
-        class="group/cliente flex min-w-[8rem] max-w-[10rem] items-center gap-2 rounded-ui-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary" title="{{ $cliente->name }}">
-        <span class="ui-identidad ui-identidad-sm" aria-hidden="true">
+        class="group/cliente flex min-w-[8rem] max-w-[10rem] items-center gap-2 rounded-ui-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary" data-tip="{{ $cliente->name }}">
+        <span class="ui-identidad ui-identidad-sm" aria-hidden="true" data-lamina-logo>
             @if ($logo)
-                <img src="{{ $logo }}" alt="">
+                <img src="{{ $logo }}" alt="" data-logo>
             @else
                 {{ $iniciales ?: '—' }}
             @endif

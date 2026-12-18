@@ -1,0 +1,1149 @@
+{
+ "datos": {
+  "barra": [
+   [
+    "Título",
+    "ri-heading text-base",
+    "envolverLinea('## ')"
+   ],
+   [
+    "Negritas",
+    "ri-bold text-base",
+    "envolver('**', '**')"
+   ],
+   [
+    "Cursiva",
+    "ri-italic text-base",
+    "envolver('*', '*')"
+   ],
+   [
+    "Pasos numerados",
+    "ri-list-ordered text-base",
+    "listaNumerada()"
+   ],
+   [
+    "Viñetas",
+    "ri-list-unordered text-base",
+    "envolverLinea('- ')"
+   ],
+   [
+    "Tabla",
+    "ri-table-line text-base",
+    "insertar(tabla)"
+   ],
+   [
+    "Enlace a otra página",
+    "ri-links-line text-base",
+    "insertar('[texto](#seccion/pagina)')"
+   ],
+   [
+    "Capturas del proyecto (se abren al lado)",
+    "ri-image-line text-base",
+    "$dispatch('capturas-abrir')"
+   ],
+   [
+    "Notas de revisión (no salen en el documento)",
+    "ri-chat-3-line text-base",
+    "$dispatch('comentarios-abrir')"
+   ],
+   [
+    "Historial de cambios",
+    "ri-history-line text-base",
+    "$dispatch('historial-abrir')"
+   ],
+   [
+    "Cómo escribir contenido (se abre al lado)",
+    "ri-question-line text-base",
+    "$dispatch('ayuda-abrir')"
+   ],
+   [
+    "Ocultar la vista previa (más espacio para escribir)",
+    "text-base ri-layout-right-2-line",
+    "conVista = ! conVista"
+   ]
+  ],
+  "notas-instancias": 8,
+  "notas-en-arbol": 8,
+  "notas-en-barra": 0,
+  "notas-opciones": [
+   "Consejo",
+   "Recuerda",
+   "Advertencia",
+   "Detalle técnico",
+   "Pendiente",
+   "Comprobación",
+   "Para profundizar",
+   "Paso importante"
+  ],
+  "menu-recorte": [
+   "ventana",
+   "DIV.barra-discreta.min-h-0.flex-1"
+  ],
+  "menu-esc-cierra": true,
+  "resultados": {
+   "Título|inicio": {
+    "valor": "## TextoLínea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     8,
+     8
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Título|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\n## Segunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     61,
+     61
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Título|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\n## Párrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     125,
+     125
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Título|seleccion": {
+    "valor": "## Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     40,
+     40
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Título|multilinea": {
+    "valor": "## Línea uno con acentos: canción, pingüino.\n## Segunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     86,
+     86
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Negritas|inicio": {
+    "valor": "**texto**Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     9,
+     9
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Negritas|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea ****texto**existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     67,
+     67
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Negritas|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.**texto**",
+    "sel": [
+     131,
+     131
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Negritas|seleccion": {
+    "valor": "Línea uno con acentos: canción**, pingü**ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     41,
+     41
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Negritas|multilinea": {
+    "valor": "**Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.**\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     84,
+     84
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Cursiva|inicio": {
+    "valor": "*texto*Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     7,
+     7
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Cursiva|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea ***texto*existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     65,
+     65
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Cursiva|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.*texto*",
+    "sel": [
+     129,
+     129
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Cursiva|seleccion": {
+    "valor": "Línea uno con acentos: canción*, pingü*ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     39,
+     39
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Cursiva|multilinea": {
+    "valor": "*Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.*\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     82,
+     82
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Pasos numerados|inicio": {
+    "valor": "1. Primer pasoLínea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     14,
+     14
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Pasos numerados|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\n1. Segunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     61,
+     61
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Pasos numerados|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\n1. Párrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     125,
+     125
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Pasos numerados|seleccion": {
+    "valor": "1. Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     40,
+     40
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Pasos numerados|multilinea": {
+    "valor": "1. Línea uno con acentos: canción, pingüino.\n2. Segunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     86,
+     86
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Viñetas|inicio": {
+    "valor": "- TextoLínea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     7,
+     7
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Viñetas|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\n- Segunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     60,
+     60
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Viñetas|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\n- Párrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     124,
+     124
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Viñetas|seleccion": {
+    "valor": "- Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     39,
+     39
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Viñetas|multilinea": {
+    "valor": "- Línea uno con acentos: canción, pingüino.\n- Segunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     84,
+     84
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Tabla|inicio": {
+    "valor": "\n| Columna | Columna |\n|---|---|\n| Dato | Dato |\nLínea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     49,
+     49
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Tabla|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **\n| Columna | Columna |\n|---|---|\n| Dato | Dato |\nexistente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     107,
+     107
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Tabla|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.\n| Columna | Columna |\n|---|---|\n| Dato | Dato |\n",
+    "sel": [
+     171,
+     171
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Tabla|seleccion": {
+    "valor": "Línea uno con acentos: canción\n| Columna | Columna |\n|---|---|\n| Dato | Dato |\nino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     79,
+     79
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Tabla|multilinea": {
+    "valor": "\n| Columna | Columna |\n|---|---|\n| Dato | Dato |\n\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     49,
+     49
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Enlace a otra página|inicio": {
+    "valor": "[texto](#seccion/pagina)Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     24,
+     24
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Enlace a otra página|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **[texto](#seccion/pagina)existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     82,
+     82
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Enlace a otra página|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.[texto](#seccion/pagina)",
+    "sel": [
+     146,
+     146
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Enlace a otra página|seleccion": {
+    "valor": "Línea uno con acentos: canción[texto](#seccion/pagina)ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     54,
+     54
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Enlace a otra página|multilinea": {
+    "valor": "[texto](#seccion/pagina)\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     24,
+     24
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:0|inicio": {
+    "valor": "\n> **Consejo:** Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     16,
+     16
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:0|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **\n> **Consejo:** existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     74,
+     74
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:0|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.\n> **Consejo:** ",
+    "sel": [
+     138,
+     138
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:0|seleccion": {
+    "valor": "Línea uno con acentos: canción\n> **Consejo:** ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     46,
+     46
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:0|multilinea": {
+    "valor": "\n> **Consejo:** \n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     16,
+     16
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:1|inicio": {
+    "valor": "\n> **Recuerda:** Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     17,
+     17
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:1|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **\n> **Recuerda:** existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     75,
+     75
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:1|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.\n> **Recuerda:** ",
+    "sel": [
+     139,
+     139
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:1|seleccion": {
+    "valor": "Línea uno con acentos: canción\n> **Recuerda:** ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     47,
+     47
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:1|multilinea": {
+    "valor": "\n> **Recuerda:** \n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     17,
+     17
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:2|inicio": {
+    "valor": "\n> **Advertencia:** Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     20,
+     20
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:2|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **\n> **Advertencia:** existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     78,
+     78
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:2|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.\n> **Advertencia:** ",
+    "sel": [
+     142,
+     142
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:2|seleccion": {
+    "valor": "Línea uno con acentos: canción\n> **Advertencia:** ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     50,
+     50
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:2|multilinea": {
+    "valor": "\n> **Advertencia:** \n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     20,
+     20
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:3|inicio": {
+    "valor": "\n> **Detalle técnico:** Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     24,
+     24
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:3|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **\n> **Detalle técnico:** existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     82,
+     82
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:3|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.\n> **Detalle técnico:** ",
+    "sel": [
+     146,
+     146
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:3|seleccion": {
+    "valor": "Línea uno con acentos: canción\n> **Detalle técnico:** ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     54,
+     54
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:3|multilinea": {
+    "valor": "\n> **Detalle técnico:** \n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     24,
+     24
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:4|inicio": {
+    "valor": "\n> **Pendiente:** Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     18,
+     18
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:4|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **\n> **Pendiente:** existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     76,
+     76
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:4|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.\n> **Pendiente:** ",
+    "sel": [
+     140,
+     140
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:4|seleccion": {
+    "valor": "Línea uno con acentos: canción\n> **Pendiente:** ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     48,
+     48
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:4|multilinea": {
+    "valor": "\n> **Pendiente:** \n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     18,
+     18
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:5|inicio": {
+    "valor": "\n> **Comprobación:** Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     21,
+     21
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:5|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **\n> **Comprobación:** existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     79,
+     79
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:5|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.\n> **Comprobación:** ",
+    "sel": [
+     143,
+     143
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:5|seleccion": {
+    "valor": "Línea uno con acentos: canción\n> **Comprobación:** ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     51,
+     51
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:5|multilinea": {
+    "valor": "\n> **Comprobación:** \n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     21,
+     21
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:6|inicio": {
+    "valor": "\n> **Para profundizar:** Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     25,
+     25
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:6|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **\n> **Para profundizar:** existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     83,
+     83
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:6|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.\n> **Para profundizar:** ",
+    "sel": [
+     147,
+     147
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:6|seleccion": {
+    "valor": "Línea uno con acentos: canción\n> **Para profundizar:** ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     55,
+     55
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:6|multilinea": {
+    "valor": "\n> **Para profundizar:** \n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     25,
+     25
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:7|inicio": {
+    "valor": "\n> **Paso importante:** Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     24,
+     24
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:7|medio": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **\n> **Paso importante:** existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     82,
+     82
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:7|final": {
+    "valor": "Línea uno con acentos: canción, pingüino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.\n> **Paso importante:** ",
+    "sel": [
+     146,
+     146
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:7|seleccion": {
+    "valor": "Línea uno con acentos: canción\n> **Paso importante:** ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     54,
+     54
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   },
+   "Nota:7|multilinea": {
+    "valor": "\n> **Paso importante:** \n\nPárrafo final & <especial> \"comillas\" ñ.",
+    "sel": [
+     24,
+     24
+    ],
+    "foco": true,
+    "wire_igual": true,
+    "sin_guardar": true
+   }
+  },
+  "previas": {
+   "Título": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<h2>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</h2>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Negritas": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.<strong>texto</strong></p>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Cursiva": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.<em>texto</em></p>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Pasos numerados": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<ol>\n<li>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</li>\n</ol>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Viñetas": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<ul>\n<li>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</li>\n</ul>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Tabla": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</p>\n<div class=\"tabla\"><table>\n<thead>\n<tr>\n<th>Columna</th>\n<th>Columna</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Dato</td>\n<td>Dato</td>\n</tr>\n</tbody>\n</table></div>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Enlace a otra página": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.<a href=\"#/seccion/pagina\" data-interno=\"seccion/pagina\">texto</a></p>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Nota:0": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</p>\n<blockquote class=\"nota nota-consejo\" data-tipo=\"consejo\" data-etiqueta=\"Consejo\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Consejo:</strong></p>\n</blockquote>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Nota:1": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</p>\n<blockquote class=\"nota nota-recuerda\" data-tipo=\"recuerda\" data-etiqueta=\"Recuerda\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Recuerda:</strong></p>\n</blockquote>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Nota:2": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</p>\n<blockquote class=\"nota nota-advertencia\" data-tipo=\"advertencia\" data-etiqueta=\"Advertencia\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Advertencia:</strong></p>\n</blockquote>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Nota:3": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</p>\n<blockquote class=\"nota nota-tecnico\" data-tipo=\"tecnico\" data-etiqueta=\"Detalle técnico\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Detalle técnico:</strong></p>\n</blockquote>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Nota:4": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</p>\n<blockquote class=\"nota nota-pendiente\" data-tipo=\"pendiente\" data-etiqueta=\"Pendiente\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Pendiente:</strong></p>\n</blockquote>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Nota:5": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</p>\n<blockquote class=\"nota nota-comprobacion\" data-tipo=\"comprobacion\" data-etiqueta=\"Comprobación\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Comprobación:</strong></p>\n</blockquote>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Nota:6": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</p>\n<blockquote class=\"nota nota-profundizar\" data-tipo=\"profundizar\" data-etiqueta=\"Para profundizar\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Para profundizar:</strong></p>\n</blockquote>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+   "Nota:7": "\n                    <!--[if BLOCK]><![endif]-->                        <p>Línea uno con acentos: canción, pingüino.\nSegunda línea <strong>existente</strong> con texto.</p>\n<p>Párrafo final &amp; &lt;especial&gt; \"comillas\" ñ.</p>\n<blockquote class=\"nota nota-paso-importante\" data-tipo=\"paso-importante\" data-etiqueta=\"Paso importante\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Paso importante:</strong></p>\n</blockquote>\n                    <!--[if ENDBLOCK]><![endif]-->                "
+  },
+  "deshacer": {
+   "tras_negritas": "Línea uno con acentos: canción**, pingü**ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+   "tras_ctrl_z": "Línea uno con acentos: canción**, pingü**ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ.",
+   "tras_rehacer": "Línea uno con acentos: canción**, pingü**ino.\nSegunda línea **existente** con texto.\n\nPárrafo final & <especial> \"comillas\" ñ."
+  },
+  "tab": {
+   "valor": "abc",
+   "foco_en_textarea": false
+  },
+  "pegar": {
+   "valor": "antes|PEGADO áé\nlínea 2despues",
+   "sel": [
+    23,
+    23
+   ],
+   "foco": true,
+   "wire": "antes|PEGADO áé\nlínea 2despues"
+  },
+  "estado-barra": "Líneas: 4\nPalabras: 17\nCaracteres: 122\nSin avisos\nCtrl + S para guardar",
+  "estado-barra-2": "Líneas: 5\nPalabras: 19\nCaracteres: 130\nSin avisos\nCtrl + S para guardar",
+  "contador-notas": "Notas de revisión\n1",
+  "notas-visibles-arbol-colapsado": 0,
+  "sin-guardar": {
+   "tema oscuro": true,
+   "tema claro": true,
+   "plegar menú": true,
+   "desplegar menú": true,
+   "Cómo escribir": true,
+   "ocultar vista previa": true,
+   "mostrar vista previa": true,
+   "Capturas": true,
+   "Notas": true,
+   "Historial": true,
+   "cajón del índice": true,
+   "ventana 390": true,
+   "ventana 2560": true,
+   "ventana 1440": true,
+   "cancelar navegación desde el árbol": true,
+   "aviso-mostrado": true
+  },
+  "plantillas": {
+   "lista": [
+    [
+     "Procedimiento (base)",
+     "La estructura mínima de cualquier tarea: qué se necesita, los pasos y cómo confirmar que quedó.",
+     "usarPlantilla(1)"
+    ],
+    [
+     "Solución de un problema",
+     "Cuando lo que se documenta es una falla: síntoma, causa y qué hacer.",
+     "usarPlantilla(4)"
+    ],
+    [
+     "Página en blanco",
+     "Sin estructura previa, para escribir desde cero.",
+     "usarPlantilla(5)"
+    ]
+   ],
+   "aviso": 1,
+   "Procedimiento (base)": {
+    "md": "## Antes de empezar\n- Dato o permiso que hace falta tener a la mano.\n- Dónde se hace: nombre del portal o del equipo.\n\n## Pasos\n![Describe lo que se ve en la captura](imagenes/ejemplo.png)\n1. Primer paso, empezando con el verbo: **Abrir**, **Seleccionar**, **Escribir**.\n2. Segundo paso.\n3. Presionar **Guardar**.\n\n## Verificar\n- Qué se debe ver cuando el procedimiento salió bien.\n\n> **Importante:** lo que puede salir mal y cómo evitarlo.",
+    "quedan_botones": 0,
+    "sin_guardar": true,
+    "persistio": true,
+    "previa": "\n                    <!--[if BLOCK]><![endif]-->                        <h2>Antes de empezar</h2>\n<ul>\n<li>Dato o permiso que hace falta tener a la mano.</li>\n<li>Dónde se hace: nombre del portal o del equipo.</li>\n</ul>\n<h2>Pasos</h2>\n<figure class=\"pantalla\"><div class=\"pantalla-imagen\"><img src=\"imagenes/ejemplo.png\" alt=\"Describe lo que se ve en la captura\" data-faltante=\"imagenes/ejemplo.png\"></div><div class=\"pantalla-pasos\"><ol>\n<li>Primer paso, empezando con el verbo: <strong>Abrir</strong>, <strong>Seleccionar</strong>, <strong>Escribir</strong>.</li>\n<li>Segundo paso.</li>\n<li>Presionar <strong>Guardar</strong>.</li>\n</ol></div></figure>\n\n<h2>Verificar</h2>\n<ul>\n<li>Qué se debe ver cuando el procedimiento salió bien.</li>\n</ul>\n<blockquote class=\"nota nota-advertencia\" data-tipo=\"advertencia\" data-etiqueta=\"Advertencia\"><span class=\"nota-icono\" aria-hidden=\"true\"></span>\n<p><strong>Importante:</strong> lo que puede salir mal y cómo evitarlo.</p>\n</blockquote>\n                    <!--[if ENDBLOCK]><![endif]-->                "
+   },
+   "Solución de un problema": {
+    "md": "## Qué se ve\nCómo se manifiesta el problema, con las palabras que usaría quien lo reporta.\n\n## Por qué pasa\nLa causa más común, en una o dos líneas.\n\n## Cómo se corrige\n![Dónde se revisa](imagenes/ejemplo.png)\n1. Primer paso de la revisión.\n2. Qué cambiar.\n\n## Si sigue igual\n- A quién escalar y qué datos llevar.",
+    "quedan_botones": 0,
+    "sin_guardar": true,
+    "persistio": true,
+    "previa": "\n                    <!--[if BLOCK]><![endif]-->                        <h2>Qué se ve</h2>\n<p>Cómo se manifiesta el problema, con las palabras que usaría quien lo reporta.</p>\n<h2>Por qué pasa</h2>\n<p>La causa más común, en una o dos líneas.</p>\n<h2>Cómo se corrige</h2>\n<figure class=\"pantalla\"><div class=\"pantalla-imagen\"><img src=\"imagenes/ejemplo.png\" alt=\"Dónde se revisa\" data-faltante=\"imagenes/ejemplo.png\"></div><div class=\"pantalla-pasos\"><ol>\n<li>Primer paso de la revisión.</li>\n<li>Qué cambiar.</li>\n</ol></div></figure>\n\n<h2>Si sigue igual</h2>\n<ul>\n<li>A quién escalar y qué datos llevar.</li>\n</ul>\n                    <!--[if ENDBLOCK]><![endif]-->                "
+   },
+   "Página en blanco": {
+    "md": "",
+    "quedan_botones": 3,
+    "sin_guardar": false,
+    "persistio": true,
+    "previa": "\n                    <!--[if BLOCK]><![endif]-->                        <p class=\"text-sm text-slate-400\">\n                            Escribe a la izquierda y aquí verás el resultado.\n                        </p>\n                    <!--[if ENDBLOCK]><![endif]-->                "
+   }
+  },
+  "avisos": "Hay que revisar:\n\n· No se encontró la imagen «imagenes/no-esta.png».\n· El enlace #no-existe/tampoco no apunta a ninguna página.\n· La variable {{inexistente}} no tiene valor en este proyecto.",
+  "avisos-barra": "Líneas: 5\nPalabras: 5\nCaracteres: 88\n3 por revisar\nCtrl + S para guardar",
+  "contraste-claro": [
+   [
+    "4.55",
+    "Título"
+   ],
+   [
+    "4.55",
+    "Negritas"
+   ],
+   [
+    "4.55",
+    "Cursiva"
+   ],
+   [
+    "4.55",
+    "Pasos numerados"
+   ]
+  ],
+  "focos-claro": [
+   [
+    "BUTTON",
+    "Título",
+    true
+   ],
+   [
+    "BUTTON",
+    "Negritas",
+    true
+   ],
+   [
+    "BUTTON",
+    "Cursiva",
+    true
+   ],
+   [
+    "BUTTON",
+    "Pasos numerados",
+    true
+   ],
+   [
+    "BUTTON",
+    "Viñetas",
+    true
+   ],
+   [
+    "BUTTON",
+    "Tabla",
+    true
+   ],
+   [
+    "BUTTON",
+    "Enlace a otra página",
+    true
+   ],
+   [
+    "BUTTON",
+    "Capturas del proyecto ",
+    true
+   ],
+   [
+    "BUTTON",
+    "Notas de revisión (no ",
+    true
+   ],
+   [
+    "BUTTON",
+    "Historial de cambios",
+    true
+   ],
+   [
+    "BUTTON",
+    "Cómo escribir contenid",
+    true
+   ],
+   [
+    "BUTTON",
+    "Ocultar la vista previ",
+    true
+   ],
+   [
+    "TEXTAREA",
+    "",
+    true
+   ],
+   [
+    "BUTTON",
+    "Capturas",
+    true
+   ]
+  ],
+  "contraste-oscuro": [
+   [
+    "6.41",
+    "Título"
+   ],
+   [
+    "6.41",
+    "Negritas"
+   ],
+   [
+    "6.41",
+    "Cursiva"
+   ],
+   [
+    "6.41",
+    "Pasos numerados"
+   ]
+  ],
+  "focos-oscuro": [
+   [
+    "BUTTON",
+    "Título",
+    true
+   ],
+   [
+    "BUTTON",
+    "Negritas",
+    true
+   ],
+   [
+    "BUTTON",
+    "Cursiva",
+    true
+   ],
+   [
+    "BUTTON",
+    "Pasos numerados",
+    true
+   ],
+   [
+    "BUTTON",
+    "Viñetas",
+    true
+   ],
+   [
+    "BUTTON",
+    "Tabla",
+    true
+   ],
+   [
+    "BUTTON",
+    "Enlace a otra página",
+    true
+   ],
+   [
+    "BUTTON",
+    "Capturas del proyecto ",
+    true
+   ],
+   [
+    "BUTTON",
+    "Notas de revisión (no ",
+    true
+   ],
+   [
+    "BUTTON",
+    "Historial de cambios",
+    true
+   ],
+   [
+    "BUTTON",
+    "Cómo escribir contenid",
+    true
+   ],
+   [
+    "BUTTON",
+    "Ocultar la vista previ",
+    true
+   ],
+   [
+    "TEXTAREA",
+    "",
+    true
+   ],
+   [
+    "BUTTON",
+    "Capturas",
+    true
+   ]
+  ]
+ },
+ "chk": [
+  [
+   "todas las herramientas: foco en el textarea, Livewire recibe el texto y «Sin guardar»",
+   true,
+   "[]"
+  ],
+  [
+   "guardar (botón) tras insertar una nota",
+   true,
+   ""
+  ],
+  [
+   "persistencia tras recargar (nota)",
+   true,
+   ""
+  ],
+  [
+   "Ctrl+S tras insertar una tabla",
+   true,
+   ""
+  ],
+  [
+   "persistencia tras recargar (tabla)",
+   true,
+   ""
+  ],
+  [
+   "contenido sin guardar intacto en todas las acciones",
+   true,
+   "{'tema oscuro': True, 'tema claro': True, 'plegar menú': True, 'desplegar menú': True, 'Cómo escribir': True, 'ocultar vista previa': True, 'mostrar vista previa': True, 'Capturas': True, 'Notas': True, 'Historial': True, 'cajón del índice': True, 'ventana 390': True, 'ventana 2560': True, 'ventana 1440': True, 'cancelar navegación desde el árbol': True, 'aviso-mostrado': True}"
+  ]
+ ],
+ "errores": []
+}

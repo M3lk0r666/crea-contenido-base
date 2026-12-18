@@ -1,0 +1,308 @@
+{
+ "t34-html.png": {
+  "respuesta_subida": {
+   "paths": [
+    "/8nUwqNLZuJ5y3oUVr9gdUoEdsCObcj-metadDM0LWh0bWwucG5n-.png"
+   ]
+  },
+  "temporal": [
+   {
+    "nombre": "8nUwqNLZuJ5y3oUVr9gdUoEdsCObcj-metadDM0LWh0bWwucG5n-.png",
+    "url": "/storage/livewire-tmp/8nUwqNLZuJ5y3oUVr9gdUoEdsCObcj-metadDM0LWh0bWwucG5n-.png",
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "image/png",
+      "Content-Length": "42"
+     },
+     "cuerpo": "<html><body><p>hola-t34</p></body></html>\n"
+    }
+   }
+  ],
+  "aceptado": false,
+  "final": [],
+  "aviso": [
+   "No se pudo subir"
+  ]
+ },
+ "t34-pdf-falso.pdf": {
+  "respuesta_subida": {
+   "paths": [
+    "/xN0Qi3E3suURfiaa73IBRvLRdL3fO7-metadDM0LXBkZi1mYWxzby5wZGY=-.pdf"
+   ]
+  },
+  "temporal": [
+   {
+    "nombre": "xN0Qi3E3suURfiaa73IBRvLRdL3fO7-metadDM0LXBkZi1mYWxzby5wZGY=-.pdf",
+    "url": "/storage/livewire-tmp/xN0Qi3E3suURfiaa73IBRvLRdL3fO7-metadDM0LXBkZi1mYWxzby5wZGY=-.pdf",
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "application/pdf",
+      "Content-Length": "34"
+     },
+     "cuerpo": "%PDF-1.4\nesto no es un pdf valido\n"
+    }
+   }
+  ],
+  "aceptado": true,
+  "final": [
+   {
+    "registro": [
+     "documentos/zoom-phone/t34-pdf-falso.pdf",
+     "proyectos/1/d32f78b0-dba7-43e0-b453-0837020f913b.pdf",
+     "application/pdf",
+     null
+    ],
+    "miniatura": false,
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "application/pdf",
+      "Content-Length": "34"
+     },
+     "cuerpo": "%PDF-1.4\nesto no es un pdf valido\n"
+    }
+   }
+  ],
+  "aviso": [
+   "Captura agregada"
+  ]
+ },
+ "t34-png-truncado.png": {
+  "respuesta_subida": {
+   "paths": [
+    "/rYcs0VvGIGXTtkGHpcAcjTqNKV4JQE-metadDM0LXBuZy10cnVuY2Fkby5wbmc=-.png"
+   ]
+  },
+  "temporal": [
+   {
+    "nombre": "rYcs0VvGIGXTtkGHpcAcjTqNKV4JQE-metadDM0LXBuZy10cnVuY2Fkby5wbmc=-.png",
+    "url": "/storage/livewire-tmp/rYcs0VvGIGXTtkGHpcAcjTqNKV4JQE-metadDM0LXBuZy10cnVuY2Fkby5wbmc=-.png",
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "image/png",
+      "Content-Length": "212"
+     },
+     "cuerpo": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0001,\u0000\u0000\u0000�\b\u0002\u0000\u0000\u0000ݽK\u0002\u0000\u0000\u0002EIDATx^��1\r\u0000 \u0000�0@\u0012�\u0010�,��=��]���\u0001tV�\u0006>\u0013B̄\u00103!"
+    }
+   }
+  ],
+  "aceptado": true,
+  "final": [
+   {
+    "registro": [
+     "imagenes/zoom-phone/t34-png-truncado.png",
+     "proyectos/1/c3e7bf3c-615e-410e-8722-7bde2c99d95f.png",
+     "image/png",
+     300
+    ],
+    "miniatura": false,
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "image/png",
+      "Content-Length": "212"
+     },
+     "cuerpo": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0001,\u0000\u0000\u0000�\b\u0002\u0000\u0000\u0000ݽK\u0002\u0000\u0000\u0002EIDATx^��1\r\u0000 \u0000�0@\u0012�\u0010�,��=��]���\u0001tV�\u0006>\u0013B̄\u00103!"
+    }
+   }
+  ],
+  "aviso": [
+   "Captura agregada"
+  ]
+ },
+ "t34-texto.php": {
+  "respuesta_subida": {
+   "paths": [
+    "/ygSoqmx1qzb1HAtcgzsZhOUzafPGbg-metadDM0LXRleHRvLnBocA==-.php"
+   ]
+  },
+  "temporal": [
+   {
+    "nombre": "ygSoqmx1qzb1HAtcgzsZhOUzafPGbg-metadDM0LXRleHRvLnBocA==-.php",
+    "url": "/storage/livewire-tmp/ygSoqmx1qzb1HAtcgzsZhOUzafPGbg-metadDM0LXRleHRvLnBocA==-.php",
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "X-Powered-By": "PHP/8.3.6",
+      "Content-type": "text/html; charset=UTF-8"
+     },
+     "cuerpo": "hola-t34 texto plano sin codigo\n"
+    }
+   }
+  ],
+  "aceptado": false,
+  "final": [],
+  "aviso": [
+   "No se pudo subir"
+  ]
+ },
+ "t34-texto.png": {
+  "respuesta_subida": {
+   "paths": [
+    "/55yXUw7VUAjGQs1xBjGzemikZacYOJ-metadDM0LXRleHRvLnBuZw==-.png"
+   ]
+  },
+  "temporal": [
+   {
+    "nombre": "55yXUw7VUAjGQs1xBjGzemikZacYOJ-metadDM0LXRleHRvLnBuZw==-.png",
+    "url": "/storage/livewire-tmp/55yXUw7VUAjGQs1xBjGzemikZacYOJ-metadDM0LXRleHRvLnBuZw==-.png",
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "image/png",
+      "Content-Length": "170"
+     },
+     "cuerpo": "esto no es un pngesto no es un pngesto no es un pngesto no es un pngesto no es u"
+    }
+   }
+  ],
+  "aceptado": true,
+  "final": [
+   {
+    "registro": [
+     "imagenes/zoom-phone/t34-texto.png",
+     "proyectos/1/ad1facb8-d51e-4aba-a16a-99a14020a185.png",
+     "image/png",
+     null
+    ],
+    "miniatura": false,
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "image/png",
+      "Content-Length": "170"
+     },
+     "cuerpo": "esto no es un pngesto no es un pngesto no es un pngesto no es un pngesto no es u"
+    }
+   }
+  ],
+  "aviso": [
+   "Captura agregada"
+  ]
+ },
+ "t34-zip.pdf": {
+  "respuesta_subida": {
+   "paths": [
+    "/7tFZKD2A5sibZcopYDVu2Pw2jqngPR-metadDM0LXppcC5wZGY=-.pdf"
+   ]
+  },
+  "temporal": [
+   {
+    "nombre": "7tFZKD2A5sibZcopYDVu2Pw2jqngPR-metadDM0LXppcC5wZGY=-.pdf",
+    "url": "/storage/livewire-tmp/7tFZKD2A5sibZcopYDVu2Pw2jqngPR-metadDM0LXppcC5wZGY=-.pdf",
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "application/pdf",
+      "Content-Length": "112"
+     },
+     "cuerpo": "PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000\u000b��]���o\u0004\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0005\u0000\u0000\u0000a.txtholaPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000\u000b��]���o\u0004\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0005\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000�"
+    }
+   }
+  ],
+  "aceptado": false,
+  "final": [],
+  "aviso": [
+   "No se pudo subir"
+  ]
+ },
+ "t34.html": {
+  "respuesta_subida": {
+   "paths": [
+    "/DJDIUwIMfhiaIKVzaQTxDkPohsbVWy-metadDM0Lmh0bWw=-.html"
+   ]
+  },
+  "temporal": [
+   {
+    "nombre": "DJDIUwIMfhiaIKVzaQTxDkPohsbVWy-metadDM0Lmh0bWw=-.html",
+    "url": "/storage/livewire-tmp/DJDIUwIMfhiaIKVzaQTxDkPohsbVWy-metadDM0Lmh0bWw=-.html",
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "text/html; charset=UTF-8",
+      "Content-Length": "16"
+     },
+     "cuerpo": "<p>hola-t34</p>\n"
+    }
+   }
+  ],
+  "aceptado": false,
+  "final": [],
+  "aviso": [
+   "No se pudo subir"
+  ]
+ },
+ "t34.php.png": {
+  "respuesta_subida": {
+   "paths": [
+    "/QGWSUtflg34Iga2HS6QFoR8EThmOOt-metadDM0LnBocC5wbmc=-.png"
+   ]
+  },
+  "temporal": [
+   {
+    "nombre": "QGWSUtflg34Iga2HS6QFoR8EThmOOt-metadDM0LnBocC5wbmc=-.png",
+    "url": "/storage/livewire-tmp/QGWSUtflg34Iga2HS6QFoR8EThmOOt-metadDM0LnBocC5wbmc=-.png",
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "image/png",
+      "Content-Length": "39"
+     },
+     "cuerpo": "contenido de texto con doble extension\n"
+    }
+   }
+  ],
+  "aceptado": true,
+  "final": [
+   {
+    "registro": [
+     "imagenes/zoom-phone/t34php.png",
+     "proyectos/1/f54a54cf-c4eb-4196-8305-2feec535c3a0.png",
+     "image/png",
+     null
+    ],
+    "miniatura": false,
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "image/png",
+      "Content-Length": "39"
+     },
+     "cuerpo": "contenido de texto con doble extension\n"
+    }
+   }
+  ],
+  "aviso": [
+   "Captura agregada"
+  ]
+ },
+ "t34.svg": {
+  "respuesta_subida": {
+   "paths": [
+    "/bqBK1jLW9rVrJk6sEadhMZMNnr37Lm-metadDM0LnN2Zw==-.svg"
+   ]
+  },
+  "temporal": [
+   {
+    "nombre": "bqBK1jLW9rVrJk6sEadhMZMNnr37Lm-metadDM0LnN2Zw==-.svg",
+    "url": "/storage/livewire-tmp/bqBK1jLW9rVrJk6sEadhMZMNnr37Lm-metadDM0LnN2Zw==-.svg",
+    "servido": {
+     "estado": 200,
+     "cabeceras": {
+      "Content-Type": "image/svg+xml",
+      "Content-Length": "112"
+     },
+     "cuerpo": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\"><rect width=\"20\" "
+    }
+   }
+  ],
+  "aceptado": false,
+  "final": [],
+  "aviso": [
+   "No se pudo subir"
+  ]
+ }
+}

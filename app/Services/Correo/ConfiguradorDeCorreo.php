@@ -54,6 +54,9 @@ class ConfiguradorDeCorreo
     public function aplicar(): void
     {
         if (! $this->estaListo()) {
+            // Sin datos del portal manda el .env, pero con las mismas reglas de seguridad.
+            app(SeguridadDelTransporte::class)->proteger();
+
             return;
         }
 
@@ -78,9 +81,19 @@ class ConfiguradorDeCorreo
             'mail.mailers.smtp.scheme' => $this->esquema(),
             'mail.mailers.smtp.username' => $this->ajustes->obtener('correo_usuario'),
             'mail.mailers.smtp.password' => $this->ajustes->claveDeCorreo(),
+            /*
+             * Fase 6.7.3.1 (T-54). Una MAIL_URL del .env no pisa lo del
+             * portal, y lo del portal siempre exige cifrado: STARTTLS deja
+             * de ser oportunista. Lo aplica SeguridadDelTransporte, que es
+             * el mismo punto por el que pasa la configuración del .env.
+             */
+            'mail.mailers.smtp.url' => null,
+            'mail.origen_smtp' => SeguridadDelTransporte::ORIGEN_PORTAL,
             'mail.from.address' => $remitente,
             'mail.from.name' => $nombre,
         ]);
+
+        app(SeguridadDelTransporte::class)->proteger();
 
         Mail::purge('smtp');
     }

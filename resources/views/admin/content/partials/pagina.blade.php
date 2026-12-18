@@ -14,7 +14,7 @@
     class="group/pag flex items-center gap-2 rounded-ui border border-ui-border bg-ui-background px-2 py-1.5 transition-colors duration-ui-state hover:border-ui-border-strong">
     @can('editContent', $project)
         <span data-asa class="flex h-7 w-5 flex-none cursor-grab items-center justify-center rounded-ui-xs text-ui-on-surface-muted transition-colors duration-ui-state hover:text-ui-on-surface active:cursor-grabbing"
-            title="Arrastrar para reordenar"><i class="ri-draggable text-base" aria-hidden="true"></i></span>
+            data-tip="Arrastrar para reordenar"><i class="ri-draggable text-base" aria-hidden="true"></i></span>
     @endcan
 
     <i @class([
@@ -47,32 +47,32 @@
         @endif
 
         @if ($capturas > 0)
-            <span class="ui-etiqueta hidden gap-1 md:inline-flex" title="Imágenes dentro del texto de la página">
+            <span class="ui-etiqueta hidden gap-1 md:inline-flex" data-tip="Imágenes dentro del texto de la página">
                 <i class="ri-camera-line" aria-hidden="true"></i>{{ $capturas }} {{ $capturas === 1 ? 'captura' : 'capturas' }}
             </span>
         @else
-            <span class="ui-insignia ui-insignia-aviso hidden md:inline-flex" title="Un procedimiento sin imagen es más difícil de seguir">
+            <span class="ui-insignia ui-insignia-aviso hidden md:inline-flex" data-tip="Un procedimiento sin imagen es más difícil de seguir">
                 <i class="ri-alert-line" aria-hidden="true"></i>Sin captura
             </span>
         @endif
     </div>
 
     @can('editContent', $project)
-        <span class="flex flex-none items-center gap-0.5 transition-opacity duration-ui-state lg:opacity-60 lg:focus-within:opacity-100 lg:group-hover/pag:opacity-100">
+        <span class="flex flex-none items-center gap-0.5" data-acciones-fila>{{-- 7.0: sin atenuar (contraste AA, antes opacidad 60 %) --}}
             <a href="{{ route('admin.pages.edit', $pagina->id) }}"
                 class="ui-btn ui-btn-compacto border-ui-primary/30 bg-ui-primary-soft px-2 text-ui-on-primary-soft hover:border-ui-primary">
                 <i class="ri-quill-pen-line" aria-hidden="true"></i> <span class="hidden sm:inline">Escribir</span><span class="sr-only sm:hidden">Escribir</span>
             </a>
             <button type="button" class="ui-btn ui-btn-terciario ui-btn-compacto px-2"
-                x-on:click="$dispatch('pagina-editar', { id: {{ $pagina->id }} })" title="Datos de la página">
+                x-on:click="$dispatch('pagina-editar', { id: {{ $pagina->id }} })" data-tip="Datos de la página">
                 <i class="ri-information-line" aria-hidden="true"></i> <span class="hidden sm:inline">Datos</span><span class="sr-only sm:hidden">Datos</span>
             </button>
             <button type="button" class="ui-accion hidden sm:inline-flex"
-                wire:click="duplicarPagina({{ $pagina->id }})" title="Duplicar página">
+                wire:click="duplicarPagina({{ $pagina->id }})" data-tip="Duplicar página">
                 <span class="sr-only">Duplicar página</span><i class="ri-file-copy-line" aria-hidden="true"></i>
             </button>
             <button type="button" class="ui-accion ui-accion-peligro"
-                wire:click="confirmarEliminarPagina({{ $pagina->id }})" title="Eliminar página">
+                wire:click="confirmarEliminarPagina({{ $pagina->id }})" data-tip="Eliminar página">
                 <span class="sr-only">Eliminar página</span><i class="ri-delete-bin-line" aria-hidden="true"></i>
             </button>
         </span>

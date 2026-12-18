@@ -110,6 +110,20 @@ return [
     |
     */
 
+    /*
+    |--------------------------------------------------------------------------
+    | SMTP sin cifrar (fase 6.7.3.1)
+    |--------------------------------------------------------------------------
+    |
+    | Todo mailer «smtp» con usuario exige TLS (STARTTLS obligatorio o TLS
+    | implícito), y el del portal lo exige siempre. Esta opción solo sirve
+    | para un servidor de captura de desarrollo con usuario y sin cifrado; se
+    | ignora en producción. Lo aplica App\Services\Correo\SeguridadDelTransporte.
+    |
+    */
+
+    'smtp_permitir_sin_cifrado' => env('MAIL_SMTP_PERMITIR_SIN_CIFRADO', false),
+
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),

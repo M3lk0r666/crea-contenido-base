@@ -81,6 +81,28 @@ class ComentariosPagina extends Component
         $this->dispatch('comentarios-cambiaron');
     }
 
+    /**
+     * Antes de borrar se pregunta (6.6.6, autorizado por Alberto). La
+     * confirmación llama a eliminar(), que vuelve a comprobar el permiso.
+     */
+    public function confirmarEliminar(int $id): void
+    {
+        $comentario = PageComment::where('page_id', $this->page->id)->findOrFail($id);
+
+        abort_unless(
+            $comentario->user_id === auth()->id() || auth()->user()?->hasRole('admin'),
+            403
+        );
+
+        $this->dialog()->confirm([
+            'title' => '¿Eliminar esta nota?',
+            'description' => 'La nota de revisión se borra para todos y no se puede recuperar. El texto de la página no cambia.',
+            'icon' => 'error', // destructivo en rojo (R-39)
+            'accept' => ['label' => 'Sí, eliminar', 'color' => 'negative', 'method' => 'eliminar', 'params' => $id],
+            'reject' => ['label' => 'Cancelar'],
+        ]);
+    }
+
     public function eliminar(int $id): void
     {
         $comentario = PageComment::where('page_id', $this->page->id)->findOrFail($id);

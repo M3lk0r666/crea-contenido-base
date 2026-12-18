@@ -98,11 +98,11 @@
                 </div>
 
                 <div class="flex flex-none flex-wrap items-center gap-2">
-                    <button type="button" x-on:click="copiar()" class="ui-btn ui-btn-secundario" title="Copia el enlace al apartado que estás leyendo">
+                    <button type="button" x-on:click="copiar()" class="ui-btn ui-btn-secundario" data-tip="Copia el enlace al apartado que estás leyendo">
                         <i aria-hidden="true" x-bind:class="copiado ? 'ri-check-line text-ui-success' : 'ri-link'"></i>
                         <span x-text="copiado ? 'Copiado' : 'Copiar enlace'">Copiar enlace</span>
                     </button>
-                    <button type="button" x-on:click="$dispatch('ayuda-abrir')" title="La misma guía en un panel, sin salir de la pantalla (Alt + H)"
+                    <button type="button" x-on:click="$dispatch('ayuda-abrir')" data-tip="La misma guía en un panel, sin salir de la pantalla (Alt + H)"
                         class="ui-btn ui-btn-primario">
                         <i class="ri-layout-left-line" aria-hidden="true"></i> Abrir como panel
                     </button>
@@ -128,7 +128,7 @@
             <div class="px-6 py-8 lg:px-10">
                 {{-- Se muestra con el mismo motor del documento: los ejemplos se ven como quedarán --}}
                 <div x-ref="documento"
-                    class="documento mx-auto max-w-3xl [&_h2]:scroll-mt-36 lg:[&_h2]:scroll-mt-28 [&_pre]:whitespace-pre-wrap [&_pre]:break-words">
+                    class="documento guia-escritura mx-auto max-w-3xl [&_h2]:scroll-mt-36 lg:[&_h2]:scroll-mt-28 [&_pre]:whitespace-pre-wrap [&_pre]:break-words">
                     {!! $html !!}
                 </div>
             </div>

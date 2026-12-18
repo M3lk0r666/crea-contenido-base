@@ -61,7 +61,14 @@ class PermisosDelSistema
      * No se eliminan desde la pantalla: hay código que los supone —el alta de
      * usuarios arranca en «creador», y «admin» es el atajo de Gate::before—.
      */
-    public const ROLES_SEMBRADOS = [self::ROL_TOTAL, 'creador'];
+    public const ROLES_SEMBRADOS = [self::ROL_TOTAL, 'creador', CuentaProtegida::ROL];
+
+    /**
+     * Roles que la pantalla de roles no muestra ni modifica (fase 6.7.1.1).
+     * «super-admin» no tiene permisos propios: su acceso viene del rol admin
+     * que la cuenta también tiene, y se administra solo desde consola.
+     */
+    public const ROLES_OCULTOS = [CuentaProtegida::ROL];
 
     /** @return array<int, string> todos los permisos, en el orden en que se muestran */
     public static function todos(): array

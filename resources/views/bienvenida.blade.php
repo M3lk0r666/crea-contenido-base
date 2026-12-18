@@ -1,282 +1,236 @@
 {{--
-    La puerta de entrada.
+    Welcome · identidad editorial de Doc's Studio (fase 6.7.4).
 
-    No es una página de venta: el sistema es interno y no hay registro. Sirve
-    para que quien llegue sepa qué es esto, cómo se usa y por dónde se entra,
-    en lugar de caer de golpe en un formulario de contraseña.
+    Página pública. Recibe solo $empresa (nombre del emisor activo, puede venir
+    vacío) y $logo (URL del logotipo, o null si no hay o si el archivo ya no
+    existe). Ver routes/web.php.
 
-    Diseño: «Creador Studio» (DESIGN.md). Lienzo slate-50, superficies blancas
-    con borde slate-200 de 1px, acento indigo-600 y tipografía Inter. Los
-    colores del sistema coinciden con la paleta de Tailwind, por eso aquí no
-    hay hex escritos a mano.
+    · Marca: «Doc’s Studio» en Playfair Display, igual que en el menú lateral
+      (6.6.7). La empresa emisora va debajo, como quien opera el portal.
+    · Tema: el mismo «portal-tema» del App Shell. Sin preferencia guardada se
+      ve en claro, como el resto del portal. El script del <head> pone .dark
+      antes de pintar, para que no destelle.
+    · Excepción a R-36, solo aquí: el H1 va en Playfair 500 por encima de
+      display-lg (34 → 44 → 52 → 60 px, con tope en 60 px también en 4K).
+    · Sin recursos externos: CSS y JS de Vite, Remix Icon local, la ilustración
+      es HTML y CSS con tokens.
 --}}
 @php
-    $empresa = $ajustes['empresa_nombre'] ?: config('app.name');
-    $destino = auth()->check() ? route('admin.dashboard') : route('login');
-    $entrar = auth()->check() ? 'Ir al panel' : 'Entrar al portal';
-
-    // Botones del sistema de diseño: 8px de radio y anillo de foco con separación.
-    $btnPrimario = 'inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2';
-    $btnSecundario = 'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white font-medium text-slate-900 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2';
+    $autenticado = auth()->check();
+    $destino = $autenticado ? route('admin.dashboard') : route('login');
+    $accion = $autenticado ? 'Ir al panel' : 'Iniciar sesión';
+    $iconoAccion = $autenticado ? 'ri-arrow-right-line' : 'ri-login-box-line';
+    $empresa = $empresa ?? '';
 @endphp
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="motion-safe:scroll-smooth">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doc’s Studio · Documentación con propósito</title>
+    <meta name="description" content="Espacio de trabajo interno para crear, organizar y entregar documentación profesional.">
+    <meta name="robots" content="noindex">
+    @include('partials.favicon')
 
-    <title>{{ config('app.name') }} · Documentación técnica por cliente</title>
-    <meta name="description"
-        content="Sistema para diseñar manuales, guías y tutoriales por cliente y entregarlos como un archivo que abre con doble clic.">
-
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    {{-- Antes de pintar: la misma preferencia que el portal (App Shell). --}}
+    @include('partials.tema-inicial')
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('assets/remix-icon/remixicon.css') }}">
 </head>
 
-<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body class="min-h-screen bg-ui-background font-sans text-ui-body-md text-ui-on-background antialiased">
 
-    {{-- Lo último que se construyó en el sistema, no un anuncio inventado --}}
-    <div class="border-b border-indigo-100 bg-indigo-50 px-4 py-2 text-xs font-medium text-indigo-700">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 text-center">
-            <span class="inline-flex items-center rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-semibold uppercase text-white">
-                Nuevo
-            </span>
-            <span>Entrega en PDF y exportación del contenido en Markdown, desde el mismo botón de Construir.</span>
-            <a href="#entregable" class="ml-1 font-semibold underline hover:text-indigo-900">Conocer más &rarr;</a>
-        </div>
-    </div>
+    <a href="#contenido"
+        class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-ui-sm focus:bg-ui-surface focus:px-4 focus:py-2 focus:text-ui-label-lg focus:text-ui-on-surface focus:shadow-ui-overlay focus:outline-none focus:ring-2 focus:ring-ui-primary">
+        Saltar al contenido
+    </a>
 
-    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
-        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
-            <a href="#" class="flex items-center gap-3">
-                @if ($logo)
-                    <img src="{{ $logo }}" alt="" class="h-9 w-auto rounded-lg">
-                @else
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
-                        <i class="ri-book-2-line text-lg"></i>
-                    </span>
-                @endif
-                <span class="flex flex-col">
-                    <span class="text-base font-bold leading-tight tracking-tight text-slate-900">{{ config('app.name') }}</span>
-                    <span class="text-[10px] font-medium uppercase tracking-wide text-slate-500">Documentación técnica</span>
-                </span>
-            </a>
+    {{-- Encabezado ligero: marca, tema y acceso. Sin menú lateral, buscador ni avisos. --}}
+    <header class="border-b border-ui-border bg-ui-background">
+        <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <x-marca variante="palabra" :href="route('bienvenida')" data-marca
+                class="rounded-ui-xs font-ui-display text-[20px] font-medium leading-7 tracking-[-0.2px] text-ui-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ui-background" />
 
-            <nav class="hidden items-center gap-8 text-sm font-medium text-slate-500 md:flex">
-                <a href="#que-hace" class="transition-colors hover:text-indigo-600">Qué hace</a>
-                <a href="#como-funciona" class="transition-colors hover:text-indigo-600">Cómo funciona</a>
-                <a href="#entregable" class="transition-colors hover:text-indigo-600">Lo que recibe el cliente</a>
-            </nav>
+            <div class="flex items-center gap-1 sm:gap-2">
+                <x-selector-tema />
 
-            <a href="{{ $destino }}" class="{{ $btnPrimario }} h-10 flex-none px-4 text-sm">
-                {{ $entrar }}
-                <i class="ri-arrow-right-line"></i>
-            </a>
+                <a href="{{ $destino }}" data-accion-acceso class="ui-btn ui-btn-primario">
+                    <i class="{{ $iconoAccion }}" aria-hidden="true"></i>
+                    <span>{{ $accion }}</span>
+                </a>
+            </div>
         </div>
     </header>
 
-    <main class="flex-grow">
+    <main id="contenido">
 
-        {{-- Portada --}}
-        <section class="mx-auto max-w-7xl px-4 pb-20 pt-16 text-center sm:px-6">
-            <span class="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-500 shadow-sm">
-                <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
-                Sistema interno de {{ $empresa }}
-            </span>
+        {{-- Presentación --}}
+        <section aria-labelledby="titulo-principal">
+            <div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:px-8 lg:pb-24 lg:pt-20">
+                <div class="min-w-0">
+                    <p class="ui-insignia ui-insignia-marca">
+                        <span class="ui-insignia-punto" aria-hidden="true"></span>
+                        Espacio de trabajo interno
+                    </p>
 
-            <h1 class="mx-auto max-w-4xl text-balance text-4xl font-bold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-                Crea documentación profesional,
-                <span class="text-indigo-600">de principio a fin.</span>
-            </h1>
+                    <h1 id="titulo-principal"
+                        class="mt-5 font-ui-display text-[34px] font-medium leading-[40px] tracking-[-0.5px] text-ui-on-surface md:text-[44px] md:leading-[50px] lg:text-[52px] lg:leading-[58px] lg:tracking-[-0.8px] xl:text-[60px] xl:leading-[66px] xl:tracking-[-1px]">
+                        Documentación con propósito.
+                    </h1>
 
-            <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 sm:text-xl">
-                Una plataforma para diseñar, organizar y publicar manuales, guías y tutoriales.
-                Cada cambio se ve al momento, y lo que se entrega es un archivo que el cliente
-                abre con doble clic, sin instalar nada.
-            </p>
+                    <p class="mt-5 max-w-[34rem] text-[16px] leading-[26px] text-ui-on-surface-muted md:text-[17px] md:leading-[28px]">
+                        Un espacio de trabajo para crear, organizar y entregar documentación profesional,
+                        desde la primera página hasta el documento final.
+                    </p>
 
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <a href="{{ $destino }}" class="{{ $btnPrimario }} h-11 px-6 text-sm shadow-md shadow-indigo-100">
-                    {{ $entrar }}
-                    <i class="ri-arrow-right-line"></i>
-                </a>
-                <a href="#como-funciona" class="{{ $btnSecundario }} h-11 px-6 text-sm">
-                    Ver cómo funciona
-                    <i class="ri-arrow-down-s-line text-slate-500"></i>
-                </a>
-            </div>
-
-            <p class="mt-5 text-[13px] text-slate-500">
-                El acceso es para el equipo. Los clientes no entran al sistema: reciben el documento terminado.
-            </p>
-
-            {{-- El portal, en pequeño. Mismas secciones que el menú real. --}}
-            <div class="mx-auto mt-14 max-w-6xl overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-2xl ring-1 ring-slate-900/5">
-                <div class="flex h-10 items-center justify-between gap-3 border-b border-slate-200 bg-slate-100 px-4">
-                    <div class="flex min-w-0 items-center gap-2">
-                        <span class="flex flex-none gap-2" aria-hidden="true">
-                            <span class="h-3 w-3 rounded-full bg-rose-400"></span>
-                            <span class="h-3 w-3 rounded-full bg-amber-400"></span>
-                            <span class="h-3 w-3 rounded-full bg-emerald-400"></span>
-                        </span>
-                        <span class="ml-3 truncate font-mono text-xs text-slate-500">/admin/proyectos/guia-de-telefonia</span>
+                    <div class="mt-8 flex flex-wrap items-center gap-3">
+                        <a href="{{ $destino }}" class="ui-btn ui-btn-primario h-10 px-5">
+                            <span>{{ $accion }}</span>
+                            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                        </a>
+                        <a href="#funciones" class="ui-btn ui-btn-secundario h-10 px-5">Qué incluye</a>
                     </div>
-                    <span class="inline-flex flex-none items-center rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
-                        En línea
-                    </span>
+
+                    <p class="mt-5 max-w-[34rem] text-ui-body-sm text-ui-on-surface-muted">
+                        El acceso es para el equipo interno, con la cuenta que asigna el administrador.
+                        Los clientes no entran al portal: reciben el documento terminado.
+                    </p>
+
+                    @if ($empresa !== '' || $logo)
+                        {{-- Quién opera el portal. El logotipo va sobre una lámina clara fija en los
+                             dos temas: no se recorta, no se invierte ni se recolorea. --}}
+                        <div class="mt-10 flex min-w-0 items-center gap-4 border-t border-ui-border pt-6" data-emisor>
+                            @if ($logo)
+                                <span class="flex h-14 flex-none items-center justify-center rounded-ui-md ui-lamina-logo px-3" data-lamina-logo>
+                                    <img src="{{ $logo }}" alt="{{ $empresa !== '' ? 'Logotipo de '.$empresa : 'Logotipo de la empresa' }}"
+                                        class="h-10 w-auto max-w-[9rem] object-contain" data-logo-emisor data-logo>
+                                </span>
+                            @endif
+                            @if ($empresa !== '')
+                                <p class="min-w-0 [overflow-wrap:anywhere]">
+                                    <span class="block text-ui-label-md text-ui-on-surface-muted">Portal de documentación de</span>
+                                    <span class="block text-ui-title-md text-ui-on-surface">{{ $empresa }}</span>
+                                </p>
+                            @endif
+                        </div>
+                    @endif
                 </div>
 
-                <div class="flex min-h-[460px] bg-slate-50">
-                    <aside class="hidden w-56 flex-none flex-col justify-between border-r border-slate-200 bg-white p-4 sm:flex">
-                        <div class="space-y-4">
-                            <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
-                                <span class="flex h-6 w-6 items-center justify-center rounded bg-indigo-600 text-white">
-                                    <i class="ri-book-2-line text-xs"></i>
+                {{-- Ilustración conceptual del flujo de trabajo. Decorativa: sin datos reales. --}}
+                <div class="min-w-0" aria-hidden="true">
+                    <div class="ui-tarjeta overflow-hidden shadow-ui-overlay">
+                        <div class="flex items-center justify-between gap-3 border-b border-ui-border bg-ui-surface-secondary px-4 py-2.5">
+                            <span class="flex items-center gap-2 text-ui-label-md text-ui-on-surface-muted">
+                                <i class="ri-file-text-line text-ui-primary"></i> Documento de ejemplo
+                            </span>
+                            <span class="hidden items-center gap-1 rounded-ui-sm border border-ui-border bg-ui-background p-[3px] text-ui-label-md sm:inline-flex">
+                                <span class="rounded-ui-xs bg-ui-surface px-2 py-0.5 text-ui-on-surface shadow-ui-card">Editor</span>
+                                <span class="px-2 py-0.5 text-ui-on-surface-muted">Vista previa</span>
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[128px_minmax(0,1fr)]">
+                            {{-- Estructura --}}
+                            <div class="flex flex-col gap-2 border-r border-ui-border bg-ui-background p-3">
+                                <span class="truncate text-ui-label-sm uppercase text-ui-on-surface-muted">Estructura</span>
+                                <span class="h-2 w-4/5 rounded-full bg-ui-border"></span>
+                                <span class="flex items-center gap-1.5 rounded-ui-xs bg-ui-primary-soft px-1.5 py-1">
+                                    <span class="h-1.5 w-1.5 flex-none rounded-full bg-ui-primary"></span>
+                                    <span class="h-2 w-full rounded-full bg-ui-primary/40"></span>
                                 </span>
-                                <span class="truncate text-xs font-bold text-slate-800">{{ config('app.name') }}</span>
-                            </div>
-                            <div class="space-y-1 text-xs">
-                                <p class="px-2 py-1 text-[10px] font-bold uppercase text-slate-400">Principal</p>
-                                <p class="flex items-center gap-2 rounded-md bg-indigo-50 px-2 py-1.5 font-semibold text-indigo-700">
-                                    <i class="ri-dashboard-line text-sm"></i> Panel
-                                </p>
-                                <p class="px-2 pb-1 pt-2 text-[10px] font-bold uppercase text-slate-400">Contenido</p>
-                                <p class="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-600">
-                                    <i class="ri-building-2-line text-sm"></i> Clientes
-                                </p>
-                                <p class="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-600">
-                                    <i class="ri-book-2-line text-sm"></i> Proyectos
-                                </p>
-                                <p class="px-2 pb-1 pt-2 text-[10px] font-bold uppercase text-slate-400">Entrega</p>
-                                <p class="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-600">
-                                    <i class="ri-archive-2-line text-sm"></i> Construcciones
-                                </p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2 border-t border-slate-100 pt-3">
-                            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-[10px] font-semibold text-slate-600">AD</span>
-                            <span class="leading-none">
-                                <span class="block text-xs font-semibold text-slate-800">Administrador</span>
-                                <span class="block text-[10px] text-slate-400">admin</span>
-                            </span>
-                        </div>
-                    </aside>
-
-                    <div class="min-w-0 flex-1 space-y-4 p-4 sm:p-6">
-                        <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3">
-                            <p class="flex min-w-0 items-center gap-2 truncate text-xs">
-                                <span class="font-medium text-slate-500">Proyectos / UACM /</span>
-                                <span class="truncate font-semibold text-slate-900">Guía de Administración de Telefonía</span>
-                                <span class="rounded bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">v1.2</span>
-                            </p>
-                            <span class="flex flex-none gap-2">
-                                <span class="rounded border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">Vista previa</span>
-                                <span class="rounded bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white">Construir</span>
-                            </span>
-                        </div>
-
-                        <div class="grid gap-4 md:grid-cols-2">
-                            <div class="space-y-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-                                <p class="flex items-center justify-between border-b border-slate-100 pb-2 text-xs font-semibold text-slate-700">
-                                    Dar de alta un usuario
-                                    <span class="font-normal text-emerald-600">Guardado</span>
-                                </p>
-                                <p class="text-xs font-medium text-slate-800">Pasos:</p>
-                                <ol class="space-y-1 rounded border border-slate-100 bg-slate-50 p-2 text-[11px] leading-relaxed text-slate-600">
-                                    <li>1. Abrir <b>Usuarios y salas</b> en el portal.</li>
-                                    <li>2. Dar clic en <b>Agregar</b> y capturar el correo.</li>
-                                    <li>3. Asignar la extensión que corresponda a la sede.</li>
-                                </ol>
-                                <p class="flex h-16 items-center justify-center gap-2 rounded border border-dashed border-indigo-200 bg-indigo-50/50 text-[11px] text-indigo-500">
-                                    <i class="ri-image-line text-sm"></i> alta-usuario.png
-                                </p>
+                                <span class="ms-3 h-2 w-3/5 rounded-full bg-ui-border"></span>
+                                <span class="ms-3 h-2 w-2/3 rounded-full bg-ui-border"></span>
+                                <span class="h-2 w-3/4 rounded-full bg-ui-border"></span>
+                                <span class="ms-3 h-2 w-1/2 rounded-full bg-ui-border"></span>
                             </div>
 
-                            <div class="space-y-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-                                <p class="flex items-center justify-between border-b border-slate-100 pb-2 text-xs font-semibold">
-                                    <span class="flex items-center gap-1.5 text-indigo-600">
-                                        <span class="h-2 w-2 rounded-full bg-indigo-600"></span>
-                                        Vista previa del cliente
-                                    </span>
-                                    <span class="text-[10px] font-normal text-slate-400">Tema del cliente</span>
-                                </p>
-                                <div class="flex items-center justify-between rounded bg-slate-900 p-2.5 text-[11px] font-medium text-white">
-                                    <span>Telefonía Zoom</span>
-                                    <span class="text-[10px] text-slate-400">UACM</span>
+                            {{-- Página --}}
+                            <div class="bg-ui-surface p-4 sm:p-6">
+                                <span class="block font-ui-display text-[18px] leading-6 text-ui-on-surface sm:text-[22px] sm:leading-7">Capítulo 1</span>
+                                <span class="mt-1 block h-0.5 w-10 rounded-full bg-ui-primary"></span>
+                                <div class="mt-4 flex flex-col gap-2">
+                                    <span class="h-2 w-full rounded-full bg-ui-surface-secondary"></span>
+                                    <span class="h-2 w-11/12 rounded-full bg-ui-surface-secondary"></span>
+                                    <span class="h-2 w-4/5 rounded-full bg-ui-surface-secondary"></span>
                                 </div>
-                                <div class="space-y-1.5 rounded border border-slate-100 bg-slate-50 p-2.5">
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Zoom Phone</span>
-                                    <p class="text-xs font-semibold text-slate-800">Dar de alta un usuario</p>
-                                    <p class="text-[11px] text-slate-500">
-                                        Así se ve lo que recibe el cliente: un solo archivo, con menú,
-                                        buscador y las capturas adentro.
-                                    </p>
+                                {{-- Captura: un marco con una forma geométrica, no una imagen --}}
+                                <div class="mt-4 flex h-20 items-end gap-1.5 rounded-ui-sm border border-ui-border bg-ui-background p-3 sm:h-24">
+                                    <span class="h-1/3 w-3 rounded-sm bg-ui-primary/30"></span>
+                                    <span class="h-2/3 w-3 rounded-sm bg-ui-primary/50"></span>
+                                    <span class="h-1/2 w-3 rounded-sm bg-ui-primary/40"></span>
+                                    <span class="h-full w-3 rounded-sm bg-ui-primary"></span>
+                                    <span class="ms-auto h-2 w-1/3 self-start rounded-full bg-ui-border"></span>
+                                </div>
+                                <div class="mt-4 flex gap-2 rounded-ui-sm border-l-2 border-ui-primary bg-ui-primary-soft px-3 py-2">
+                                    <i class="ri-information-line text-ui-primary-text"></i>
+                                    <span class="mt-1.5 h-2 w-3/4 rounded-full bg-ui-primary/30"></span>
                                 </div>
                             </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 border-t border-ui-border bg-ui-surface px-4 py-3">
+                            <span class="text-ui-label-md text-ui-on-surface-muted">Se entrega como</span>
+                            <span class="ui-etiqueta">HTML</span>
+                            <span class="ui-etiqueta">Carpeta</span>
+                            <span class="ui-etiqueta">PDF</span>
+                            <span class="ui-etiqueta">Markdown</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        {{-- Qué hace --}}
-        <section id="que-hace" class="scroll-mt-16 border-y border-slate-200 bg-white py-20">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6">
-                <div class="mx-auto mb-16 max-w-3xl text-center">
-                    <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-600">Qué hace</p>
-                    <h2 class="text-3xl font-bold tracking-tight text-slate-900">
-                        Todo lo que hace falta para documentar y entregar
-                    </h2>
-                    <p class="mt-3 text-base text-slate-500">
-                        Pensado para quien escribe manuales de verdad: procedimientos con capturas, varios
-                        clientes a la vez y una entrega que no dependa de soporte.
+        {{-- Qué incluye: solo funciones que existen hoy en el portal --}}
+        <section id="funciones" aria-labelledby="titulo-funciones" class="scroll-mt-6 border-t border-ui-border bg-ui-surface">
+            <div class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+                <div class="max-w-2xl">
+                    <p class="text-ui-label-md uppercase tracking-[0.6px] text-ui-primary-text">Qué incluye</p>
+                    <h2 id="titulo-funciones" class="mt-2 text-ui-headline-lg text-ui-on-surface">Todo el ciclo del documento, en un solo lugar</h2>
+                    <p class="mt-3 text-[15px] leading-6 text-ui-on-surface-muted">
+                        Desde la estructura hasta el archivo que recibe el cliente, con el mismo orden para cualquier documento.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <ul class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ([
-                        ['ri-building-2-line', 'Clientes y proyectos', 'Cada cliente con sus documentos, su marca y las personas que pueden trabajarlos.'],
-                        ['ri-edit-2-line', 'Editor con vista previa', 'Se escribe en Markdown con barra de herramientas: capturas, pasos, notas y tablas, y al lado se ve cómo va quedando.'],
-                        ['ri-palette-line', 'Temas por cliente', 'Colores, logotipos, tipografía y pie de página. Se cambia el tema y cambian todos sus documentos, sin tocar el contenido.'],
-                        ['ri-archive-2-line', 'Construir y entregar', 'Un botón revisa el documento, avisa de lo que falta y genera el archivo. Queda el historial de cada construcción, con quién y cuándo.'],
-                        ['ri-stack-line', 'Un archivo para todo el cliente', 'Todos los documentos de un cliente en un mismo archivo, con un buscador que los cruza.'],
-                        ['ri-history-line', 'Historial y revisión', 'Versiones de cada página con sus diferencias, comentarios de revisión y el estado de borrador o publicado.'],
+                        ['ri-building-2-line', 'Clientes y proyectos', 'Cada documento vive en un proyecto y cada proyecto en su cliente, con su versión y el nombre del archivo que se entrega.'],
+                        ['ri-edit-2-line', 'Editor con vista previa', 'Secciones, categorías y páginas en Markdown. La barra de herramientas inserta capturas, pasos, notas y tablas, y la vista previa muestra el resultado.'],
+                        ['ri-file-word-2-line', 'Importación de documentos', 'Un documento de Word o una carpeta con el contenido se convierten en páginas listas para revisar.'],
+                        ['ri-history-line', 'Versiones y revisión', 'Cada página guarda sus versiones con las diferencias, admite comentarios de revisión y distingue borrador de publicada.'],
+                        ['ri-layout-4-line', 'Estilos documentales', 'Siete estilos para el documento entregado. Cambiar de estilo no toca el contenido.'],
+                        ['ri-hammer-line', 'Construcción y entrega', 'Antes de construir se revisa lo que falta. Cada construcción queda en el historial con su formato, su autor y su fecha.'],
                     ] as [$icono, $titulo, $texto])
-                        <div class="group rounded-xl border border-slate-200 bg-white p-6 transition-all hover:border-indigo-200 hover:shadow-md">
-                            <span class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 transition-transform group-hover:scale-105">
-                                <i class="{{ $icono }} text-xl"></i>
-                            </span>
-                            <h3 class="mb-2 text-base font-semibold text-slate-900">{{ $titulo }}</h3>
-                            <p class="text-sm leading-relaxed text-slate-500">{{ $texto }}</p>
-                        </div>
+                        <li class="ui-tarjeta flex flex-col gap-3 p-5 sm:p-6">
+                            <span class="ui-icono-caja ui-icono-caja-md" aria-hidden="true"><i class="{{ $icono }}"></i></span>
+                            <h3 class="text-ui-title-md text-ui-on-surface">{{ $titulo }}</h3>
+                            <p class="text-ui-body-md text-ui-on-surface-muted">{{ $texto }}</p>
+                        </li>
                     @endforeach
-                </div>
+                </ul>
             </div>
         </section>
 
         {{-- Cómo funciona --}}
-        <section id="como-funciona" class="scroll-mt-16 bg-slate-50 py-20">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6">
-                <div class="mx-auto mb-16 max-w-2xl text-center">
-                    <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-600">Cómo funciona</p>
-                    <h2 class="text-3xl font-bold tracking-tight text-slate-900">Del contenido a la entrega, en cuatro pasos</h2>
-                    <p class="mt-3 text-base text-slate-500">El orden siempre es el mismo, para cualquier cliente y cualquier documento.</p>
+        <section aria-labelledby="titulo-pasos" class="border-t border-ui-border">
+            <div class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+                <div class="max-w-2xl">
+                    <p class="text-ui-label-md uppercase tracking-[0.6px] text-ui-primary-text">Cómo funciona</p>
+                    <h2 id="titulo-pasos" class="mt-2 text-ui-headline-lg text-ui-on-surface">Cuatro pasos, siempre en el mismo orden</h2>
                 </div>
 
-                <ol class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                <ol class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ([
-                        ['Dar de alta el cliente', 'Sus datos, su logotipo y su tema. Es lo que le da identidad a todo lo que reciba.'],
-                        ['Crear el proyecto', 'El documento en sí: título, versión, nombre del archivo que se entrega y quién puede trabajarlo.'],
-                        ['Escribir el contenido', 'Secciones, categorías y páginas, con capturas y pasos. La vista previa al lado muestra el resultado.'],
-                        ['Construir y entregar', 'Se revisa, se construye y se descarga. El cliente lo abre con doble clic.'],
+                        ['Dar de alta el cliente', 'Sus datos y su logotipo: la identidad que verá en lo que reciba.'],
+                        ['Crear el proyecto', 'Título, versión, estilo documental y nombre del archivo que se entrega.'],
+                        ['Escribir el contenido', 'Secciones y páginas con capturas y pasos, y la vista previa al lado.'],
+                        ['Construir y entregar', 'Se elige el formato, se construye y se descarga el archivo.'],
                     ] as $i => [$titulo, $texto])
-                        <li class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                            <span class="mb-3 block text-2xl font-bold text-indigo-600">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                            <h3 class="mb-1.5 text-base font-semibold text-slate-900">{{ $titulo }}</h3>
-                            <p class="text-[13px] leading-relaxed text-slate-500">{{ $texto }}</p>
+                        <li class="flex flex-col gap-2 border-t-2 border-ui-primary pt-4">
+                            <span class="font-ui-display text-[22px] leading-7 text-ui-primary-text" aria-hidden="true">{{ $i + 1 }}</span>
+                            <h3 class="text-ui-title-md text-ui-on-surface"><span class="sr-only">Paso {{ $i + 1 }}: </span>{{ $titulo }}</h3>
+                            <p class="text-ui-body-md text-ui-on-surface-muted">{{ $texto }}</p>
                         </li>
                     @endforeach
                 </ol>
@@ -284,79 +238,70 @@
         </section>
 
         {{-- El entregable --}}
-        <section id="entregable" class="scroll-mt-16 border-y border-slate-200 bg-white py-20">
-            <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
-                <div>
-                    <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-600">El entregable</p>
-                    <h2 class="text-3xl font-bold tracking-tight text-slate-900">Lo que recibe el cliente</h2>
-                    <p class="mt-5 leading-relaxed text-slate-500">
-                        Un archivo que funciona sin internet, sin servidor y sin instalar nada. Abre en
-                        cualquier navegador y en el celular, con menú, buscador y las capturas adentro.
-                    </p>
-                    <p class="mt-4 leading-relaxed text-slate-500">
-                        Si hace falta en otro formato —carpeta con las imágenes aparte, PDF para imprimir,
-                        o el contenido en Markdown— es la misma construcción y otra opción.
+        <section aria-labelledby="titulo-entregable" class="border-t border-ui-border bg-ui-surface">
+            <div class="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-8 lg:py-20">
+                <div class="max-w-xl">
+                    <p class="text-ui-label-md uppercase tracking-[0.6px] text-ui-primary-text">El entregable</p>
+                    <h2 id="titulo-entregable" class="mt-2 text-ui-headline-lg text-ui-on-surface">Lo que recibe el cliente</h2>
+                    <p class="mt-3 text-[15px] leading-6 text-ui-on-surface-muted">
+                        La misma construcción sale en el formato que se necesite. El cliente solo abre el archivo:
+                        no necesita cuenta ni instalar nada.
                     </p>
                 </div>
 
-                <ul class="grid gap-3 sm:grid-cols-2">
+                <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     @foreach ([
-                        ['ri-wifi-off-line', 'Sin internet'],
-                        ['ri-download-2-line', 'Sin instalar nada'],
-                        ['ri-search-line', 'Con buscador'],
-                        ['ri-smartphone-line', 'También en celular'],
-                        ['ri-image-2-line', 'Capturas incluidas'],
-                        ['ri-file-pdf-2-line', 'PDF si lo piden'],
-                    ] as [$icono, $texto])
-                        <li class="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-                            <span class="flex h-8 w-8 flex-none items-center justify-center rounded-md bg-indigo-50 text-indigo-600">
-                                <i class="{{ $icono }} text-base"></i>
+                        ['ri-file-code-line', 'Archivo único', 'Un .html con menú, buscador y capturas incluidas. Se abre en el navegador.'],
+                        ['ri-folder-zip-line', 'HTML y carpeta de imágenes', 'Un ZIP con el índice y sus carpetas. Mejor para documentos grandes.'],
+                        ['ri-file-pdf-2-line', 'PDF para imprimir', 'Una versión lineal, para papel o expediente.'],
+                        ['ri-markdown-line', 'Contenido en Markdown', 'El texto y las imágenes en archivos sueltos, para quien lo mantenga.'],
+                    ] as [$icono, $titulo, $texto])
+                        <li class="ui-tarjeta-interior flex gap-3 p-4">
+                            <span class="ui-icono-caja" aria-hidden="true"><i class="{{ $icono }}"></i></span>
+                            <span class="min-w-0">
+                                <span class="block text-ui-title-sm text-ui-on-surface">{{ $titulo }}</span>
+                                <span class="mt-1 block text-ui-body-sm text-ui-on-surface-muted">{{ $texto }}</span>
                             </span>
-                            <span class="text-sm font-medium text-slate-700">{{ $texto }}</span>
                         </li>
                     @endforeach
                 </ul>
             </div>
         </section>
 
-        {{-- Llamado final --}}
-        <section class="bg-slate-50 py-16">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6">
-                <div class="flex flex-col items-center justify-between gap-6 rounded-2xl border border-indigo-100 bg-white p-8 shadow-lg sm:p-12 md:flex-row">
-                    <div class="max-w-xl text-center md:text-left">
-                        <h2 class="text-2xl font-bold text-slate-900">Los manuales de cada cliente, en un solo lugar</h2>
-                        <p class="mt-2 text-sm text-slate-500">
-                            Entra con la cuenta que te dio el administrador y continúa donde te quedaste.
-                        </p>
-                    </div>
-                    <a href="{{ $destino }}" class="{{ $btnPrimario }} h-11 flex-none px-6 text-sm">
-                        {{ $entrar }}
-                        <i class="ri-arrow-right-line"></i>
-                    </a>
+        {{-- Apariencia: cuatro capas que no se mezclan --}}
+        <section aria-labelledby="titulo-capas" class="border-t border-ui-border">
+            <div class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+                <div class="max-w-2xl">
+                    <p class="text-ui-label-md uppercase tracking-[0.6px] text-ui-primary-text">Apariencia</p>
+                    <h2 id="titulo-capas" class="mt-2 text-ui-headline-lg text-ui-on-surface">Cada identidad en su lugar</h2>
+                    <p class="mt-3 text-[15px] leading-6 text-ui-on-surface-muted">
+                        El aspecto del portal y el del documento entregado se deciden por separado.
+                    </p>
                 </div>
+
+                <dl class="mt-10 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ([
+                        ['ri-contrast-2-line', 'Tema del portal', 'Claro u oscuro. Lo elige cada persona para trabajar y no viaja en el documento.'],
+                        ['ri-layout-4-line', 'Estilo documental', 'El diseño del documento entregado. Se elige en cada proyecto.'],
+                        ['ri-building-line', 'Identidad del emisor', 'Nombre y logotipo de la empresa que firma el documento.'],
+                        ['ri-user-star-line', 'Identidad del cliente', 'El logotipo del cliente, que acompaña a sus documentos.'],
+                    ] as [$icono, $titulo, $texto])
+                        <div class="flex flex-col gap-2">
+                            <dt class="flex items-center gap-2 text-ui-title-sm text-ui-on-surface">
+                                <i class="{{ $icono }} text-[16px] text-ui-primary" aria-hidden="true"></i>{{ $titulo }}
+                            </dt>
+                            <dd class="text-ui-body-md text-ui-on-surface-muted">{{ $texto }}</dd>
+                        </div>
+                    @endforeach
+                </dl>
             </div>
         </section>
     </main>
 
-    <footer class="border-t border-slate-200 bg-white px-4 py-12 sm:px-6">
-        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 sm:flex-row">
-            <div class="flex items-center gap-3">
-                @if ($logo)
-                    <img src="{{ $logo }}" alt="" class="h-8 w-auto rounded-lg">
-                @else
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
-                        <i class="ri-book-2-line"></i>
-                    </span>
-                @endif
-                <div>
-                    <span class="text-sm font-bold text-slate-900">{{ config('app.name') }}</span>
-                    <p class="text-xs text-slate-500">Sistema interno de {{ $empresa }}</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-6 text-xs text-slate-500">
-                <a href="{{ $destino }}" class="font-medium text-indigo-600 transition-colors hover:text-indigo-700">{{ $entrar }}</a>
-                <span>&copy; {{ now()->year }} {{ $empresa }}</span>
-            </div>
+    <footer class="border-t border-ui-border bg-ui-surface">
+        <div class="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-ui-body-sm text-ui-on-surface-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <p><x-marca variante="palabra" class="font-ui-display text-[15px] text-ui-on-surface" /> · Uso interno</p>
+            <p class="min-w-0 [overflow-wrap:anywhere]">© {{ now()->year }}{{ $empresa !== '' ? ' '.$empresa : '' }}</p>
         </div>
     </footer>
 

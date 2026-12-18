@@ -28,8 +28,9 @@ class UpdateUserPassword implements UpdatesUserPasswords
             'current_password.current_password' => __('The provided password does not match your current password.'),
         ])->validateWithBag('updatePassword');
 
+        // La eligió la persona (el cambio voluntario desde Perfil): ya no es provisional (fase 6.7.1.1).
         $user->forceFill([
             'password' => Hash::make($input['password']),
-        ])->save();
+        ])->retirarPasswordProvisional()->save();
     }
 }

@@ -27,7 +27,7 @@
     $pendientes = $resumen['paginas']['borradores'];
 @endphp
 
-<x-admin-layout title="Panel | {{ config('app.name') }}" :breadcrumbs="[['name' => 'Panel']]">
+<x-admin-layout title="Panel" :breadcrumbs="[['name' => 'Panel']]">
 
     <div class="min-w-0 space-y-6">
 
@@ -113,8 +113,11 @@
             @endforeach
         </section>
 
+        {{-- T-15 (7.0): en pantallas anchas (3xl, 2200 px) Avance y Proyectos recientes van lado
+             a lado en vez de estirarse a todo lo ancho; debajo de 2200 px no cambia nada. --}}
+        <div class="space-y-6 3xl:grid 3xl:grid-cols-12 3xl:items-start 3xl:gap-6 3xl:space-y-0">
         {{-- Avance --}}
-        <section class="ui-tarjeta p-4 sm:p-5" aria-labelledby="titulo-avance">
+        <section class="ui-tarjeta p-4 sm:p-5 3xl:col-span-5" aria-labelledby="titulo-avance">
             <div class="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
                 <div class="flex items-center gap-3">
                     <span class="ui-icono-caja ui-icono-caja-md" aria-hidden="true"><i class="ri-checkbox-circle-line"></i></span>
@@ -140,7 +143,7 @@
             </div>
 
             {{-- Dos grupos: lo que se cuenta en páginas y lo que se cuenta en proyectos --}}
-            <div class="mt-4 grid gap-4 xl:grid-cols-2">
+            <div class="mt-4 grid gap-4 xl:grid-cols-2 3xl:grid-cols-1">
                 @foreach ([
                     ['Páginas', $resumen['paginas']['total'], 'páginas', [
                         ['Páginas publicadas', $resumen['paginas']['publicadas'], 'bg-ui-success', 'text-ui-success'],
@@ -180,7 +183,7 @@
         </section>
 
         {{-- Proyectos recientes --}}
-        <section class="ui-tarjeta overflow-hidden" x-data="{ filtro: 'todos', texto: '' }" aria-labelledby="titulo-recientes">
+        <section class="ui-tarjeta overflow-hidden 3xl:col-span-7" x-data="{ filtro: 'todos', texto: '' }" aria-labelledby="titulo-recientes">
             <div class="flex flex-col justify-between gap-3 border-b border-ui-border p-4 sm:p-5 xl:flex-row xl:items-center">
                 <div class="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
                     <div class="flex-none">
@@ -263,7 +266,7 @@
                                         </div>
                                     </td>
                                     <td class="px-2.5 py-2.5">
-                                        <span class="block max-w-[10rem] truncate text-ui-on-surface" title="{{ $proyecto->client?->name }}">{{ $proyecto->client?->name ?? '—' }}</span>
+                                        <span class="block max-w-[10rem] truncate text-ui-on-surface" data-tip="{{ $proyecto->client?->name }}">{{ $proyecto->client?->name ?? '—' }}</span>
                                     </td>
                                     <td class="hidden px-2.5 py-2.5 md:table-cell">
                                         <span class="ui-etiqueta whitespace-normal">{{ $proyecto->type->label() }}</span>
@@ -282,19 +285,19 @@
                                     <td class="px-2.5 py-2.5 pr-4 sm:pr-5">
                                         <div class="flex items-center justify-end gap-1">
                                             @can('preview', $proyecto)
-                                                <a href="{{ route('admin.projects.preview', $proyecto) }}" target="_blank" title="Vista previa del documento" class="ui-accion">
+                                                <a href="{{ route('admin.projects.preview', $proyecto) }}" target="_blank" data-tip="Vista previa del documento" class="ui-accion">
                                                     <span class="sr-only">Vista previa de {{ $proyecto->name }}</span>
                                                     <i class="ri-eye-line" aria-hidden="true"></i>
                                                 </a>
                                             @endcan
                                             @can('editContent', $proyecto)
-                                                <a href="{{ route('admin.projects.content', $proyecto) }}" title="Editar el contenido" class="ui-accion">
+                                                <a href="{{ route('admin.projects.content', $proyecto) }}" data-tip="Editar el contenido" class="ui-accion">
                                                     <span class="sr-only">Editar el contenido de {{ $proyecto->name }}</span>
                                                     <i class="ri-edit-box-line" aria-hidden="true"></i>
                                                 </a>
                                             @endcan
                                             @can('build', $proyecto)
-                                                <a href="{{ route('admin.projects.show', ['project' => $proyecto, 'construir' => 1]) }}" title="Construir el documento" class="ui-accion">
+                                                <a href="{{ route('admin.projects.show', ['project' => $proyecto, 'construir' => 1]) }}" data-tip="Construir el documento" class="ui-accion">
                                                     <span class="sr-only">Construir {{ $proyecto->name }}</span>
                                                     <i class="ri-hammer-line" aria-hidden="true"></i>
                                                 </a>
@@ -315,6 +318,7 @@
                 </div>
             @endif
         </section>
+        </div>
 
         <section class="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {{-- Acciones rápidas --}}
@@ -407,7 +411,7 @@
                                     </p>
                                 </div>
                                 @if ($evento['descarga'])
-                                    <a href="{{ $evento['descarga'] }}" title="Descargar" class="ui-accion">
+                                    <a href="{{ $evento['descarga'] }}" data-tip="Descargar" class="ui-accion">
                                         <span class="sr-only">Descargar</span>
                                         <i class="ri-download-2-line" aria-hidden="true"></i>
                                     </a>

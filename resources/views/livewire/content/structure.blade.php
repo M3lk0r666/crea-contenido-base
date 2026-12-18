@@ -57,7 +57,8 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            <div class="flex h-ui-control items-center gap-2 whitespace-nowrap rounded-ui-sm border border-ui-border bg-ui-surface px-3 text-ui-body-sm text-ui-on-surface-muted">
+            {{-- 7.0: a 320 px el resumen se desbordaba 18 px; debajo de sm se acomoda en dos líneas --}}
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-ui-sm border border-ui-border bg-ui-surface px-3 py-1.5 text-ui-body-sm text-ui-on-surface-muted sm:h-ui-control sm:flex-nowrap sm:whitespace-nowrap sm:py-0">
                 <span class="h-1.5 w-1.5 rounded-full bg-ui-primary" aria-hidden="true"></span>
                 <span><span class="font-medium tabular-nums text-ui-on-surface">{{ $secciones->count() }}</span> {{ $secciones->count() === 1 ? 'sección' : 'secciones' }}</span>
                 <span aria-hidden="true">·</span>
@@ -118,17 +119,17 @@
                     <button type="button" x-on:click="sinCapturas = ! sinCapturas" x-bind:aria-pressed="sinCapturas"
                         x-bind:class="sinCapturas ? 'border-ui-warning bg-ui-warning-soft text-ui-on-warning-soft' : ''"
                         class="ui-btn ui-btn-secundario ui-btn-compacto"
-                        title="Páginas sin ninguna imagen">
+                        data-tip="Páginas sin ninguna imagen">
                         <i class="ri-alert-line text-ui-warning" aria-hidden="true"></i>
                         Sin capturas <span class="tabular-nums">({{ $sinCapturas }})</span>
                     </button>
                 @endif
 
                 <div class="flex items-center gap-1">
-                    <button type="button" x-on:click="todas(false)" class="ui-btn ui-btn-secundario ui-btn-compacto" title="Expandir todo">
+                    <button type="button" x-on:click="todas(false)" class="ui-btn ui-btn-secundario ui-btn-compacto" data-tip="Expandir todo">
                         <i class="ri-expand-up-down-line" aria-hidden="true"></i> <span class="hidden xl:inline">Expandir</span><span class="sr-only xl:hidden">Expandir todo</span>
                     </button>
-                    <button type="button" x-on:click="todas(true)" class="ui-btn ui-btn-secundario ui-btn-compacto" title="Colapsar todo">
+                    <button type="button" x-on:click="todas(true)" class="ui-btn ui-btn-secundario ui-btn-compacto" data-tip="Colapsar todo">
                         <i class="ri-contract-up-down-line" aria-hidden="true"></i> <span class="hidden xl:inline">Colapsar</span><span class="sr-only xl:hidden">Colapsar todo</span>
                     </button>
                 </div>
@@ -152,10 +153,10 @@
                         x-bind:class="abierta('s-{{ $seccion->id }}') ? '' : 'rounded-b-ui border-b-transparent'">
                         <div class="flex w-full min-w-0 items-center gap-2 sm:w-auto sm:flex-1">
                             @can('editContent', $project)
-                                <span data-asa class="{{ $asa }}" title="Arrastrar para reordenar"><i class="ri-draggable text-lg" aria-hidden="true"></i></span>
+                                <span data-asa class="{{ $asa }}" data-tip="Arrastrar para reordenar"><i class="ri-draggable text-lg" aria-hidden="true"></i></span>
                             @endcan
                             <button type="button" x-on:click="alternar('s-{{ $seccion->id }}')" class="{{ $plegar }}"
-                                x-bind:aria-expanded="abierta('s-{{ $seccion->id }}')" title="Mostrar u ocultar">
+                                x-bind:aria-expanded="abierta('s-{{ $seccion->id }}')" data-tip="Mostrar u ocultar" data-tip-siempre>
                                 <span class="sr-only">Mostrar u ocultar la sección</span>
                                 <i class="ri-arrow-down-s-line text-xl transition-transform duration-ui-state" aria-hidden="true"
                                     x-bind:class="abierta('s-{{ $seccion->id }}') ? '' : '-rotate-90'"></i>
@@ -190,7 +191,7 @@
                                     x-on:click="$dispatch('pagina-crear', { sectionId: {{ $seccion->id }} })" />
 
                                 <div class="relative" x-data="{ menu: false }" x-on:click.outside="menu = false" x-on:keydown.escape="menu = false">
-                                    <button type="button" class="ui-accion" x-on:click="menu = ! menu" x-bind:aria-expanded="menu" aria-haspopup="true" title="Más acciones de la sección">
+                                    <button type="button" class="ui-accion" x-on:click="menu = ! menu" x-bind:aria-expanded="menu" aria-haspopup="true" data-tip="Más acciones de la sección">
                                         <span class="sr-only">Más acciones</span>
                                         <i class="ri-more-2-fill" aria-hidden="true"></i>
                                     </button>
@@ -225,10 +226,10 @@
                                     <div class="flex flex-wrap items-center gap-2">
                                         <div class="flex w-full min-w-0 items-center gap-1.5 sm:w-auto sm:flex-1">
                                             @can('editContent', $project)
-                                                <span data-asa class="{{ $asa }}" title="Arrastrar para reordenar"><i class="ri-draggable text-base" aria-hidden="true"></i></span>
+                                                <span data-asa class="{{ $asa }}" data-tip="Arrastrar para reordenar"><i class="ri-draggable text-base" aria-hidden="true"></i></span>
                                             @endcan
                                             <button type="button" x-on:click="alternar('c-{{ $categoria->id }}')" class="{{ $plegar }} h-6 w-6"
-                                                x-bind:aria-expanded="abierta('c-{{ $categoria->id }}')" title="Mostrar u ocultar">
+                                                x-bind:aria-expanded="abierta('c-{{ $categoria->id }}')" data-tip="Mostrar u ocultar" data-tip-siempre>
                                                 <span class="sr-only">Mostrar u ocultar la categoría</span>
                                                 <i class="ri-arrow-down-s-line text-lg transition-transform duration-ui-state" aria-hidden="true"
                                                     x-bind:class="abierta('c-{{ $categoria->id }}') ? '' : '-rotate-90'"></i>
@@ -243,14 +244,14 @@
                                         </div>
 
                                         @can('editContent', $project)
-                                            <span class="ms-auto flex flex-none items-center gap-1 transition-opacity duration-ui-state lg:opacity-60 lg:focus-within:opacity-100 lg:group-hover/cat:opacity-100">
+                                            <span class="ms-auto flex flex-none items-center gap-1" data-acciones-fila>{{-- 7.0: sin atenuar (contraste AA) --}}
                                                 <x-button type="button" variante="secundario" compacto icono="ri-add-line" etiqueta="Página"
                                                     x-on:click="$dispatch('pagina-crear', { sectionId: {{ $seccion->id }}, categoryId: {{ $categoria->id }} })" />
-                                                <button type="button" class="ui-accion" title="Editar categoría"
+                                                <button type="button" class="ui-accion" data-tip="Editar categoría"
                                                     x-on:click="$dispatch('categoria-editar', { id: {{ $categoria->id }} })">
                                                     <span class="sr-only">Editar categoría</span><i class="ri-pencil-line" aria-hidden="true"></i>
                                                 </button>
-                                                <button type="button" class="ui-accion ui-accion-peligro" title="Eliminar categoría"
+                                                <button type="button" class="ui-accion ui-accion-peligro" data-tip="Eliminar categoría"
                                                     wire:click="confirmarEliminarCategoria({{ $categoria->id }})">
                                                     <span class="sr-only">Eliminar categoría</span><i class="ri-delete-bin-line" aria-hidden="true"></i>
                                                 </button>

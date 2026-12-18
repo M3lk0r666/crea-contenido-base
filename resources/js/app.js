@@ -1,5 +1,9 @@
 import './bootstrap';
 import Sortable from 'sortablejs';
+import './tooltip';
+import './portapapeles';
+import './capas';
+import './logos';
 
 // Listas reordenables de la pantalla de estructura.
 // Cada lista declara su grupo con data-ordenable="seccion|categoria|pagina".

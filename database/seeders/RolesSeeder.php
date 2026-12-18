@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\CuentaProtegida;
 use App\Support\PermisosDelSistema;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
@@ -34,6 +35,11 @@ class RolesSeeder extends Seeder
         if ($creador->permissions->isEmpty()) {
             $creador->syncPermissions(PermisosDelSistema::porOmision('creador'));
         }
+
+        // Fase 6.7.1.1: el rol de la cuenta Super Admin. Sin permisos propios
+        // (su acceso viene del rol admin, que la cuenta también tiene) y sin
+        // asignarlo a nadie: eso solo lo hace «php artisan user:super-admin».
+        Role::findOrCreate(CuentaProtegida::ROL, 'web');
 
         $this->command?->info(
             'Roles: admin ('.count(PermisosDelSistema::todos()).' permisos), '.

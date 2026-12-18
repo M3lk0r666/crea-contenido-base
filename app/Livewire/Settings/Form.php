@@ -5,12 +5,15 @@ namespace App\Livewire\Settings;
 use App\Notifications\CorreoDePrueba;
 use App\Services\Ajustes\AjustesDelSistema;
 use App\Services\Correo\ConfiguradorDeCorreo;
+use App\Services\Correo\DiagnosticoDeCorreo;
+use App\Services\Correo\SeguridadDelTransporte;
 use App\Services\Media\AlmacenDeLogos;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Symfony\Component\Mailer\Exception\TransportException;
 use WireUi\Traits\WireUiActions;
 
 /**
@@ -73,6 +76,15 @@ class Form extends Component
 
     /** Si ya hay una contraseña guardada, para poder decirlo sin enseñarla. */
     public bool $hayClaveGuardada = false;
+
+    /**
+     * Resultado de la última prueba de envío, para mostrarlo junto al botón
+     * (fase 6.7.3, solo presentación): tipo (aceptado, autenticacion,
+     * conexion, error, sin-configurar), destinatario y detalle técnico.
+     *
+     * @var array<string, string>|null
+     */
+    public ?array $resultadoPrueba = null;
 
     public function mount(AjustesDelSistema $ajustes): void
     {
@@ -145,13 +157,16 @@ class Form extends Component
         }
 
         $this->reset('correo_clave');
+        // Una prueba anterior hablaba de la configuración de antes.
+        $this->resultadoPrueba = null;
         $correo->aplicar();
 
         $this->notification()->success(
             'Correo guardado',
             $this->correo_activo
-                ? 'Prueba el envío con el botón de abajo.'
-                : 'Queda apagado: no saldrá ningún correo.'
+                ? 'Guardado. Haz una prueba de envío para comprobar la conexión.'
+                // Apagado no es «sin correo»: se sigue con lo que diga el .env (ConfiguradorDeCorreo).
+                : 'Queda apagado: el portal no usa estos datos y el correo sale con la configuración del servidor, si la tiene.'
         );
     }
 
@@ -257,6 +272,34 @@ class Form extends Component
         );
     }
 
+    /**
+     * Pide confirmación antes de quitar un logo guardado (fase 6.7.3, R-39).
+     *
+     * Quitar actúa en el momento —borra el archivo y guarda el ajuste—, sin
+     * esperar a «Guardar cambios», así que el diálogo lo dice. Descartar una
+     * imagen recién elegida y sin guardar no pasa por aquí.
+     */
+    public function confirmarQuitarLogo(int $numero): void
+    {
+        $this->authorize('administrar-sistema');
+
+        if (! in_array($numero, AjustesDelSistema::EMISORES, true) || blank($this->emisores[$numero]['logo'] ?? '')) {
+            return;
+        }
+
+        $empresa = $this->emisores[$numero]['nombre'] ?: 'la empresa '.$numero;
+
+        $this->dialog()->confirm([
+            'title' => '¿Quitar el logotipo?',
+            'description' => "Se quitará ahora mismo el logotipo de {$empresa}, sin esperar a «Guardar cambios». "
+                .'Los documentos que se construyan después saldrán sin él; los ya construidos no cambian. '
+                .'Podrás cargar uno nuevo después.',
+            'icon' => 'error',
+            'accept' => ['label' => 'Sí, quitar', 'method' => 'quitarLogo', 'params' => $numero, 'color' => 'negative'],
+            'reject' => ['label' => 'Cancelar'],
+        ]);
+    }
+
     public function quitarLogo(int $numero, AjustesDelSistema $ajustes, AlmacenDeLogos $logos): void
     {
         $this->authorize('administrar-sistema');
@@ -269,7 +312,7 @@ class Form extends Component
         $this->emisores[$numero]['logo'] = '';
         $ajustes->guardarEmisor($numero, ['logo' => '']);
 
-        $this->notification()->success('Logo quitado');
+        $this->notification()->success('Logotipo quitado');
     }
 
     /**
@@ -285,6 +328,8 @@ class Form extends Component
     {
         $this->authorize('administrar-sistema');
 
+        $this->resultadoPrueba = null;
+
         $this->validate(
             ['correoDePrueba' => ['required', 'email']],
             [],
@@ -292,11 +337,7 @@ class Form extends Component
         );
 
         if (! $correo->estaListo()) {
-            $this->notification()->warning(
-                'El correo no está configurado',
-                'Enciende el correo y guarda el servidor, el usuario y la contraseña '
-                .'antes de probar.'
-            );
+            $this->resultadoPrueba = ['tipo' => 'sin-configurar', 'para' => $this->correoDePrueba, 'diagnostico' => DiagnosticoDeCorreo::incompleta()];
 
             return;
         }
@@ -305,29 +346,69 @@ class Form extends Component
          * A mano y no por el enganche del AppServiceProvider: en esta misma
          * petición ya puede haberse resuelto el gestor de correo con la
          * configuración anterior, y lo que se quiere probar es lo que se
-         * acaba de guardar.
+         * acaba de guardar. aplicar() también deja puestas las reglas de
+         * SeguridadDelTransporte (STARTTLS obligatorio, certificado
+         * verificado).
          */
         $correo->aplicar();
 
         try {
             Notification::route('mail', $this->correoDePrueba)->notify(new CorreoDePrueba);
 
-            $this->notification()->success(
-                'Correo enviado',
-                "Salió hacia {$this->correoDePrueba}. Si no llega, revisa la bandeja de no deseados."
-            );
+            $this->resultadoPrueba = ['tipo' => 'aceptado', 'para' => $this->correoDePrueba,
+                'diagnostico' => ['modalidad' => SeguridadDelTransporte::modalidad((array) config('mail.mailers.smtp'))]];
         } catch (\Throwable $error) {
-            report($error);
+            /*
+             * Fase 6.7.3.1 (T-55): ni report() ni el mensaje de la excepción.
+             * El mensaje de Symfony lleva el usuario y, si el servidor repite
+             * lo recibido, la credencial en base64. Se guarda y se muestra
+             * solo el diagnóstico estructurado (lista cerrada + código SMTP).
+             */
+            $diagnostico = DiagnosticoDeCorreo::registrar($error, 'prueba-de-envio', (array) config('mail.mailers.smtp'));
 
-            $this->notification()->error('No se pudo enviar', $error->getMessage());
+            $this->resultadoPrueba = [
+                'tipo' => self::tipoPorCategoria($diagnostico['categoria']),
+                'para' => $this->correoDePrueba,
+                'diagnostico' => $diagnostico,
+            ];
         }
+    }
+
+    /**
+     * El estado que se dice en pantalla, a partir de la categoría del
+     * diagnóstico (solo presentación). «seguridad» agrupa lo que corta antes
+     * de autenticar: sin STARTTLS, TLS fallido o certificado inválido.
+     */
+    private static function tipoPorCategoria(string $categoria): string
+    {
+        return match ($categoria) {
+            'cifrado-no-establecido', 'starttls-no-disponible', 'negociacion-tls', 'certificado', 'certificado-nombre' => 'seguridad',
+            'autenticacion' => 'autenticacion',
+            'dns', 'tiempo-agotado', 'servidor-no-disponible', 'conexion', 'saludo-rechazado' => 'conexion',
+            default => 'error',
+        };
+    }
+
+    /** Agrupa un mensaje de transporte (lo usa la prueba de clasificación). */
+    private static function tipoDeFallo(string $mensaje): string
+    {
+        return self::tipoPorCategoria(
+            DiagnosticoDeCorreo::desde(new TransportException($mensaje))['categoria']
+        );
     }
 
     public function render()
     {
         $almacen = app(AlmacenDeLogos::class);
 
+        $ajustes = app(AjustesDelSistema::class);
+
         return view('livewire.settings.form', [
+            // Lo guardado, no lo escrito: la prueba de envío usa esto (solo para mostrarlo).
+            'correoListo' => app(ConfiguradorDeCorreo::class)->estaListo(),
+            'correoGuardadoActivo' => $ajustes->obtener('correo_activo') === '1',
+            // Hay contraseña guardada pero no se puede descifrar (APP_KEY distinta).
+            'claveIlegible' => filled($ajustes->obtener('correo_clave')) && blank($ajustes->claveDeCorreo()),
             // La dirección del logo guardado de cada emisor, para la miniatura.
             'urlLogos' => array_map(
                 fn (array $emisor) => $almacen->url($emisor['logo'] ?? ''),

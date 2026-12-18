@@ -4,9 +4,14 @@ namespace App\Livewire\Users;
 
 use App\Models\Project;
 use App\Models\User;
+use App\Services\Correo\DiagnosticoDeCorreo;
+use App\Support\CuentaProtegida;
+use App\Support\PermisosDelSistema;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Spatie\Permission\Models\Role;
@@ -41,6 +46,13 @@ class Form extends Component
     /** @var array<int, int> */
     public array $proyectos = [];
 
+    /**
+     * Solo para dibujar el formulario: se está editando la cuenta Super Admin
+     * (fase 6.7.1.1). guardar() no confía en este valor —viene del
+     * navegador— y vuelve a preguntarle a la base.
+     */
+    public bool $protegida = false;
+
     protected function rules(): array
     {
         return [
@@ -58,7 +70,8 @@ class Form extends Component
                 'string', 'min:8',
             ],
             'invitar' => ['boolean'],
-            'rol' => ['required', Rule::exists('roles', 'name')],
+            // «super-admin» no se asigna desde el portal (fase 6.7.1.1): solo desde consola.
+            'rol' => ['required', Rule::exists('roles', 'name'), Rule::notIn(PermisosDelSistema::ROLES_OCULTOS)],
             'proyectos' => ['array'],
             'proyectos.*' => ['exists:projects,id'],
         ];
@@ -94,15 +107,42 @@ class Form extends Component
         $this->userId = $usuario->id;
         $this->name = $usuario->name;
         $this->email = $usuario->email;
-        $this->rol = $usuario->getRoleNames()->first() ?? 'creador';
+        $this->protegida = $usuario->esSuperAdmin();
+        $this->rol = $usuario->getRoleNames()->reject(fn ($r) => in_array($r, PermisosDelSistema::ROLES_OCULTOS, true))->first() ?? 'creador';
         $this->proyectos = $usuario->projects->pluck('id')->all();
         $this->abierto = true;
+    }
+
+    /**
+     * La cuenta Super Admin editándose a sí misma (la única que puede, por
+     * UserPolicy): solo nombre y correo. El rol, los proyectos y la
+     * contraseña no se cambian desde aquí; la contraseña se cambia en Perfil.
+     */
+    private function guardarCuentaProtegida(User $usuario): void
+    {
+        $datos = $this->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($usuario->id)],
+        ]);
+
+        $usuario->forceFill(['name' => $datos['name'], 'email' => $datos['email']])->save();
+
+        $this->abierto = false;
+        $this->dispatch('refreshDatatable');
+        $this->notification()->success('Usuario actualizado', $usuario->name);
+        $this->limpiar();
     }
 
     public function guardar(): void
     {
         $usuario = $this->userId ? User::findOrFail($this->userId) : null;
         $this->authorize($usuario ? 'update' : 'create', $usuario ?? User::class);
+
+        if ($usuario?->esSuperAdmin()) {
+            $this->guardarCuentaProtegida($usuario);
+
+            return;
+        }
 
         $datos = $this->validate();
 
@@ -131,11 +171,42 @@ class Form extends Component
             }
         }
 
-        $usuario = User::updateOrCreate(['id' => $this->userId], $atributos);
-        $usuario->syncRoles([$datos['rol']]);
+        /*
+         * Contraseña provisional (fase 6.7.1.1): la que un administrador teclea
+         * para otra persona —al darla de alta sin invitación o al cambiársela—
+         * la conoce alguien más, así que se cambia en el primer acceso. La
+         * invitación por correo no: ahí la persona elige la suya.
+         */
+        $provisional = filled($datos['password']) && ! ($usuario && $usuario->is(auth()->user()));
 
-        // El administrador ve todos los proyectos; no hace falta asignarlos.
-        $usuario->projects()->sync($datos['rol'] === 'admin' ? [] : ($datos['proyectos'] ?? []));
+        DB::transaction(function () use (&$usuario, $atributos, $datos, $provisional) {
+            /*
+             * T-51: ninguna edición deja el sistema sin administradores. Con
+             * Super Admin no puede pasar (también es admin y no se edita aquí);
+             * sin ella, la última cuenta de administrador conserva su rol.
+             * serializar() hace que dos ediciones simultáneas no se adelanten.
+             */
+            if ($usuario && $datos['rol'] !== PermisosDelSistema::ROL_TOTAL) {
+                CuentaProtegida::serializar();
+
+                if (CuentaProtegida::quedariaSinAdministradores($usuario)) {
+                    throw ValidationException::withMessages([
+                        'rol' => 'Es la única cuenta de administrador: si cambia de rol, nadie podría administrar el portal. Da primero el rol de administrador a otra persona.',
+                    ]);
+                }
+            }
+
+            $usuario = User::updateOrCreate(['id' => $this->userId], $atributos);
+
+            if ($provisional) {
+                $usuario->marcarPasswordProvisional()->save();
+            }
+
+            $usuario->syncRoles([$datos['rol']]);
+
+            // El administrador ve todos los proyectos; no hace falta asignarlos.
+            $usuario->projects()->sync($datos['rol'] === 'admin' ? [] : ($datos['proyectos'] ?? []));
+        });
 
         $falloElCorreo = $seInvita ? $this->invitar($usuario) : null;
 
@@ -170,15 +241,26 @@ class Form extends Component
 
             return null;
         } catch (\Throwable $error) {
-            report($error);
+            /*
+             * Fase 6.7.3.1 (T-55): el mensaje del transporte lleva el usuario
+             * SMTP (y a veces la credencial en base64). Al aviso y al
+             * registro solo va el diagnóstico estructurado.
+             */
+            if (! DiagnosticoDeCorreo::esDeCorreo($error)) {
+                report($error);
 
-            return $error->getMessage();
+                return 'No se pudo enviar la invitación.';
+            }
+
+            $diagnostico = DiagnosticoDeCorreo::registrar($error, 'invitacion');
+
+            return $diagnostico['recomendacion'].($diagnostico['codigo'] ? ' (Código SMTP '.$diagnostico['codigo'].'.)' : '');
         }
     }
 
     public function limpiar(): void
     {
-        $this->reset(['userId', 'name', 'email', 'password', 'proyectos', 'invitar']);
+        $this->reset(['userId', 'name', 'email', 'password', 'proyectos', 'invitar', 'protegida']);
         $this->rol = 'creador';
         $this->resetValidation();
     }
@@ -186,13 +268,22 @@ class Form extends Component
     public function render()
     {
         return view('livewire.users.form', [
-            'roles' => Role::orderBy('name')->get(['id', 'name'])
+            'roles' => Role::whereNotIn('name', PermisosDelSistema::ROLES_OCULTOS)->orderBy('name')->get(['id', 'name'])
+                // Solo textos de presentación (fase 6.7.1, T-50): los roles que se
+                // crean en Roles y permisos salen con su nombre, en vez de repetir
+                // «Creador de contenido». Los valores (id) y las reglas no cambian.
                 ->map(fn (Role $r) => [
                     'id' => $r->name,
-                    'name' => $r->name === 'admin' ? 'Administrador' : 'Creador de contenido',
-                    'description' => $r->name === 'admin'
-                        ? 'Acceso total: clientes, proyectos, temas y usuarios.'
-                        : 'Edita y construye el contenido de los proyectos que se le asignen.',
+                    'name' => match ($r->name) {
+                        'admin' => 'Administrador',
+                        'creador' => 'Creador de contenido',
+                        default => Str::ucfirst(str_replace('-', ' ', $r->name)),
+                    },
+                    'description' => match ($r->name) {
+                        'admin' => 'Acceso total: clientes, proyectos, usuarios y configuración.',
+                        'creador' => 'Edita y construye el contenido de todos los proyectos, según sus permisos.',
+                        default => 'Rol personalizado: lo que puede hacer se define en Roles y permisos.',
+                    },
                 ])->all(),
             'listaProyectos' => Project::with('client')->orderBy('name')->get()
                 ->map(fn (Project $p) => [

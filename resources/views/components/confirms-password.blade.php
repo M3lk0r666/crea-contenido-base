@@ -1,4 +1,4 @@
-@props(['title' => __('Confirm Password'), 'content' => __('For your security, please confirm your password to continue.'), 'button' => __('Confirm')])
+@props(['title' => 'Confirmar contraseña', 'content' => 'Por tu seguridad, escribe tu contraseña para continuar.', 'button' => 'Confirmar'])
 
 @php
     $confirmableId = md5($attributes->wire('then'));
@@ -15,30 +15,31 @@
 </span>
 
 @once
-<x-dialog-modal wire:model.live="confirmingPassword">
+{{-- Fase 6.7.6: mismo modal y mismos eventos de Jetstream, con los campos y botones de Editorial Sand --}}
+<x-dialog-modal wire:model.live="confirmingPassword" maxWidth="md">
     <x-slot name="title">
         {{ $title }}
     </x-slot>
 
     <x-slot name="content">
-        {{ $content }}
+        <p>{{ $content }}</p>
 
         <div class="mt-4" x-data="{}" x-on:confirming-password.window="setTimeout(() => $refs.confirmable_password.focus(), 250)">
-            <x-input type="password" class="mt-1 block w-3/4" placeholder="{{ __('Password') }}" autocomplete="current-password"
-                        x-ref="confirmable_password"
-                        wire:model="confirmablePassword"
-                        wire:keydown.enter="confirmPassword" />
-
-            <x-input-error for="confirmable_password" class="mt-2" />
+            <x-acceso.campo nombre="confirmable_password" id="confirmable_password" etiqueta="{{ __('Password') }}" contrasena :requerido="false"
+                icono="ri-lock-line" autocomplete="current-password"
+                x-ref="confirmable_password"
+                wire:model="confirmablePassword"
+                wire:keydown.enter="confirmPassword" />
         </div>
     </x-slot>
 
     <x-slot name="footer">
-        <x-secondary-button wire:click="stopConfirmingPassword" wire:loading.attr="disabled">
+        <x-button type="button" variante="secundario" wire:click="stopConfirmingPassword" wire:loading.attr="disabled">
             {{ __('Cancel') }}
-        </x-secondary-button>
+        </x-button>
 
-        <x-button class="ms-3" dusk="confirm-password-button" wire:click="confirmPassword" wire:loading.attr="disabled">
+        <x-button type="button" variante="primario" icono="ri-check-line" dusk="confirm-password-button" cargando="confirmPassword"
+            wire:click="confirmPassword" wire:loading.attr="disabled">
             {{ $button }}
         </x-button>
     </x-slot>

@@ -149,9 +149,10 @@
                 @endif
             </div>
 
-            {{-- Resultado --}}
+            {{-- Resultado. T-24 (7.0): al aparecer (y al cambiar de estado) se desplaza a la vista
+                 dentro del modal; mientras sigue en el mismo estado no vuelve a mover nada. --}}
             @if ($enMarcha)
-                <div class="ui-aviso ui-aviso-info">
+                <div class="ui-aviso ui-aviso-info" wire:key="resultado-en-marcha" x-init="setTimeout(() => $el.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 150)">
                     <i class="ri-loader-4-line animate-spin" aria-hidden="true"></i>
                     <div class="min-w-0 flex-1">
                         <p class="text-ui-title-sm">
@@ -172,7 +173,7 @@
                     </div>
                 </div>
             @elseif ($construccion && $construccion->status === App\Enums\BuildStatus::Fallida)
-                <div class="ui-aviso ui-aviso-error" role="alert">
+                <div class="ui-aviso ui-aviso-error" role="alert" wire:key="resultado-fallida" x-init="setTimeout(() => $el.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 150)">
                     <i class="ri-close-circle-line" aria-hidden="true"></i>
                     <div class="min-w-0">
                         <p class="text-ui-title-sm">No se pudo construir</p>
@@ -180,7 +181,7 @@
                     </div>
                 </div>
             @elseif ($construccion)
-                <div class="ui-aviso ui-aviso-exito flex-wrap items-center justify-between">
+                <div class="ui-aviso ui-aviso-exito flex-wrap items-center justify-between" wire:key="resultado-lista" x-init="setTimeout(() => $el.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 150)">
                     <div class="flex min-w-0 items-start gap-2.5">
                         <i class="ri-checkbox-circle-line" aria-hidden="true"></i>
                         <div class="min-w-0">

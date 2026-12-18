@@ -165,6 +165,67 @@ class ImportarWordPortalTest extends TestCase
     }
 
     /**
+     * T-41 (6.6.6.1): sin estilo «Título», el proyecto se llamaba como el
+     * temporal de Livewire («aB3…-meta…-») y ese nombre pasaba a la sección,
+     * a su identificador y a la referencia interna de cada página.
+     */
+    public function test_sin_titulo_el_proyecto_toma_el_nombre_original_del_documento(): void
+    {
+        $cliente = Client::factory()->create();
+        $sinTitulo = [
+            ['Ttulo1', 'Subir el archivo'],
+            ['Normal', 'Paso uno.'],
+            ['Ttulo1', 'Revisar el resultado'],
+            ['Normal', 'Paso dos.'],
+        ];
+
+        Livewire::actingAs($this->admin())
+            ->test(DesdeWord::class)
+            ->set('clientId', $cliente->id)
+            ->set('archivo', $this->subida($sinTitulo, 'Subir certificados ñandú'))
+            ->assertSet('revision.titulo', 'Subir certificados ñandú')
+            ->assertSet('revision.tituloPropio', false)
+            ->call('importar')
+            ->assertSet('resultado.nombre', 'Subir certificados ñandú');
+
+        $proyecto = Project::firstWhere('client_id', $cliente->id);
+        $this->assertSame('subir-certificados-nandu', $proyecto->slug);
+
+        $seccion = $proyecto->sections()->first();
+        $this->assertSame('Subir certificados ñandú', $seccion->name);
+        $this->assertSame('subir-certificados-nandu', $seccion->slug);
+
+        foreach ($proyecto->sections()->with('pages')->get()->flatMap->pages as $pagina) {
+            $this->assertStringNotContainsString('meta', $pagina->referencia());
+            $this->assertStringStartsWith('subir-certificados-nandu/', $pagina->referencia());
+        }
+    }
+
+    /**
+     * La pantalla dice «entra como un proyecto nuevo»: importar dos veces el
+     * mismo documento crea otro proyecto con identificador libre, no pisa el
+     * primero (antes lo actualizaba sin avisar; T-41).
+     */
+    public function test_importar_dos_veces_el_mismo_documento_crea_otro_proyecto(): void
+    {
+        $cliente = Client::factory()->create();
+
+        foreach ([1, 2] as $vez) {
+            Livewire::actingAs($this->admin())
+                ->test(DesdeWord::class)
+                ->set('clientId', $cliente->id)
+                ->set('archivo', $this->subida($this->buena()))
+                ->call('importar')
+                ->assertSet('resultado.nombre', 'Guía de telefonía');
+        }
+
+        $this->assertSame(
+            ['guia-de-telefonia', 'guia-de-telefonia-2'],
+            Project::where('client_id', $cliente->id)->orderBy('id')->pluck('slug')->all()
+        );
+    }
+
+    /**
       * Desde el 27/11/2026 el creador sí importa: el permiso lo trae su rol.
       * Lo que se prueba aquí es que el candado sigue siendo el permiso.
       */

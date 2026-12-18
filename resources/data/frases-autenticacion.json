@@ -1,0 +1,494 @@
+{
+  "version": 1,
+  "descripcion": "Frases del panel editorial de las pantallas de acceso (fase 6.7.5). Contenido de presentación: se escapa al mostrarse y no admite HTML.",
+  "categorias": {
+    "documentacion": "Documentación y conocimiento",
+    "escritura": "Escritura y comunicación",
+    "aprendizaje": "Aprendizaje y enseñanza",
+    "creatividad": "Creatividad e innovación",
+    "excelencia": "Excelencia y calidad",
+    "perseverancia": "Perseverancia y disciplina"
+  },
+  "frases": [
+    {
+      "id": "ds-01",
+      "texto": "Documentar es convertir la experiencia en conocimiento compartido.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-02",
+      "texto": "Cada gran manual comienza con una primera página.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-03",
+      "texto": "El conocimiento que se documenta no depende de la memoria de una sola persona.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-04",
+      "texto": "Un buen documento responde preguntas antes de que alguien necesite formularlas.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-05",
+      "texto": "Documentar el presente es facilitar el trabajo del futuro.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-06",
+      "texto": "Lo que hoy documentas puede ser la solución que alguien necesite mañana.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-07",
+      "texto": "Documentar no es solo registrar lo que hacemos, sino explicar por qué y cómo lo hacemos.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-08",
+      "texto": "La experiencia adquiere un nuevo valor cuando puede ser transmitida.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-09",
+      "texto": "El conocimiento crece cuando deja de pertenecer a una sola persona.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-10",
+      "texto": "Un procedimiento bien explicado transforma la incertidumbre en confianza.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-11",
+      "texto": "Cada página escrita es una oportunidad para compartir lo aprendido.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-12",
+      "texto": "Un documento bien construido convierte lo complejo en comprensible.",
+      "categoria": "documentacion",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-13",
+      "texto": "La claridad es una forma de respeto hacia quien nos lee.",
+      "categoria": "escritura",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-14",
+      "texto": "Escribir es ordenar ideas. Documentar es darles continuidad.",
+      "categoria": "escritura",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-15",
+      "texto": "La mejor documentación no es la más extensa, sino la que mejor orienta.",
+      "categoria": "escritura",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-16",
+      "texto": "Una explicación clara puede ahorrar horas de incertidumbre.",
+      "categoria": "escritura",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-17",
+      "texto": "Las palabras precisas construyen caminos más cortos hacia la comprensión.",
+      "categoria": "escritura",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-18",
+      "texto": "Escribir para otros es aprender a mirar desde otra perspectiva.",
+      "categoria": "escritura",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-19",
+      "texto": "Compartir lo aprendido es una manera de seguir aprendiendo.",
+      "categoria": "aprendizaje",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-20",
+      "texto": "Toda experiencia puede convertirse en una oportunidad de enseñanza.",
+      "categoria": "aprendizaje",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-21",
+      "texto": "Una buena explicación abre la puerta a nuevas preguntas.",
+      "categoria": "aprendizaje",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-22",
+      "texto": "Enseñar lo que sabemos permite que otros lleguen más lejos.",
+      "categoria": "aprendizaje",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-23",
+      "texto": "Las grandes ideas necesitan un lugar donde permanecer.",
+      "categoria": "creatividad",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-24",
+      "texto": "La creatividad también consiste en encontrar una forma más clara de explicar lo conocido.",
+      "categoria": "creatividad",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-25",
+      "texto": "Una página en blanco es una oportunidad para construir algo útil.",
+      "categoria": "creatividad",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-26",
+      "texto": "La calidad de un documento comienza con la intención de hacerlo comprensible.",
+      "categoria": "excelencia",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-27",
+      "texto": "Los pequeños detalles hacen grandes diferencias en la experiencia de quien nos lee.",
+      "categoria": "excelencia",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-28",
+      "texto": "Mejorar un procedimiento también significa mejorar la manera de explicarlo.",
+      "categoria": "excelencia",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-29",
+      "texto": "Una página a la vez también se construyen grandes obras.",
+      "categoria": "perseverancia",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "ds-30",
+      "texto": "El progreso se encuentra en cada idea que logramos expresar con mayor claridad.",
+      "categoria": "perseverancia",
+      "tipo": "original",
+      "autor": null,
+      "firma": "Reflexiones de Doc’s Studio"
+    },
+    {
+      "id": "hist-01",
+      "texto": "El conocimiento mismo es poder.",
+      "categoria": "documentacion",
+      "tipo": "historica",
+      "autor": "Francis Bacon",
+      "obra": "Meditationes Sacrae (1597), «De haeresibus»",
+      "original": "Nam et ipsa scientia potestas est.",
+      "idioma_original": "la",
+      "traduccion": "propia",
+      "verificacion": "https://en.wikiquote.org/wiki/Francis_Bacon"
+    },
+    {
+      "id": "hist-02",
+      "texto": "Todos los seres humanos desean, por naturaleza, saber.",
+      "categoria": "documentacion",
+      "tipo": "historica",
+      "autor": "Aristóteles",
+      "obra": "Metafísica, libro I, cap. 1 (980a21)",
+      "original": "Πάντες ἄνθρωποι τοῦ εἰδέναι ὀρέγονται φύσει.",
+      "idioma_original": "grc",
+      "traduccion": "propia",
+      "verificacion": "https://www.ellopos.net/elpenor/greek-texts/ancient-greece/aristotle_wisdom.asp"
+    },
+    {
+      "id": "hist-03",
+      "texto": "Saber que se sabe lo que se sabe, y reconocer que no se sabe lo que no se sabe: eso es saber.",
+      "categoria": "documentacion",
+      "tipo": "historica",
+      "autor": "Confucio",
+      "obra": "Analectas, libro II, 17",
+      "original": "知之為知之，不知為不知，是知也。",
+      "idioma_original": "lzh",
+      "traduccion": "propia, a partir del original y de la versión de James Legge (1861)",
+      "verificacion": "https://en.wikibooks.org/wiki/Lun_Yu/Book_2"
+    },
+    {
+      "id": "hist-04",
+      "texto": "Lo que bien se concibe se enuncia con claridad, y las palabras para decirlo llegan con facilidad.",
+      "categoria": "escritura",
+      "tipo": "historica",
+      "autor": "Nicolas Boileau",
+      "obra": "L’Art poétique (1674), canto I, vv. 153–154",
+      "original": "Ce que l’on conçoit bien s’énonce clairement, / Et les mots pour le dire arrivent aisément.",
+      "idioma_original": "fr",
+      "traduccion": "propia",
+      "verificacion": "https://fr.wikisource.org/wiki/Boileau_-_%C5%92uvres_po%C3%A9tiques/L%E2%80%99Art_po%C3%A9tique/Chant_I"
+    },
+    {
+      "id": "hist-05",
+      "texto": "Solo hice esta carta más larga porque no tuve tiempo de hacerla más corta.",
+      "categoria": "escritura",
+      "tipo": "historica",
+      "autor": "Blaise Pascal",
+      "obra": "Les Provinciales, carta XVI (1656)",
+      "original": "Je n’ai fait celle-ci plus longue que parce que je n’ai pas eu le loisir de la faire plus courte.",
+      "idioma_original": "fr",
+      "traduccion": "propia",
+      "verificacion": "https://www.britannica.com/quotes/Blaise-Pascal"
+    },
+    {
+      "id": "hist-06",
+      "texto": "La lectura hace a una persona completa; la conversación, despierta; y la escritura, precisa.",
+      "categoria": "escritura",
+      "tipo": "historica",
+      "autor": "Francis Bacon",
+      "obra": "Essays (1625), «Of Studies»",
+      "original": "Reading maketh a full man; conference a ready man; and writing an exact man.",
+      "idioma_original": "en",
+      "traduccion": "propia",
+      "verificacion": "https://www.psy.gla.ac.uk/~steve/best/BaconJohnson.pdf"
+    },
+    {
+      "id": "hist-07",
+      "texto": "Me esfuerzo por ser breve y me vuelvo oscuro.",
+      "categoria": "escritura",
+      "tipo": "historica",
+      "autor": "Horacio",
+      "obra": "Ars poetica (Epistula ad Pisones), vv. 25–26",
+      "original": "Brevis esse laboro, / obscurus fio.",
+      "idioma_original": "la",
+      "traduccion": "propia",
+      "verificacion": "https://www.yorku.ca/pswarney/Texts/ars-poetica.htm"
+    },
+    {
+      "id": "hist-08",
+      "texto": "Mientras enseñamos, aprendemos.",
+      "categoria": "aprendizaje",
+      "tipo": "historica",
+      "autor": "Séneca",
+      "obra": "Epistulae morales ad Lucilium, 7, 8",
+      "original": "Homines dum docent discunt.",
+      "idioma_original": "la",
+      "traduccion": "libre",
+      "verificacion": "https://en.wikipedia.org/wiki/Docendo_discimus"
+    },
+    {
+      "id": "hist-09",
+      "texto": "Hay que seguir aprendiendo mientras no se sepa; y, si creemos al proverbio, mientras se viva.",
+      "categoria": "aprendizaje",
+      "tipo": "historica",
+      "autor": "Séneca",
+      "obra": "Epistulae morales ad Lucilium, 76, 3",
+      "original": "Tamdiu discendum est, quamdiu nescias; si proverbio credimus, quamdiu vivas.",
+      "idioma_original": "la",
+      "traduccion": "propia",
+      "verificacion": "https://sententiaeantiquae.com/2019/05/19/learning-from-students-in-the-classroom/"
+    },
+    {
+      "id": "hist-10",
+      "texto": "Conviene elegir un guía que tenga la cabeza bien hecha, más que bien llena.",
+      "categoria": "aprendizaje",
+      "tipo": "historica",
+      "autor": "Michel de Montaigne",
+      "obra": "Essais, libro I, cap. 26, «De l’institution des enfants»",
+      "original": "…qu’on fût soigneux de lui choisir un conducteur qui eût plutôt la tête bien faite que bien pleine…",
+      "idioma_original": "fr",
+      "traduccion": "libre (resume el pasaje sin cambiar su sentido)",
+      "verificacion": "https://hal.univ-reunion.fr/hal-04237278v1/document"
+    },
+    {
+      "id": "hist-11",
+      "texto": "No leas para contradecir ni refutar, ni para creer y dar por sentado, ni para encontrar de qué hablar, sino para sopesar y considerar.",
+      "categoria": "aprendizaje",
+      "tipo": "historica",
+      "autor": "Francis Bacon",
+      "obra": "Essays (1625), «Of Studies»",
+      "original": "Read not to contradict and confute; nor to believe and take for granted; nor to find talk and discourse; but to weigh and consider.",
+      "idioma_original": "en",
+      "traduccion": "propia",
+      "verificacion": "https://www.psy.gla.ac.uk/~steve/best/BaconJohnson.pdf"
+    },
+    {
+      "id": "hist-12",
+      "texto": "Aprender sin reflexionar es inútil; reflexionar sin aprender es peligroso.",
+      "categoria": "aprendizaje",
+      "tipo": "historica",
+      "autor": "Confucio",
+      "obra": "Analectas, libro II, 15",
+      "original": "學而不思則罔，思而不學則殆。",
+      "idioma_original": "lzh",
+      "traduccion": "propia, a partir del original y de la versión de James Legge (1861)",
+      "verificacion": "https://ctext.org/analects/wei-zheng/ens"
+    },
+    {
+      "id": "hist-13",
+      "texto": "Lo que hay que aprender para poder hacerlo, lo aprendemos haciéndolo.",
+      "categoria": "aprendizaje",
+      "tipo": "historica",
+      "autor": "Aristóteles",
+      "obra": "Ética a Nicómaco, libro II, cap. 1 (1103a32–33)",
+      "original": "ἃ γὰρ δεῖ μαθόντας ποιεῖν, ταῦτα ποιοῦντες μανθάνομεν.",
+      "idioma_original": "grc",
+      "traduccion": "propia",
+      "verificacion": "https://wist.info/aristotle/13646/"
+    },
+    {
+      "id": "hist-14",
+      "texto": "Si he visto más lejos, es por estar sobre los hombros de gigantes.",
+      "categoria": "creatividad",
+      "tipo": "historica",
+      "autor": "Isaac Newton",
+      "obra": "Carta a Robert Hooke, 5 de febrero de 1675/76 (Historical Society of Pennsylvania)",
+      "original": "If I have seen further it is by standing on ye sholders of Giants.",
+      "idioma_original": "en",
+      "traduccion": "propia",
+      "verificacion": "https://digitallibrary.hsp.org/Detail/objects/9792"
+    },
+    {
+      "id": "hist-15",
+      "texto": "Lo último que se descubre al hacer una obra es qué hay que poner primero.",
+      "categoria": "creatividad",
+      "tipo": "historica",
+      "autor": "Blaise Pascal",
+      "obra": "Pensées (ed. de Ernest Havet)",
+      "original": "La dernière chose qu’on trouve en faisant un ouvrage est de savoir celle qu’il faut mettre la première.",
+      "idioma_original": "fr",
+      "traduccion": "propia",
+      "verificacion": "https://todayinsci.com/QuotationsCategories/L_Cat/LastThing-Quotations.htm"
+    },
+    {
+      "id": "hist-16",
+      "texto": "Volved veinte veces vuestra obra al telar: pulidla sin cesar y volvedla a pulir.",
+      "categoria": "excelencia",
+      "tipo": "historica",
+      "autor": "Nicolas Boileau",
+      "obra": "L’Art poétique (1674), canto I",
+      "original": "Vingt fois sur le métier remettez votre ouvrage : / Polissez-le sans cesse et le repolissez.",
+      "idioma_original": "fr",
+      "traduccion": "propia",
+      "verificacion": "https://fr.wikisource.org/wiki/Boileau_-_%C5%92uvres_po%C3%A9tiques/L%E2%80%99Art_po%C3%A9tique/Chant_I"
+    },
+    {
+      "id": "hist-17",
+      "texto": "No basta con tener un buen entendimiento; lo principal es aplicarlo bien.",
+      "categoria": "excelencia",
+      "tipo": "historica",
+      "autor": "René Descartes",
+      "obra": "Discours de la méthode (1637), primera parte",
+      "original": "Ce n’est pas assez d’avoir l’esprit bon, mais le principal est de l’appliquer bien.",
+      "idioma_original": "fr",
+      "traduccion": "propia",
+      "verificacion": "https://en.wikiquote.org/wiki/Discourse_on_Method"
+    },
+    {
+      "id": "hist-18",
+      "texto": "Los golpes pequeños derriban grandes robles.",
+      "categoria": "perseverancia",
+      "tipo": "historica",
+      "autor": "Benjamin Franklin",
+      "obra": "Poor Richard Improved (1758), prefacio conocido como «The Way to Wealth»",
+      "original": "Little strokes fell great oaks.",
+      "idioma_original": "en",
+      "traduccion": "propia",
+      "verificacion": "https://teachingamericanhistory.org/document/the-way-to-wealth/"
+    },
+    {
+      "id": "hist-19",
+      "texto": "La gota horada la piedra; el anillo se gasta con el uso.",
+      "categoria": "perseverancia",
+      "tipo": "historica",
+      "autor": "Ovidio",
+      "obra": "Epistulae ex Ponto, libro IV, 10, 5",
+      "original": "Gutta cavat lapidem, consumitur anulus usu.",
+      "idioma_original": "la",
+      "traduccion": "propia",
+      "verificacion": "https://www.purplemotes.net/2018/01/page/3/"
+    },
+    {
+      "id": "hist-20",
+      "texto": "Dividir cada una de las dificultades en tantas partes como sea posible, y como haga falta para resolverlas mejor.",
+      "categoria": "perseverancia",
+      "tipo": "historica",
+      "autor": "René Descartes",
+      "obra": "Discours de la méthode (1637), segunda parte, segundo precepto",
+      "original": "…diviser chacune des difficultés que j’examinerais en autant de parcelles qu’il se pourrait, et qu’il serait requis pour les mieux résoudre.",
+      "idioma_original": "fr",
+      "traduccion": "libre (adaptada a infinitivo impersonal)",
+      "verificacion": "https://jffp.pitt.edu/ojs/jffp/article/view/139/483"
+    }
+  ]
+}

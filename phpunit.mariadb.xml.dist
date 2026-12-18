@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fase 6.7.5.1 · Plantilla para MariaDB local (XAMPP). Se usa tal cual con
+     «-c phpunit.mariadb.xml.dist»; no hace falta copiarla ni poner contraseñas. -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+        <!-- Fase 6.7.5.1 (R-77): pruebas críticas para MariaDB local (acceso, recuperación,
+             Super Admin, roles, usuarios, correo y aislamiento). -->
+        <testsuite name="Criticas">
+            <file>tests/Feature/RecuperacionSeguraTest.php</file>
+            <file>tests/Feature/RecuperacionConCacheEnBaseDeDatosTest.php</file>
+            <file>tests/Feature/VerificadorDeAislamientoTest.php</file>
+            <file>tests/Feature/PasswordResetTest.php</file>
+            <file>tests/Feature/AuthenticationTest.php</file>
+            <file>tests/Feature/AccesoEditorialTest.php</file>
+            <file>tests/Feature/SuperAdminTest.php</file>
+            <file>tests/Feature/ContrasenaProvisionalTest.php</file>
+            <file>tests/Feature/RolesYPermisosTest.php</file>
+            <file>tests/Feature/RolesEditorialSandTest.php</file>
+            <file>tests/Feature/UsersTest.php</file>
+            <file>tests/Feature/UsuariosEditorialSandTest.php</file>
+            <file>tests/Feature/IntegridadAdministrativaTest.php</file>
+            <file>tests/Feature/TwoFactorAuthenticationSettingsTest.php</file>
+            <file>tests/Feature/UpdatePasswordTest.php</file>
+            <file>tests/Feature/PasswordConfirmationTest.php</file>
+            <file>tests/Feature/CorreoTest.php</file>
+            <file>tests/Feature/SeguridadSmtpTest.php</file>
+            <file>tests/Feature/ProjectsTest.php</file>
+            <file>tests/Feature/ClientsTest.php</file>
+            <file>tests/Feature/AutorDelProyectoTest.php</file>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <!-- Base independiente de pruebas en XAMPP. Sin contraseña en este archivo:
+             pruebas-locales/criticas-mariadb.ps1 la pide y la pasa solo a este proceso.
+             El verificador de aislamiento detiene todo si la base no es crea_contenido_pruebas. -->
+        <env name="DB_CONNECTION" value="mysql"/>
+        <env name="DB_HOST" value="127.0.0.1"/>
+        <env name="DB_PORT" value="3306"/>
+        <env name="DB_DATABASE" value="crea_contenido_pruebas"/>
+        <env name="DB_USERNAME" value="crea_pruebas"/>
+        <env name="DB_URL" value=""/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+    </php>
+</phpunit>

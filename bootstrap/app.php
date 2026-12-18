@@ -19,6 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
         }
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Fase 6.7.1.1: con una contraseña provisional solo se puede establecer
+        // la nueva y cerrar sesión (rutas, Perfil y peticiones de Livewire).
+        $middleware->web(append: [\App\Http\Middleware\CambioDeContrasenaObligatorio::class]);
+
         $middleware->alias([
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
@@ -26,5 +30,18 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        /*
+         * Fase 6.7.3.1 (T-55). Un fallo del correo que nadie atrapó
+         * (restablecer contraseña, cualquier envío futuro) no va al registro
+         * con su mensaje ni su traza: el mensaje de Symfony lleva el usuario
+         * SMTP y, a veces, la respuesta del servidor con la credencial en
+         * base64. Se registra solo el diagnóstico estructurado y se detiene el
+         * registro por omisión (return false). El resto de excepciones sigue
+         * igual.
+         */
+        $exceptions->report(function (\Symfony\Component\Mailer\Exception\TransportExceptionInterface $error) {
+            \App\Services\Correo\DiagnosticoDeCorreo::registrar($error, 'excepcion-no-controlada');
+
+            return false;
+        });
     })->create();

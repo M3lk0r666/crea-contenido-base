@@ -3,14 +3,16 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Notifications\InvitacionDeAcceso;
 use App\Notifications\RestablecerContrasena;
+use App\Support\CuentaProtegida;
+use App\Support\Iniciales;
+use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Password;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
@@ -129,11 +131,86 @@ class User extends Authenticatable
         $this->notify(new InvitacionDeAcceso(Password::broker()->createToken($this)));
     }
 
+    /**
+     * La cuenta Super Admin (fase 6.7.1.1).
+     *
+     * Lo decide el rol «super-admin», que solo se asigna desde consola
+     * (php artisan user:super-admin); la columna cuenta_protegida es el
+     * candado de unicidad en la base. Esta cuenta tiene además el rol admin,
+     * así que entra a todo lo de administración sin una segunda vía de
+     * autorización; lo que la distingue es que nadie la modifica ni la
+     * elimina desde el portal (UserPolicy y CuentaProtegida).
+     */
+    public function esSuperAdmin(): bool
+    {
+        return $this->hasRole(CuentaProtegida::ROL);
+    }
+
+    /**
+     * Imagen predeterminada cuando no hay foto (fase 6.7.6, T-52).
+     *
+     * Jetstream la pide a ui-avatars.com, mandándole las iniciales y sin
+     * funcionar sin Internet. `profile_photo_url` va en `$appends`, así que
+     * esa dirección salía también en cualquier serialización del usuario.
+     * Aquí se arma una imagen SVG local con las iniciales (data URI): no sale
+     * nada del servidor. La interfaz no la usa (pinta <x-avatar>); queda
+     * como respaldo para cualquier otro uso de profile_photo_url.
+     */
+    protected function defaultProfilePhotoUrl(): string
+    {
+        $iniciales = e(Iniciales::de($this->name) ?: '?');
+
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
+            .'<rect width="64" height="64" fill="#EDE8DC"/>'
+            .'<text x="32" y="32" dy=".35em" text-anchor="middle" fill="#524525" '
+            .'font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="600">'.$iniciales.'</text></svg>';
+
+        return 'data:image/svg+xml;base64,'.base64_encode($svg);
+    }
+
+    /** La contraseña actual es provisional: hay que cambiarla antes de seguir. */
+    public function debeCambiarPassword(): bool
+    {
+        return (bool) $this->debe_cambiar_password;
+    }
+
+    /** La provisional generada por consola ya no sirve (pasó su vigencia). */
+    public function passwordProvisionalVencida(): bool
+    {
+        return $this->debeCambiarPassword()
+            && $this->password_provisional_vence !== null
+            && $this->password_provisional_vence->isPast();
+    }
+
+    /**
+     * Marca la contraseña recién puesta como provisional. Sin guardar: quien
+     * llama decide cuándo (normalmente junto con la contraseña).
+     */
+    public function marcarPasswordProvisional(?\DateTimeInterface $vence = null): static
+    {
+        return $this->forceFill([
+            'debe_cambiar_password' => true,
+            'password_provisional_vence' => $vence,
+        ]);
+    }
+
+    /** La contraseña la eligió la persona: deja de ser provisional. Sin guardar. */
+    public function retirarPasswordProvisional(): static
+    {
+        return $this->forceFill([
+            'debe_cambiar_password' => false,
+            'password_provisional_vence' => null,
+        ]);
+    }
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'cuenta_protegida' => 'boolean',
+            'debe_cambiar_password' => 'boolean',
+            'password_provisional_vence' => 'datetime',
         ];
     }
 }

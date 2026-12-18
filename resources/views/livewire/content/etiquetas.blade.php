@@ -63,12 +63,12 @@
                             </span>
 
                             <button type="button" wire:click="editar(@js($fila['etiqueta']))"
-                                class="ui-accion" title="Renombrar en todas las páginas">
+                                class="ui-accion" data-tip="Renombrar en todas las páginas">
                                 <span class="sr-only">Renombrar</span><i class="ri-pencil-line" aria-hidden="true"></i>
                             </button>
 
                             <button type="button" wire:click="quitar(@js($fila['etiqueta']))"
-                                class="ui-accion ui-accion-peligro" title="Quitar de todas las páginas">
+                                class="ui-accion ui-accion-peligro" data-tip="Quitar de todas las páginas">
                                 <span class="sr-only">Quitar</span><i class="ri-delete-bin-line" aria-hidden="true"></i>
                             </button>
                         @endif

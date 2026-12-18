@@ -1,6 +1,6 @@
 {{-- Celda «Proyecto»: icono, nombre, versión, aviso si no tiene creadores y subtítulo (Editorial Sand, 6.5.3) --}}
 @if ($proyecto?->getKey())
-    <div class="flex min-w-[13rem] max-w-[18rem] items-center gap-3" title="{{ $proyecto->name }}">
+    <div class="flex min-w-[13rem] max-w-[18rem] items-center gap-3" data-tip="{{ $proyecto->name }}">
         <span class="ui-icono-caja ui-icono-caja-md" aria-hidden="true"><i class="ri-book-2-line"></i></span>
         <div class="min-w-0">
             <div class="flex items-center gap-1.5">
@@ -12,7 +12,7 @@
                 @endif
 
                 @if ((int) ($proyecto->creators_count ?? 1) === 0 && auth()->user()?->hasRole('admin'))
-                    <span class="ui-insignia ui-insignia-aviso" title="Hasta que asignes a alguien, solo lo ven los administradores">
+                    <span class="ui-insignia ui-insignia-aviso" data-tip="Hasta que asignes a alguien, solo lo ven los administradores">
                         <i class="ri-user-unfollow-line" aria-hidden="true"></i>sin creadores
                     </span>
                 @endif

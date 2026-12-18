@@ -25,8 +25,9 @@ class ResetUserPassword implements ResetsUserPasswords
             'password' => $this->passwordRules(),
         ])->validate();
 
+        // La eligió la persona (la recuperación por correo (y la invitación, que usa el mismo enlace)): ya no es provisional (fase 6.7.1.1).
         $user->forceFill([
             'password' => Hash::make($input['password']),
-        ])->save();
+        ])->retirarPasswordProvisional()->save();
     }
 }

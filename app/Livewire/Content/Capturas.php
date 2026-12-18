@@ -9,6 +9,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use App\Rules\ContenidoReal;
 use Livewire\WithFileUploads;
 use WireUi\Traits\WireUiActions;
 
@@ -55,7 +56,7 @@ class Capturas extends Component
 
         $validador = Validator::make(
             ['archivos' => $this->archivos],
-            ['archivos.*' => ['file', 'max:10240', 'mimes:png,jpg,jpeg,gif,webp,pdf']],
+            ['archivos.*' => ['file', 'max:10240', 'mimes:png,jpg,jpeg,gif,webp,pdf', new ContenidoReal(['imagen', 'pdf'])]],
             [],
             ['archivos.*' => 'archivo']
         );
@@ -86,6 +87,17 @@ class Capturas extends Component
         );
     }
 
+    /**
+     * Livewire rechazó el archivo antes de llegar aquí (extensión o tamaño;
+     * 6.6.6.1): el mismo aviso que cuando lo rechaza updatedArchivos().
+     */
+    public function subidaRechazada(): void
+    {
+        $this->resetErrorBag();
+        $this->reset('archivos');
+        $this->notification()->error('No se pudo subir', 'Solo imágenes o PDF de hasta 10 MB.');
+    }
+
     /** Manda al editor el texto de la captura para insertarlo en el cursor. */
     public function insertar(int $mediaId): void
     {
@@ -103,8 +115,8 @@ class Capturas extends Component
         $this->dialog()->confirm([
             'title' => '¿Eliminar esta captura?',
             'description' => "Las páginas que usen «{$medio->path}» quedarán con el hueco marcado.",
-            'icon' => 'warning',
-            'accept' => ['label' => 'Sí, eliminar', 'method' => 'eliminarMedio', 'params' => $mediaId],
+            'icon' => 'error', // destructivo en rojo (R-39)
+            'accept' => ['label' => 'Sí, eliminar', 'color' => 'negative', 'method' => 'eliminarMedio', 'params' => $mediaId],
             'reject' => ['label' => 'Cancelar'],
         ]);
     }

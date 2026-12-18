@@ -40,8 +40,16 @@ class ValidadorDeWord
         private readonly EstructuraDeWord $estructura,
     ) {}
 
-    public function revisar(string $ruta): RevisionDelDocumento
+    /**
+     * @param  string|null  $nombreDelArchivo  nombre del documento sin extensión, para cuando no
+     *                                         trae estilo «Título». Desde el portal hay que pasarlo:
+     *                                         $ruta es el temporal de Livewire, con un nombre aleatorio
+     *                                         (T-41). Si falta, se usa el nombre de $ruta (consola).
+     */
+    public function revisar(string $ruta, ?string $nombreDelArchivo = null): RevisionDelDocumento
     {
+        $deRespaldo = filled($nombreDelArchivo) ? $nombreDelArchivo : pathinfo($ruta, PATHINFO_FILENAME);
+
         $bloques = $this->lector->leer($ruta);
 
         $titulo = $this->tituloDelDocumento($bloques);
@@ -193,7 +201,7 @@ class ValidadorDeWord
             );
         }
 
-        $arbol = $this->arbol($bloques, $titulo ?? pathinfo($ruta, PATHINFO_FILENAME));
+        $arbol = $this->arbol($bloques, $titulo ?? $deRespaldo);
         $huecas = array_values(array_filter($arbol, fn (array $s) => $s['paginas'] === []));
 
         if ($huecas) {
@@ -207,7 +215,7 @@ class ValidadorDeWord
         }
 
         return new RevisionDelDocumento(
-            titulo: $titulo ?? pathinfo($ruta, PATHINFO_FILENAME),
+            titulo: $titulo ?? $deRespaldo,
             tituloPropio: $titulo !== null,
             hallazgos: $hallazgos,
             arbol: $arbol,

@@ -1,45 +1,63 @@
-{{-- Historial de la página (diseño «Creador Studio»). La lógica de versiones y restauración no cambia. --}}
+{{--
+    Historial de la página (Editorial Sand, fase 6.6.7).
+
+    La lógica de versiones, la comparación y los permisos no cambian. Lo nuevo
+    es la confirmación antes de restaurar (T-37): el botón le pregunta al
+    editor si tiene cambios sin guardar y se lo pasa a confirmarRestaurar(),
+    que abre el diálogo; solo al aceptar se llama a restaurar(), el mecanismo
+    de siempre.
+
+    Las diferencias no dependen solo del color (DESIGN_SYSTEM §13): cada línea
+    lleva su signo (+ / −), lo quitado va tachado y hay un texto oculto para
+    lectores de pantalla.
+--}}
 <div>
     <x-studio.modal wire:model="abierto" ancho="5xl"
         titulo="Historial de la página"
         subtitulo="Se guarda una versión cada vez que el contenido cambia. Elige una para ver qué cambió desde entonces.">
 
         @if ($versiones->isEmpty())
-            <div class="rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center dark:border-slate-700">
-                <span class="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-400 dark:bg-slate-800">
-                    <i class="ri-history-line text-xl"></i>
+            <div class="ui-vacio rounded-ui border border-dashed border-ui-border-strong" data-historial-vacio>
+                <span class="mx-auto flex h-10 w-10 items-center justify-center rounded-ui bg-ui-surface-secondary text-ui-on-surface-muted">
+                    <i class="ri-history-line text-xl" aria-hidden="true"></i>
                 </span>
-                <p class="mt-3 text-sm font-medium text-slate-900 dark:text-slate-100">Todavía no hay versiones anteriores.</p>
-                <p class="mt-1 text-[13px] text-slate-500 dark:text-slate-400">Se guarda una cada vez que el contenido cambia.</p>
+                <p class="mt-3 text-ui-label-md text-ui-on-surface">Todavía no hay versiones anteriores.</p>
+                <p class="mt-1 text-ui-body-sm text-ui-on-surface-muted">Se guarda una cada vez que el contenido cambia.</p>
             </div>
         @else
             <div class="grid gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
                 {{-- Cuándo y quién --}}
-                <div class="max-h-[28rem] divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-700">
+                <nav aria-label="Versiones anteriores"
+                    class="barra-discreta flex max-h-[28rem] flex-col gap-1 overflow-y-auto rounded-ui border border-ui-border bg-ui-background/40 p-2">
                     @foreach ($versiones as $version)
                         @php
                             $elegido = $version->id === $versionId;
                         @endphp
                         <button type="button" wire:click="ver({{ $version->id }})" wire:key="version-{{ $version->id }}"
+                            data-version="{{ $version->id }}"
                             @if ($elegido) aria-current="true" @endif
                             @class([
-                                'relative flex w-full items-start gap-3 px-4 py-3 text-left transition-colors',
-                                'bg-indigo-50 dark:bg-indigo-500/10' => $elegido,
-                                'hover:bg-slate-50 dark:hover:bg-slate-800/60' => ! $elegido,
+                                'flex w-full items-start gap-3 rounded-ui-sm border px-3 py-2.5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary',
+                                'border-ui-primary/30 bg-ui-primary-soft' => $elegido,
+                                'border-transparent hover:bg-ui-surface-secondary' => ! $elegido,
                             ])>
-                            @if ($elegido)
-                                <span class="absolute inset-y-2 left-0 w-1 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
-                            @endif
-                            <i @class([
-                                'mt-0.5 text-base',
-                                'ri-arrow-go-back-line text-amber-500' => $version->esRestauracion(),
-                                'ri-time-line text-slate-400' => ! $version->esRestauracion(),
+                            <i aria-hidden="true" @class([
+                                'mt-0.5 flex-none text-base',
+                                'ri-arrow-go-back-line text-ui-warning' => $version->esRestauracion(),
+                                'ri-time-line' => ! $version->esRestauracion(),
+                                'text-ui-primary' => $elegido && ! $version->esRestauracion(),
+                                'text-ui-on-surface-muted' => ! $elegido && ! $version->esRestauracion(),
                             ])></i>
                             <span class="min-w-0">
-                                <span @class(['block text-sm font-medium tabular-nums', 'text-indigo-700 dark:text-indigo-300' => $elegido, 'text-slate-900 dark:text-slate-100' => ! $elegido])>
-                                    {{ $version->created_at->format('d/m/Y H:i') }}
+                                <span @class([
+                                    'block font-mono text-ui-mono-sm tabular-nums',
+                                    'font-semibold text-ui-on-primary-soft' => $elegido,
+                                    'text-ui-on-surface' => ! $elegido,
+                                ])>
+                                    {{-- T-44 (7.0): con segundos, para distinguir dos versiones del mismo minuto --}}
+                                    {{ $version->created_at->format('d/m/Y H:i:s') }}
                                 </span>
-                                <span class="block truncate text-xs text-slate-500 dark:text-slate-400">
+                                <span class="block truncate text-ui-body-sm text-ui-on-surface-muted">
                                     {{ $version->autor() }}
                                     @if ($version->esRestauracion())
                                         · restauración
@@ -48,38 +66,46 @@
                             </span>
                         </button>
                     @endforeach
-                </div>
+                </nav>
 
                 {{-- Qué cambió desde entonces --}}
                 <div class="min-w-0">
                     @if ($elegida)
                         <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
-                            <div class="flex flex-wrap items-center gap-2 text-[13px] text-slate-600 dark:text-slate-400">
+                            <div class="flex flex-wrap items-center gap-2 text-ui-body-sm text-ui-on-surface-muted">
                                 <span>Diferencias entre esa versión y lo que hay ahora:</span>
-                                <span class="inline-flex h-6 items-center rounded-full bg-green-50 px-2.5 text-xs font-semibold text-green-600 dark:bg-green-500/10 dark:text-green-300">+{{ $resumen['agregadas'] }}</span>
-                                <span class="inline-flex h-6 items-center rounded-full bg-red-50 px-2.5 text-xs font-semibold text-red-600 dark:bg-red-500/10 dark:text-red-300">−{{ $resumen['quitadas'] }}</span>
+                                <span class="ui-insignia ui-insignia-exito font-mono tabular-nums" data-resumen="agregadas">
+                                    +{{ $resumen['agregadas'] }}<span class="sr-only"> agregadas</span>
+                                </span>
+                                <span class="ui-insignia ui-insignia-error font-mono tabular-nums" data-resumen="quitadas">
+                                    −{{ $resumen['quitadas'] }}<span class="sr-only"> quitadas</span>
+                                </span>
                                 <span>líneas</span>
                             </div>
 
                             @can('update', $page)
-                                <button type="button" wire:click="restaurar" wire:loading.attr="disabled" wire:target="restaurar"
-                                    class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[13px] font-medium text-slate-900 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
-                                    <i class="ri-loader-4-line animate-spin" wire:loading wire:target="restaurar"></i>
-                                    <i class="ri-arrow-go-back-line text-base" wire:loading.remove wire:target="restaurar"></i>
-                                    Restaurar esta versión
-                                </button>
+                                {{--
+                                    Antes de restaurar se pregunta (T-37). Los cambios sin guardar
+                                    se miran en el editor, que es otro componente de la página.
+                                --}}
+                                <x-button type="button" variante="secundario" icono="ri-arrow-go-back-line"
+                                    etiqueta="Restaurar esta versión" cargando="confirmarRestaurar,restaurar"
+                                    data-restaurar
+                                    x-on:click="$wire.confirmarRestaurar((window.Livewire?.getByName('content.page-editor') ?? []).some(e => e.body_md !== e.guardado))"
+                                    wire:loading.attr="disabled" wire:target="confirmarRestaurar,restaurar" />
                             @endcan
                         </div>
 
                         @if ($lineas)
-                            <div class="max-h-[26rem] overflow-auto rounded-xl border border-slate-200 bg-slate-50 py-1 font-mono text-xs dark:border-slate-700 dark:bg-slate-950">
+                            <div class="barra-discreta max-h-[26rem] overflow-auto rounded-ui border border-ui-border bg-ui-background py-1 font-mono text-ui-mono-sm leading-relaxed"
+                                data-diferencias>
                                 @foreach ($lineas as $linea)
                                     @php
                                         $estilo = match ($linea['tipo']) {
-                                            'agregada' => 'bg-green-50 text-green-900 dark:bg-green-500/10 dark:text-green-200',
-                                            'quitada' => 'bg-red-50 text-red-900 line-through decoration-red-300 dark:bg-red-500/10 dark:text-red-200',
-                                            'salto' => 'bg-slate-100 text-slate-400 text-center dark:bg-slate-800',
-                                            default => 'text-slate-600 dark:text-slate-400',
+                                            'agregada' => 'bg-ui-success-soft text-ui-on-success-soft',
+                                            'quitada' => 'bg-ui-error-soft text-ui-on-error-soft line-through decoration-ui-error/60',
+                                            'salto' => 'bg-ui-surface-secondary text-ui-on-surface-muted',
+                                            default => 'text-ui-on-surface-muted',
                                         };
                                         $signo = match ($linea['tipo']) {
                                             'agregada' => '+',
@@ -87,25 +113,32 @@
                                             'salto' => '',
                                             default => ' ',
                                         };
+                                        $leido = match ($linea['tipo']) {
+                                            'agregada' => 'Agregada: ',
+                                            'quitada' => 'Quitada: ',
+                                            'salto' => 'Líneas sin cambios omitidas: ',
+                                            default => '',
+                                        };
                                     @endphp
 
-                                    <div class="flex gap-2 px-3 py-0.5 {{ $estilo }}">
-                                        <span class="w-3 flex-none select-none">{{ $signo }}</span>
-                                        <span class="whitespace-pre-wrap break-words">{{ $linea['texto'] }}</span>
+                                    <div class="flex gap-2 px-3 py-0.5 {{ $estilo }}" data-linea="{{ $linea['tipo'] }}">
+                                        <span class="w-3 flex-none select-none font-semibold" aria-hidden="true">{{ $signo }}</span>
+                                        <span class="whitespace-pre-wrap break-words">@if ($leido)<span class="sr-only">{{ $leido }}</span>@endif{{ $linea['texto'] }}</span>
                                     </div>
                                 @endforeach
                             </div>
 
-                            <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                                En verde lo que se agregó después; tachado en rojo lo que se quitó.
+                            <p class="mt-2 text-ui-body-sm text-ui-on-surface-muted">
+                                Con <span class="font-mono font-semibold text-ui-success">+</span> y en verde lo que se agregó después;
+                                con <span class="font-mono font-semibold text-ui-error">−</span>, tachado y en rojo lo que se quitó.
                             </p>
                         @else
-                            <p class="rounded-xl border border-dashed border-slate-300 px-4 py-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                            <p class="ui-vacio rounded-ui border border-dashed border-ui-border-strong">
                                 El contenido es idéntico al actual.
                             </p>
                         @endif
                     @else
-                        <div class="flex h-full min-h-[12rem] items-center justify-center rounded-xl border border-dashed border-slate-300 px-4 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                        <div class="ui-vacio flex h-full min-h-[12rem] items-center justify-center rounded-ui border border-dashed border-ui-border-strong">
                             Elige una versión de la lista para ver qué cambió.
                         </div>
                     @endif
@@ -114,10 +147,7 @@
         @endif
 
         <x-slot name="pie">
-            <button type="button" x-on:click="close"
-                class="inline-flex h-10 items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
-                Cerrar
-            </button>
+            <x-button type="button" variante="secundario" etiqueta="Cerrar" x-on:click="close" />
         </x-slot>
     </x-studio.modal>
 </div>

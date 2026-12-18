@@ -1,5 +1,7 @@
 @props([
-    'title' => config('app.name', 'Laravel'),
+    // Solo la sección («Usuarios», el nombre de un proyecto…). La pestaña
+    // muestra «Sección | Doc’s Studio» (App\Support\Identidad, fase 6.7.7).
+    'title' => null,
     'breadcrumbs' => [],
 ])
 <!DOCTYPE html>
@@ -10,9 +12,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title }}</title>
+    <title>{{ \App\Support\Identidad::titulo($title) }}</title>
 
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    @include('partials.favicon')
 
     {{-- Antes de pintar: menú plegado y tema, para que no parpadeen al cargar --}}
     <script>
@@ -20,8 +22,7 @@
             if (localStorage.getItem('portal-menu') === 'plegado') {
                 document.documentElement.classList.add('menu-plegado');
             }
-            // Modo oscuro en todo el portal. Las vistas sin rediseño se ven en
-            // oscuro gracias a resources/css/oscuro-puente.css.
+            // Modo oscuro en todo el portal (tokens ui-* de app.css; preferencia «portal-tema»).
             if (localStorage.getItem('portal-tema') === 'oscuro') {
                 document.documentElement.classList.add('dark');
             }
@@ -48,7 +49,6 @@
     con .dark.
 --}}
 <body class="bg-ui-background font-sans text-ui-on-background antialiased">
-    <x-banner />
 
     <x-wire-notifications />
     <x-wire-dialog />
@@ -71,6 +71,8 @@
 
         <main class="min-h-screen pt-ui-topbar transition-[padding] duration-200 lg:pl-ui-sidebar lg:[.menu-plegado_&]:pl-ui-sidebar-plegado">
             <div class="p-4 sm:p-6 xl:p-8">
+                {{-- Aviso de Jetstream (flash.banner), con Editorial Sand desde la 7.0 --}}
+                <x-banner />
                 {{ $slot }}
             </div>
         </main>

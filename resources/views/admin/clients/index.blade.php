@@ -1,5 +1,5 @@
 {{-- Lista de clientes. Editorial Sand (fase 6.5.2): tokens ui-* y patrones de módulo. --}}
-<x-admin-layout title="Clientes | {{ config('app.name') }}" :breadcrumbs="[['name' => 'Clientes']]">
+<x-admin-layout title="Clientes" :breadcrumbs="[['name' => 'Clientes']]">
     <div class="min-w-0 space-y-6">
         {{-- Encabezado de módulo: título headline-lg (R-36) y acciones --}}
         <header class="flex flex-col justify-between gap-4 md:flex-row md:items-end">

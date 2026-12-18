@@ -23,3 +23,7 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 text_salida.txt
+# Fase 6.7.5.1 (R-77): configuración local de pruebas con datos de la máquina, nunca en Git.
+# phpunit.mariadb.xml.dist sí se versiona (no lleva contraseñas).
+.env.testing
+/phpunit.mariadb.xml

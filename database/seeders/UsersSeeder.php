@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Hash;
 class UsersSeeder extends Seeder
 {
     /**
-     * Usuarios de prueba. Contraseña: password
+     * Usuarios de prueba. Contraseña: password. Solo en local y testing
+     * (DatabaseSeeder); nunca en una instalación real.
      */
     public const USUARIOS = [
         ['Administrador', 'admin@local.test', 'admin'],
@@ -29,9 +30,14 @@ class UsersSeeder extends Seeder
                 ]
             );
 
-            $usuario->syncRoles([$rol]);
-
-            $this->command?->info("Usuario {$correo} ({$rol}) listo.");
+            // Una cuenta que ya existía se deja como está: ni su contraseña ni
+            // su rol cambian al volver a sembrar (fase 6.7.1.1).
+            if ($usuario->wasRecentlyCreated) {
+                $usuario->syncRoles([$rol]);
+                $this->command?->info("Usuario {$correo} ({$rol}) creado.");
+            } else {
+                $this->command?->info("Usuario {$correo} ya existía: sin cambios.");
+            }
         }
 
         $this->command?->warn('Contraseña de todos los usuarios de prueba: password');

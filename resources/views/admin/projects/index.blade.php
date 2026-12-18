@@ -6,7 +6,7 @@
         fn ($q) => $q->whereHas('creators', fn ($c) => $c->whereKey($usuario->getKey()))
     )->count();
 @endphp
-<x-admin-layout title="Proyectos | {{ config('app.name') }}" :breadcrumbs="[['name' => 'Proyectos']]">
+<x-admin-layout title="Proyectos" :breadcrumbs="[['name' => 'Proyectos']]">
     <div class="min-w-0 space-y-6">
         {{-- Encabezado de módulo: título headline-lg (R-36), conteo y acciones --}}
         <header class="flex flex-col justify-between gap-4 md:flex-row md:items-end">

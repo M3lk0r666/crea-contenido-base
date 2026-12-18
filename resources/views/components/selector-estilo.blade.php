@@ -62,7 +62,7 @@
         </label>
 
         @foreach ($estilos as $estilo)
-            <label class="group cursor-pointer" title="{{ $estilo->descripcion }}">
+            <label class="group cursor-pointer" data-tip="{{ $estilo->descripcion }}">
                 <span class="relative block overflow-hidden rounded-ui border-2 transition-colors duration-ui-state"
                     :class="elegido === '{{ $estilo->id }}' ? 'border-ui-primary' : 'border-ui-border group-hover:border-ui-border-strong'">
 

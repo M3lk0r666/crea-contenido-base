@@ -3,6 +3,7 @@
 namespace App\Livewire\Roles;
 
 use App\Models\User;
+use App\Support\CuentaProtegida;
 use App\Support\PermisosDelSistema;
 use Illuminate\Support\Str;
 use Livewire\Component;
@@ -43,10 +44,16 @@ class Permissions extends Component
      */
     public string $partirDe = '_consulta';
 
-    /** Los roles del sistema viven en el guard «web». */
+    /**
+     * Los roles del sistema viven en el guard «web». «super-admin» queda
+     * fuera (fase 6.7.1.1): esta pantalla no lo muestra, no lo carga, no le
+     * guarda permisos y no lo elimina, aunque alguien mande su nombre en una
+     * petición hecha a mano.
+     */
     private static function consulta()
     {
-        return Role::where('guard_name', 'web');
+        return Role::where('guard_name', 'web')
+            ->whereNotIn('name', PermisosDelSistema::ROLES_OCULTOS);
     }
 
     public function mount(): void
@@ -196,6 +203,15 @@ class Permissions extends Component
             return;
         }
 
+        // Nombres reservados por el sistema, existan o no todavía en la base:
+        // un rol «super-admin» creado aquí daría la cuenta protegida a quien
+        // se le asignara (fase 6.7.1.1).
+        if (in_array($nombre, PermisosDelSistema::ROLES_SEMBRADOS, true)) {
+            $this->addError('nombreNuevo', 'El nombre «'.$nombre.'» está reservado por el sistema.');
+
+            return;
+        }
+
         if (self::consulta()->where('name', $nombre)->exists()) {
             $this->addError('nombreNuevo', 'Ya hay un rol que se llama «'.$nombre.'».');
 
@@ -245,11 +261,12 @@ class Permissions extends Component
             return;
         }
 
+        // Confirmación destructiva con el criterio de R-39 (icono de error y botón «negative»).
         $this->dialog()->confirm([
-            'title' => '¿Eliminar el rol «'.$this->rol.'»?',
-            'description' => 'Los permisos se pierden. Quien lo tenga asignado se queda sin ninguno.',
-            'icon' => 'warning',
-            'accept' => ['label' => 'Sí, eliminar', 'method' => 'eliminar'],
+            'title' => '¿Eliminar el rol «'.Str::ucfirst(str_replace('-', ' ', $this->rol)).'»?',
+            'description' => 'Los permisos de este rol se pierden. No se puede deshacer.',
+            'icon' => 'error',
+            'accept' => ['label' => 'Sí, eliminar', 'method' => 'eliminar', 'color' => 'negative'],
             'reject' => ['label' => 'Cancelar'],
         ]);
     }
@@ -303,6 +320,12 @@ class Permissions extends Component
             'rolesCopiables' => self::consulta()
                 ->where('name', '!=', PermisosDelSistema::ROL_TOTAL)
                 ->orderBy('name')->pluck('name')->all(),
+            // Solo para mostrarla (fase 6.7.2): la cuenta protegida no es un rol
+            // elegible ni entra en la matriz; esto no cambia ninguna autorización.
+            'cuentaProtegida' => User::query()
+                ->where('cuenta_protegida', true)
+                ->orWhereHas('roles', fn ($q) => $q->where('name', CuentaProtegida::ROL))
+                ->first(['id', 'name', 'email']),
             'modulos' => PermisosDelSistema::MODULOS,
             'acciones' => PermisosDelSistema::ACCIONES,
             'especiales' => PermisosDelSistema::ESPECIALES,

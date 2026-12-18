@@ -30,7 +30,7 @@
     $chip = 'flex min-w-0 max-w-full items-center gap-1.5 rounded-ui-sm border border-ui-border bg-ui-surface px-2.5 py-1 text-ui-body-sm text-ui-on-surface-muted';
 @endphp
 
-<x-admin-layout :title="$project->name.' | '.config('app.name')" :breadcrumbs="[
+<x-admin-layout :title="$project->name" :breadcrumbs="[
     ['name' => 'Clientes', 'href' => route('admin.clients.index')],
     ['name' => $project->client->name, 'href' => route('admin.clients.show', $project->client)],
     ['name' => $project->name],
@@ -91,7 +91,7 @@
                     @else
                         <span class="flex -space-x-1.5">
                             @foreach ($project->creators->take(4) as $creador)
-                                <span title="{{ $creador->name }}" class="flex h-5 w-5 items-center justify-center rounded-full bg-ui-primary-soft text-ui-label-sm text-ui-on-primary-soft ring-2 ring-ui-surface">{{ $iniciales($creador->name) }}</span>
+                                <span data-tip="{{ $creador->name }}" class="flex h-5 w-5 items-center justify-center rounded-full bg-ui-primary-soft text-ui-label-sm text-ui-on-primary-soft ring-2 ring-ui-surface">{{ $iniciales($creador->name) }}</span>
                             @endforeach
                         </span>
                         <span class="truncate font-medium text-ui-on-surface">{{ $project->creators->pluck('name')->take(2)->join(', ') }}{{ $project->creators->count() > 2 ? ' y '.($project->creators->count() - 2).' más' : '' }}</span>
@@ -289,7 +289,7 @@
                 </div>
                 <div class="ui-tarjeta-interior min-w-0 p-3">
                     <dt class="mb-1 text-ui-body-sm text-ui-on-surface-muted">Nombre del archivo</dt>
-                    <dd class="truncate font-ui-mono text-ui-mono-sm text-ui-primary-text" title="{{ $project->nombreArchivo() }}">{{ $project->nombreArchivo() }}</dd>
+                    <dd class="truncate font-ui-mono text-ui-mono-sm text-ui-primary-text" data-tip="{{ $project->nombreArchivo() }}">{{ $project->nombreArchivo() }}</dd>
                 </div>
                 <div class="ui-tarjeta-interior p-3">
                     <dt class="mb-1 text-ui-body-sm text-ui-on-surface-muted">Última construcción</dt>

@@ -174,6 +174,10 @@ class PageEditor extends Component
                 ->except('--tipografia')
                 ->map(fn ($valor, $nombre) => $nombre.': '.$valor)
                 ->implode('; '),
+            // Nombre legible del estilo del proyecto (o del predeterminado),
+            // solo para informar en la barra de la vista previa (6.6.6).
+            'nombreDelEstilo' => app(\App\Services\Estilo\CatalogoDeEstilos::class)
+                ->resolver($this->page->section->project->estiloEfectivo())->nombre,
             'variablesSinValor' => $variables->faltantes($this->body_md, $valores),
             'notasPendientes' => PageComment::where('page_id', $this->page->id)->whereNull('resolved_at')->count(),
             // Solo hacen falta con la página en blanco.

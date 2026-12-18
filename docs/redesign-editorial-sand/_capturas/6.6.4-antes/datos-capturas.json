@@ -1,0 +1,6908 @@
+{
+ "datos": {
+  "medidas-claro-1366": {
+   "seccion": [
+    980.1,
+    147,
+    385.9,
+    621
+   ],
+   "cabecera": [
+    980.1,
+    147,
+    385.9,
+    51
+   ],
+   "desplazable": [
+    980.1,
+    198,
+    385.9,
+    570
+   ],
+   "articulo": [
+    1004.1,
+    222,
+    337.9,
+    1903.4
+   ],
+   "marco": [
+    1004.1,
+    222,
+    337.9,
+    1903.4
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 272,
+   "paddingBoxX": 1005.1,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     271.9,
+     49.6
+    ],
+    [
+     "H2",
+     32,
+     114.6,
+     271.9,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     197.6,
+     271.9,
+     149.8
+    ],
+    [
+     "H3",
+     32,
+     369.8,
+     271.9,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     404.6,
+     271.9,
+     88
+    ],
+    [
+     "OL",
+     32,
+     504.6,
+     271.9,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     587,
+     271.9,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     853.3,
+     271.9,
+     195.7
+    ],
+    [
+     "PRE",
+     32,
+     1073,
+     271.9,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1140.2,
+     271.9,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1209.7,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1304.1,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1398.5,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1492.9,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1587.2,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1681.6,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1776,
+     271.9,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    241.1,
+    133.5
+   ],
+   "tabla": [
+    560,
+    560,
+    272
+   ],
+   "pre": [
+    2642,
+    272,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-1440": {
+   "seccion": [
+    1020.5,
+    147,
+    419.5,
+    753
+   ],
+   "cabecera": [
+    1020.5,
+    147,
+    419.5,
+    51
+   ],
+   "desplazable": [
+    1020.5,
+    198,
+    419.5,
+    702
+   ],
+   "articulo": [
+    1044.5,
+    222,
+    371.5,
+    1823.7
+   ],
+   "marco": [
+    1044.5,
+    222,
+    371.5,
+    1823.7
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 306,
+   "paddingBoxX": 1045.5,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     305.5,
+     49.6
+    ],
+    [
+     "H2",
+     32,
+     114.6,
+     305.5,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     197.6,
+     305.5,
+     126
+    ],
+    [
+     "H3",
+     32,
+     346,
+     305.5,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     380.9,
+     305.5,
+     88
+    ],
+    [
+     "OL",
+     32,
+     480.8,
+     305.5,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     563.2,
+     305.5,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     829.5,
+     305.5,
+     214.2
+    ],
+    [
+     "PRE",
+     32,
+     1067.7,
+     305.5,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1134.9,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1204.5,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1274,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1343.6,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1438,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1507.6,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1601.9,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1696.3,
+     305.5,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    274.8,
+    152
+   ],
+   "tabla": [
+    560,
+    560,
+    306
+   ],
+   "pre": [
+    2642,
+    306,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-movil-claro-1440": {
+   "seccion": [
+    1020.5,
+    147,
+    419.5,
+    753
+   ],
+   "cabecera": [
+    1020.5,
+    147,
+    419.5,
+    51
+   ],
+   "desplazable": [
+    1020.5,
+    198,
+    419.5,
+    702
+   ],
+   "articulo": [
+    1044.5,
+    222,
+    371.5,
+    1823.7
+   ],
+   "marco": [
+    1044.5,
+    222,
+    371.5,
+    1823.7
+   ],
+   "hoja": {
+    "maxWidth": "390px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "390px"
+   },
+   "anchoContenido": 306,
+   "paddingBoxX": 1045.5,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     305.5,
+     49.6
+    ],
+    [
+     "H2",
+     32,
+     114.6,
+     305.5,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     197.6,
+     305.5,
+     126
+    ],
+    [
+     "H3",
+     32,
+     346,
+     305.5,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     380.9,
+     305.5,
+     88
+    ],
+    [
+     "OL",
+     32,
+     480.8,
+     305.5,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     563.2,
+     305.5,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     829.5,
+     305.5,
+     214.2
+    ],
+    [
+     "PRE",
+     32,
+     1067.7,
+     305.5,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1134.9,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1204.5,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1274,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1343.6,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1438,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1507.6,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1601.9,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1696.3,
+     305.5,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    274.8,
+    152
+   ],
+   "tabla": [
+    560,
+    560,
+    306
+   ],
+   "pre": [
+    2642,
+    306,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-1920": {
+   "seccion": [
+    1296.8,
+    119,
+    623.2,
+    961
+   ],
+   "cabecera": [
+    1296.8,
+    119,
+    623.2,
+    51
+   ],
+   "desplazable": [
+    1296.8,
+    170,
+    623.2,
+    910
+   ],
+   "articulo": [
+    1320.8,
+    194,
+    575.2,
+    1730.1
+   ],
+   "marco": [
+    1320.8,
+    194,
+    575.2,
+    1730.1
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 509,
+   "paddingBoxX": 1321.8,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     509.2,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     509.2,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     509.2,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     509.2,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     509.2,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     509.2,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     509.2,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     723.1,
+     509.2,
+     326.2
+    ],
+    [
+     "PRE",
+     32,
+     1073.3,
+     509.2,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1140.5,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1210,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1279.6,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1349.2,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1418.8,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1488.4,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1557.9,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1627.5,
+     509.2,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    478.4,
+    264
+   ],
+   "tabla": [
+    560,
+    560,
+    509
+   ],
+   "pre": [
+    2642,
+    509,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-2560": {
+   "seccion": [
+    1645.9,
+    119,
+    914.1,
+    1321
+   ],
+   "cabecera": [
+    1645.9,
+    119,
+    914.1,
+    51
+   ],
+   "desplazable": [
+    1645.9,
+    170,
+    914.1,
+    1270
+   ],
+   "articulo": [
+    1719,
+    194,
+    768,
+    1732.5
+   ],
+   "marco": [
+    1719,
+    194,
+    768,
+    1732.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 702,
+   "paddingBoxX": 1720,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     702,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     702,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     702,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     702,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     702,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     702,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     702,
+     145
+    ],
+    [
+     "FIGURE",
+     32,
+     619.4,
+     702,
+     432.2
+    ],
+    [
+     "PRE",
+     32,
+     1075.7,
+     702,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1142.8,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1212.4,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1282,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1351.6,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1421.2,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1490.7,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1560.3,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1629.9,
+     702,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    671.2,
+    370.1
+   ],
+   "tabla": [
+    702,
+    702,
+    702
+   ],
+   "pre": [
+    2642,
+    702,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-3840": {
+   "seccion": [
+    2344.1,
+    119,
+    1495.9,
+    2041
+   ],
+   "cabecera": [
+    2344.1,
+    119,
+    1495.9,
+    51
+   ],
+   "desplazable": [
+    2344.1,
+    170,
+    1495.9,
+    1990
+   ],
+   "articulo": [
+    2708,
+    194,
+    768,
+    1732.5
+   ],
+   "marco": [
+    2708,
+    194,
+    768,
+    1732.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 702,
+   "paddingBoxX": 2709,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     702,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     702,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     702,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     702,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     702,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     702,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     702,
+     145
+    ],
+    [
+     "FIGURE",
+     32,
+     619.4,
+     702,
+     432.2
+    ],
+    [
+     "PRE",
+     32,
+     1075.7,
+     702,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1142.8,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1212.4,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1282,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1351.6,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1421.2,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1490.7,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1560.3,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1629.9,
+     702,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    671.2,
+    370.1
+   ],
+   "tabla": [
+    702,
+    702,
+    702
+   ],
+   "pre": [
+    2642,
+    702,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-390": {
+   "seccion": [
+    0,
+    734,
+    390,
+    1892
+   ],
+   "cabecera": [
+    0,
+    734,
+    390,
+    51
+   ],
+   "desplazable": [
+    0,
+    785,
+    390,
+    1841
+   ],
+   "articulo": [
+    16,
+    801,
+    358,
+    1809
+   ],
+   "marco": [
+    16,
+    801,
+    358,
+    1809
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "24px",
+     "24px",
+     "24px",
+     "24px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 308,
+   "paddingBoxX": 17,
+   "hijos": [
+    [
+     "P",
+     24,
+     25,
+     308,
+     49.6
+    ],
+    [
+     "H2",
+     24,
+     106.6,
+     308,
+     70.2
+    ],
+    [
+     "P",
+     24,
+     189.6,
+     308,
+     126
+    ],
+    [
+     "H3",
+     24,
+     338,
+     308,
+     25.3
+    ],
+    [
+     "UL",
+     24,
+     372.9,
+     308,
+     88
+    ],
+    [
+     "OL",
+     24,
+     472.8,
+     308,
+     70.3
+    ],
+    [
+     "DIV",
+     24,
+     555.2,
+     308,
+     248.7
+    ],
+    [
+     "FIGURE",
+     24,
+     821.5,
+     308,
+     215.5
+    ],
+    [
+     "PRE",
+     24,
+     1061,
+     308,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1128.2,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1197.8,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1267.4,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1337,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1431.3,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1500.9,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1595.3,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1689.7,
+     308,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    277.2,
+    153.4
+   ],
+   "tabla": [
+    560,
+    560,
+    308
+   ],
+   "pre": [
+    2642,
+    308,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-movil-claro-390": {
+   "seccion": [
+    0,
+    734,
+    390,
+    1892
+   ],
+   "cabecera": [
+    0,
+    734,
+    390,
+    51
+   ],
+   "desplazable": [
+    0,
+    785,
+    390,
+    1841
+   ],
+   "articulo": [
+    16,
+    801,
+    358,
+    1809
+   ],
+   "marco": [
+    16,
+    801,
+    358,
+    1809
+   ],
+   "hoja": {
+    "maxWidth": "390px",
+    "padding": [
+     "24px",
+     "24px",
+     "24px",
+     "24px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "390px"
+   },
+   "anchoContenido": 308,
+   "paddingBoxX": 17,
+   "hijos": [
+    [
+     "P",
+     24,
+     25,
+     308,
+     49.6
+    ],
+    [
+     "H2",
+     24,
+     106.6,
+     308,
+     70.2
+    ],
+    [
+     "P",
+     24,
+     189.6,
+     308,
+     126
+    ],
+    [
+     "H3",
+     24,
+     338,
+     308,
+     25.3
+    ],
+    [
+     "UL",
+     24,
+     372.9,
+     308,
+     88
+    ],
+    [
+     "OL",
+     24,
+     472.8,
+     308,
+     70.3
+    ],
+    [
+     "DIV",
+     24,
+     555.2,
+     308,
+     248.7
+    ],
+    [
+     "FIGURE",
+     24,
+     821.5,
+     308,
+     215.5
+    ],
+    [
+     "PRE",
+     24,
+     1061,
+     308,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1128.2,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1197.8,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1267.4,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1337,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1431.3,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1500.9,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1595.3,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1689.7,
+     308,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    277.2,
+    153.4
+   ],
+   "tabla": [
+    560,
+    560,
+    308
+   ],
+   "pre": [
+    2642,
+    308,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-1366-plegado": {
+   "seccion": [
+    892.8,
+    119,
+    473.2,
+    649
+   ],
+   "cabecera": [
+    892.8,
+    119,
+    473.2,
+    51
+   ],
+   "desplazable": [
+    892.8,
+    170,
+    473.2,
+    598
+   ],
+   "articulo": [
+    916.8,
+    194,
+    425.2,
+    1729.2
+   ],
+   "marco": [
+    916.8,
+    194,
+    425.2,
+    1729.2
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 359,
+   "paddingBoxX": 917.8,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     359.2,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     359.2,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     172.8,
+     359.2,
+     126
+    ],
+    [
+     "H3",
+     32,
+     321.2,
+     359.2,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     356.1,
+     359.2,
+     88
+    ],
+    [
+     "OL",
+     32,
+     456,
+     359.2,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     538.4,
+     359.2,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     804.7,
+     359.2,
+     243.7
+    ],
+    [
+     "PRE",
+     32,
+     1072.4,
+     359.2,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1139.6,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1209.2,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1278.7,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1348.3,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1417.9,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1487.5,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1557,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1626.6,
+     359.2,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    328.4,
+    181.5
+   ],
+   "tabla": [
+    560,
+    560,
+    359
+   ],
+   "pre": [
+    2642,
+    359,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-1440-plegado": {
+   "seccion": [
+    933.2,
+    119,
+    506.8,
+    781
+   ],
+   "cabecera": [
+    933.2,
+    119,
+    506.8,
+    51
+   ],
+   "desplazable": [
+    933.2,
+    170,
+    506.8,
+    730
+   ],
+   "articulo": [
+    957.2,
+    194,
+    458.8,
+    1721.9
+   ],
+   "marco": [
+    957.2,
+    194,
+    458.8,
+    1721.9
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 393,
+   "paddingBoxX": 958.2,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     392.8,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     392.8,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     172.8,
+     392.8,
+     100.2
+    ],
+    [
+     "H3",
+     32,
+     295.4,
+     392.8,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     330.3,
+     392.8,
+     88
+    ],
+    [
+     "OL",
+     32,
+     430.2,
+     392.8,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     512.6,
+     392.8,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     778.9,
+     392.8,
+     262.2
+    ],
+    [
+     "PRE",
+     32,
+     1065.1,
+     392.8,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1132.3,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1201.8,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1271.4,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1341,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1410.6,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1480.2,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1549.7,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1619.3,
+     392.8,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    362,
+    200
+   ],
+   "tabla": [
+    560,
+    560,
+    393
+   ],
+   "pre": [
+    2642,
+    393,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-1920-plegado": {
+   "seccion": [
+    1209.5,
+    119,
+    710.5,
+    961
+   ],
+   "cabecera": [
+    1209.5,
+    119,
+    710.5,
+    51
+   ],
+   "desplazable": [
+    1209.5,
+    170,
+    710.5,
+    910
+   ],
+   "articulo": [
+    1233.5,
+    194,
+    662.5,
+    1737.4
+   ],
+   "marco": [
+    1233.5,
+    194,
+    662.5,
+    1737.4
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 596,
+   "paddingBoxX": 1234.5,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     596.5,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     596.5,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     596.5,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     596.5,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     596.5,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     596.5,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     596.5,
+     208
+    ],
+    [
+     "FIGURE",
+     32,
+     682.4,
+     596.5,
+     374.2
+    ],
+    [
+     "PRE",
+     32,
+     1080.6,
+     596.5,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1147.8,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1217.4,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1287,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1356.5,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1426.1,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1495.7,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1565.3,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1634.8,
+     596.5,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    565.7,
+    312
+   ],
+   "tabla": [
+    596,
+    596,
+    596
+   ],
+   "pre": [
+    2642,
+    596,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-2560-plegado": {
+   "seccion": [
+    1558.6,
+    119,
+    1001.4,
+    1321
+   ],
+   "cabecera": [
+    1558.6,
+    119,
+    1001.4,
+    51
+   ],
+   "desplazable": [
+    1558.6,
+    170,
+    1001.4,
+    1270
+   ],
+   "articulo": [
+    1675.3,
+    194,
+    768,
+    1732.5
+   ],
+   "marco": [
+    1675.3,
+    194,
+    768,
+    1732.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 702,
+   "paddingBoxX": 1676.3,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     702,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     702,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     702,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     702,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     702,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     702,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     702,
+     145
+    ],
+    [
+     "FIGURE",
+     32,
+     619.4,
+     702,
+     432.2
+    ],
+    [
+     "PRE",
+     32,
+     1075.7,
+     702,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1142.8,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1212.4,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1282,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1351.6,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1421.2,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1490.7,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1560.3,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1629.9,
+     702,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    671.2,
+    370.1
+   ],
+   "tabla": [
+    702,
+    702,
+    702
+   ],
+   "pre": [
+    2642,
+    702,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-3840-plegado": {
+   "seccion": [
+    2256.8,
+    119,
+    1583.2,
+    2041
+   ],
+   "cabecera": [
+    2256.8,
+    119,
+    1583.2,
+    51
+   ],
+   "desplazable": [
+    2256.8,
+    170,
+    1583.2,
+    1990
+   ],
+   "articulo": [
+    2664.4,
+    194,
+    768,
+    1732.5
+   ],
+   "marco": [
+    2664.4,
+    194,
+    768,
+    1732.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 702,
+   "paddingBoxX": 2665.4,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     702,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     702,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     702,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     702,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     702,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     702,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     702,
+     145
+    ],
+    [
+     "FIGURE",
+     32,
+     619.4,
+     702,
+     432.2
+    ],
+    [
+     "PRE",
+     32,
+     1075.7,
+     702,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1142.8,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1212.4,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1282,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1351.6,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1421.2,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1490.7,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1560.3,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1629.9,
+     702,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    671.2,
+    370.1
+   ],
+   "tabla": [
+    702,
+    702,
+    702
+   ],
+   "pre": [
+    2642,
+    702,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-1023": {
+   "seccion": [
+    0,
+    642,
+    1023,
+    1831.5
+   ],
+   "cabecera": [
+    0,
+    642,
+    1023,
+    51
+   ],
+   "desplazable": [
+    0,
+    693,
+    1023,
+    1780.5
+   ],
+   "articulo": [
+    127.5,
+    717,
+    768,
+    1732.5
+   ],
+   "marco": [
+    127.5,
+    717,
+    768,
+    1732.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 702,
+   "paddingBoxX": 128.5,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     702,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     702,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     702,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     702,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     702,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     702,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     702,
+     145
+    ],
+    [
+     "FIGURE",
+     32,
+     619.4,
+     702,
+     432.2
+    ],
+    [
+     "PRE",
+     32,
+     1075.7,
+     702,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1142.8,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1212.4,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1282,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1351.6,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1421.2,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1490.7,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1560.3,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1629.9,
+     702,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    671.2,
+    370.1
+   ],
+   "tabla": [
+    702,
+    702,
+    702
+   ],
+   "pre": [
+    2642,
+    702,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-1024": {
+   "seccion": [
+    677.2,
+    119,
+    346.8,
+    681
+   ],
+   "cabecera": [
+    677.2,
+    119,
+    346.8,
+    51
+   ],
+   "desplazable": [
+    677.2,
+    170,
+    346.8,
+    630
+   ],
+   "articulo": [
+    701.2,
+    194,
+    298.8,
+    1931.5
+   ],
+   "marco": [
+    701.2,
+    194,
+    298.8,
+    1931.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 233,
+   "paddingBoxX": 702.2,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     232.8,
+     49.6
+    ],
+    [
+     "H2",
+     32,
+     114.6,
+     232.8,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     197.6,
+     232.8,
+     174.6
+    ],
+    [
+     "H3",
+     32,
+     394.6,
+     232.8,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     429.4,
+     232.8,
+     88
+    ],
+    [
+     "OL",
+     32,
+     529.4,
+     232.8,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     611.8,
+     232.8,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     878.1,
+     232.8,
+     174.2
+    ],
+    [
+     "PRE",
+     32,
+     1076.3,
+     232.8,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1143.5,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1237.8,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1332.2,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1426.6,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1521,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1615.3,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1709.7,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1804.1,
+     232.8,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    202,
+    112
+   ],
+   "tabla": [
+    560,
+    560,
+    233
+   ],
+   "pre": [
+    2642,
+    233,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-1279": {
+   "seccion": [
+    816.3,
+    119,
+    462.7,
+    681
+   ],
+   "cabecera": [
+    816.3,
+    119,
+    462.7,
+    51
+   ],
+   "desplazable": [
+    816.3,
+    170,
+    462.7,
+    630
+   ],
+   "articulo": [
+    840.3,
+    194,
+    414.7,
+    1723.5
+   ],
+   "marco": [
+    840.3,
+    194,
+    414.7,
+    1723.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 349,
+   "paddingBoxX": 841.3,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     348.7,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     348.7,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     172.8,
+     348.7,
+     126
+    ],
+    [
+     "H3",
+     32,
+     321.2,
+     348.7,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     356.1,
+     348.7,
+     88
+    ],
+    [
+     "OL",
+     32,
+     456,
+     348.7,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     538.4,
+     348.7,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     804.7,
+     348.7,
+     237.9
+    ],
+    [
+     "PRE",
+     32,
+     1066.6,
+     348.7,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1133.8,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1203.4,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1273,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1342.6,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1412.1,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1481.7,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1551.3,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1620.9,
+     348.7,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    317.9,
+    175.8
+   ],
+   "tabla": [
+    560,
+    560,
+    349
+   ],
+   "pre": [
+    2642,
+    349,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-claro-1280": {
+   "seccion": [
+    933.2,
+    147,
+    346.8,
+    653
+   ],
+   "cabecera": [
+    933.2,
+    147,
+    346.8,
+    51
+   ],
+   "desplazable": [
+    933.2,
+    198,
+    346.8,
+    602
+   ],
+   "articulo": [
+    957.2,
+    222,
+    298.8,
+    1931.5
+   ],
+   "marco": [
+    957.2,
+    222,
+    298.8,
+    1931.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "normal"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(226, 232, 240)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 233,
+   "paddingBoxX": 958.2,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     232.8,
+     49.6
+    ],
+    [
+     "H2",
+     32,
+     114.6,
+     232.8,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     197.6,
+     232.8,
+     174.6
+    ],
+    [
+     "H3",
+     32,
+     394.6,
+     232.8,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     429.4,
+     232.8,
+     88
+    ],
+    [
+     "OL",
+     32,
+     529.4,
+     232.8,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     611.8,
+     232.8,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     878.1,
+     232.8,
+     174.2
+    ],
+    [
+     "PRE",
+     32,
+     1076.3,
+     232.8,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1143.5,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1237.8,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1332.2,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1426.6,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1521,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1615.3,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1709.7,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1804.1,
+     232.8,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    202,
+    112
+   ],
+   "tabla": [
+    560,
+    560,
+    233
+   ],
+   "pre": [
+    2642,
+    233,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-1366": {
+   "seccion": [
+    980.1,
+    147,
+    385.9,
+    621
+   ],
+   "cabecera": [
+    980.1,
+    147,
+    385.9,
+    51
+   ],
+   "desplazable": [
+    980.1,
+    198,
+    385.9,
+    570
+   ],
+   "articulo": [
+    1004.1,
+    222,
+    337.9,
+    1903.4
+   ],
+   "marco": [
+    1004.1,
+    222,
+    337.9,
+    1903.4
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 272,
+   "paddingBoxX": 1005.1,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     271.9,
+     49.6
+    ],
+    [
+     "H2",
+     32,
+     114.6,
+     271.9,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     197.6,
+     271.9,
+     149.8
+    ],
+    [
+     "H3",
+     32,
+     369.8,
+     271.9,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     404.6,
+     271.9,
+     88
+    ],
+    [
+     "OL",
+     32,
+     504.6,
+     271.9,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     587,
+     271.9,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     853.3,
+     271.9,
+     195.7
+    ],
+    [
+     "PRE",
+     32,
+     1073,
+     271.9,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1140.2,
+     271.9,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1209.7,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1304.1,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1398.5,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1492.9,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1587.2,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1681.6,
+     271.9,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1776,
+     271.9,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    241.1,
+    133.5
+   ],
+   "tabla": [
+    560,
+    560,
+    272
+   ],
+   "pre": [
+    2642,
+    272,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-1440": {
+   "seccion": [
+    1020.5,
+    147,
+    419.5,
+    753
+   ],
+   "cabecera": [
+    1020.5,
+    147,
+    419.5,
+    51
+   ],
+   "desplazable": [
+    1020.5,
+    198,
+    419.5,
+    702
+   ],
+   "articulo": [
+    1044.5,
+    222,
+    371.5,
+    1823.7
+   ],
+   "marco": [
+    1044.5,
+    222,
+    371.5,
+    1823.7
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 306,
+   "paddingBoxX": 1045.5,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     305.5,
+     49.6
+    ],
+    [
+     "H2",
+     32,
+     114.6,
+     305.5,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     197.6,
+     305.5,
+     126
+    ],
+    [
+     "H3",
+     32,
+     346,
+     305.5,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     380.9,
+     305.5,
+     88
+    ],
+    [
+     "OL",
+     32,
+     480.8,
+     305.5,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     563.2,
+     305.5,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     829.5,
+     305.5,
+     214.2
+    ],
+    [
+     "PRE",
+     32,
+     1067.7,
+     305.5,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1134.9,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1204.5,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1274,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1343.6,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1438,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1507.6,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1601.9,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1696.3,
+     305.5,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    274.8,
+    152
+   ],
+   "tabla": [
+    560,
+    560,
+    306
+   ],
+   "pre": [
+    2642,
+    306,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-movil-oscuro-1440": {
+   "seccion": [
+    1020.5,
+    147,
+    419.5,
+    753
+   ],
+   "cabecera": [
+    1020.5,
+    147,
+    419.5,
+    51
+   ],
+   "desplazable": [
+    1020.5,
+    198,
+    419.5,
+    702
+   ],
+   "articulo": [
+    1044.5,
+    222,
+    371.5,
+    1823.7
+   ],
+   "marco": [
+    1044.5,
+    222,
+    371.5,
+    1823.7
+   ],
+   "hoja": {
+    "maxWidth": "390px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "390px"
+   },
+   "anchoContenido": 306,
+   "paddingBoxX": 1045.5,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     305.5,
+     49.6
+    ],
+    [
+     "H2",
+     32,
+     114.6,
+     305.5,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     197.6,
+     305.5,
+     126
+    ],
+    [
+     "H3",
+     32,
+     346,
+     305.5,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     380.9,
+     305.5,
+     88
+    ],
+    [
+     "OL",
+     32,
+     480.8,
+     305.5,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     563.2,
+     305.5,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     829.5,
+     305.5,
+     214.2
+    ],
+    [
+     "PRE",
+     32,
+     1067.7,
+     305.5,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1134.9,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1204.5,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1274,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1343.6,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1438,
+     305.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1507.6,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1601.9,
+     305.5,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1696.3,
+     305.5,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    274.8,
+    152
+   ],
+   "tabla": [
+    560,
+    560,
+    306
+   ],
+   "pre": [
+    2642,
+    306,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-1920": {
+   "seccion": [
+    1296.8,
+    119,
+    623.2,
+    961
+   ],
+   "cabecera": [
+    1296.8,
+    119,
+    623.2,
+    51
+   ],
+   "desplazable": [
+    1296.8,
+    170,
+    623.2,
+    910
+   ],
+   "articulo": [
+    1320.8,
+    194,
+    575.2,
+    1730.1
+   ],
+   "marco": [
+    1320.8,
+    194,
+    575.2,
+    1730.1
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 509,
+   "paddingBoxX": 1321.8,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     509.2,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     509.2,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     509.2,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     509.2,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     509.2,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     509.2,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     509.2,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     723.1,
+     509.2,
+     326.2
+    ],
+    [
+     "PRE",
+     32,
+     1073.3,
+     509.2,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1140.5,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1210,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1279.6,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1349.2,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1418.8,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1488.4,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1557.9,
+     509.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1627.5,
+     509.2,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    478.4,
+    264
+   ],
+   "tabla": [
+    560,
+    560,
+    509
+   ],
+   "pre": [
+    2642,
+    509,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-2560": {
+   "seccion": [
+    1645.9,
+    119,
+    914.1,
+    1321
+   ],
+   "cabecera": [
+    1645.9,
+    119,
+    914.1,
+    51
+   ],
+   "desplazable": [
+    1645.9,
+    170,
+    914.1,
+    1270
+   ],
+   "articulo": [
+    1719,
+    194,
+    768,
+    1732.5
+   ],
+   "marco": [
+    1719,
+    194,
+    768,
+    1732.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 702,
+   "paddingBoxX": 1720,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     702,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     702,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     702,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     702,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     702,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     702,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     702,
+     145
+    ],
+    [
+     "FIGURE",
+     32,
+     619.4,
+     702,
+     432.2
+    ],
+    [
+     "PRE",
+     32,
+     1075.7,
+     702,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1142.8,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1212.4,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1282,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1351.6,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1421.2,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1490.7,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1560.3,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1629.9,
+     702,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    671.2,
+    370.1
+   ],
+   "tabla": [
+    702,
+    702,
+    702
+   ],
+   "pre": [
+    2642,
+    702,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-3840": {
+   "seccion": [
+    2344.1,
+    119,
+    1495.9,
+    2041
+   ],
+   "cabecera": [
+    2344.1,
+    119,
+    1495.9,
+    51
+   ],
+   "desplazable": [
+    2344.1,
+    170,
+    1495.9,
+    1990
+   ],
+   "articulo": [
+    2708,
+    194,
+    768,
+    1732.5
+   ],
+   "marco": [
+    2708,
+    194,
+    768,
+    1732.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 702,
+   "paddingBoxX": 2709,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     702,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     702,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     702,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     702,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     702,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     702,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     702,
+     145
+    ],
+    [
+     "FIGURE",
+     32,
+     619.4,
+     702,
+     432.2
+    ],
+    [
+     "PRE",
+     32,
+     1075.7,
+     702,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1142.8,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1212.4,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1282,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1351.6,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1421.2,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1490.7,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1560.3,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1629.9,
+     702,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    671.2,
+    370.1
+   ],
+   "tabla": [
+    702,
+    702,
+    702
+   ],
+   "pre": [
+    2642,
+    702,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-390": {
+   "seccion": [
+    0,
+    734,
+    390,
+    1892
+   ],
+   "cabecera": [
+    0,
+    734,
+    390,
+    51
+   ],
+   "desplazable": [
+    0,
+    785,
+    390,
+    1841
+   ],
+   "articulo": [
+    16,
+    801,
+    358,
+    1809
+   ],
+   "marco": [
+    16,
+    801,
+    358,
+    1809
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "24px",
+     "24px",
+     "24px",
+     "24px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 308,
+   "paddingBoxX": 17,
+   "hijos": [
+    [
+     "P",
+     24,
+     25,
+     308,
+     49.6
+    ],
+    [
+     "H2",
+     24,
+     106.6,
+     308,
+     70.2
+    ],
+    [
+     "P",
+     24,
+     189.6,
+     308,
+     126
+    ],
+    [
+     "H3",
+     24,
+     338,
+     308,
+     25.3
+    ],
+    [
+     "UL",
+     24,
+     372.9,
+     308,
+     88
+    ],
+    [
+     "OL",
+     24,
+     472.8,
+     308,
+     70.3
+    ],
+    [
+     "DIV",
+     24,
+     555.2,
+     308,
+     248.7
+    ],
+    [
+     "FIGURE",
+     24,
+     821.5,
+     308,
+     215.5
+    ],
+    [
+     "PRE",
+     24,
+     1061,
+     308,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1128.2,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1197.8,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1267.4,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1337,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1431.3,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1500.9,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1595.3,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1689.7,
+     308,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    277.2,
+    153.4
+   ],
+   "tabla": [
+    560,
+    560,
+    308
+   ],
+   "pre": [
+    2642,
+    308,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-movil-oscuro-390": {
+   "seccion": [
+    0,
+    734,
+    390,
+    1892
+   ],
+   "cabecera": [
+    0,
+    734,
+    390,
+    51
+   ],
+   "desplazable": [
+    0,
+    785,
+    390,
+    1841
+   ],
+   "articulo": [
+    16,
+    801,
+    358,
+    1809
+   ],
+   "marco": [
+    16,
+    801,
+    358,
+    1809
+   ],
+   "hoja": {
+    "maxWidth": "390px",
+    "padding": [
+     "24px",
+     "24px",
+     "24px",
+     "24px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "390px"
+   },
+   "anchoContenido": 308,
+   "paddingBoxX": 17,
+   "hijos": [
+    [
+     "P",
+     24,
+     25,
+     308,
+     49.6
+    ],
+    [
+     "H2",
+     24,
+     106.6,
+     308,
+     70.2
+    ],
+    [
+     "P",
+     24,
+     189.6,
+     308,
+     126
+    ],
+    [
+     "H3",
+     24,
+     338,
+     308,
+     25.3
+    ],
+    [
+     "UL",
+     24,
+     372.9,
+     308,
+     88
+    ],
+    [
+     "OL",
+     24,
+     472.8,
+     308,
+     70.3
+    ],
+    [
+     "DIV",
+     24,
+     555.2,
+     308,
+     248.7
+    ],
+    [
+     "FIGURE",
+     24,
+     821.5,
+     308,
+     215.5
+    ],
+    [
+     "PRE",
+     24,
+     1061,
+     308,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1128.2,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1197.8,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1267.4,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1337,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1431.3,
+     308,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1500.9,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1595.3,
+     308,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     24,
+     1689.7,
+     308,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    277.2,
+    153.4
+   ],
+   "tabla": [
+    560,
+    560,
+    308
+   ],
+   "pre": [
+    2642,
+    308,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-1366-plegado": {
+   "seccion": [
+    892.8,
+    119,
+    473.2,
+    649
+   ],
+   "cabecera": [
+    892.8,
+    119,
+    473.2,
+    51
+   ],
+   "desplazable": [
+    892.8,
+    170,
+    473.2,
+    598
+   ],
+   "articulo": [
+    916.8,
+    194,
+    425.2,
+    1729.2
+   ],
+   "marco": [
+    916.8,
+    194,
+    425.2,
+    1729.2
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 359,
+   "paddingBoxX": 917.8,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     359.2,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     359.2,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     172.8,
+     359.2,
+     126
+    ],
+    [
+     "H3",
+     32,
+     321.2,
+     359.2,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     356.1,
+     359.2,
+     88
+    ],
+    [
+     "OL",
+     32,
+     456,
+     359.2,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     538.4,
+     359.2,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     804.7,
+     359.2,
+     243.7
+    ],
+    [
+     "PRE",
+     32,
+     1072.4,
+     359.2,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1139.6,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1209.2,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1278.7,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1348.3,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1417.9,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1487.5,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1557,
+     359.2,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1626.6,
+     359.2,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    328.4,
+    181.5
+   ],
+   "tabla": [
+    560,
+    560,
+    359
+   ],
+   "pre": [
+    2642,
+    359,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-1440-plegado": {
+   "seccion": [
+    933.2,
+    119,
+    506.8,
+    781
+   ],
+   "cabecera": [
+    933.2,
+    119,
+    506.8,
+    51
+   ],
+   "desplazable": [
+    933.2,
+    170,
+    506.8,
+    730
+   ],
+   "articulo": [
+    957.2,
+    194,
+    458.8,
+    1721.9
+   ],
+   "marco": [
+    957.2,
+    194,
+    458.8,
+    1721.9
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 393,
+   "paddingBoxX": 958.2,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     392.8,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     392.8,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     172.8,
+     392.8,
+     100.2
+    ],
+    [
+     "H3",
+     32,
+     295.4,
+     392.8,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     330.3,
+     392.8,
+     88
+    ],
+    [
+     "OL",
+     32,
+     430.2,
+     392.8,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     512.6,
+     392.8,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     778.9,
+     392.8,
+     262.2
+    ],
+    [
+     "PRE",
+     32,
+     1065.1,
+     392.8,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1132.3,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1201.8,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1271.4,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1341,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1410.6,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1480.2,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1549.7,
+     392.8,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1619.3,
+     392.8,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    362,
+    200
+   ],
+   "tabla": [
+    560,
+    560,
+    393
+   ],
+   "pre": [
+    2642,
+    393,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-1920-plegado": {
+   "seccion": [
+    1209.5,
+    119,
+    710.5,
+    961
+   ],
+   "cabecera": [
+    1209.5,
+    119,
+    710.5,
+    51
+   ],
+   "desplazable": [
+    1209.5,
+    170,
+    710.5,
+    910
+   ],
+   "articulo": [
+    1233.5,
+    194,
+    662.5,
+    1737.4
+   ],
+   "marco": [
+    1233.5,
+    194,
+    662.5,
+    1737.4
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 596,
+   "paddingBoxX": 1234.5,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     596.5,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     596.5,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     596.5,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     596.5,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     596.5,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     596.5,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     596.5,
+     208
+    ],
+    [
+     "FIGURE",
+     32,
+     682.4,
+     596.5,
+     374.2
+    ],
+    [
+     "PRE",
+     32,
+     1080.6,
+     596.5,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1147.8,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1217.4,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1287,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1356.5,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1426.1,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1495.7,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1565.3,
+     596.5,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1634.8,
+     596.5,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    565.7,
+    312
+   ],
+   "tabla": [
+    596,
+    596,
+    596
+   ],
+   "pre": [
+    2642,
+    596,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-2560-plegado": {
+   "seccion": [
+    1558.6,
+    119,
+    1001.4,
+    1321
+   ],
+   "cabecera": [
+    1558.6,
+    119,
+    1001.4,
+    51
+   ],
+   "desplazable": [
+    1558.6,
+    170,
+    1001.4,
+    1270
+   ],
+   "articulo": [
+    1675.3,
+    194,
+    768,
+    1732.5
+   ],
+   "marco": [
+    1675.3,
+    194,
+    768,
+    1732.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 702,
+   "paddingBoxX": 1676.3,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     702,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     702,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     702,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     702,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     702,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     702,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     702,
+     145
+    ],
+    [
+     "FIGURE",
+     32,
+     619.4,
+     702,
+     432.2
+    ],
+    [
+     "PRE",
+     32,
+     1075.7,
+     702,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1142.8,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1212.4,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1282,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1351.6,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1421.2,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1490.7,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1560.3,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1629.9,
+     702,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    671.2,
+    370.1
+   ],
+   "tabla": [
+    702,
+    702,
+    702
+   ],
+   "pre": [
+    2642,
+    702,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-3840-plegado": {
+   "seccion": [
+    2256.8,
+    119,
+    1583.2,
+    2041
+   ],
+   "cabecera": [
+    2256.8,
+    119,
+    1583.2,
+    51
+   ],
+   "desplazable": [
+    2256.8,
+    170,
+    1583.2,
+    1990
+   ],
+   "articulo": [
+    2664.4,
+    194,
+    768,
+    1732.5
+   ],
+   "marco": [
+    2664.4,
+    194,
+    768,
+    1732.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 702,
+   "paddingBoxX": 2665.4,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     702,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     702,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     702,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     702,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     702,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     702,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     702,
+     145
+    ],
+    [
+     "FIGURE",
+     32,
+     619.4,
+     702,
+     432.2
+    ],
+    [
+     "PRE",
+     32,
+     1075.7,
+     702,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1142.8,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1212.4,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1282,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1351.6,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1421.2,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1490.7,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1560.3,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1629.9,
+     702,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    671.2,
+    370.1
+   ],
+   "tabla": [
+    702,
+    702,
+    702
+   ],
+   "pre": [
+    2642,
+    702,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-1023": {
+   "seccion": [
+    0,
+    642,
+    1023,
+    1831.5
+   ],
+   "cabecera": [
+    0,
+    642,
+    1023,
+    51
+   ],
+   "desplazable": [
+    0,
+    693,
+    1023,
+    1780.5
+   ],
+   "articulo": [
+    127.5,
+    717,
+    768,
+    1732.5
+   ],
+   "marco": [
+    127.5,
+    717,
+    768,
+    1732.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 702,
+   "paddingBoxX": 128.5,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     702,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     702,
+     39.2
+    ],
+    [
+     "P",
+     32,
+     141.8,
+     702,
+     75.4
+    ],
+    [
+     "H3",
+     32,
+     239.6,
+     702,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     274.5,
+     702,
+     88
+    ],
+    [
+     "OL",
+     32,
+     374.4,
+     702,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     456.8,
+     702,
+     145
+    ],
+    [
+     "FIGURE",
+     32,
+     619.4,
+     702,
+     432.2
+    ],
+    [
+     "PRE",
+     32,
+     1075.7,
+     702,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1142.8,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1212.4,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1282,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1351.6,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1421.2,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1490.7,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1560.3,
+     702,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1629.9,
+     702,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    671.2,
+    370.1
+   ],
+   "tabla": [
+    702,
+    702,
+    702
+   ],
+   "pre": [
+    2642,
+    702,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-1024": {
+   "seccion": [
+    677.2,
+    119,
+    346.8,
+    681
+   ],
+   "cabecera": [
+    677.2,
+    119,
+    346.8,
+    51
+   ],
+   "desplazable": [
+    677.2,
+    170,
+    346.8,
+    630
+   ],
+   "articulo": [
+    701.2,
+    194,
+    298.8,
+    1931.5
+   ],
+   "marco": [
+    701.2,
+    194,
+    298.8,
+    1931.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 233,
+   "paddingBoxX": 702.2,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     232.8,
+     49.6
+    ],
+    [
+     "H2",
+     32,
+     114.6,
+     232.8,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     197.6,
+     232.8,
+     174.6
+    ],
+    [
+     "H3",
+     32,
+     394.6,
+     232.8,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     429.4,
+     232.8,
+     88
+    ],
+    [
+     "OL",
+     32,
+     529.4,
+     232.8,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     611.8,
+     232.8,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     878.1,
+     232.8,
+     174.2
+    ],
+    [
+     "PRE",
+     32,
+     1076.3,
+     232.8,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1143.5,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1237.8,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1332.2,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1426.6,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1521,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1615.3,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1709.7,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1804.1,
+     232.8,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    202,
+    112
+   ],
+   "tabla": [
+    560,
+    560,
+    233
+   ],
+   "pre": [
+    2642,
+    233,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-1279": {
+   "seccion": [
+    816.3,
+    119,
+    462.7,
+    681
+   ],
+   "cabecera": [
+    816.3,
+    119,
+    462.7,
+    51
+   ],
+   "desplazable": [
+    816.3,
+    170,
+    462.7,
+    630
+   ],
+   "articulo": [
+    840.3,
+    194,
+    414.7,
+    1723.5
+   ],
+   "marco": [
+    840.3,
+    194,
+    414.7,
+    1723.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 349,
+   "paddingBoxX": 841.3,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     348.7,
+     24.8
+    ],
+    [
+     "H2",
+     32,
+     89.8,
+     348.7,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     172.8,
+     348.7,
+     126
+    ],
+    [
+     "H3",
+     32,
+     321.2,
+     348.7,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     356.1,
+     348.7,
+     88
+    ],
+    [
+     "OL",
+     32,
+     456,
+     348.7,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     538.4,
+     348.7,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     804.7,
+     348.7,
+     237.9
+    ],
+    [
+     "PRE",
+     32,
+     1066.6,
+     348.7,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1133.8,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1203.4,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1273,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1342.6,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1412.1,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1481.7,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1551.3,
+     348.7,
+     52
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1620.9,
+     348.7,
+     52
+    ]
+   ],
+   "imagen": [
+    2000,
+    317.9,
+    175.8
+   ],
+   "tabla": [
+    560,
+    560,
+    349
+   ],
+   "pre": [
+    2642,
+    349,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  },
+  "medidas-oscuro-1280": {
+   "seccion": [
+    933.2,
+    147,
+    346.8,
+    653
+   ],
+   "cabecera": [
+    933.2,
+    147,
+    346.8,
+    51
+   ],
+   "desplazable": [
+    933.2,
+    198,
+    346.8,
+    602
+   ],
+   "articulo": [
+    957.2,
+    222,
+    298.8,
+    1931.5
+   ],
+   "marco": [
+    957.2,
+    222,
+    298.8,
+    1931.5
+   ],
+   "hoja": {
+    "maxWidth": "768px",
+    "padding": [
+     "32px",
+     "32px",
+     "32px",
+     "32px"
+    ],
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(19, 27, 46)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "colorScheme": "light"
+   },
+   "marcoEstilo": {
+    "border": [
+     "1px",
+     "rgb(51, 65, 85)"
+    ],
+    "radius": "12px",
+    "bg": "rgb(255, 255, 255)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.05) 0px 1px 2px 0px",
+    "maxWidth": "768px"
+   },
+   "anchoContenido": 233,
+   "paddingBoxX": 958.2,
+   "hijos": [
+    [
+     "P",
+     32,
+     33,
+     232.8,
+     49.6
+    ],
+    [
+     "H2",
+     32,
+     114.6,
+     232.8,
+     70.2
+    ],
+    [
+     "P",
+     32,
+     197.6,
+     232.8,
+     174.6
+    ],
+    [
+     "H3",
+     32,
+     394.6,
+     232.8,
+     25.3
+    ],
+    [
+     "UL",
+     32,
+     429.4,
+     232.8,
+     88
+    ],
+    [
+     "OL",
+     32,
+     529.4,
+     232.8,
+     70.3
+    ],
+    [
+     "DIV",
+     32,
+     611.8,
+     232.8,
+     248.7
+    ],
+    [
+     "FIGURE",
+     32,
+     878.1,
+     232.8,
+     174.2
+    ],
+    [
+     "PRE",
+     32,
+     1076.3,
+     232.8,
+     49.6
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1143.5,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1237.8,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1332.2,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1426.6,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1521,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1615.3,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1709.7,
+     232.8,
+     76.8
+    ],
+    [
+     "BLOCKQUOTE",
+     32,
+     1804.1,
+     232.8,
+     76.8
+    ]
+   ],
+   "imagen": [
+    2000,
+    202,
+    112
+   ],
+   "tabla": [
+    560,
+    560,
+    233
+   ],
+   "pre": [
+    2642,
+    233,
+    "pre"
+   ],
+   "desbordeX": false,
+   "conVista": true
+  }
+ },
+ "chk": [],
+ "errores": []
+}

@@ -349,14 +349,18 @@ class RolesYPermisosTest extends TestCase
 
     public function test_no_se_crean_dos_roles_con_el_mismo_nombre(): void
     {
-        Livewire::actingAs($this->usuario('admin'))
+        // Desde la 6.7.1.1 el seeder también crea «super-admin»: se compara antes y después.
+        $admin = $this->usuario('admin');
+        $antes = Role::where('guard_name', 'web')->count();
+
+        Livewire::actingAs($admin)
             ->test(Permissions::class)
             ->call('abrirNuevo')
             ->set('nombreNuevo', 'Creador')
             ->call('crear')
             ->assertHasErrors('nombreNuevo');
 
-        $this->assertSame(2, Role::where('guard_name', 'web')->count());
+        $this->assertSame($antes, Role::where('guard_name', 'web')->count());
     }
 
     public function test_los_roles_que_siembra_el_sistema_no_se_eliminan(): void

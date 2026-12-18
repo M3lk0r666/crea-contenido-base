@@ -1,124 +1,155 @@
-<x-action-section>
-    <x-slot name="title">
-        {{ __('Two Factor Authentication') }}
-    </x-slot>
+{{--
+    Perfil · Verificación en dos pasos (fase 6.7.6, Editorial Sand).
+    Mismo componente de Jetstream (TwoFactorAuthenticationForm) con Fortify:
+    mismas acciones (enableTwoFactorAuthentication, confirmTwoFactorAuthentication,
+    showRecoveryCodes, regenerateRecoveryCodes, disableTwoFactorAuthentication),
+    cada una detrás de la confirmación de contraseña (<x-confirms-password>)
+    como antes. El QR y la clave salen del servidor igual que siempre (sin
+    servicios externos); el QR va sobre una lámina clara fija, sin filtros,
+    para que se pueda escanear también en modo oscuro.
 
-    <x-slot name="description">
-        {{ __('Add additional security to your account using two factor authentication.') }}
-    </x-slot>
+    Estados: desactivada · pendiente de confirmar (QR, clave y código) ·
+    activada (con o sin los códigos de recuperación a la vista).
+--}}
+@php
+    $estado = ! $this->enabled ? 'desactivada' : ($showingConfirmation ? 'pendiente' : 'activada');
+@endphp
+<x-perfil.tarjeta titulo="Verificación en dos pasos" icono="ri-shield-keyhole-line"
+    descripcion="Además de tu contraseña, al entrar se te pedirá un código de tu aplicación de autenticación.">
 
-    <x-slot name="content">
-        <h3 class="text-lg font-medium text-gray-900">
-            @if ($this->enabled)
-                @if ($showingConfirmation)
-                    {{ __('Finish enabling two factor authentication.') }}
+    <div class="flex flex-wrap items-start justify-between gap-3" data-dos-pasos="{{ $estado }}">
+        <div class="min-w-0 space-y-1">
+            <h3 class="text-ui-title-sm text-ui-on-surface">
+                @if ($estado === 'desactivada')
+                    La verificación en dos pasos está desactivada.
+                @elseif ($estado === 'pendiente')
+                    Termina de activar la verificación en dos pasos.
                 @else
-                    {{ __('You have enabled two factor authentication.') }}
+                    La verificación en dos pasos está activada.
                 @endif
-            @else
-                {{ __('You have not enabled two factor authentication.') }}
-            @endif
-        </h3>
-
-        <div class="mt-3 max-w-xl text-sm text-gray-600">
-            <p>
-                {{ __('When two factor authentication is enabled, you will be prompted for a secure, random token during authentication. You may retrieve this token from your phone\'s Google Authenticator application.') }}
+            </h3>
+            <p class="max-w-prose text-ui-body-sm text-ui-on-surface-muted">
+                Con la verificación activada, cada vez que entres se te pedirá un código temporal que genera una aplicación
+                de autenticación en tu teléfono (por ejemplo, Google Authenticator o Microsoft Authenticator).
             </p>
         </div>
 
-        @if ($this->enabled)
-            @if ($showingQrCode)
-                <div class="mt-4 max-w-xl text-sm text-gray-600">
-                    <p class="font-semibold">
+        @if ($estado === 'desactivada')
+            <span class="ui-insignia"><i class="ri-shield-line" aria-hidden="true"></i> Desactivada</span>
+        @elseif ($estado === 'pendiente')
+            <span class="ui-insignia ui-insignia-aviso"><i class="ri-time-line" aria-hidden="true"></i> Pendiente de confirmar</span>
+        @else
+            <span class="ui-insignia ui-insignia-exito"><i class="ri-shield-check-line" aria-hidden="true"></i> Activada</span>
+        @endif
+    </div>
+
+    @if ($this->enabled)
+        @if ($showingQrCode)
+            <div class="space-y-4" data-dos-pasos-configuracion>
+                <p class="ui-aviso ui-aviso-info">
+                    <i class="ri-information-line" aria-hidden="true"></i>
+                    <span>
                         @if ($showingConfirmation)
-                            {{ __('To finish enabling two factor authentication, scan the following QR code using your phone\'s authenticator application or enter the setup key and provide the generated OTP code.') }}
+                            Escanea el código QR con tu aplicación de autenticación o escribe la clave de configuración. Después escribe el código de 6 dígitos que te muestre para terminar.
                         @else
-                            {{ __('Two factor authentication is now enabled. Scan the following QR code using your phone\'s authenticator application or enter the setup key.') }}
+                            La verificación en dos pasos ya está activada. Escanea el código QR con tu aplicación de autenticación o escribe la clave de configuración.
                         @endif
-                    </p>
-                </div>
+                    </span>
+                </p>
 
-                <div class="mt-4 p-2 inline-block bg-white">
-                    {!! $this->user->twoFactorQrCodeSvg() !!}
-                </div>
-
-                <div class="mt-4 max-w-xl text-sm text-gray-600">
-                    <p class="font-semibold">
-                        {{ __('Setup Key') }}: {{ decrypt($this->user->two_factor_secret) }}
-                    </p>
-                </div>
-
-                @if ($showingConfirmation)
-                    <div class="mt-4">
-                        <x-label for="code" value="{{ __('Code') }}" />
-
-                        <x-input id="code" type="text" name="code" class="block mt-1 w-1/2" inputmode="numeric" autofocus autocomplete="one-time-code"
-                            wire:model="code"
-                            wire:keydown.enter="confirmTwoFactorAuthentication" />
-
-                        <x-input-error for="code" class="mt-2" />
+                <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                    {{-- Lámina clara fija: el QR necesita fondo claro para leerse --}}
+                    <div class="flex-none self-start rounded-ui-md border border-secondary-200 bg-secondary-50 p-3" data-qr-dos-pasos>
+                        <div class="[&>svg]:block [&>svg]:h-[184px] [&>svg]:w-[184px]">
+                            {!! $this->user->twoFactorQrCodeSvg() !!}
+                        </div>
                     </div>
-                @endif
-            @endif
 
-            @if ($showingRecoveryCodes)
-                <div class="mt-4 max-w-xl text-sm text-gray-600">
-                    <p class="font-semibold">
-                        {{ __('Store these recovery codes in a secure password manager. They can be used to recover access to your account if your two factor authentication device is lost.') }}
-                    </p>
-                </div>
+                    <div class="min-w-0 flex-1 space-y-4">
+                        <div>
+                            <span class="ui-label mb-1.5">{{ __('Setup Key') }}</span>
+                            <code class="ui-tarjeta-interior block select-all break-all px-3 py-2 font-ui-mono text-ui-body-sm text-ui-on-surface" data-clave-dos-pasos>{{ decrypt($this->user->two_factor_secret) }}</code>
+                            <p class="ui-ayuda mt-1.5">Por si tu aplicación no puede leer el QR.</p>
+                        </div>
 
-                <div class="grid gap-1 max-w-xl mt-4 px-4 py-4 font-mono text-sm bg-gray-100 rounded-lg">
-                    @foreach (json_decode(decrypt($this->user->two_factor_recovery_codes), true) as $code)
-                        <div>{{ $code }}</div>
-                    @endforeach
+                        @if ($showingConfirmation)
+                            <div>
+                                <label for="code" class="ui-label mb-1.5">Código de la aplicación</label>
+                                <input id="code" type="text" name="code" class="ui-control max-w-[12rem] font-ui-mono tracking-[0.2em]"
+                                    inputmode="numeric" autofocus autocomplete="one-time-code"
+                                    wire:model="code"
+                                    wire:keydown.enter="confirmTwoFactorAuthentication"
+                                    @error('code') aria-invalid="true" aria-describedby="code-error" @enderror />
+                                @error('code')
+                                    <p id="code-error" class="ui-error mt-1.5 flex items-start gap-1"><i class="ri-error-warning-line mt-px" aria-hidden="true"></i><span>{{ $message }}</span></p>
+                                @enderror
+                            </div>
+                        @endif
+                    </div>
                 </div>
-            @endif
+            </div>
         @endif
 
-        <div class="mt-5">
+        @if ($showingRecoveryCodes)
+            <div class="space-y-3" data-codigos-recuperacion>
+                <p class="ui-aviso ui-aviso-aviso">
+                    <i class="ri-key-2-line" aria-hidden="true"></i>
+                    <span>Guarda estos códigos de recuperación en un gestor de contraseñas. Si pierdes el teléfono, cada uno sirve una sola vez para entrar.</span>
+                </p>
+                <ul class="ui-tarjeta-interior grid grid-cols-1 gap-x-6 gap-y-1.5 p-4 font-ui-mono text-ui-body-sm text-ui-on-surface sm:grid-cols-2" aria-label="Códigos de recuperación">
+                    @foreach (json_decode(decrypt($this->user->two_factor_recovery_codes), true) as $code)
+                        <li class="select-all tabular-nums">{{ $code }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+    @endif
+
+    <x-slot name="pie">
+        <p class="flex items-center gap-1.5 text-ui-body-sm text-ui-on-surface-muted">
+            <i class="ri-lock-line" aria-hidden="true"></i> Cada acción pide tu contraseña.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-end gap-2">
             @if (! $this->enabled)
                 <x-confirms-password wire:then="enableTwoFactorAuthentication">
-                    <x-button type="button" wire:loading.attr="disabled">
-                        {{ __('Enable') }}
+                    <x-button type="button" variante="primario" icono="ri-shield-check-line" wire:loading.attr="disabled">
+                        Activar
                     </x-button>
                 </x-confirms-password>
             @else
-                @if ($showingRecoveryCodes)
-                    <x-confirms-password wire:then="regenerateRecoveryCodes">
-                        <x-secondary-button class="me-3">
-                            {{ __('Regenerate Recovery Codes') }}
-                        </x-secondary-button>
+                @if ($showingConfirmation)
+                    <x-confirms-password wire:then="disableTwoFactorAuthentication">
+                        <x-button type="button" variante="secundario" wire:loading.attr="disabled">
+                            Cancelar
+                        </x-button>
                     </x-confirms-password>
-                @elseif ($showingConfirmation)
                     <x-confirms-password wire:then="confirmTwoFactorAuthentication">
-                        <x-button type="button" class="me-3" wire:loading.attr="disabled">
-                            {{ __('Confirm') }}
+                        <x-button type="button" variante="primario" icono="ri-check-line" wire:loading.attr="disabled">
+                            Confirmar
                         </x-button>
                     </x-confirms-password>
                 @else
-                    <x-confirms-password wire:then="showRecoveryCodes">
-                        <x-secondary-button class="me-3">
-                            {{ __('Show Recovery Codes') }}
-                        </x-secondary-button>
+                    @if ($showingRecoveryCodes)
+                        <x-confirms-password wire:then="regenerateRecoveryCodes">
+                            <x-button type="button" variante="secundario" icono="ri-refresh-line">
+                                Regenerar códigos de recuperación
+                            </x-button>
+                        </x-confirms-password>
+                    @else
+                        <x-confirms-password wire:then="showRecoveryCodes">
+                            <x-button type="button" variante="secundario" icono="ri-key-2-line">
+                                Mostrar códigos de recuperación
+                            </x-button>
+                        </x-confirms-password>
+                    @endif
+                    <x-confirms-password wire:then="disableTwoFactorAuthentication">
+                        <x-button type="button" variante="destructivo" icono="ri-shield-cross-line" wire:loading.attr="disabled">
+                            Desactivar
+                        </x-button>
                     </x-confirms-password>
                 @endif
-
-                @if ($showingConfirmation)
-                    <x-confirms-password wire:then="disableTwoFactorAuthentication">
-                        <x-secondary-button wire:loading.attr="disabled">
-                            {{ __('Cancel') }}
-                        </x-secondary-button>
-                    </x-confirms-password>
-                @else
-                    <x-confirms-password wire:then="disableTwoFactorAuthentication">
-                        <x-danger-button wire:loading.attr="disabled">
-                            {{ __('Disable') }}
-                        </x-danger-button>
-                    </x-confirms-password>
-                @endif
-
             @endif
         </div>
     </x-slot>
-</x-action-section>
+</x-perfil.tarjeta>

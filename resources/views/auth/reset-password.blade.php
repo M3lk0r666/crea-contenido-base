@@ -1,36 +1,44 @@
-<x-guest-layout>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
+{{--
+    Elegir una contraseña nueva desde el enlace del correo (Fortify).
+    Fase 6.7.5: solo presentación. El token viaja en el campo oculto que
+    exige Fortify y no se muestra ni se guarda en otro lado.
+    Fase 6.7.5.1 (T-60b): al pasar el límite por IP (429) se vuelve a esta
+    pantalla con un aviso; el token sigue en el campo oculto.
+--}}
+<x-guest-layout titulo="Restablecer contraseña">
+    <x-authentication-card titulo="Restablecer contraseña" icono="ri-lock-password-line"
+        descripcion="Elige una contraseña nueva para tu cuenta. Al guardarla podrás iniciar sesión con ella.">
 
-        <x-validation-errors class="mb-4" />
+        @if ($limiteAlcanzado ?? false)
+            <x-acceso.aviso tipo="error" icono="ri-time-line" class="mb-5" data-limite>
+                <p>{{ \App\Support\RecuperacionDeContrasena::MENSAJE_LIMITE }}</p>
+            </x-acceso.aviso>
+        @endif
 
-        <form method="POST" action="{{ route('password.update') }}">
+        <x-acceso.errores class="mb-5" />
+
+        <form method="POST" action="{{ route('password.update') }}" class="space-y-5">
             @csrf
 
-            <input type="hidden" name="token" value="{{ $request->route('token') }}">
+            <input type="hidden" name="token" value="{{ $request->route('token') ?? $request->input('token') }}">
 
-            <div class="block">
-                <x-label for="email" value="{{ __('Email') }}" />
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            </div>
+            <x-acceso.campo nombre="email" tipo="email" etiqueta="Correo electrónico" icono="ri-mail-line"
+                :valor="old('email', $request->email)" autocomplete="username" />
 
-            <div class="mt-4">
-                <x-label for="password" value="{{ __('Password') }}" />
-                <x-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            </div>
+            <x-acceso.campo nombre="password" etiqueta="Contraseña nueva" icono="ri-lock-line" contrasena
+                autocomplete="new-password" ayuda="Mínimo 8 caracteres." :autofocus="! $errors->any() && ! ($limiteAlcanzado ?? false)" />
 
-            <div class="mt-4">
-                <x-label for="password_confirmation" value="{{ __('Confirm Password') }}" />
-                <x-input id="password_confirmation" class="block mt-1 w-full" type="password" name="password_confirmation" required autocomplete="new-password" />
-            </div>
+            <x-acceso.campo nombre="password_confirmation" etiqueta="Confirma la contraseña nueva" icono="ri-lock-line"
+                contrasena autocomplete="new-password" />
 
-            <div class="flex items-center justify-end mt-4">
-                <x-button>
-                    {{ __('Reset Password') }}
-                </x-button>
-            </div>
+            <button type="submit" class="ui-btn ui-btn-primario h-11 w-full">
+                <i class="ri-check-line" aria-hidden="true"></i>
+                Restablecer contraseña
+            </button>
         </form>
+
+        <p class="mt-6 text-ui-body-sm text-ui-on-surface-muted">
+            <a href="{{ route('login') }}" class="ui-enlace">Volver a iniciar sesión</a>
+        </p>
     </x-authentication-card>
 </x-guest-layout>

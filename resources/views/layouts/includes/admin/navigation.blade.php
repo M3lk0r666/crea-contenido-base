@@ -8,6 +8,15 @@
             <i class="ri-menu-line" aria-hidden="true"></i>
         </button>
 
+        {{-- Menú plegado (escritorio): desplegarlo desde aquí, como en Stitch 02-app-shell (fase 6.7.7) --}}
+        <button type="button" @click="plegar()" data-desplegar-menu
+            class="ui-btn ui-btn-terciario ui-btn-icono ui-btn-compacto -ml-1 hidden flex-none lg:[.menu-plegado_&]:inline-flex"
+            data-tip="Desplegar menú" data-tip-lado="bottom" data-tip-siempre
+            aria-expanded="false" aria-controls="top-bar-sidebar">
+            <span class="sr-only">Desplegar el menú</span>
+            <i class="ri-sidebar-unfold-line" aria-hidden="true"></i>
+        </button>
+
         @include('layouts.includes.admin.breadcrumbs')
     </div>
 
@@ -23,7 +32,7 @@
                     document.documentElement.classList.toggle('dark', oscuro);
                     try { localStorage.setItem('portal-tema', oscuro ? 'oscuro' : 'claro'); } catch (e) {}
                 "
-                x-bind:title="oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+                data-tip-lado="bottom" x-bind:data-tip="oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
                 class="ui-btn ui-btn-terciario ui-btn-icono">
                 <span class="sr-only">Cambiar tema</span>
                 <i class="ri-moon-line" x-show="! oscuro" aria-hidden="true"></i>
@@ -36,17 +45,16 @@
         <div class="relative" x-data="{ abierto: false }" @click.outside="abierto = false" @keydown.escape="abierto = false">
             <button type="button" @click="abierto = ! abierto"
                 :aria-expanded="abierto ? 'true' : 'false'" aria-haspopup="menu"
+                data-tip="Tu cuenta" data-tip-lado="bottom"
                 class="flex h-ui-control items-center gap-1 rounded-ui-sm px-1 transition-colors duration-ui-state hover:bg-ui-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary">
-                <img class="h-7 w-7 rounded-full border border-ui-border object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}">
+                {{-- Nombre (oculto) y avatar: se redibujan al guardar en Perfil (T-63) --}}
+                <livewire:identidad-de-cuenta lugar="boton" />
                 <i class="ri-arrow-down-s-line hidden text-ui-on-surface-muted sm:block" aria-hidden="true"></i>
             </button>
 
             <div x-show="abierto" x-cloak x-transition.origin.top.right
                 class="ui-menu absolute right-0 z-50 mt-2 w-60">
-                <div class="px-2.5 py-2">
-                    <p class="truncate text-ui-title-sm text-ui-on-surface">{{ Auth::user()->name }}</p>
-                    <p class="truncate text-ui-body-sm text-ui-on-surface-muted">{{ Auth::user()->email }}</p>
-                </div>
+                <livewire:identidad-de-cuenta lugar="menu" />
                 <div class="ui-menu-separador" aria-hidden="true"></div>
                 <a href="{{ route('profile.show') }}" class="ui-menu-item">
                     <i class="ri-user-settings-line" aria-hidden="true"></i> {{ __('Profile') }}

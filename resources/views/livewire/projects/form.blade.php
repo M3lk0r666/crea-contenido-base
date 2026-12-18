@@ -51,7 +51,7 @@
                         <i class="{{ $pestana['icono'] }}" aria-hidden="true"></i>
                         {{ $pestana['nombre'] }}
                         @if ($conError)
-                            <span class="h-1.5 w-1.5 rounded-full bg-ui-error" title="Hay algo que revisar aquí"></span>
+                            <span class="h-1.5 w-1.5 rounded-full bg-ui-error" data-tip="Hay algo que revisar aquí" role="img" aria-label="Hay algo que revisar aquí"></span>
                             <span class="sr-only">(hay algo que revisar)</span>
                         @elseif ($id === 'variables' && count($variables))
                             <span class="ui-insignia tabular-nums">{{ count($variables) }}</span>
@@ -68,8 +68,8 @@
                 <div x-show="pestana === 'documento'" class="space-y-6">
                     <x-studio.seccion letra="A" titulo="El documento">
                         <div class="grid gap-5 sm:grid-cols-2">
-                            <x-studio.campo etiqueta="Cliente" modelo="client_id" requerido>
-                                <select wire:model="client_id" @disabled($clienteFijo) @error('client_id') aria-invalid="true" @enderror class="ui-control">
+                            <x-studio.campo etiqueta="Cliente" modelo="client_id" id="campo-proyecto-cliente" requerido>
+                                <select id="campo-proyecto-cliente" wire:model="client_id" @disabled($clienteFijo) @error('client_id') aria-invalid="true" @enderror class="ui-control">
                                     <option value="">Selecciona el cliente</option>
                                     @foreach ($clientes as $cliente)
                                         <option value="{{ $cliente['id'] }}">{{ $cliente['name'] }}</option>
@@ -181,9 +181,9 @@
                     @if ($estiloElegido->usaLaTipografiaDelTema())
                         <x-studio.seccion letra="B" titulo="Tipografía"
                             descripcion="Lo único elegible del aspecto. Es una decisión de lectura, no de marca.">
-                            <x-studio.campo etiqueta="Letra del documento" modelo="font_stack"
+                            <x-studio.campo etiqueta="Letra del documento" modelo="font_stack" id="campo-proyecto-letra"
                                 ayuda="Déjalo en blanco para usar la que trae el estilo.">
-                                <select wire:model="font_stack" class="ui-control">
+                                <select id="campo-proyecto-letra" wire:model="font_stack" class="ui-control">
                                     <option value="">Heredar la del cliente</option>
                                     @foreach ($tipografias as $id => $datos)
                                         <option value="{{ $id }}">{{ $datos['etiqueta'] }}</option>
@@ -249,7 +249,7 @@
                                             <p class="ui-error mt-1">{{ $message }}</p>
                                         @enderror
                                     </div>
-                                    <button type="button" wire:click="quitarVariable({{ $i }})" title="Quitar"
+                                    <button type="button" wire:click="quitarVariable({{ $i }})" data-tip="Quitar"
                                         class="ui-accion ui-accion-peligro mt-0.5 flex-none">
                                         <span class="sr-only">Quitar variable</span>
                                         <i class="ri-close-line" aria-hidden="true"></i>

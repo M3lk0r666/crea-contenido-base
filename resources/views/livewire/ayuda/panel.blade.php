@@ -67,9 +67,14 @@
              Color del velo del sistema a la mitad de su opacidad y sin desenfoque. --}}
         <div class="fixed inset-0 z-40 bg-ui-overlay/20" wire:click="cerrar" aria-hidden="true"></div>
 
-        <aside role="dialog" aria-modal="true" aria-labelledby="guia-titulo"
+        {{-- T-26 (7.0): tiene velo y aria-modal, así que el foco se queda dentro (x-trap
+             de Alpine, incluido en Livewire). Al cerrar vuelve a donde estaba. --}}
+        <aside role="dialog" aria-modal="true" aria-labelledby="guia-titulo" x-trap="true"
             class="fixed inset-y-0 left-0 z-50 flex w-full max-w-[520px] flex-col border-r border-ui-border bg-ui-surface text-ui-on-surface shadow-ui-overlay"
             x-data="{
+                {{-- T-26: al cerrarse (Livewire lo quita) el foco vuelve a quien lo abrió --}}
+                origen: document.activeElement,
+                destroy() { const o = this.origen; if (o && document.contains(o)) setTimeout(() => o.focus({ preventScroll: true }), 0) },
                 actual: @js($primera),
                 menu: false,
                 apartados: @js($apartados),
@@ -81,6 +86,8 @@
                 },
                 buscar: '',
                 copiado: null,
+                fallo: null,
+                aviso: '',
                 hayResultados: true,
                 normalizar(texto) { return texto.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') },
                 aplicar() {
@@ -123,9 +130,14 @@
                     this.actual = id;
                     this.$nextTick(() => { this.aplicar(); this.$refs.cuerpo.scrollTop = 0 });
                 },
-                copiar(texto, i) {
-                    navigator.clipboard?.writeText(texto);
-                    this.copiado = i;
+                // Copia al portapapeles (no inserta en el editor). «Copiado» solo
+                // si de verdad se copió; si no, un aviso para copiarlo a mano
+                // (fase 6.6.8.3, resources/js/portapapeles.js).
+                async copiar(texto, i, nombre) {
+                    const listo = await window.copiarTexto(texto);
+                    this.copiado = listo ? i : null;
+                    this.fallo = listo ? null : i;
+                    this.aviso = listo ? `Ejemplo de ${nombre} copiado.` : `No se pudo copiar el ejemplo de ${nombre}. Selecciona el texto y usa Ctrl + C.`;
                     setTimeout(() => { if (this.copiado === i) this.copiado = null }, 1500);
                 },
             }"
@@ -158,11 +170,11 @@
                     </div>
 
                     <div class="flex flex-none items-center gap-1">
-                        <a href="{{ route('admin.ayuda.escribir') }}" target="_blank" rel="noopener" title="Abrir en una pestaña"
+                        <a href="{{ route('admin.ayuda.escribir') }}" target="_blank" rel="noopener" data-tip="Abrir en una pestaña"
                             class="ui-btn ui-btn-terciario ui-btn-icono">
                             <span class="sr-only">Abrir en una pestaña</span><i class="ri-external-link-line" aria-hidden="true"></i>
                         </a>
-                        <button type="button" wire:click="cerrar" title="Cerrar (Esc)"
+                        <button type="button" wire:click="cerrar" data-tip="Cerrar (Esc)"
                             class="ui-btn ui-btn-terciario ui-btn-icono">
                             <span class="sr-only">Cerrar</span><i class="ri-close-line" aria-hidden="true"></i>
                         </button>
@@ -189,11 +201,11 @@
                         <i class="ri-arrow-down-s-line flex-none text-lg text-ui-on-surface-muted transition-transform" aria-hidden="true" x-bind:class="menu ? 'rotate-180' : ''"></i>
                     </button>
 
-                    <button type="button" x-on:click="mover(-1)" x-bind:disabled="posicion() === 0" title="Apartado anterior"
+                    <button type="button" x-on:click="mover(-1)" x-bind:disabled="posicion() === 0" data-tip="Apartado anterior"
                         class="ui-btn ui-btn-secundario ui-btn-icono">
                         <span class="sr-only">Apartado anterior</span><i class="ri-arrow-left-s-line" aria-hidden="true"></i>
                     </button>
-                    <button type="button" x-on:click="mover(1)" x-bind:disabled="posicion() === apartados.length - 1" title="Apartado siguiente"
+                    <button type="button" x-on:click="mover(1)" x-bind:disabled="posicion() === apartados.length - 1" data-tip="Apartado siguiente"
                         class="ui-btn ui-btn-secundario ui-btn-icono">
                         <span class="sr-only">Apartado siguiente</span><i class="ri-arrow-right-s-line" aria-hidden="true"></i>
                     </button>
@@ -226,10 +238,15 @@
                         <p><strong class="font-semibold">Regla de oro:</strong> una página es una tarea. Da clic en un ejemplo para copiarlo y pégalo en el editor.</p>
                     </div>
 
+                    {{-- Resultado de copiar, para lectores de pantalla --}}
+                    <p class="sr-only" role="status" aria-live="polite" x-text="aviso"></p>
+
                     <ul class="space-y-2">
                         @foreach ($atajos as $i => [$codigo, $nombre, $para, $pildora])
                             <li>
-                                <button type="button" x-on:click="copiar(@js($codigo), {{ $i }})"
+                                <button type="button" x-on:click="copiar(@js($codigo), {{ $i }}, @js($nombre))"
+                                    data-tip="Copiar al portapapeles" data-tip-lado="left"
+                                    aria-describedby="atajo-{{ $i }}-estado"
                                     class="group flex w-full items-start justify-between gap-3 rounded-ui border border-ui-border bg-ui-surface px-3 py-2.5 text-left transition-colors duration-ui-state hover:border-ui-primary hover:bg-ui-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-ui-primary">
                                     <span class="min-w-0 flex-1 space-y-1.5">
                                         {{-- Qué es y para qué se usa --}}
@@ -244,16 +261,24 @@
                                         {{-- Lo que se escribe: fuente mono en su caja --}}
                                         <code class="block w-fit max-w-full whitespace-pre-wrap break-words rounded-ui-xs border border-ui-border bg-ui-background px-2 py-1 font-ui-mono text-ui-mono-sm text-ui-on-surface">{{ $codigo }}</code>
                                     </span>
-                                    <i class="flex-none self-start text-base transition-colors duration-ui-state" aria-hidden="true"
-                                        x-bind:class="copiado === {{ $i }} ? 'ri-check-line text-ui-success' : 'ri-file-copy-line text-ui-on-surface-muted group-hover:text-ui-primary-text'"></i>
+                                    <span class="flex flex-none items-center gap-1 self-start">
+                                        <span x-show="copiado === {{ $i }}" x-cloak class="text-ui-label-md text-ui-on-success-soft">Copiado</span>
+                                        <i class="text-base transition-colors duration-ui-state" aria-hidden="true"
+                                            x-bind:class="copiado === {{ $i }} ? 'ri-check-line text-ui-success' : (fallo === {{ $i }} ? 'ri-error-warning-line text-ui-error' : 'ri-file-copy-line text-ui-on-surface-muted group-hover:text-ui-primary-text')"></i>
+                                    </span>
+                                    <span id="atajo-{{ $i }}-estado" class="sr-only">Copiar al portapapeles</span>
                                 </button>
+                                <p x-show="fallo === {{ $i }}" x-cloak class="mt-1 flex items-start gap-1.5 text-ui-body-sm text-ui-error">
+                                    <i class="ri-error-warning-line mt-0.5" aria-hidden="true"></i>
+                                    No se pudo copiar. Selecciona el texto del ejemplo y usa Ctrl + C.
+                                </p>
                             </li>
                         @endforeach
                     </ul>
                 </section>
 
                 {{-- La guía, con el mismo motor del documento: los ejemplos se ven como quedarán --}}
-                <div x-show="actual !== '__atajos' || buscar.trim() !== ''" class="documento [&_pre]:whitespace-pre-wrap [&_pre]:break-words" x-ref="documento">
+                <div x-show="actual !== '__atajos' || buscar.trim() !== ''" class="documento guia-escritura [&_pre]:whitespace-pre-wrap [&_pre]:break-words" x-ref="documento">
                     {!! $html !!}
                 </div>
 

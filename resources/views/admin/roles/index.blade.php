@@ -1,4 +1,4 @@
-<x-admin-layout title="Roles y permisos | {{ config('app.name') }}" :breadcrumbs="[
+<x-admin-layout title="Roles y permisos" :breadcrumbs="[
     ['name' => 'Usuarios', 'href' => route('admin.users.index')],
     ['name' => 'Roles y permisos'],
 ]">

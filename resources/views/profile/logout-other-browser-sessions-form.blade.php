@@ -1,98 +1,99 @@
-<x-action-section>
-    <x-slot name="title">
-        {{ __('Browser Sessions') }}
-    </x-slot>
+{{--
+    Perfil · Sesiones del navegador (fase 6.7.6, Editorial Sand).
+    Mismo componente de Jetstream (LogoutOtherBrowserSessionsForm): la lista
+    sale de la tabla de sesiones (solo con SESSION_DRIVER=database), con el
+    sistema, el navegador, la IP y la última actividad que Jetstream ya
+    calcula; nada se consulta fuera. Cerrar las demás sesiones sigue pidiendo
+    la contraseña en el modal (confirmLogout → logoutOtherBrowserSessions).
+--}}
+<x-perfil.tarjeta titulo="Sesiones del navegador" icono="ri-macbook-line"
+    descripcion="Dónde tienes la sesión abierta. Si no reconoces alguna, ciérralas y cambia tu contraseña.">
 
-    <x-slot name="description">
-        {{ __('Manage and log out your active sessions on other browsers and devices.') }}
-    </x-slot>
+    <p class="max-w-prose text-ui-body-sm text-ui-on-surface-muted">
+        Puedes cerrar la sesión en todos tus otros navegadores y dispositivos. La lista muestra tus sesiones recientes y puede no ser completa.
+    </p>
 
-    <x-slot name="content">
-        <div class="max-w-xl text-sm text-gray-600">
-            {{ __('If necessary, you may log out of all of your other browser sessions across all of your devices. Some of your recent sessions are listed below; however, this list may not be exhaustive. If you feel your account has been compromised, you should also update your password.') }}
-        </div>
-
-        @if (count($this->sessions) > 0)
-            <div class="mt-5 space-y-6">
-                <!-- Other Browser Sessions -->
-                @foreach ($this->sessions as $session)
-                    <div class="flex items-center">
-                        <div>
-                            @if ($session->agent->isDesktop())
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8 text-gray-500">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
-                                </svg>
-                            @else
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8 text-gray-500">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
-                                </svg>
-                            @endif
-                        </div>
-
-                        <div class="ms-3">
-                            <div class="text-sm text-gray-600">
-                                {{ $session->agent->platform() ? $session->agent->platform() : __('Unknown') }} - {{ $session->agent->browser() ? $session->agent->browser() : __('Unknown') }}
-                            </div>
-
-                            <div>
-                                <div class="text-xs text-gray-500">
-                                    {{ $session->ip_address }},
-
-                                    @if ($session->is_current_device)
-                                        <span class="text-green-500 font-semibold">{{ __('This device') }}</span>
-                                    @else
-                                        {{ __('Last active') }} {{ $session->last_active }}
-                                    @endif
-                                </div>
+    @if (count($this->sessions) > 0)
+        <ul class="ui-tarjeta-interior divide-y divide-ui-border" aria-label="Sesiones abiertas" data-sesiones="{{ count($this->sessions) }}">
+            @foreach ($this->sessions as $session)
+                @php
+                    $sistema = $session->agent->platform() ?: __('Unknown');
+                    $navegador = $session->agent->browser() ?: __('Unknown');
+                @endphp
+                <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 p-3 sm:p-4" @if ($session->is_current_device) data-sesion-actual @endif>
+                    <div class="flex min-w-0 items-center gap-3">
+                        <span class="flex h-10 w-10 flex-none items-center justify-center rounded-ui-sm border border-ui-border bg-ui-surface {{ $session->is_current_device ? 'text-ui-on-surface' : 'text-ui-on-surface-muted' }}" aria-hidden="true">
+                            <i class="{{ $session->agent->isDesktop() ? 'ri-computer-line' : 'ri-smartphone-line' }} text-xl"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-ui-title-sm text-ui-on-surface [overflow-wrap:anywhere]">
+                                {{ $sistema }} · {{ $navegador }}
+                                <span class="sr-only">({{ $session->agent->isDesktop() ? 'computadora' : 'teléfono o tableta' }})</span>
+                            </p>
+                            <div class="mt-0.5 flex flex-wrap items-center gap-2">
+                                <span class="font-ui-mono text-ui-mono-sm tabular-nums text-ui-on-surface-muted">{{ $session->ip_address }}</span>
+                                @if ($session->is_current_device)
+                                    <span class="ui-insignia ui-insignia-exito"><i class="ri-checkbox-circle-line" aria-hidden="true"></i> Este dispositivo</span>
+                                @endif
                             </div>
                         </div>
                     </div>
-                @endforeach
-            </div>
-        @endif
+                    <span class="text-ui-body-sm text-ui-on-surface-muted">
+                        @if ($session->is_current_device)
+                            Activa ahora
+                        @else
+                            Última actividad: {{ $session->last_active }}
+                        @endif
+                    </span>
+                </li>
+            @endforeach
+        </ul>
+    @else
+        <p class="ui-tarjeta-interior ui-vacio" data-sesiones="0">
+            No hay sesiones registradas para mostrar.
+        </p>
+    @endif
 
-        <div class="flex items-center mt-5">
-            <x-button wire:click="confirmLogout" wire:loading.attr="disabled">
-                {{ __('Log Out Other Browser Sessions') }}
-            </x-button>
-
-            <x-action-message class="ms-3" on="loggedOut">
-                {{ __('Done.') }}
+    <x-slot name="pie">
+        <div class="flex min-h-6 flex-wrap items-center gap-2">
+            <p class="flex items-center gap-1.5 text-ui-body-sm text-ui-on-surface-muted">
+                <i class="ri-lock-line" aria-hidden="true"></i> Se pedirá tu contraseña para confirmar.
+            </p>
+            <x-action-message on="loggedOut" class="ui-insignia ui-insignia-exito" role="status">
+                <i class="ri-check-line" aria-hidden="true"></i> Se cerraron las demás sesiones
             </x-action-message>
         </div>
 
-        <!-- Log Out Other Devices Confirmation Modal -->
-        <x-dialog-modal wire:model.live="confirmingLogout">
-            <x-slot name="title">
-                {{ __('Log Out Other Browser Sessions') }}
-            </x-slot>
-
-            <x-slot name="content">
-                {{ __('Please enter your password to confirm you would like to log out of your other browser sessions across all of your devices.') }}
-
-                <div class="mt-4" x-data="{}" x-on:confirming-logout-other-browser-sessions.window="setTimeout(() => $refs.password.focus(), 250)">
-                    <x-input type="password" class="mt-1 block w-3/4"
-                                autocomplete="current-password"
-                                placeholder="{{ __('Password') }}"
-                                x-ref="password"
-                                wire:model="password"
-                                wire:keydown.enter="logoutOtherBrowserSessions" />
-
-                    <x-input-error for="password" class="mt-2" />
-                </div>
-            </x-slot>
-
-            <x-slot name="footer">
-                <x-secondary-button wire:click="$toggle('confirmingLogout')" wire:loading.attr="disabled">
-                    {{ __('Cancel') }}
-                </x-secondary-button>
-
-                <x-button class="ms-3"
-                            wire:click="logoutOtherBrowserSessions"
-                            wire:loading.attr="disabled">
-                    {{ __('Log Out Other Browser Sessions') }}
-                </x-button>
-            </x-slot>
-        </x-dialog-modal>
+        <x-button type="button" variante="primario" icono="ri-logout-circle-r-line" wire:click="confirmLogout" wire:loading.attr="disabled">
+            Cerrar las demás sesiones
+        </x-button>
     </x-slot>
-</x-action-section>
+
+    {{-- Confirmación con contraseña --}}
+    <x-dialog-modal wire:model.live="confirmingLogout" maxWidth="md">
+        <x-slot name="title">Cerrar las demás sesiones</x-slot>
+
+        <x-slot name="content">
+            <p>Escribe tu contraseña para cerrar la sesión en todos tus otros navegadores y dispositivos. Esta sesión sigue abierta.</p>
+
+            <div class="mt-4" x-data="{}" x-on:confirming-logout-other-browser-sessions.window="setTimeout(() => $refs.password.focus(), 250)">
+                <x-acceso.campo nombre="password" id="contrasena-cerrar-sesiones" etiqueta="Contraseña" contrasena :requerido="false"
+                    icono="ri-lock-line" autocomplete="current-password"
+                    x-ref="password"
+                    wire:model="password"
+                    wire:keydown.enter="logoutOtherBrowserSessions" />
+            </div>
+        </x-slot>
+
+        <x-slot name="footer">
+            <x-button type="button" variante="secundario" wire:click="$toggle('confirmingLogout')" wire:loading.attr="disabled">
+                Cancelar
+            </x-button>
+
+            <x-button type="button" variante="primario" icono="ri-logout-circle-r-line" cargando="logoutOtherBrowserSessions"
+                wire:click="logoutOtherBrowserSessions" wire:loading.attr="disabled">
+                Cerrar las demás sesiones
+            </x-button>
+        </x-slot>
+    </x-dialog-modal>
+</x-perfil.tarjeta>

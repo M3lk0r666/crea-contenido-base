@@ -54,7 +54,7 @@ class DesdeWord extends Component
     {
         return [
             'clientId' => ['required', 'exists:clients,id'],
-            'archivo' => ['required', 'file', 'max:61440'],
+            'archivo' => ['required', 'file', 'max:61440', new \App\Rules\ContenidoReal(['docx'])],
             'creadores' => ['array'],
             'creadores.*' => ['exists:users,id'],
         ];
@@ -109,7 +109,28 @@ class DesdeWord extends Component
             return;
         }
 
+        // Que por dentro sea un .docx de verdad y no una bomba de compresión (6.6.6.1).
+        if ($motivo = (new \App\Rules\ContenidoReal(['docx']))->motivo((string) $this->archivo->getRealPath(), 'docx')) {
+            $this->error = $motivo;
+            $this->archivo = null;
+
+            return;
+        }
+
         $this->revisar();
+    }
+
+    /**
+     * Livewire rechazó el archivo antes de llegar aquí (extensión o tamaño;
+     * 6.6.6.1). Mismo aviso que para un archivo que no es .docx.
+     */
+    public function subidaRechazada(): void
+    {
+        $this->resetErrorBag('archivo');
+        $this->archivo = null;
+        $this->revision = null;
+        $this->error = 'Solo se pueden importar documentos .docx de hasta 12 MB. Si tu archivo es .doc, '
+            .'ábrelo en Word y guárdalo como .docx.';
     }
 
     public function revisar(): void
@@ -119,7 +140,7 @@ class DesdeWord extends Component
         }
 
         try {
-            $revision = app(ValidadorDeWord::class)->revisar($this->archivo->getRealPath());
+            $revision = app(ValidadorDeWord::class)->revisar($this->archivo->getRealPath(), $this->nombreDelArchivo());
         } catch (Throwable $e) {
             $this->error = $e->getMessage();
             $this->revision = null;
@@ -167,13 +188,16 @@ class DesdeWord extends Component
             .'-'.now()->format('Ymd-His'));
 
         try {
-            app(ConvertidorDeWord::class)->convertir($this->archivo->getRealPath(), $carpeta);
+            app(ConvertidorDeWord::class)->convertir($this->archivo->getRealPath(), $carpeta, $this->nombreDelArchivo());
 
+            // Siempre un proyecto nuevo, como dice la pantalla: con un identificador
+            // libre para ese cliente, nunca encima de uno que ya existe (T-41).
             $importado = app(ImportadorDeCarpeta::class)->importar(
                 $carpeta,
                 $cliente,
                 auth()->id(),
                 $this->creadores,
+                Project::slugUnico($this->revision['titulo'] ?: 'guia', $cliente->id),
             );
         } catch (Throwable $e) {
             $this->error = 'No se pudo importar: '.$e->getMessage();
@@ -198,6 +222,23 @@ class DesdeWord extends Component
             'Guía importada',
             $proyecto->name.': '.$importado['paginas'].' páginas y '.$importado['medios'].' archivos.'
         );
+    }
+
+    /**
+     * El nombre original del documento, sin extensión, para cuando no trae
+     * estilo «Título» (T-41). Es un dato del navegador: solo se usa como
+     * texto (título del proyecto y de su sección); los identificadores salen
+     * de él con Str::slug y la carpeta física nunca lo usa tal cual.
+     */
+    private function nombreDelArchivo(): string
+    {
+        $nombre = pathinfo((string) $this->archivo?->getClientOriginalName(), PATHINFO_FILENAME);
+
+        // Sin caracteres de control ni los que no van en un nombre; espacios simples.
+        $nombre = preg_replace('/[\x00-\x1F\x7F\/\\\\:*?"<>|]+/u', ' ', $nombre) ?? '';
+        $nombre = trim(preg_replace('/\s+/u', ' ', $nombre) ?? '');
+
+        return Str::limit($nombre, 120, '') ?: 'Guía importada';
     }
 
     public function render()

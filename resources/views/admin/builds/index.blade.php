@@ -13,7 +13,7 @@
         ->orderByDesc('updated_at')->get(['id', 'name', 'client_id'])
         ->filter(fn ($proyecto) => $usuario->can('build', $proyecto))->values();
 @endphp
-<x-admin-layout title="Construcciones | {{ config('app.name') }}" :breadcrumbs="[['name' => 'Construcciones']]">
+<x-admin-layout title="Construcciones" :breadcrumbs="[['name' => 'Construcciones']]">
     <div class="min-w-0 space-y-6">
         {{-- Encabezado de módulo: título headline-lg (R-36), conteo y acción --}}
         <header class="flex flex-col justify-between gap-4 md:flex-row md:items-end">

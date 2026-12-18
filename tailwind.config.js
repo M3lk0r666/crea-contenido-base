@@ -45,6 +45,11 @@ export default {
 
     theme: {
         extend: {
+            /*
+             * Fase 7.0 (T-15): «3xl» = 2200 px, pantallas anchas y 4K (3840 a 100 %,
+             * 2560 a 150 %). Se usa pantalla por pantalla, nunca como ancho máximo global.
+             */
+            screens: { '3xl': '2200px' },
             colors: {
                 ...rampas,
                 // El anillo de foco de WireUI se separa con este color.

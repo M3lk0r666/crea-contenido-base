@@ -68,6 +68,8 @@ trait EstiloDeTabla
                 'default-colors' => false,
                 'default-styling' => false,
                 'class' => 'ui-control',
+                // Fase 7.0 (accesibilidad): el selector no tenía nombre accesible.
+                'aria-label' => 'Filas por página',
             ])
             ->setSortingPillsItemAttributes(self::SIN_DEFAULTS + [
                 'class' => 'inline-flex h-6 items-center gap-1 rounded-ui-xs bg-ui-primary-soft px-2 text-ui-label-md text-ui-on-primary-soft',

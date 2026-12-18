@@ -1,11 +1,10 @@
 {{--
     Botón del portal.
 
-    Sin «variante» es el botón de Jetstream de siempre (lo usan las pantallas
-    de acceso y de perfil, que todavía no se rediseñan): mismo aspecto y mismo
-    type="submit" por omisión.
+    Botón de Editorial Sand (fase 6.3.3, DESIGN_SYSTEM §8.1). Sin «variante» es
+    el primario (fase 7.0: antes era el botón índigo de Jetstream, que ya solo
+    usaban vistas de funciones apagadas: registro, verificación de correo y API).
 
-    Con «variante» es el botón de Editorial Sand (fase 6.3.3, DESIGN_SYSTEM §8.1):
         variante   primario | secundario | terciario | destructivo
         compacto   altura chica (paginación, acciones de fila, modales chicos)
         icono      clase de Remix Icon, p. ej. "ri-add-line"
@@ -26,11 +25,6 @@
     'href' => null,
 ])
 
-@if (! $variante)
-<button {{ $attributes->merge(['type' => 'submit', 'class' => 'inline-flex h-11 items-center gap-2 rounded-lg border border-transparent bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm shadow-indigo-200 transition-colors hover:bg-indigo-700 active:bg-indigo-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:opacity-50']) }}>
-    {{ $slot }}
-</button>
-@else
 @php
     // Clases escritas completas: Tailwind no ve las que se arman con variables.
     $claseVariante = match ($variante) {
@@ -68,5 +62,4 @@
 </a>
 @else
 </button>
-@endif
 @endif

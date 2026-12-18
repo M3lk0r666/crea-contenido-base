@@ -33,9 +33,10 @@ class ConvertidorDeWord
     /**
      * @return array{carpeta: string, titulo: string, secciones: int, paginas: int, imagenes: int, descartadas: int, avisos: array<int, string>}
      */
-    public function convertir(string $docx, string $destino): array
+    public function convertir(string $docx, string $destino, ?string $nombreDelArchivo = null): array
     {
-        $revision = $this->validador->revisar($docx);
+        // El nombre del documento solo se usa como título de respaldo (T-41).
+        $revision = $this->validador->revisar($docx, $nombreDelArchivo);
         $bloques = $this->lector->leer($docx);
         $arbol = $this->estructura->armar($bloques, $revision->titulo);
 

@@ -1,0 +1,562 @@
+{
+ "datos": {
+  "medidas-claro-1366": {
+   "indice": [
+    260,
+    147,
+    256,
+    621
+   ],
+   "texto": [
+    516,
+    192,
+    463,
+    454
+   ],
+   "vista": [
+    980,
+    147,
+    386,
+    621
+   ],
+   "barra": [
+    1106,
+    95
+   ],
+   "desbordeX": false
+  },
+  "medidas-claro-1366-plegado": {
+   "indice": [
+    68,
+    119,
+    256,
+    649
+   ],
+   "texto": [
+    324,
+    164,
+    568,
+    502
+   ],
+   "vista": [
+    893,
+    119,
+    473,
+    649
+   ],
+   "barra": [
+    1298,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-claro-1440": {
+   "indice": [
+    260,
+    147,
+    256,
+    753
+   ],
+   "texto": [
+    516,
+    192,
+    503,
+    586
+   ],
+   "vista": [
+    1020,
+    147,
+    420,
+    753
+   ],
+   "barra": [
+    1180,
+    95
+   ],
+   "desbordeX": false
+  },
+  "medidas-claro-1440-plegado": {
+   "indice": [
+    68,
+    119,
+    256,
+    781
+   ],
+   "texto": [
+    324,
+    164,
+    608,
+    634
+   ],
+   "vista": [
+    933,
+    119,
+    507,
+    781
+   ],
+   "barra": [
+    1372,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-claro-1920": {
+   "indice": [
+    260,
+    119,
+    288,
+    961
+   ],
+   "texto": [
+    548,
+    164,
+    748,
+    814
+   ],
+   "vista": [
+    1297,
+    119,
+    623,
+    961
+   ],
+   "barra": [
+    1660,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-claro-1920-plegado": {
+   "indice": [
+    68,
+    119,
+    288,
+    961
+   ],
+   "texto": [
+    356,
+    164,
+    853,
+    814
+   ],
+   "vista": [
+    1210,
+    119,
+    710,
+    961
+   ],
+   "barra": [
+    1852,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-claro-2560": {
+   "indice": [
+    260,
+    119,
+    288,
+    1321
+   ],
+   "texto": [
+    548,
+    164,
+    1097,
+    1174
+   ],
+   "vista": [
+    1646,
+    119,
+    914,
+    1321
+   ],
+   "barra": [
+    2300,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-claro-2560-plegado": {
+   "indice": [
+    68,
+    119,
+    288,
+    1321
+   ],
+   "texto": [
+    356,
+    164,
+    1202,
+    1174
+   ],
+   "vista": [
+    1559,
+    119,
+    1001,
+    1321
+   ],
+   "barra": [
+    2492,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-claro-3840": {
+   "indice": [
+    260,
+    119,
+    288,
+    2041
+   ],
+   "texto": [
+    548,
+    164,
+    1795,
+    1894
+   ],
+   "vista": [
+    2344,
+    119,
+    1496,
+    2041
+   ],
+   "barra": [
+    3580,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-claro-3840-plegado": {
+   "indice": [
+    68,
+    119,
+    288,
+    2041
+   ],
+   "texto": [
+    356,
+    164,
+    1900,
+    1894
+   ],
+   "vista": [
+    2257,
+    119,
+    1583,
+    2041
+   ],
+   "barra": [
+    3772,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-claro-390": {
+   "indice": "oculto",
+   "texto": [
+    0,
+    256,
+    390,
+    448
+   ],
+   "vista": [
+    0,
+    808,
+    390,
+    857
+   ],
+   "barra": [
+    390,
+    159
+   ],
+   "desbordeX": false
+  },
+  "umbral-1279-claro": {
+   "boton": true,
+   "nav": false
+  },
+  "umbral-1280-claro": {
+   "boton": false,
+   "nav": true
+  },
+  "medidas-oscuro-1366": {
+   "indice": [
+    260,
+    147,
+    256,
+    621
+   ],
+   "texto": [
+    516,
+    192,
+    463,
+    454
+   ],
+   "vista": [
+    980,
+    147,
+    386,
+    621
+   ],
+   "barra": [
+    1106,
+    95
+   ],
+   "desbordeX": false
+  },
+  "medidas-oscuro-1366-plegado": {
+   "indice": [
+    68,
+    119,
+    256,
+    649
+   ],
+   "texto": [
+    324,
+    164,
+    568,
+    502
+   ],
+   "vista": [
+    893,
+    119,
+    473,
+    649
+   ],
+   "barra": [
+    1298,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-oscuro-1440": {
+   "indice": [
+    260,
+    147,
+    256,
+    753
+   ],
+   "texto": [
+    516,
+    192,
+    503,
+    586
+   ],
+   "vista": [
+    1020,
+    147,
+    420,
+    753
+   ],
+   "barra": [
+    1180,
+    95
+   ],
+   "desbordeX": false
+  },
+  "medidas-oscuro-1440-plegado": {
+   "indice": [
+    68,
+    119,
+    256,
+    781
+   ],
+   "texto": [
+    324,
+    164,
+    608,
+    634
+   ],
+   "vista": [
+    933,
+    119,
+    507,
+    781
+   ],
+   "barra": [
+    1372,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-oscuro-1920": {
+   "indice": [
+    260,
+    119,
+    288,
+    961
+   ],
+   "texto": [
+    548,
+    164,
+    748,
+    814
+   ],
+   "vista": [
+    1297,
+    119,
+    623,
+    961
+   ],
+   "barra": [
+    1660,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-oscuro-1920-plegado": {
+   "indice": [
+    68,
+    119,
+    288,
+    961
+   ],
+   "texto": [
+    356,
+    164,
+    853,
+    814
+   ],
+   "vista": [
+    1210,
+    119,
+    710,
+    961
+   ],
+   "barra": [
+    1852,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-oscuro-2560": {
+   "indice": [
+    260,
+    119,
+    288,
+    1321
+   ],
+   "texto": [
+    548,
+    164,
+    1097,
+    1174
+   ],
+   "vista": [
+    1646,
+    119,
+    914,
+    1321
+   ],
+   "barra": [
+    2300,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-oscuro-2560-plegado": {
+   "indice": [
+    68,
+    119,
+    288,
+    1321
+   ],
+   "texto": [
+    356,
+    164,
+    1202,
+    1174
+   ],
+   "vista": [
+    1559,
+    119,
+    1001,
+    1321
+   ],
+   "barra": [
+    2492,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-oscuro-3840": {
+   "indice": [
+    260,
+    119,
+    288,
+    2041
+   ],
+   "texto": [
+    548,
+    164,
+    1795,
+    1894
+   ],
+   "vista": [
+    2344,
+    119,
+    1496,
+    2041
+   ],
+   "barra": [
+    3580,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-oscuro-3840-plegado": {
+   "indice": [
+    68,
+    119,
+    288,
+    2041
+   ],
+   "texto": [
+    356,
+    164,
+    1900,
+    1894
+   ],
+   "vista": [
+    2257,
+    119,
+    1583,
+    2041
+   ],
+   "barra": [
+    3772,
+    67
+   ],
+   "desbordeX": false
+  },
+  "medidas-oscuro-390": {
+   "indice": "oculto",
+   "texto": [
+    0,
+    256,
+    390,
+    448
+   ],
+   "vista": [
+    0,
+    808,
+    390,
+    857
+   ],
+   "barra": [
+    390,
+    159
+   ],
+   "desbordeX": false
+  },
+  "umbral-1279-oscuro": {
+   "boton": true,
+   "nav": false
+  },
+  "umbral-1280-oscuro": {
+   "boton": false,
+   "nav": true
+  }
+ },
+ "chk": [],
+ "errores": []
+}

@@ -1,18 +1,28 @@
 {{--
-    Nuevo / editar usuario (diseño «Creador Studio», como el modal de proyecto).
+    Nuevo / editar usuario. Editorial Sand (fase 6.7.1): el mismo marco que
+    los modales de clientes y proyectos (x-studio.modal, x-studio.seccion,
+    x-studio.campo), controles ui-control / ui-check, tarjetas de opción en
+    primary-soft y avisos ui-aviso. Campos, valores, validaciones, métodos de
+    Livewire, invitación y contraseñas, sin cambios.
+
     Sin selectores de WireUI dentro del modal: el rol va en tarjetas y los
     proyectos en una lista de casillas (ver REDISENO-RESTRICCIONES.md).
 --}}
 @php
-    $control = 'w-full rounded-lg border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 transition-shadow focus:border-indigo-600 focus:ring-[3px] focus:ring-indigo-600/15 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100';
     $iconosRol = ['admin' => 'ri-shield-user-line', 'creador' => 'ri-quill-pen-line'];
+    // Tarjeta de opción (rol, invitación): la elegida en primary-soft, como en Proyectos.
+    $tarjetaOpcion = 'flex cursor-pointer items-start gap-3 rounded-ui border p-3.5 transition-colors duration-ui-state has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ui-primary';
+    $tarjetaElegida = 'border-ui-primary bg-ui-primary-soft';
+    $tarjetaLibre = 'border-ui-border bg-ui-surface hover:border-ui-border-strong';
 @endphp
 <div>
     <x-studio.modal wire:model="abierto" ancho="3xl"
         :titulo="$userId ? 'Editar usuario' : 'Nuevo usuario'"
-        :subtitulo="$userId
+        :subtitulo="$protegida
+            ? 'Cuenta protegida: aquí solo cambian el nombre y el correo.'
+            : ($userId
             ? 'Los cambios de rol y de proyectos se aplican de inmediato.'
-            : 'Quién entra al portal y qué puede ver. El registro público está cerrado: las cuentas se crean aquí.'">
+            : 'Quién entra al portal y qué puede ver. El registro público está cerrado: las cuentas se crean aquí.')">
 
         <div class="space-y-8">
             <x-studio.seccion letra="A" titulo="La cuenta" descripcion="Con estos datos inicia sesión.">
@@ -24,122 +34,143 @@
 
                 {{-- Al dar de alta, lo normal es invitar: la persona elige su propia contraseña. --}}
                 @if (! $userId)
-                    <label class="flex cursor-pointer items-start gap-3 rounded-lg border-[1.5px] border-slate-200 p-3.5 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800/60">
-                        <input type="checkbox" wire:model.live="invitar"
-                            class="mt-0.5 h-4 w-4 rounded border-[1.5px] border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                    <label @class([$tarjetaOpcion, $invitar ? $tarjetaElegida : $tarjetaLibre])>
+                        <input type="checkbox" wire:model.live="invitar" class="ui-check mt-0.5">
                         <span class="min-w-0">
-                            <span class="block text-[13px] font-medium text-slate-900 dark:text-slate-100">Enviar invitación por correo</span>
-                            <span class="block text-xs text-slate-500 dark:text-slate-400">
+                            <span class="block text-ui-label-lg text-ui-on-surface">Enviar invitación por correo</span>
+                            <span class="block text-ui-body-sm text-ui-on-surface-muted">
                                 Recibe un enlace para elegir su contraseña. Nadie más la conoce, ni siquiera tú.
                             </span>
                         </span>
                     </label>
                 @endif
 
+                {{-- La cuenta Super Admin cambia su contraseña en Perfil, no aquí (fase 6.7.1.1). --}}
+                @if (! $protegida)
                 <div @if (! $userId && $invitar) class="hidden" @endif>
-                <x-studio.campo etiqueta="Contraseña" modelo="password" :requerido="! $userId && ! $invitar"
-                    :ayuda="$userId ? 'Escríbela solo si quieres asignarle una nueva.' : 'Mínimo 8 caracteres. Compártela por un medio seguro.'">
+                <x-studio.campo etiqueta="Contraseña" modelo="password" id="campo-password" :requerido="! $userId && ! $invitar"
+                    :ayuda="match (true) {
+                        ! $userId => 'Mínimo 8 caracteres. Es provisional: al entrar se le pedirá elegir la suya.',
+                        $userId === auth()->id() => 'Escríbela solo si quieres cambiar la tuya.',
+                        default => 'Escríbela solo si quieres asignarle una nueva. Será provisional: al entrar se le pedirá elegir la suya.',
+                    }">
                     <div class="relative" x-data="{ ver: false }">
-                        <i class="ri-lock-line pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <i class="ri-lock-line pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-base text-ui-on-surface-muted" aria-hidden="true"></i>
                         <input x-bind:type="ver ? 'text' : 'password'" type="password" wire:model="password" autocomplete="new-password"
+                            id="campo-password"
                             placeholder="{{ $userId ? 'Dejar vacío para no cambiarla' : 'Mínimo 8 caracteres' }}"
-                            class="{{ $control }} h-11 pl-10 pr-11 @error('password') !border-red-500 @enderror">
-                        <button type="button" x-on:click="ver = ! ver" x-bind:title="ver ? 'Ocultar contraseña' : 'Mostrar contraseña'"
-                            class="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200">
-                            <span class="sr-only">Mostrar u ocultar contraseña</span>
-                            <i class="text-base" x-bind:class="ver ? 'ri-eye-off-line' : 'ri-eye-line'"></i>
+                            @error('password') aria-invalid="true" aria-describedby="campo-password-error" @enderror
+                            class="ui-control ui-control-con-icono pr-11">
+                        <button type="button" x-on:click="ver = ! ver" aria-controls="campo-password"
+                            x-bind:aria-pressed="ver ? 'true' : 'false'"
+                            data-tip="Mostrar contraseña" x-bind:data-tip="ver ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                            class="ui-accion absolute right-1 top-1/2 -translate-y-1/2">
+                            <span class="sr-only" x-text="ver ? 'Ocultar contraseña' : 'Mostrar contraseña'">Mostrar contraseña</span>
+                            <i class="text-base" aria-hidden="true" x-bind:class="ver ? 'ri-eye-off-line' : 'ri-eye-line'"></i>
                         </button>
                     </div>
                 </x-studio.campo>
                 </div>
+                @endif
             </x-studio.seccion>
 
-            <x-studio.seccion letra="B" titulo="Qué puede hacer">
+            @if ($protegida)
+            <x-studio.seccion letra="B" titulo="Qué puede hacer"
+                descripcion="El rol decide qué partes del portal ve y qué puede cambiar.">
+                <div class="ui-aviso ui-aviso-info" role="note">
+                    <i class="ri-shield-star-line" aria-hidden="true"></i>
+                    <div class="space-y-1">
+                        <p class="font-medium">Cuenta protegida del sistema.</p>
+                        <p>El rol {{ App\Support\CuentaProtegida::NOMBRE }} no puede modificarse ni eliminarse desde el portal. Tiene acceso a toda la administración.</p>
+                        <p>La contraseña se cambia desde Perfil.</p>
+                    </div>
+                </div>
+            </x-studio.seccion>
+            @else
+            <x-studio.seccion letra="B" titulo="Qué puede hacer"
+                descripcion="El rol decide qué partes del portal ve y qué puede cambiar.">
                 <div class="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Rol">
                     @foreach ($roles as $opcion)
-                        <label wire:key="rol-{{ $opcion['id'] }}" @class([
-                            'flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-indigo-500',
-                            'border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-500/10' => $rol === $opcion['id'],
-                            'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600' => $rol !== $opcion['id'],
-                        ])>
+                        <label wire:key="rol-{{ $opcion['id'] }}" @class([$tarjetaOpcion, $rol === $opcion['id'] ? $tarjetaElegida : $tarjetaLibre])>
                             <input type="radio" value="{{ $opcion['id'] }}" wire:model.live="rol" class="sr-only">
                             <span @class([
-                                'flex h-9 w-9 flex-none items-center justify-center rounded-lg',
-                                'bg-indigo-600 text-white' => $rol === $opcion['id'],
-                                'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400' => $rol !== $opcion['id'],
-                            ])>
-                                <i class="{{ $iconosRol[$opcion['id']] ?? 'ri-user-line' }} text-lg"></i>
+                                'flex h-9 w-9 flex-none items-center justify-center rounded-ui',
+                                'bg-ui-primary text-ui-on-primary' => $rol === $opcion['id'],
+                                'bg-ui-surface-secondary text-ui-on-surface-muted' => $rol !== $opcion['id'],
+                            ]) aria-hidden="true">
+                                <i class="{{ $iconosRol[$opcion['id']] ?? 'ri-user-settings-line' }} text-lg"></i>
                             </span>
-                            <span class="min-w-0">
-                                <span class="block text-[13px] font-semibold text-slate-900 dark:text-slate-100">{{ $opcion['name'] }}</span>
-                                <span class="block text-xs text-slate-500 dark:text-slate-400">{{ $opcion['description'] }}</span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-ui-label-lg text-ui-on-surface">{{ $opcion['name'] }}</span>
+                                <span class="block text-ui-body-sm text-ui-on-surface-muted">{{ $opcion['description'] }}</span>
                             </span>
+                            @if ($rol === $opcion['id'])
+                                <i class="ri-checkbox-circle-fill flex-none text-lg text-ui-primary-text" aria-hidden="true"></i>
+                            @endif
                         </label>
                     @endforeach
                 </div>
-                @error('rol') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
+                @error('rol') <p class="ui-error">{{ $message }}</p> @enderror
             </x-studio.seccion>
 
             <x-studio.seccion letra="C" titulo="Proyectos asignados"
-                :descripcion="$rol === 'admin' ? null : 'Solo verá y editará el contenido de los proyectos que marques.'">
+                :descripcion="$rol === 'admin' ? null : 'Marca los proyectos de los que está a cargo: recibirá sus avisos. No limita lo que ve; eso lo deciden los permisos de su rol.'">
                 @if ($rol === 'admin')
-                    <div class="flex items-start gap-3 rounded-lg border border-indigo-100 bg-indigo-50/70 px-4 py-3 text-[13px] text-slate-700 dark:border-indigo-500/20 dark:bg-indigo-500/10 dark:text-slate-300">
-                        <i class="ri-information-line mt-0.5 text-base text-indigo-600 dark:text-indigo-300"></i>
-                        <p>Un administrador tiene acceso a todos los clientes y proyectos. No hace falta asignarle ninguno.</p>
+                    <div class="ui-aviso ui-aviso-info">
+                        <i class="ri-information-line" aria-hidden="true"></i>
+                        <p>Un administrador tiene acceso a todos los clientes y proyectos y recibe los avisos de todos. No hace falta asignarle ninguno.</p>
                     </div>
                 @else
                     <div x-data="{ filtro: '' }" class="space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             @if (count($listaProyectos) > 6)
                                 <div class="relative min-w-0 flex-1 sm:max-w-xs">
-                                    <i class="ri-search-line pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                    <i class="ri-search-line pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-base text-ui-on-surface-muted" aria-hidden="true"></i>
                                     <input type="search" x-model="filtro" placeholder="Buscar proyecto o cliente…" aria-label="Buscar proyecto"
-                                        class="{{ $control }} h-9 pl-9 pr-3">
+                                        class="ui-control ui-control-con-icono ui-control-buscador">
                                 </div>
                             @endif
-                            <span class="inline-flex h-6 items-center rounded-full bg-slate-100 px-2.5 text-xs font-medium tabular-nums text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                            <span class="ui-insignia tabular-nums" role="status">
                                 {{ count($proyectos) }} de {{ count($listaProyectos) }} {{ count($proyectos) === 1 ? 'elegido' : 'elegidos' }}
                             </span>
                         </div>
 
-                        <div class="max-h-64 divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200 dark:divide-slate-800 dark:border-slate-700">
+                        <div class="barra-discreta max-h-64 divide-y divide-ui-border overflow-y-auto rounded-ui border border-ui-border"
+                            role="group" aria-label="Proyectos asignados">
                             @forelse ($listaProyectos as $proyecto)
                                 <label wire:key="proyecto-{{ $proyecto['id'] }}"
                                     x-show="filtro === '' || @js(Str::lower(Str::ascii($proyecto['name'].' '.$proyecto['description']))).includes(filtro.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''))"
-                                    class="flex cursor-pointer items-center gap-3 px-3.5 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/60">
-                                    <input type="checkbox" wire:model.live="proyectos" value="{{ $proyecto['id'] }}"
-                                        class="h-4 w-4 rounded border-[1.5px] border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                    @class([
+                                        'flex cursor-pointer items-center gap-3 px-3.5 py-2.5 transition-colors duration-ui-state hover:bg-ui-surface-secondary',
+                                        'bg-ui-primary-soft/60' => in_array($proyecto['id'], $proyectos),
+                                    ])>
+                                    <input type="checkbox" wire:model.live="proyectos" value="{{ $proyecto['id'] }}" class="ui-check">
                                     <span class="min-w-0">
-                                        <span class="block truncate text-[13px] font-medium text-slate-900 dark:text-slate-100">{{ $proyecto['name'] }}</span>
-                                        <span class="block truncate text-xs text-slate-500 dark:text-slate-400">{{ $proyecto['description'] }}</span>
+                                        <span class="block truncate text-ui-label-lg text-ui-on-surface">{{ $proyecto['name'] }}</span>
+                                        <span class="block truncate text-ui-body-sm text-ui-on-surface-muted">{{ $proyecto['description'] }}</span>
                                     </span>
                                 </label>
                             @empty
-                                <p class="px-3.5 py-6 text-center text-xs text-slate-500">Todavía no hay proyectos para asignar.</p>
+                                <p class="ui-vacio">Todavía no hay proyectos para asignar.</p>
                             @endforelse
                         </div>
-                        @error('proyectos') <p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
+                        @error('proyectos') <p class="ui-error">{{ $message }}</p> @enderror
                     </div>
                 @endif
             </x-studio.seccion>
+            @endif
         </div>
 
         <x-slot name="pie">
-            <p class="mr-auto text-[13px] text-red-600 dark:text-red-400">
+            <p class="ui-error mr-auto" role="status">
                 @if ($errors->any())
-                    <i class="ri-error-warning-line"></i> Revisa lo marcado en rojo.
+                    <i class="ri-error-warning-line" aria-hidden="true"></i> Revisa lo marcado en rojo.
                 @endif
             </p>
-            <button type="button" x-on:click="close"
-                class="inline-flex h-10 items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
-                Cancelar
-            </button>
-            <button type="button" wire:click="guardar" wire:loading.attr="disabled" wire:target="guardar"
-                class="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:opacity-60 dark:focus-visible:ring-offset-slate-900">
-                <i class="ri-loader-4-line animate-spin" wire:loading wire:target="guardar"></i>
-                <i class="ri-check-line" wire:loading.remove wire:target="guardar"></i>
-                {{ $userId ? 'Guardar cambios' : 'Crear usuario' }}
-            </button>
+            <x-button type="button" variante="secundario" etiqueta="Cancelar" x-on:click="close" />
+            <x-button type="button" variante="primario" icono="ri-check-line" cargando="guardar"
+                :etiqueta="$userId ? 'Guardar cambios' : 'Crear usuario'"
+                wire:click="guardar" wire:loading.attr="disabled" wire:target="guardar" />
         </x-slot>
     </x-studio.modal>
 </div>

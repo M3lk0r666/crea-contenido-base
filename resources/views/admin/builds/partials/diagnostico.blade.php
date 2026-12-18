@@ -9,11 +9,11 @@
         <i class="ri-loader-4-line animate-spin" aria-hidden="true"></i> {{ $build->status->label() }}
     </span>
 @elseif ($build->status === App\Enums\BuildStatus::Fallida)
-    <span class="ui-insignia ui-insignia-error" title="{{ $build->error }}">
+    <span class="ui-insignia ui-insignia-error" data-tip="{{ $build->error }}">
         <i class="ri-close-circle-line" aria-hidden="true"></i> Falló
     </span>
 @elseif ($avisos)
-    <span class="ui-insignia ui-insignia-aviso" title="{{ Str::limit(implode(' · ', $build->avisos()), 400) }}">
+    <span class="ui-insignia ui-insignia-aviso" data-tip="{{ Str::limit(implode(' · ', $build->avisos()), 400) }}">
         <i class="ri-alert-line" aria-hidden="true"></i> {{ $avisos }} {{ $avisos === 1 ? 'aviso' : 'avisos' }}
     </span>
 @else

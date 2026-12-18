@@ -36,7 +36,7 @@
                         <i class="{{ $pestana['icono'] }}" aria-hidden="true"></i>
                         {{ $pestana['nombre'] }}
                         @if ($conError)
-                            <span class="h-1.5 w-1.5 rounded-full bg-ui-error" title="Hay algo que revisar aquí"></span>
+                            <span class="h-1.5 w-1.5 rounded-full bg-ui-error" data-tip="Hay algo que revisar aquí" role="img" aria-label="Hay algo que revisar aquí"></span>
                             <span class="sr-only">(hay algo que revisar)</span>
                         @endif
                     </button>

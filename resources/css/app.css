@@ -11,8 +11,17 @@
 /* Estilos del documento entregado: vista previa y archivo final */
 @import "../deliverable/contenido.css";
 
-/* Modo oscuro para las vistas que todavía no se rediseñan (ver el archivo) */
-@import "./oscuro-puente.css";
+/*
+ * Modo oscuro: lo que sigue vigente del antiguo oscuro-puente.css (retirado en la 7.0).
+ * El resto del puente traducía colores fijos de vistas sin rediseñar; desde la 7.0 ninguna vista
+ * activa los usa (sonda70: 46 estados del portal, sin cambios visibles al quitarlo).
+ * Van aquí, antes de @tailwind, en el mismo lugar de la cascada que tenía el puente.
+ */
+/* El navegador dibuja barras de desplazamiento y controles nativos en oscuro */
+.dark { color-scheme: dark; }
+/* La vista previa del documento conserva su aspecto de papel (R-60; los entregables no cargan esta hoja) */
+.dark .documento { color-scheme: light; background-color: #fff; }
+.dark :where(.documento):not([class*="p-"]) { padding: 1.25rem; border-radius: 0.75rem; }
 
 @tailwind base;
 @tailwind components;
@@ -38,6 +47,12 @@
         --ui-background: 243 240 234;          /* #F3F0EA */
         --ui-on-background: 41 40 36;          /* #292824 */
         --ui-surface: 255 254 252;             /* #FFFEFC */
+        /* Fase 7.0 (T-14): lámina de logotipos, FIJA en los dos temas (no se redefine en .dark).
+           Son tonos de la rampa secondary que ya usaban Welcome, el acceso y Configuración. */
+        --ui-logo-lamina: 250 248 244;         /* #FAF8F4 secondary-50 */
+        --ui-logo-lamina-borde: 234 230 222;   /* #EAE6DE secondary-200 */
+        --ui-logo-lamina-oscura: 33 31 28;     /* #211F1C secondary-900 */
+        --ui-logo-lamina-borde-oscura: 59 55 48; /* #3B3730 secondary-700 */
         --ui-on-surface: 41 40 36;             /* #292824 */
         --ui-on-surface-muted: 99 93 82;       /* #635D52 */
         --ui-surface-secondary: 234 230 222;   /* #EAE6DE */
@@ -150,9 +165,9 @@
      * Opt-in: solo los elementos que llevan .ui-control / .ui-check los
      * usan; los campos sin migrar siguen como estaban.
      *
-     * El prefijo «:is(:root, .dark)» sube la especificidad a (0,2,1), la
-     * misma que la regla de campos de oscuro-puente.css. Como esta hoja
-     * sale después del puente, gana en los dos modos sin tocar el puente.
+     * El prefijo «:is(:root, .dark)» sube la especificidad a (0,2,1): era la
+     * de la regla de campos del puente oscuro (retirado en la 7.0) y se
+     * conserva para que el resultado no cambie.
      * Ninguna regla alcanza a .documento: se exige la clase propia.
      * ================================================================== */
     :is(:root, .dark) :is(:is(input, select, textarea).ui-control, .ui-tabla select) {
@@ -633,12 +648,63 @@
         background-color: rgb(var(--ui-surface-secondary)); color: rgb(var(--ui-on-surface-secondary));
         font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2px;
     }
-    .ui-identidad > img { width: 100%; height: 100%; object-fit: contain; padding: 4px; background-color: rgb(var(--ui-surface)); }
+    /* Fase 7.0 (T-14): el logotipo va sobre la lámina de logotipos (abajo), igual en los dos temas */
+    .ui-identidad > img { width: 100%; height: 100%; object-fit: contain; padding: 4px; background-color: rgb(var(--ui-logo-lamina)); }
+    .ui-identidad[data-fondo-logo="oscuro"] > img { background-color: rgb(var(--ui-logo-lamina-oscura)); }
     .ui-identidad-lg { width: 56px; height: 56px; border-radius: 10px; font-size: 16px; line-height: 20px; }
     .ui-identidad-lg > img { padding: 6px; }
     /* Fase 6.5.3: versión compacta para columnas secundarias de tabla (cliente de un proyecto) */
     .ui-identidad-sm { width: 28px; height: 28px; border-radius: 6px; font-size: 11px; line-height: 14px; }
     .ui-identidad-sm > img { padding: 2px; }
+    /* Fase 6.7.1: personas (Usuarios). Círculo, para no confundirse con el logotipo de un cliente;
+       la foto llena el círculo tal cual (sin relleno ni filtros) y, sin foto, van las iniciales. */
+    .ui-identidad-persona { border-radius: 9999px; }
+    .ui-identidad-persona > img { object-fit: cover; padding: 0; background-color: transparent; }
+
+    /*
+     * Fase 7.0 (T-14): lámina de logotipos institucionales y de clientes.
+     * Fija en claro y en oscuro (secondary-50 / secondary-200, la de Welcome y el
+     * acceso desde la 6.7.4). Un logotipo claro con transparencia pasa solo a la
+     * lámina oscura (secondary-900 / secondary-700): lo decide resources/js/logos.js
+     * mirando la imagen. El logotipo no se toca: sin filtros, recortes ni inversión.
+     */
+    .ui-lamina-logo { border: 1px solid rgb(var(--ui-logo-lamina-borde)); background-color: rgb(var(--ui-logo-lamina)); }
+    .ui-lamina-logo[data-fondo-logo="oscuro"] { border-color: rgb(var(--ui-logo-lamina-borde-oscura)); background-color: rgb(var(--ui-logo-lamina-oscura)); }
+
+    /* Fase 6.7.7 (R-79): marca Doc’s Studio. Símbolo = cuadro primary con el libro
+       abierto (Stitch 00-identidad-visual / 02-app-shell), nombre en Playfair 500 con
+       el apóstrofo en primary. Lo pinta <x-marca>. */
+    .ui-marca { display: inline-flex; min-width: 0; align-items: center; gap: 10px; border-radius: 6px; }
+    .ui-marca:focus { outline: none; }
+    .ui-marca:focus-visible { box-shadow: 0 0 0 2px rgb(var(--ui-primary)); }
+    .ui-marca-simbolo {
+        display: inline-flex; flex: none; align-items: center; justify-content: center;
+        width: 28px; height: 28px; border-radius: 6px;
+        background-color: rgb(var(--ui-primary)); color: rgb(var(--ui-on-primary));
+    }
+    .ui-marca-simbolo > svg { width: 16px; height: 16px; }
+    .ui-marca-simbolo-md { width: 32px; height: 32px; }
+    .ui-marca-simbolo-md > svg { width: 18px; height: 18px; }
+    .ui-marca-nombre {
+        min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        font-family: theme('fontFamily.ui-display'); font-size: 20px; line-height: 28px;
+        font-weight: 500; letter-spacing: -0.2px; color: rgb(var(--ui-on-surface));
+    }
+
+    /* Fase 6.7.6 (T-52): avatar de una persona. Círculo con la foto tal cual o, sin
+       foto, las iniciales en primary-soft (como en Stitch). Lo pinta <x-avatar>. */
+    .ui-avatar {
+        display: inline-flex; flex: none; align-items: center; justify-content: center; overflow: hidden;
+        width: 32px; height: 32px; border: 1px solid rgb(var(--ui-border)); border-radius: 9999px;
+        background-color: rgb(var(--ui-primary-soft)); color: rgb(var(--ui-on-primary-soft));
+        font-size: 12px; line-height: 1; font-weight: 600; letter-spacing: 0.2px; user-select: none;
+    }
+    .ui-avatar > img { width: 100%; height: 100%; object-fit: cover; }
+    .ui-avatar > i { font-size: 1.1em; }
+    .ui-avatar-xs { width: 28px; height: 28px; font-size: 11px; }
+    .ui-avatar-sm { width: 32px; height: 32px; font-size: 12px; }
+    .ui-avatar-md { width: 40px; height: 40px; font-size: 14px; }
+    .ui-avatar-lg { width: 64px; height: 64px; font-size: 22px; letter-spacing: 0.4px; }
 
     /* Pestañas de formulario (§8.8): la activa se marca con aria-selected */
     .ui-pestanas { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid rgb(var(--ui-border)); scrollbar-width: none; }
@@ -728,3 +794,118 @@ tr.rappasoft-striped-row:hover { background-color: rgb(var(--ui-surface-secondar
     background-color: rgb(var(--ui-primary-soft));
     opacity: 0.7;
 }
+
+/*
+ * Editorial Sand · tooltip (fase 6.6.8.1, DESIGN_SYSTEM §8.10).
+ *
+ * Un solo elemento .ui-tip, creado por resources/js/tooltip.js y colgado de
+ * <body>: así no lo recorta ningún overflow ni lo tapa un modal. Fondo
+ * invertido (el texto del tema como fondo y la superficie como texto), Inter
+ * label-md, radio de 6 px y la sombra de los menús. La clase la pone el
+ * JavaScript, así que va fuera de @layer (R-42).
+ */
+.ui-tip {
+    position: fixed;
+    z-index: 100;
+    max-width: min(18rem, calc(100vw - 16px));
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: rgb(var(--ui-on-surface));
+    color: rgb(var(--ui-surface));
+    box-shadow: var(--ui-shadow-overlay);
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    pointer-events: auto;
+    opacity: 0;
+    transition: opacity 120ms ease-out;
+}
+.ui-tip[data-visible] { opacity: 1; }
+.ui-tip[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .ui-tip { transition: none; }
+}
+
+/*
+ * Cómo escribir contenido con Editorial Sand (fase 6.6.8.3, excepción R-60).
+ *
+ * La guía (cajón del editor y página completa) se dibuja con el motor del
+ * documento para que los ejemplos se vean como quedarán, pero es una
+ * herramienta del portal: aquí recibe los colores de Editorial Sand en lugar
+ * de los azules del estilo base. Solo alcanza a .guia-escritura; .documento,
+ * los siete estilos, los entregables y MarkdownRenderer no cambian.
+ *
+ * Igual que un tema de cliente, la guía da valor a las variables que lee
+ * .documento (--primario, --linea…); con eso cambian la barrita de los
+ * títulos, los círculos de los pasos, las viñetas, las tablas y las capturas.
+ * Lo demás (código, notas, contraste en oscuro) se ajusta abajo. Va fuera de
+ * @layer y con una clase más que .documento para ganarle sin !important.
+ */
+.guia-escritura.documento {
+    --primario: rgb(var(--ui-primary));
+    --primario-suave: rgb(var(--ui-primary-soft));
+    --primario-tenue: rgb(var(--ui-background));
+    --secundario: rgb(var(--ui-primary));
+    --secundario-suave: rgb(var(--ui-info-soft));
+    --acento: rgb(var(--ui-primary-text));
+    --tinta: rgb(var(--ui-on-surface));
+    --tinta-2: rgb(var(--ui-on-surface-muted));
+    --tenue: rgb(var(--ui-on-surface-muted));
+    --linea: rgb(var(--ui-border));
+    --fondo: rgb(var(--ui-background));
+    --papel: rgb(var(--ui-surface));
+    color: rgb(var(--ui-on-surface));
+}
+/* En oscuro, .documento es papel blanco (regla de arriba): la guía no lo es. */
+.dark .guia-escritura.documento { color-scheme: dark; background-color: transparent; padding: 0; border-radius: 0; }
+
+/* Números de los pasos: el texto sobre el color de marca, legible en los dos modos */
+.guia-escritura.documento ol > li::before { color: rgb(var(--ui-on-primary)); box-shadow: none; }
+
+/* Código: Editorial Sand en vez de azul. En línea, una caja discreta; en bloque, un panel. */
+.guia-escritura.documento code {
+    background: rgb(var(--ui-surface-secondary));
+    color: rgb(var(--ui-on-surface));
+    border: 1px solid rgb(var(--ui-border));
+    font-family: theme('fontFamily.ui-mono');
+    font-weight: 500;
+}
+.guia-escritura.documento pre {
+    margin: .75rem 0;
+    padding: .7rem .9rem;
+    border: 1px solid rgb(var(--ui-border));
+    border-radius: .5rem;
+    background: rgb(var(--ui-surface-secondary));
+    color: rgb(var(--ui-on-surface));
+    font-size: .85rem;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+.guia-escritura.documento pre code { background: transparent; border: 0; padding: 0; font-size: inherit; color: inherit; }
+
+/* Tablas: cabecera neutra y filas alternas con el fondo del portal */
+.guia-escritura.documento th { background: rgb(var(--ui-surface-secondary)); color: rgb(var(--ui-on-surface-muted)); }
+
+/* Notas: conservan su significado con las rampas de estado del sistema (las mismas del cajón) */
+.guia-escritura .nota { color: rgb(var(--ui-on-surface)); }
+.guia-escritura .nota::before { color: rgb(var(--ui-surface)); }
+.guia-escritura .nota-info { background: rgb(var(--ui-info-soft)); }
+.guia-escritura .nota-info::before { background: rgb(var(--ui-info)); }
+.guia-escritura .nota-recuerda { background: rgb(var(--ui-info-soft)); }
+.guia-escritura .nota-recuerda::before { background: rgb(var(--ui-info)); }
+.guia-escritura .nota-consejo, .guia-escritura .nota-comprobacion { background: rgb(var(--ui-success-soft)); }
+.guia-escritura .nota-consejo::before, .guia-escritura .nota-comprobacion::before { background: rgb(var(--ui-success)); }
+.guia-escritura .nota-advertencia { background: rgb(var(--ui-warning-soft)); }
+.guia-escritura .nota-advertencia::before { background: rgb(var(--ui-warning)); }
+.guia-escritura .nota-pendiente { background: rgb(var(--ui-warning-soft)); box-shadow: inset 0 0 0 1px rgb(var(--ui-warning) / .45); }
+.guia-escritura .nota-pendiente::before { background: rgb(var(--ui-warning)); }
+.guia-escritura .nota-tecnico { background: rgb(var(--ui-surface-secondary)); }
+.guia-escritura .nota-tecnico::before { background: rgb(var(--ui-on-surface-muted)); }
+.guia-escritura .nota-profundizar { background: rgb(var(--ui-primary-soft)); }
+.guia-escritura .nota-profundizar::before { background: rgb(var(--ui-primary)); }
+.guia-escritura .nota-paso-importante { background: rgb(var(--ui-error-soft)); }
+.guia-escritura .nota-paso-importante::before { background: rgb(var(--ui-error)); }

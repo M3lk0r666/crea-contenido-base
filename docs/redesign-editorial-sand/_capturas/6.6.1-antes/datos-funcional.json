@@ -1,0 +1,253 @@
+{
+ "datos": {
+  "estado-inicial": [
+   true,
+   false
+  ],
+  "capturas-abierto": 1,
+  "notas-abierto": 1,
+  "historial-abierto": 1,
+  "datos-abierto": 1,
+  "migas": [
+   [
+    "Creador de Contenidos",
+    "http://127.0.0.1:8124/admin"
+   ],
+   [
+    "Demo S.A. de C.V.",
+    "http://127.0.0.1:8124/admin/clientes/demo"
+   ],
+   [
+    "Desechable 655 · orden",
+    "http://127.0.0.1:8124/admin/proyectos/5"
+   ],
+   [
+    "Contenido",
+    "http://127.0.0.1:8124/admin/proyectos/5/contenido"
+   ]
+  ],
+  "previa-html": "\n                    <!--[if BLOCK]><![endif]-->                        <h2>Paso</h2>\n<p>Texto de A1 p1.</p>\n<figure class=\"pantalla\"><div class=\"pantalla-imagen\"><img src=\"x.png\" alt=\"captura\" data-faltante=\"x.png\"></div><div class=\"pantalla-pasos\"><p>Texto nuevo 661 (b)</p></div></figure>\n\n<h2><strong>pal</strong></h2>\n                    <!--[if ENDBLOCK]><![endif]-->                ",
+  "previa-estilo": {
+   "bg": "rgb(255, 255, 255)",
+   "color": "rgb(19, 27, 46)",
+   "font": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+   "style": "--primario: #FF7F00; --primario-suave: #FFF5EB; --primario-tenue: #FFFAF5; --secundario: #FB983C; --secundario-suave: #FFF5EC; --acento: #A31F36; --acento-suave: #F8EDEF; --fondo: #FFFCF9",
+   "h2": [
+    "rgb(19, 27, 46)",
+    "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "20px",
+    "rgb(228, 230, 239)"
+   ]
+  },
+  "focos-barra": [
+   [
+    "A",
+    "Abre el documento en est",
+    true
+   ],
+   [
+    "BUTTON",
+    "Título, resumen, etiquet",
+    true
+   ],
+   [
+    "BUTTON",
+    "Guardar",
+    true
+   ],
+   [
+    "INPUT",
+    "",
+    true
+   ],
+   [
+    "BUTTON",
+    "1. Sección A\n7",
+    true
+   ],
+   [
+    "BUTTON",
+    "1.1 A1\n3 pág",
+    true
+   ]
+  ]
+ },
+ "chk": [
+  [
+   "apertura: título, publicada y guardado",
+   true,
+   "[True, False]"
+  ],
+  [
+   "escribir: aparece «Sin guardar»",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: cambiar el tema (oscuro)",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: cambiar el tema (claro)",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: plegar el menú",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: desplegar el menú",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: ocultar la vista previa",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: mostrar la vista previa",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: vista previa en celular y computadora",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: abrir y cerrar Cómo escribir",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: Alt + H",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: abrir y cerrar Capturas",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: abrir y cerrar Notas de revisión",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: abrir y cerrar Historial",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: abrir y cerrar Datos de la página",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: cambiar la ventana a 1366×768",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: cambiar la ventana a 390×844",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: cambiar la ventana a 2560×1440",
+   true,
+   ""
+  ],
+  [
+   "texto sin guardar intacto: cambiar la ventana a 1440×900",
+   true,
+   ""
+  ],
+  [
+   "selección del texto conservada tras el historial",
+   true,
+   "[3, 8]"
+  ],
+  [
+   "aviso de salida (árbol): pregunta y al cancelar se queda",
+   true,
+   "['Hay cambios sin guardar en esta página. ¿Salir de todos modos?']"
+  ],
+  [
+   "aviso de salida («Ir a la estructura completa»)",
+   true,
+   "2"
+  ],
+  [
+   "Ctrl+S guarda: vuelve «Guardado»",
+   true,
+   ""
+  ],
+  [
+   "persistencia tras recargar",
+   true,
+   ""
+  ],
+  [
+   "botón Guardar guarda",
+   true,
+   ""
+  ],
+  [
+   "persistencia del botón Guardar",
+   true,
+   ""
+  ],
+  [
+   "herramienta Negritas envuelve la selección",
+   true,
+   ""
+  ],
+  [
+   "herramienta Título antepone «## »",
+   true,
+   ""
+  ],
+  [
+   "vista previa en vivo con el cambio",
+   true,
+   ""
+  ],
+  [
+   "árbol: buscar filtra",
+   true,
+   "2 de 10"
+  ],
+  [
+   "árbol: navegar a otra página (aceptando el aviso)",
+   true,
+   ""
+  ],
+  [
+   "celular: Guardar visible sin desplazar",
+   true,
+   ""
+  ],
+  [
+   "celular: cajón del índice abre",
+   true,
+   ""
+  ],
+  [
+   "celular: el velo cierra el cajón",
+   true,
+   ""
+  ],
+  [
+   "celular: Esc cierra el cajón",
+   true,
+   ""
+  ]
+ ],
+ "errores": []
+}

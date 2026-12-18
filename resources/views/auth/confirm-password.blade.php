@@ -1,28 +1,24 @@
-<x-guest-layout>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
+{{--
+    Confirmar la contraseña antes de una operación protegida (Fortify,
+    middleware password.confirm). Fase 6.7.5: solo presentación; la
+    confirmación sigue siendo del servidor, no un diálogo visual.
+--}}
+<x-guest-layout titulo="Confirmar contraseña">
+    <x-authentication-card titulo="Confirma tu contraseña" icono="ri-shield-keyhole-line"
+        descripcion="Es una zona protegida del portal. Escribe tu contraseña para continuar.">
 
-        <div class="mb-4 text-sm text-gray-600">
-            {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
-        </div>
+        <x-acceso.errores class="mb-5" />
 
-        <x-validation-errors class="mb-4" />
-
-        <form method="POST" action="{{ route('password.confirm') }}">
+        <form method="POST" action="{{ route('password.confirm') }}" class="space-y-5">
             @csrf
 
-            <div>
-                <x-label for="password" value="{{ __('Password') }}" />
-                <x-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="current-password" autofocus />
-            </div>
+            <x-acceso.campo nombre="password" etiqueta="Contraseña" icono="ri-lock-line" contrasena
+                autocomplete="current-password" :autofocus="! $errors->any()" />
 
-            <div class="flex justify-end mt-4">
-                <x-button class="ms-4">
-                    {{ __('Confirm') }}
-                </x-button>
-            </div>
+            <button type="submit" class="ui-btn ui-btn-primario h-11 w-full">
+                <i class="ri-check-line" aria-hidden="true"></i>
+                Confirmar
+            </button>
         </form>
     </x-authentication-card>
 </x-guest-layout>

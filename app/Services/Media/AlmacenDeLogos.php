@@ -24,7 +24,9 @@ class AlmacenDeLogos
 
     public function reglaDeValidacion(): array
     {
-        return ['nullable', 'image', 'mimes:'.implode(',', self::EXTENSIONES), 'max:2048'];
+        // ContenidoReal mira dentro del archivo (6.6.6.1): «image» y «mimes»
+        // dejaban pasar un texto con extensión de imagen.
+        return ['nullable', 'image', 'mimes:'.implode(',', self::EXTENSIONES), 'max:2048', new \App\Rules\ContenidoReal(['imagen'])];
     }
 
     /** Guarda el archivo y devuelve su ruta dentro del disco público. */
@@ -52,6 +54,16 @@ class AlmacenDeLogos
     public function url(?string $ruta): ?string
     {
         return filled($ruta) ? Storage::disk('public')->url($ruta) : null;
+    }
+
+    /**
+     * La URL solo si el archivo sigue en el disco (fase 7.0, T-14): para que
+     * un logotipo borrado a mano no se pinte como imagen rota en el portal;
+     * en su lugar salen las iniciales.
+     */
+    public function urlSiExiste(?string $ruta): ?string
+    {
+        return filled($ruta) && Storage::disk('public')->exists($ruta) ? $this->url($ruta) : null;
     }
 
     /** El logo tal como viaja dentro del documento entregado. */

@@ -1,0 +1,1528 @@
+{
+ "funcional-antes": {
+  "datos": {
+   "cajon": {
+    "aside": [
+     992,
+     0,
+     448,
+     900
+    ],
+    "header": [
+     993,
+     0,
+     447,
+     93
+    ],
+    "barra": [
+     993,
+     93,
+     447,
+     65
+    ],
+    "buscador": [
+     1017,
+     105,
+     308,
+     40
+    ],
+    "subir": [
+     1333,
+     105,
+     83,
+     40
+    ],
+    "rejilla": [
+     1009,
+     174,
+     415,
+     1035
+    ],
+    "columnas": "201.5px 201.5px",
+    "gap": "12px",
+    "tarjeta": [
+     1009,
+     174,
+     202,
+     163
+    ],
+    "miniatura": [
+     1010,
+     175,
+     200,
+     112
+    ],
+    "ajuste": "cover",
+    "pie": [
+     993,
+     859,
+     447,
+     41
+    ],
+    "desplazable": [
+     993,
+     158,
+     447,
+     702
+    ],
+    "desbordeX": false,
+    "z": "50",
+    "pos": "fixed"
+   },
+   "region": "region",
+   "nombre-largo": {
+    "ancho": 176,
+    "cabe": true,
+    "truncado": true,
+    "title": null
+   },
+   "busqueda-acentos": 0,
+   "pie": "11 capturas en el proyecto.",
+   "busqueda-pie": "1 de 11 en el proyecto.",
+   "acciones": [
+    {
+     "eliminar": 0,
+     "insertar": 0,
+     "nombreEliminar": "Eliminar"
+    },
+    {
+     "eliminar": 0,
+     "insertar": 0,
+     "nombreEliminar": "Eliminar"
+    },
+    {
+     "eliminar": 0,
+     "insertar": 0,
+     "nombreEliminar": "Eliminar"
+    },
+    {
+     "eliminar": 0,
+     "insertar": 0,
+     "nombreEliminar": "Eliminar"
+    }
+   ],
+   "orden-tab": [
+    [
+     "INPUT",
+     "",
+     true,
+     true
+    ],
+    [
+     "BUTTON",
+     "Insertar en el texto",
+     true,
+     true
+    ],
+    [
+     "BUTTON",
+     "Eliminar",
+     true,
+     true
+    ],
+    [
+     "BUTTON",
+     "Insertar en el texto",
+     true,
+     true
+    ],
+    [
+     "BUTTON",
+     "Eliminar",
+     true,
+     true
+    ],
+    [
+     "BUTTON",
+     "Insertar en el texto",
+     true,
+     true
+    ]
+   ],
+   "insercion": {
+    "inicio": {
+     "valor": "\n![vertical](imagenes/prueba665/vertical.png)\nEsta guía corresponde a la sede {{sede}}.\n\n## Antes de empezar\n- Cuenta con rol de **administrador**.\n- Navegador actualizado.\n\n## Pasos\n1. Abrir el portal de administración.\n2. Iniciar sesión.\n3. Ir a **Usuarios**.\n\n| Necesito | Ir a |\n|---|---|\n| Dar de alta | Usuarios |\n| Cambiar extensión | Usuarios y salas |\n\n> **Consejo:** guarda la sesión abierta.\n\n> **Pendiente:** completar las capturas.\n\n![horizontal](imagenes/prueba665/horizontal.png)\n",
+     "sel": [
+      46,
+      46
+     ],
+     "igual_wire": true
+    },
+    "medio": {
+     "valor": "Esta guía corresponde a l\n![vertical](imagenes/prueba665/vertical.png)\na sede {{sede}}.\n\n## Antes de empezar\n- Cuenta con rol de **administrador**.\n- Navegador actualizado.\n\n## Pasos\n1. Abrir el portal de administración.\n2. Iniciar sesión.\n3. Ir a **Usuarios**.\n\n| Necesito | Ir a |\n|---|---|\n| Dar de alta | Usuarios |\n| Cambiar extensión | Usuarios y salas |\n\n> **Consejo:** guarda la sesión abierta.\n\n> **Pendiente:** completar las capturas.\n\n![horizontal](imagenes/prueba665/horizontal.png)\n",
+     "sel": [
+      71,
+      71
+     ],
+     "igual_wire": true
+    },
+    "final": {
+     "valor": "Esta guía corresponde a la sede {{sede}}.\n\n## Antes de empezar\n- Cuenta con rol de **administrador**.\n- Navegador actualizado.\n\n## Pasos\n1. Abrir el portal de administración.\n2. Iniciar sesión.\n3. Ir a **Usuarios**.\n\n| Necesito | Ir a |\n|---|---|\n| Dar de alta | Usuarios |\n| Cambiar extensión | Usuarios y salas |\n\n> **Consejo:** guarda la sesión abierta.\n\n> **Pendiente:** completar las capturas.\n\n![horizontal](imagenes/prueba665/horizontal.png)\n\n![vertical](imagenes/prueba665/vertical.png)\n",
+     "sel": [
+      495,
+      495
+     ],
+     "igual_wire": true
+    },
+    "seleccion": {
+     "valor": "Esta guía \n![vertical](imagenes/prueba665/vertical.png)\ne a la sede {{sede}}.\n\n## Antes de empezar\n- Cuenta con rol de **administrador**.\n- Navegador actualizado.\n\n## Pasos\n1. Abrir el portal de administración.\n2. Iniciar sesión.\n3. Ir a **Usuarios**.\n\n| Necesito | Ir a |\n|---|---|\n| Dar de alta | Usuarios |\n| Cambiar extensión | Usuarios y salas |\n\n> **Consejo:** guarda la sesión abierta.\n\n> **Pendiente:** completar las capturas.\n\n![horizontal](imagenes/prueba665/horizontal.png)\n",
+     "sel": [
+      56,
+      56
+     ],
+     "igual_wire": true
+    }
+   },
+   "insercion-pdf": "\n[documento](documentos/prueba665/documento.pdf)\n",
+   "img-vista": {
+    "src": "/storage/proyectos/1/fe4ebd44-b32b-49ea-88de-0a6dc237193d.png",
+    "alt": "horizontal",
+    "w": 275,
+    "h": 155,
+    "maxWidth": "100%",
+    "borderRadius": "5.6px",
+    "border": "1px solid rgb(228, 230, 239)",
+    "boxShadow": "none",
+    "margin": "0px",
+    "display": "block",
+    "filter": "none",
+    "outer": "<div class=\"pantalla-imagen\"><img src=\"http://127.0.0.1:8124/storage/proyectos/1/fe4ebd44-b32b-49ea-88de-0a6dc237193d.png\" alt=\"horizontal\" loading=\"lazy\"></div>"
+   },
+   "dialogo": {
+    "texto": "close\n¿Eliminar esta captura?\n\nLas páginas que usen «imagenes/prueba665/pequena.png» quedarán con el hueco marcado.\n\nSí, eliminar\nCancelar",
+    "aceptar": "rgb(154, 91, 19)",
+    "icono": "rgb(99, 93, 82)",
+    "fondoIcono": "rgba(0, 0, 0, 0)"
+   },
+   "conservacion": {
+    "cerrar": {
+     "texto": true,
+     "sel": true
+    },
+    "abrir": {
+     "texto": true,
+     "sel": true
+    },
+    "buscar": {
+     "texto": true,
+     "sel": true
+    },
+    "limpiar": {
+     "texto": true,
+     "sel": true
+    },
+    "cancelar-eliminar": {
+     "texto": true,
+     "sel": true
+    },
+    "mostrar-ocultar-vista": {
+     "texto": true,
+     "sel": true
+    },
+    "ancho-celular": {
+     "texto": true,
+     "sel": true
+    },
+    "plegar-menu": {
+     "texto": true,
+     "sel": true
+    },
+    "redimensionar": {
+     "texto": true,
+     "sel": true
+    },
+    "tema": {
+     "texto": true,
+     "sel": true
+    },
+    "subir": {
+     "texto": true,
+     "sel": true
+    }
+   },
+   "eliminacion": {
+    "sin-uso": {
+     "registro": 0,
+     "original": false,
+     "miniatura": false,
+     "en_rejilla": 0,
+     "notificacion": true
+    },
+    "referenciada": {
+     "registro": 0,
+     "original": false,
+     "miniatura": false,
+     "en_rejilla": 0,
+     "notificacion": true,
+     "paginas_iguales": true,
+     "paginas": 2,
+     "vista_previa": "\n                        <!--[if BLOCK]><![endif]-->                            <p>Antes</p>\n<figure class=\"pantalla\"><div class=\"pantalla-imagen\"><img src=\"imagenes/prueba665/horizontal.png\" alt=\"horizontal\" data-faltante=\"imagenes/prueba665/horizontal.png\"></div></figure>\n                        <!--[if ENDBLOCK]><![endif]-->                    "
+    },
+    "sin-archivo": {
+     "registro": 0,
+     "original": false,
+     "miniatura": null,
+     "en_rejilla": 0,
+     "notificacion": true
+    }
+   },
+   "creador-editor": 200,
+   "creador-cajon": {
+    "tarjetas": 9,
+    "eliminar": 9,
+    "subir": 1
+   },
+   "tactil": [
+    {
+     "eliminar": 0,
+     "insertar": 0,
+     "nombreEliminar": "Eliminar"
+    },
+    {
+     "eliminar": 0,
+     "insertar": 0,
+     "nombreEliminar": "Eliminar"
+    },
+    {
+     "eliminar": 0,
+     "insertar": 0,
+     "nombreEliminar": "Eliminar"
+    },
+    {
+     "eliminar": 0,
+     "insertar": 0,
+     "nombreEliminar": "Eliminar"
+    }
+   ],
+   "insercion-vacia": "\n![vertical](imagenes/prueba665/vertical.png)\n",
+   "errores_js": []
+  },
+  "chk": [
+   [
+    "abre desde la barra de escritura",
+    true,
+    ""
+   ],
+   [
+    "cierra con el botón",
+    true,
+    ""
+   ],
+   [
+    "abre desde la vista previa",
+    true,
+    ""
+   ],
+   [
+    "cierra con Esc",
+    true,
+    ""
+   ],
+   [
+    "sin velo: el texto sigue alcanzable con el cajón abierto",
+    true,
+    ""
+   ],
+   [
+    "sin fondo modal ni desenfoque",
+    true,
+    ""
+   ],
+   [
+    "se escribe con el cajón abierto",
+    true,
+    ""
+   ],
+   [
+    "búsqueda con coincidencias",
+    true,
+    "[1, '1 de 11 en el proyecto.']"
+   ],
+   [
+    "búsqueda sin coincidencias",
+    true,
+    ""
+   ],
+   [
+    "nombre largo encontrado",
+    true,
+    ""
+   ],
+   [
+    "limpiar la búsqueda devuelve todo",
+    true,
+    "11"
+   ],
+   [
+    "acciones visibles sin pasar el ratón",
+    false,
+    "[{'eliminar': 0, 'insertar': 0, 'nombreEliminar': 'Eliminar'}, {'eliminar': 0, 'insertar': 0, 'nombreEliminar': 'Eliminar'}, {'eliminar': 0, 'insertar': 0, 'nombreEliminar': 'Eliminar'}, {'eliminar': 0, 'insertar': 0, 'nombreEliminar': 'Eliminar'}]"
+   ],
+   [
+    "teclado: insertar y eliminar alcanzables con Tab y foco visible",
+    true,
+    "[['INPUT', '', True, True], ['BUTTON', 'Insertar en el texto', True, True], ['BUTTON', 'Eliminar', True, True], ['BUTTON', 'Insertar en el texto', True, True], ['BUTTON', 'Eliminar', True, True], ['BUTTON', 'Insertar en el texto', True, True]]"
+   ],
+   [
+    "inserción: sintaxis «⏎![vertical](imagenes/prueba665/vertical.png)⏎»",
+    true,
+    ""
+   ],
+   [
+    "cajón sigue abierto tras insertar",
+    true,
+    ""
+   ],
+   [
+    "aparece «Sin guardar»",
+    true,
+    ""
+   ],
+   [
+    "la vista previa muestra la captura",
+    true,
+    "{'src': '/storage/proyectos/1/fe4ebd44-b32b-49ea-88de-0a6dc237193d.png', 'alt': 'horizontal', 'w': 275, 'h': 155, 'maxWidth': '100%', 'borderRadius': '5.6px', 'border': '1px solid rgb(228, 230, 239)', 'boxShadow': 'none', 'margin': '0px', 'display': 'block', 'filter': 'none', 'outer': '<div class=\"pantalla-imagen\"><img src=\"http://127.0.0.1:8124/storage/proyectos/1/fe4ebd44-b32b-49ea-88de-0a6dc237"
+   ],
+   [
+    "Ctrl+S guarda el contenido con la captura",
+    true,
+    "es/prueba665/horizontal.png)\n\n\n![horizontal](imagenes/prueba665/horizontal.png)\n"
+   ],
+   [
+    "«Sin guardar» desaparece tras guardar",
+    true,
+    ""
+   ],
+   [
+    "cancelar no elimina",
+    true,
+    ""
+   ],
+   [
+    "contenido sin guardar y selección conservados",
+    true,
+    "{'cerrar': {'texto': True, 'sel': True}, 'abrir': {'texto': True, 'sel': True}, 'buscar': {'texto': True, 'sel': True}, 'limpiar': {'texto': True, 'sel': True}, 'cancelar-eliminar': {'texto': True, 'sel': True}, 'mostrar-ocultar-vista': {'texto': True, 'sel': True}, 'ancho-celular': {'texto': True, 'sel': True}, 'plegar-menu': {'texto': True, 'sel': True}, 'redimensionar': {'texto': True, 'sel': T"
+   ],
+   [
+    "subir no toca el texto sin guardar",
+    true,
+    "{'texto': True, 'sel': True}"
+   ],
+   [
+    "eliminar: registro, original y miniatura borrados; la rejilla se actualiza",
+    true,
+    "{'registro': 0, 'original': False, 'miniatura': False, 'en_rejilla': 0, 'notificacion': True}"
+   ],
+   [
+    "eliminar no cambia las páginas que la usan",
+    true,
+    "2"
+   ],
+   [
+    "eliminar un registro sin archivo físico",
+    true,
+    "{'registro': 0, 'original': False, 'miniatura': None, 'en_rejilla': 0, 'notificacion': True}"
+   ],
+   [
+    "táctil: eliminar se toca sin hover y abre la confirmación",
+    true,
+    ""
+   ],
+   [
+    "táctil: insertar con un toque",
+    true,
+    ""
+   ]
+  ]
+ },
+ "funcional-despues": {
+  "datos": {
+   "cajon": {
+    "aside": [
+     992,
+     0,
+     448,
+     900
+    ],
+    "header": [
+     993,
+     0,
+     447,
+     87
+    ],
+    "barra": [
+     993,
+     87,
+     447,
+     61
+    ],
+    "buscador": [
+     1017,
+     99,
+     302,
+     36
+    ],
+    "subir": [
+     1327,
+     99,
+     89,
+     36
+    ],
+    "rejilla": [
+     1009,
+     164,
+     415,
+     1272
+    ],
+    "columnas": "201.5px 201.5px",
+    "gap": "12px",
+    "tarjeta": [
+     1009,
+     164,
+     202,
+     202
+    ],
+    "miniatura": [
+     1010,
+     165,
+     200,
+     112
+    ],
+    "ajuste": "cover",
+    "pie": [
+     993,
+     857,
+     447,
+     43
+    ],
+    "desplazable": [
+     993,
+     148,
+     447,
+     709
+    ],
+    "desbordeX": false,
+    "z": "50",
+    "pos": "fixed"
+   },
+   "region": "region",
+   "nombre-largo": {
+    "ancho": 176,
+    "cabe": true,
+    "truncado": true,
+    "title": null
+   },
+   "busqueda-acentos": 0,
+   "pie": "11 capturas en el proyecto.",
+   "busqueda-pie": "1 de 11 en el proyecto.",
+   "acciones": [
+    {
+     "eliminar": 1,
+     "insertar": 1,
+     "nombreEliminar": "Eliminar sin-archivo.png"
+    },
+    {
+     "eliminar": 1,
+     "insertar": 1,
+     "nombreEliminar": "Eliminar configuracion-de-la-cuenta-del-usuario-administrador-con-nombre-muy-largo.png"
+    },
+    {
+     "eliminar": 1,
+     "insertar": 1,
+     "nombreEliminar": "Eliminar formato.webp"
+    },
+    {
+     "eliminar": 1,
+     "insertar": 1,
+     "nombreEliminar": "Eliminar animada.gif"
+    }
+   ],
+   "orden-tab": [
+    [
+     "INPUT",
+     "",
+     true,
+     true
+    ],
+    [
+     "BUTTON",
+     "Insertar sin-archivo.png en el texto",
+     true,
+     true
+    ],
+    [
+     "BUTTON",
+     "Eliminar sin-archivo.png",
+     true,
+     true
+    ],
+    [
+     "BUTTON",
+     "Insertar configuracion-de-la-cuenta-del-usuario-administrador-con-nombre-muy-largo.png en el texto",
+     true,
+     true
+    ],
+    [
+     "BUTTON",
+     "Eliminar configuracion-de-la-cuenta-del-usuario-administrador-con-nombre-muy-largo.png",
+     true,
+     true
+    ],
+    [
+     "BUTTON",
+     "Insertar formato.webp en el texto",
+     true,
+     true
+    ]
+   ],
+   "insercion": {
+    "inicio": {
+     "valor": "\n![vertical](imagenes/prueba665/vertical.png)\nEsta guía corresponde a la sede {{sede}}.\n\n## Antes de empezar\n- Cuenta con rol de **administrador**.\n- Navegador actualizado.\n\n## Pasos\n1. Abrir el portal de administración.\n2. Iniciar sesión.\n3. Ir a **Usuarios**.\n\n| Necesito | Ir a |\n|---|---|\n| Dar de alta | Usuarios |\n| Cambiar extensión | Usuarios y salas |\n\n> **Consejo:** guarda la sesión abierta.\n\n> **Pendiente:** completar las capturas.\n\n![horizontal](imagenes/prueba665/horizontal.png)\n",
+     "sel": [
+      46,
+      46
+     ],
+     "igual_wire": true
+    },
+    "medio": {
+     "valor": "Esta guía corresponde a l\n![vertical](imagenes/prueba665/vertical.png)\na sede {{sede}}.\n\n## Antes de empezar\n- Cuenta con rol de **administrador**.\n- Navegador actualizado.\n\n## Pasos\n1. Abrir el portal de administración.\n2. Iniciar sesión.\n3. Ir a **Usuarios**.\n\n| Necesito | Ir a |\n|---|---|\n| Dar de alta | Usuarios |\n| Cambiar extensión | Usuarios y salas |\n\n> **Consejo:** guarda la sesión abierta.\n\n> **Pendiente:** completar las capturas.\n\n![horizontal](imagenes/prueba665/horizontal.png)\n",
+     "sel": [
+      71,
+      71
+     ],
+     "igual_wire": true
+    },
+    "final": {
+     "valor": "Esta guía corresponde a la sede {{sede}}.\n\n## Antes de empezar\n- Cuenta con rol de **administrador**.\n- Navegador actualizado.\n\n## Pasos\n1. Abrir el portal de administración.\n2. Iniciar sesión.\n3. Ir a **Usuarios**.\n\n| Necesito | Ir a |\n|---|---|\n| Dar de alta | Usuarios |\n| Cambiar extensión | Usuarios y salas |\n\n> **Consejo:** guarda la sesión abierta.\n\n> **Pendiente:** completar las capturas.\n\n![horizontal](imagenes/prueba665/horizontal.png)\n\n![vertical](imagenes/prueba665/vertical.png)\n",
+     "sel": [
+      495,
+      495
+     ],
+     "igual_wire": true
+    },
+    "seleccion": {
+     "valor": "Esta guía \n![vertical](imagenes/prueba665/vertical.png)\ne a la sede {{sede}}.\n\n## Antes de empezar\n- Cuenta con rol de **administrador**.\n- Navegador actualizado.\n\n## Pasos\n1. Abrir el portal de administración.\n2. Iniciar sesión.\n3. Ir a **Usuarios**.\n\n| Necesito | Ir a |\n|---|---|\n| Dar de alta | Usuarios |\n| Cambiar extensión | Usuarios y salas |\n\n> **Consejo:** guarda la sesión abierta.\n\n> **Pendiente:** completar las capturas.\n\n![horizontal](imagenes/prueba665/horizontal.png)\n",
+     "sel": [
+      56,
+      56
+     ],
+     "igual_wire": true
+    }
+   },
+   "insercion-pdf": "\n[documento](documentos/prueba665/documento.pdf)\n",
+   "img-vista": {
+    "src": "/storage/proyectos/1/fe4ebd44-b32b-49ea-88de-0a6dc237193d.png",
+    "alt": "horizontal",
+    "w": 275,
+    "h": 155,
+    "maxWidth": "100%",
+    "borderRadius": "5.6px",
+    "border": "1px solid rgb(228, 230, 239)",
+    "boxShadow": "none",
+    "margin": "0px",
+    "display": "block",
+    "filter": "none",
+    "outer": "<div class=\"pantalla-imagen\"><img src=\"http://127.0.0.1:8124/storage/proyectos/1/fe4ebd44-b32b-49ea-88de-0a6dc237193d.png\" alt=\"horizontal\" loading=\"lazy\"></div>"
+   },
+   "dialogo": {
+    "texto": "close\n¿Eliminar esta captura?\n\nLas páginas que usen «imagenes/prueba665/pequena.png» quedarán con el hueco marcado.\n\nSí, eliminar\nCancelar",
+    "aceptar": "rgb(186, 26, 26)",
+    "icono": "rgb(99, 93, 82)",
+    "fondoIcono": "rgba(0, 0, 0, 0)"
+   },
+   "conservacion": {
+    "cerrar": {
+     "texto": true,
+     "sel": true
+    },
+    "abrir": {
+     "texto": true,
+     "sel": true
+    },
+    "buscar": {
+     "texto": true,
+     "sel": true
+    },
+    "limpiar": {
+     "texto": true,
+     "sel": true
+    },
+    "cancelar-eliminar": {
+     "texto": true,
+     "sel": true
+    },
+    "mostrar-ocultar-vista": {
+     "texto": true,
+     "sel": true
+    },
+    "ancho-celular": {
+     "texto": true,
+     "sel": true
+    },
+    "plegar-menu": {
+     "texto": true,
+     "sel": true
+    },
+    "redimensionar": {
+     "texto": true,
+     "sel": true
+    },
+    "tema": {
+     "texto": true,
+     "sel": true
+    },
+    "subir": {
+     "texto": true,
+     "sel": true
+    }
+   },
+   "eliminacion": {
+    "sin-uso": {
+     "registro": 0,
+     "original": false,
+     "miniatura": false,
+     "en_rejilla": 0,
+     "notificacion": true
+    },
+    "referenciada": {
+     "registro": 0,
+     "original": false,
+     "miniatura": false,
+     "en_rejilla": 0,
+     "notificacion": true,
+     "paginas_iguales": true,
+     "paginas": 2,
+     "vista_previa": "\n                        <!--[if BLOCK]><![endif]-->                            <p>Antes</p>\n<figure class=\"pantalla\"><div class=\"pantalla-imagen\"><img src=\"imagenes/prueba665/horizontal.png\" alt=\"horizontal\" data-faltante=\"imagenes/prueba665/horizontal.png\"></div></figure>\n                        <!--[if ENDBLOCK]><![endif]-->                    "
+    },
+    "sin-archivo": {
+     "registro": 0,
+     "original": false,
+     "miniatura": null,
+     "en_rejilla": 0,
+     "notificacion": true
+    }
+   },
+   "creador-editor": 200,
+   "creador-cajon": {
+    "tarjetas": 9,
+    "eliminar": 9,
+    "subir": 1
+   },
+   "tactil": [
+    {
+     "eliminar": 1,
+     "insertar": 1,
+     "nombreEliminar": "Eliminar pequena.png"
+    },
+    {
+     "eliminar": 1,
+     "insertar": 1,
+     "nombreEliminar": "Eliminar configuracion-de-la-cuenta-del-usuario-administrador-con-nombre-muy-largo.png"
+    },
+    {
+     "eliminar": 1,
+     "insertar": 1,
+     "nombreEliminar": "Eliminar formato.webp"
+    },
+    {
+     "eliminar": 1,
+     "insertar": 1,
+     "nombreEliminar": "Eliminar transparente.png"
+    }
+   ],
+   "insercion-vacia": "\n![vertical](imagenes/prueba665/vertical.png)\n",
+   "errores_js": []
+  },
+  "chk": [
+   [
+    "abre desde la barra de escritura",
+    true,
+    ""
+   ],
+   [
+    "cierra con el botón",
+    true,
+    ""
+   ],
+   [
+    "abre desde la vista previa",
+    true,
+    ""
+   ],
+   [
+    "cierra con Esc",
+    true,
+    ""
+   ],
+   [
+    "sin velo: el texto sigue alcanzable con el cajón abierto",
+    true,
+    ""
+   ],
+   [
+    "sin fondo modal ni desenfoque",
+    true,
+    ""
+   ],
+   [
+    "se escribe con el cajón abierto",
+    true,
+    ""
+   ],
+   [
+    "búsqueda con coincidencias",
+    true,
+    "[1, '1 de 11 en el proyecto.']"
+   ],
+   [
+    "búsqueda sin coincidencias",
+    true,
+    ""
+   ],
+   [
+    "nombre largo encontrado",
+    true,
+    ""
+   ],
+   [
+    "limpiar la búsqueda devuelve todo",
+    true,
+    "11"
+   ],
+   [
+    "acciones visibles sin pasar el ratón",
+    true,
+    "[{'eliminar': 1, 'insertar': 1, 'nombreEliminar': 'Eliminar sin-archivo.png'}, {'eliminar': 1, 'insertar': 1, 'nombreEliminar': 'Eliminar configuracion-de-la-cuenta-del-usuario-administrador-con-nombre-muy-largo.png'}, {'eliminar': 1, 'insertar': 1, 'nombreEliminar': 'Eliminar formato.webp'}, {'eliminar': 1, 'insertar': 1, 'nombreEliminar': 'Eliminar animada.gif'}]"
+   ],
+   [
+    "teclado: insertar y eliminar alcanzables con Tab y foco visible",
+    true,
+    "[['INPUT', '', True, True], ['BUTTON', 'Insertar sin-archivo.png en el texto', True, True], ['BUTTON', 'Eliminar sin-archivo.png', True, True], ['BUTTON', 'Insertar configuracion-de-la-cuenta-del-usuario-administrador-con-nombre-muy-largo.png en el texto', True, True], ['BUTTON', 'Eliminar configuracion-de-la-cuenta-del-usuario-administrador-con-nombre-muy-largo.png', True, True], ['BUTTON', 'Inse"
+   ],
+   [
+    "inserción: sintaxis «⏎![vertical](imagenes/prueba665/vertical.png)⏎»",
+    true,
+    ""
+   ],
+   [
+    "cajón sigue abierto tras insertar",
+    true,
+    ""
+   ],
+   [
+    "aparece «Sin guardar»",
+    true,
+    ""
+   ],
+   [
+    "la vista previa muestra la captura",
+    true,
+    "{'src': '/storage/proyectos/1/fe4ebd44-b32b-49ea-88de-0a6dc237193d.png', 'alt': 'horizontal', 'w': 275, 'h': 155, 'maxWidth': '100%', 'borderRadius': '5.6px', 'border': '1px solid rgb(228, 230, 239)', 'boxShadow': 'none', 'margin': '0px', 'display': 'block', 'filter': 'none', 'outer': '<div class=\"pantalla-imagen\"><img src=\"http://127.0.0.1:8124/storage/proyectos/1/fe4ebd44-b32b-49ea-88de-0a6dc237"
+   ],
+   [
+    "Ctrl+S guarda el contenido con la captura",
+    true,
+    "es/prueba665/horizontal.png)\n\n\n![horizontal](imagenes/prueba665/horizontal.png)\n"
+   ],
+   [
+    "«Sin guardar» desaparece tras guardar",
+    true,
+    ""
+   ],
+   [
+    "cancelar no elimina",
+    true,
+    ""
+   ],
+   [
+    "contenido sin guardar y selección conservados",
+    true,
+    "{'cerrar': {'texto': True, 'sel': True}, 'abrir': {'texto': True, 'sel': True}, 'buscar': {'texto': True, 'sel': True}, 'limpiar': {'texto': True, 'sel': True}, 'cancelar-eliminar': {'texto': True, 'sel': True}, 'mostrar-ocultar-vista': {'texto': True, 'sel': True}, 'ancho-celular': {'texto': True, 'sel': True}, 'plegar-menu': {'texto': True, 'sel': True}, 'redimensionar': {'texto': True, 'sel': T"
+   ],
+   [
+    "subir no toca el texto sin guardar",
+    true,
+    "{'texto': True, 'sel': True}"
+   ],
+   [
+    "eliminar: registro, original y miniatura borrados; la rejilla se actualiza",
+    true,
+    "{'registro': 0, 'original': False, 'miniatura': False, 'en_rejilla': 0, 'notificacion': True}"
+   ],
+   [
+    "eliminar no cambia las páginas que la usan",
+    true,
+    "2"
+   ],
+   [
+    "eliminar un registro sin archivo físico",
+    true,
+    "{'registro': 0, 'original': False, 'miniatura': None, 'en_rejilla': 0, 'notificacion': True}"
+   ],
+   [
+    "táctil: eliminar se toca sin hover y abre la confirmación",
+    true,
+    ""
+   ],
+   [
+    "táctil: insertar con un toque",
+    true,
+    ""
+   ]
+  ]
+ },
+ "subidas-antes": {
+  "subidas": {
+   "horizontal.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/horizontal.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 6546,
+      "w": 1600,
+      "h": 900,
+      "original_name": "horizontal.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       270
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada"
+    ]
+   },
+   "grande.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/grande.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 38254,
+      "w": 4200,
+      "h": 2600,
+      "original_name": "grande.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       297
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "vertical.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/vertical.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 5999,
+      "w": 700,
+      "h": 1400,
+      "original_name": "vertical.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       960
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "cuadrada.jpg": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/cuadrada.jpg",
+      "kind": "imagen",
+      "mime": "image/jpeg",
+      "size": 46489,
+      "w": 800,
+      "h": 800,
+      "original_name": "cuadrada.jpg",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       480
+      ],
+      "ext_fisica": ".jpg"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "pequeña.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/pequena.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 229,
+      "w": 60,
+      "h": 40,
+      "original_name": "pequeña.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       60,
+       40
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "transparente.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/transparente.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 2015,
+      "w": 600,
+      "h": 400,
+      "original_name": "transparente.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       320
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "animada.gif": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/animada.gif",
+      "kind": "imagen",
+      "mime": "image/gif",
+      "size": 4205,
+      "w": 500,
+      "h": 300,
+      "original_name": "animada.gif",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       288
+      ],
+      "ext_fisica": ".gif"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "formato.webp": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/formato.webp",
+      "kind": "imagen",
+      "mime": "image/webp",
+      "size": 4116,
+      "w": 900,
+      "h": 500,
+      "original_name": "formato.webp",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       267
+      ],
+      "ext_fisica": ".webp"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "documento.pdf": {
+    "registros": [
+     {
+      "path": "documentos/zoom-phone/documento.pdf",
+      "kind": "documento",
+      "mime": "application/pdf",
+      "size": 193,
+      "w": null,
+      "h": null,
+      "original_name": "documento.pdf",
+      "sha_igual_original": true,
+      "miniatura": null,
+      "ext_fisica": ".pdf"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "Configuración de la cuenta del usuario administrador con nombre muy largo.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/configuracion-de-la-cuenta-del-usuario-administrador-con-nombre-muy-largo.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 4176,
+      "w": 1200,
+      "h": 700,
+      "original_name": "Configuración de la cuenta del usuario administrador con nombre muy largo.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       280
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "casi-limite.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/casi-limite.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 10400000,
+      "w": 300,
+      "h": 200,
+      "original_name": "casi-limite.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       300,
+       200
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "excede.png": {
+    "registros": [],
+    "avisos": [
+     "No se pudo subir",
+     "Solo imágenes o PDF de hasta 10 MB."
+    ]
+   },
+   "texto.txt": {
+    "registros": [],
+    "avisos": [
+     "No se pudo subir",
+     "Solo imágenes o PDF de hasta 10 MB."
+    ]
+   },
+   "falso.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/falso.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 170,
+      "w": null,
+      "h": null,
+      "original_name": "falso.png",
+      "sha_igual_original": true,
+      "miniatura": null,
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Solo imágenes o PDF de hasta 10 MB.",
+     "Captura agregada"
+    ]
+   },
+   "con espacios y acentos ñ.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/con-espacios-y-acentos-n.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 639,
+      "w": 300,
+      "h": 200,
+      "original_name": "con espacios y acentos ñ.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       300,
+       200
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "repetido": [
+    [
+     "imagenes/zoom-phone/vertical-2.png"
+    ]
+   ],
+   "multiple": {
+    "rutas": [
+     [
+      "imagenes/zoom-phone/vertical-3.png"
+     ],
+     [
+      "imagenes/zoom-phone/cuadrada-2.jpg"
+     ]
+    ],
+    "aviso": true
+   }
+  },
+  "errores_js": []
+ },
+ "subidas-despues": {
+  "subidas": {
+   "horizontal.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/horizontal.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 6546,
+      "w": 1600,
+      "h": 900,
+      "original_name": "horizontal.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       270
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada"
+    ]
+   },
+   "grande.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/grande.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 38254,
+      "w": 4200,
+      "h": 2600,
+      "original_name": "grande.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       297
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "vertical.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/vertical.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 5999,
+      "w": 700,
+      "h": 1400,
+      "original_name": "vertical.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       960
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "cuadrada.jpg": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/cuadrada.jpg",
+      "kind": "imagen",
+      "mime": "image/jpeg",
+      "size": 46489,
+      "w": 800,
+      "h": 800,
+      "original_name": "cuadrada.jpg",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       480
+      ],
+      "ext_fisica": ".jpg"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "pequeña.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/pequena.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 229,
+      "w": 60,
+      "h": 40,
+      "original_name": "pequeña.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       60,
+       40
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "transparente.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/transparente.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 2015,
+      "w": 600,
+      "h": 400,
+      "original_name": "transparente.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       320
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "animada.gif": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/animada.gif",
+      "kind": "imagen",
+      "mime": "image/gif",
+      "size": 4205,
+      "w": 500,
+      "h": 300,
+      "original_name": "animada.gif",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       288
+      ],
+      "ext_fisica": ".gif"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "formato.webp": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/formato.webp",
+      "kind": "imagen",
+      "mime": "image/webp",
+      "size": 4116,
+      "w": 900,
+      "h": 500,
+      "original_name": "formato.webp",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       267
+      ],
+      "ext_fisica": ".webp"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "documento.pdf": {
+    "registros": [
+     {
+      "path": "documentos/zoom-phone/documento.pdf",
+      "kind": "documento",
+      "mime": "application/pdf",
+      "size": 193,
+      "w": null,
+      "h": null,
+      "original_name": "documento.pdf",
+      "sha_igual_original": true,
+      "miniatura": null,
+      "ext_fisica": ".pdf"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "Configuración de la cuenta del usuario administrador con nombre muy largo.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/configuracion-de-la-cuenta-del-usuario-administrador-con-nombre-muy-largo.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 4176,
+      "w": 1200,
+      "h": 700,
+      "original_name": "Configuración de la cuenta del usuario administrador con nombre muy largo.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       480,
+       280
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "casi-limite.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/casi-limite.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 10400000,
+      "w": 300,
+      "h": 200,
+      "original_name": "casi-limite.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       300,
+       200
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "excede.png": {
+    "registros": [],
+    "avisos": [
+     "No se pudo subir",
+     "Solo imágenes o PDF de hasta 10 MB."
+    ]
+   },
+   "texto.txt": {
+    "registros": [],
+    "avisos": [
+     "No se pudo subir",
+     "Solo imágenes o PDF de hasta 10 MB."
+    ]
+   },
+   "falso.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/falso.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 170,
+      "w": null,
+      "h": null,
+      "original_name": "falso.png",
+      "sha_igual_original": true,
+      "miniatura": null,
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Solo imágenes o PDF de hasta 10 MB.",
+     "Captura agregada"
+    ]
+   },
+   "con espacios y acentos ñ.png": {
+    "registros": [
+     {
+      "path": "imagenes/zoom-phone/con-espacios-y-acentos-n.png",
+      "kind": "imagen",
+      "mime": "image/png",
+      "size": 639,
+      "w": 300,
+      "h": 200,
+      "original_name": "con espacios y acentos ñ.png",
+      "sha_igual_original": true,
+      "miniatura": [
+       300,
+       200
+      ],
+      "ext_fisica": ".png"
+     }
+    ],
+    "avisos": [
+     "Captura agregada",
+     "Captura agregada"
+    ]
+   },
+   "repetido": [
+    [
+     "imagenes/zoom-phone/vertical-2.png"
+    ]
+   ],
+   "multiple": {
+    "rutas": [
+     [
+      "imagenes/zoom-phone/vertical-3.png"
+     ],
+     [
+      "imagenes/zoom-phone/cuadrada-2.jpg"
+     ]
+    ],
+    "aviso": true
+   }
+  },
+  "errores_js": []
+ }
+}

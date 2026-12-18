@@ -5,7 +5,7 @@
     <button type="button" x-on:click="abierto = ! abierto"
         class="ui-btn ui-btn-terciario ui-btn-icono relative"
         :aria-expanded="abierto ? 'true' : 'false'"
-        title="Notificaciones">
+        data-tip="Notificaciones" data-tip-lado="bottom">
         <span class="sr-only">Notificaciones{{ $sinLeer ? ' ('.$sinLeer.' sin leer)' : '' }}</span>
         <i class="ri-notification-3-line" aria-hidden="true"></i>
         @if ($sinLeer)
@@ -28,7 +28,7 @@
         </div>
 
         @forelse ($avisos as $aviso)
-            <button type="button" wire:click="abrir('{{ $aviso->id }}')" wire:key="aviso-{{ $aviso->id }}"
+            <button type="button" data-salida wire:click="abrir('{{ $aviso->id }}')" wire:key="aviso-{{ $aviso->id }}"
                 class="flex w-full items-start gap-3 border-b border-ui-border px-4 py-3 text-left transition-colors duration-ui-state last:border-0 hover:bg-ui-surface-secondary focus:outline-none focus-visible:bg-ui-surface-secondary focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-primary {{ $aviso->read_at ? '' : 'bg-ui-primary-soft/50' }}">
                 <span class="mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-ui-sm {{ $aviso->read_at ? 'bg-ui-surface-secondary text-ui-on-surface-muted' : 'bg-ui-primary-soft text-ui-on-primary-soft' }}" aria-hidden="true">
                     <i class="{{ $aviso->data['icono'] ?? 'ri-notification-3-line' }}"></i>

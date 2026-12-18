@@ -4,7 +4,10 @@ namespace App\Providers;
 
 use App\Models\User;
 use App\Services\Correo\ConfiguradorDeCorreo;
+use App\Services\Correo\SeguridadDelTransporte;
+use App\Services\Correo\Transporte\FabricaDeTransporteSmtp;
 use App\Services\Estilo\CatalogoDeEstilos;
+use Illuminate\Mail\MailManager;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -55,7 +58,15 @@ class AppServiceProvider extends ServiceProvider
                 && $objetivo instanceof User
                 && $user->is($objetivo);
 
-            if ($esBajaProhibida) {
+            // La cuenta Super Admin (fase 6.7.1.1): ni el administrador la edita
+            // ni la elimina. Decide UserPolicy, que solo deja a la propia cuenta
+            // editarse. No es un permiso de más para nadie: solo quita el paso
+            // libre del administrador sobre esa cuenta.
+            $tocaCuentaProtegida = in_array($ability, ['update', 'delete'], true)
+                && $objetivo instanceof User
+                && $objetivo->esSuperAdmin();
+
+            if ($esBajaProhibida || $tocaCuentaProtegida) {
                 return null;
             }
 
@@ -75,12 +86,25 @@ class AppServiceProvider extends ServiceProvider
          * ruido ni error—, y una migración sobre una base vacía nunca toca
          * la tabla de ajustes, porque no manda correos.
          */
+        /*
+         * Fase 6.7.3.1a (T-57): todo transporte «smtp» (portal, .env,
+         * MAIL_URL, failover, roundrobin) se crea con el socket protegido:
+         * si el cifrado es obligatorio, no sale nada hasta que TLS esté
+         * establecido de verdad, ni siquiera si el servidor rechaza EHLO.
+         */
+        $this->app->resolving('mail.manager', function (MailManager $correo): void {
+            $correo->extend('smtp', fn (array $config) => app(FabricaDeTransporteSmtp::class)->crear($config));
+        });
+
         $this->app->resolving('mail.manager', function (): void {
             try {
                 app(ConfiguradorDeCorreo::class)->aplicar();
             } catch (\Throwable $error) {
                 // Sin tabla de ajustes todavía, o sin base: se sigue con el .env.
                 report($error);
+            } finally {
+                // Fase 6.7.3.1 (T-54): el .env de respaldo pasa por las mismas reglas.
+                app(SeguridadDelTransporte::class)->proteger();
             }
         });
 

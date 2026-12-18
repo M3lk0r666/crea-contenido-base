@@ -83,6 +83,7 @@
                 <x-studio.seccion letra="B" titulo="El documento"
                     descripcion="Solo .docx. Se revisa en cuanto lo subas; puedes corregir el Word y volver a subirlo las veces que haga falta.">
                     <input type="file" wire:model="archivo" accept=".docx" aria-label="Documento de Word (.docx)"
+                        x-on:livewire-upload-error="$wire.subidaRechazada()"
                         @error('archivo') aria-invalid="true" @enderror
                         class="ui-control cursor-pointer text-ui-on-surface-muted file:mr-3 file:cursor-pointer file:rounded-ui-xs file:border-0 file:bg-ui-primary-soft file:px-3 file:py-1 file:text-ui-label-lg file:text-ui-on-primary-soft">
 

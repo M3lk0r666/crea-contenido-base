@@ -63,6 +63,9 @@ Para trabajar con recarga automática de estilos: `npm run dev` en una terminal 
 
 ### Usuarios de prueba
 
+Solo se siembran con `APP_ENV=local` (o en las pruebas). En una instalación con
+`APP_ENV=production`, `db:seed` crea roles, ajustes y plantillas, pero **ninguna cuenta**.
+
 | Correo | Rol | Contraseña |
 |---|---|---|
 | admin@local.test | admin | password |
@@ -76,18 +79,39 @@ Para trabajar con recarga automática de estilos: `npm run dev` en una terminal 
 
 ## Instalación en el servidor (Apache)
 
+> Guía completa, actualizaciones, catálogo de comandos, seguridad y preparación del despliegue:
+> [`docs/INSTALACION_DESPLIEGUE_ADMINISTRACION.md`](docs/INSTALACION_DESPLIEGUE_ADMINISTRACION.md).
+
 1. Clonar el repositorio y ejecutar `composer install --no-dev --optimize-autoloader`.
 2. Copiar `.env`, poner `APP_ENV=production`, `APP_DEBUG=false` y la URL real.
 3. `php artisan key:generate` (si es una instalación nueva), `php artisan migrate --force`,
    `php artisan storage:link`.
-4. Compilar los estilos: `npm ci && npm run build` (se puede hacer en el equipo de desarrollo y
+4. Roles, ajustes y plantillas: `php artisan db:seed --force` (en producción no crea cuentas).
+5. Cuenta Super Admin: `php artisan user:super-admin` (ver «Cuenta Super Admin», abajo).
+6. Compilar los estilos: `npm ci && npm run build` (se puede hacer en el equipo de desarrollo y
    subir la carpeta `public/build`).
-5. Apuntar el VirtualHost a `public/` y dar permisos de escritura a `storage/` y `bootstrap/cache`.
-6. Cachear configuración: `php artisan config:cache route:cache view:cache`.
+7. Apuntar el VirtualHost a `public/` y dar permisos de escritura a `storage/` y `bootstrap/cache`.
+8. Cachear configuración: `php artisan config:cache route:cache view:cache`.
+
+### Cuenta Super Admin y recuperación de acceso
+
+Hay una sola cuenta Super Admin por instalación; se crea **solo desde consola** y nadie puede
+eliminarla ni degradarla desde el portal.
+
+```
+php artisan user:super-admin                                   Instalación nueva
+php artisan user:super-admin --promover=correo@ejemplo.com     Instalación con usuarios
+php artisan user:password correo@ejemplo.com                   Recuperar el acceso sin correo
+```
+
+Los tres son interactivos y nunca reciben contraseñas como argumento. El procedimiento completo
+(contraseña provisional, primer acceso, pérdida del segundo factor) está en
+[`docs/INSTALACION_DESPLIEGUE_ADMINISTRACION.md`](docs/INSTALACION_DESPLIEGUE_ADMINISTRACION.md).
 
 ### Cola de construcciones
 
 Las construcciones del entregable se procesan en cola (`QUEUE_CONNECTION=database`).
+Configuración provisional hasta las fases 8.1 y 8.2 (ver el documento de despliegue, 5.6).
 En el servidor, programar en cron (cada minuto):
 
 ```
@@ -143,21 +167,51 @@ Vite**: al cambiarlos basta recargar la vista previa.
 
 | Pantalla | Ruta | Quién |
 |---|---|---|
+| Bienvenida (Doc’s Studio, claro y oscuro) | `/` | pública: «Iniciar sesión», o «Ir al panel» con sesión |
+| Acceso: iniciar sesión, recuperar y restablecer la contraseña, dos pasos, contraseña provisional (Doc’s Studio, claro y oscuro) | `/login`, `/forgot-password`, `/reset-password/{token}`, `/two-factor-challenge`, `/establecer-contrasena` | pública; sin registro |
 | Panel | `/admin` | admin y creador |
 | Clientes (alta, edición, baja) | `/admin/clientes` | ver: ambos · gestionar: admin |
 | Ficha del cliente con sus proyectos | `/admin/clientes/{slug}` | ambos |
-| Proyectos | `/admin/proyectos` | el creador solo ve los asignados |
-| Ficha del proyecto | `/admin/proyectos/{id}` | admin, o creador asignado |
+| Proyectos | `/admin/proyectos` | admin y creador (todos los proyectos) |
+| Ficha del proyecto | `/admin/proyectos/{id}` | admin y creador |
 | Usuarios y roles | `/admin/usuarios` | solo admin |
-| Construcciones (historial) | `/admin/construcciones` | admin, o creador con sus proyectos |
-| Temas (colores y tipografía) | `/admin/temas` | quien tenga `temas.gestionar` |
+| Construcciones (historial) | `/admin/construcciones` | quien tenga permiso de construir o descargar |
 | Roles y permisos | `/admin/roles` | solo admin |
-| Configuración de la empresa | `/admin/configuracion` | solo admin |
-
-| Estructura del documento | `/admin/proyectos/{id}/contenido` | admin, o creador asignado |
-| Editor de una página | `/admin/paginas/{id}/editar` | admin, o creador asignado |
-| Vista previa del documento | `/admin/proyectos/{id}/vista-previa` | admin, o creador asignado |
+| Configuración (empresas emisoras, logotipos y correo SMTP) | `/admin/configuracion` | solo admin |
+| Estructura del documento | `/admin/proyectos/{id}/contenido` | admin y creador, según sus permisos |
+| Editor de una página | `/admin/paginas/{id}/editar` | admin y creador, según sus permisos |
+| Vista previa del documento | `/admin/proyectos/{id}/vista-previa` | quien tenga `documentos.previsualizar` |
 | Cómo escribir contenido (ayuda) | `/admin/como-escribir` | admin y creador |
+| Perfil: información personal y foto, contraseña, verificación en dos pasos, sesiones del navegador | `/user/profile` | cada persona, la suya |
+
+El correo SMTP siempre sale cifrado y con el certificado del servidor verificado: **STARTTLS obligatorio** (si el
+servidor no lo ofrece, no se envía nada) o **TLS implícito**. No hay opción sin cifrar en el portal, y el `.env` con
+usuario también exige cifrado. Con cifrado obligatorio no sale nada hasta que TLS está establecido, aunque el servidor rechace
+EHLO (fase 6.7.3.1a). Los errores se muestran como categoría y código, nunca con el usuario ni la contraseña.
+Detalle, requisitos (OpenSSL y almacén de confianza) y diagnóstico en `docs/INSTALACION_DESPLIEGUE_ADMINISTRACION.md`
+(5.10 y 5.11).
+
+La página de bienvenida usa la marca Doc’s Studio, el nombre y logotipo de la empresa emisora activa y la misma
+preferencia de tema que el portal (`portal-tema` en el navegador). Tras actualizar el código hay que ejecutar
+`npm run build`. Detalle en `docs/INSTALACION_DESPLIEGUE_ADMINISTRACION.md` (5.13).
+
+Las pantallas de acceso usan la misma marca, empresa emisora y tema, con una frase de
+`resources/data/frases-autenticacion.json` (si el archivo falta, se ven sin frase y el acceso funciona igual). Detalle en
+la sección 5.14 del mismo documento.
+
+La marca del portal es **Doc’s Studio** (menú lateral, títulos «Sección | Doc’s Studio», icono del navegador y
+páginas de error). No sale de `APP_NAME` ni de la empresa emisora, y no aparece en los documentos generados. Detalle
+en la sección 5.18.
+
+Desde la 7.0 el rediseño Editorial Sand está cerrado (pendiente de validación): el portal sale solo de `app.css`
+(se retiró `oscuro-puente.css`); los logotipos van sobre una lámina que se adapta a logotipos claros; el nombre y la foto
+del marco se actualizan al guardar Perfil; y Esc cierra una capa a la vez. Detalle en la sección 5.19 y en
+`docs/redesign-editorial-sand/DESIGN_SYSTEM.md` §15. Tras actualizar: `npm run build`, `php artisan view:clear` y
+`composer dump-autoload`.
+
+Perfil muestra una sección a la vez (`#informacion`, `#contrasena`, `#dos-pasos`, `#sesiones`). Sin foto, cada persona
+se ve con sus iniciales en todo el portal (avatar local `<x-avatar>`): no se consulta ningún servicio externo de
+avatares. Detalle en la sección 5.17.
 
 La vista previa muestra el documento completo tal como lo verá el cliente.
 Con `?borradores=0` deja fuera las páginas en borrador, que es lo que se
@@ -177,7 +231,7 @@ Opciones:
 | Opción | Para qué |
 |---|---|
 | `--cliente=` | Identificador del cliente. Sin ella, el comando pregunta. |
-| `--creadores=` | Correos, separados por coma, de quienes podrán trabajarlo. **Sin esto el proyecto solo lo ve un administrador.** |
+| `--creadores=` | Correos, separados por coma, de quienes quedan a cargo del proyecto (reciben sus avisos). No limita quién lo ve: quien entra al panel ve todos los proyectos. |
 | `--proyecto=` | Identificador de un proyecto existente, para actualizarlo en vez de crear otro. |
 | `--usuario=` | Correo de quien queda registrado como autor de las páginas. |
 
@@ -188,13 +242,17 @@ carpeta de origen y se puede ejecutar varias veces sin duplicar nada.
 ## Roles y permisos
 
 El catálogo vive en `app/Support/PermisosDelSistema.php` y se administra en
-`/admin/roles`: una matriz de módulos (clientes, proyectos, contenido, usuarios)
+`/admin/roles`: una matriz de módulos (clientes, proyectos, contenido)
 por acciones (ver, crear, editar, eliminar), más los permisos especiales.
 
 Cada casilla es un permiso que las políticas consultan de verdad, así que
-quitarla bloquea la acción en el portal. **El permiso dice qué puede hacer la
-persona; la asignación de proyectos dice sobre cuáles**: un creador necesita
-`contenido.editar` *y* tener el proyecto asignado.
+quitarla bloquea la acción en el portal. Quien entra al panel ve todos los
+clientes y proyectos (`User::veTodoElContenido()`); los permisos deciden qué
+puede hacer. **Asignar un proyecto no limita el acceso**: indica quién está a
+cargo y quién recibe los avisos de notas de revisión y construcciones.
+
+La cuenta **Super Admin** no aparece en la matriz: es una cuenta protegida,
+no un rol asignable (se muestra como tarjeta informativa).
 
 El rol **admin** no se edita desde esa pantalla. Pasa por `Gate::before`, y
 dejarlo editable permitiría que un administrador se cerrara la puerta.
@@ -207,7 +265,7 @@ pisa lo que ya se haya ajustado en la pantalla.
 
 | Disco | Ruta | Uso |
 |---|---|---|
-| `public` | `storage/app/public` | Imágenes de las páginas, logos de los temas (requiere `storage:link`) |
+| `public` | `storage/app/public` | Imágenes de las páginas, logotipos de las empresas emisoras (`logos/`) y de los clientes, y fotos de perfil (`profile-photos/`) (requiere `storage:link`) |
 | `builds` | `storage/app/builds` | Entregables generados (privados, se descargan por controlador) |
 
 ## Notas para quien desarrolla
@@ -332,21 +390,37 @@ semánticos y sí van fijos a propósito.
 
 Solo tipografías del sistema: el documento se abre sin red y no puede descargar fuentes.
 
-**Logos.** Dos: el de la empresa, en `/admin/configuracion`, y el de cada cliente, en su
-ficha. `AlmacenDeLogos` los reduce al alto de la barra (96 px) con GD y los guarda en el
+**Logos.** El de cada una de las dos empresas emisoras, en `/admin/configuracion` (PNG, JPG o
+WebP, hasta 2 MB), y el de cada cliente, en su ficha. `AlmacenDeLogos` los reduce al alto de la barra (96 px) con GD y los guarda en el
 disco `public`. Viajan dentro del documento en base64, por eso **no se aceptan SVG**: un
 SVG puede traer scripts y el documento se abre en la máquina del cliente.
 
-**Permisos.** `Gate::before` concede todo al rol admin, salvo eliminar su propia cuenta.
+**Permisos.** `Gate::before` concede todo al rol admin, salvo eliminar su propia cuenta y
+editar o eliminar la cuenta Super Admin (lo decide `UserPolicy`).
 Los formularios modales solo se montan para quien tiene permiso: el modal va en el HTML
 aunque esté cerrado, así que montarlo siempre filtraría su contenido.
 
 ## Comandos útiles
 
 ```
-php artisan migrate:fresh --seed     Reiniciar la base de datos con datos de prueba
+php artisan migrate:fresh --seed     Reiniciar la base de datos con datos de prueba (solo local)
+php artisan user:super-admin         Crear la cuenta Super Admin (una por instalación)
+php artisan user:password <correo>   Poner una contraseña provisional desde consola
 php artisan test                     Ejecutar las pruebas
 php artisan test --filter=ClientsTest   Solo las pruebas de clientes
 ./vendor/bin/pint                    Formatear el código
 npm run build                        Compilar estilos y scripts
 ```
+
+### Pruebas en el equipo de desarrollo (R-77)
+
+Las pruebas nunca usan la base de trabajo (`crea_contenido`): un verificador de aislamiento las detiene antes de tocar
+cualquier base que no sea de pruebas. En XAMPP (Windows):
+
+```
+powershell -ExecutionPolicy Bypass -File pruebas-locales\suite-sqlite.ps1        Suite completa, SQLite en memoria
+powershell -ExecutionPolicy Bypass -File pruebas-locales\criticas-mariadb.ps1    Pruebas críticas en crea_contenido_pruebas
+```
+
+La base `crea_contenido_pruebas` se crea una vez con `pruebas-locales/crear-base-de-pruebas.sql` (phpMyAdmin). Detalle,
+informes y diferencias entre motores: `docs/INSTALACION_DESPLIEGUE_ADMINISTRACION.md`, sección 5.16.

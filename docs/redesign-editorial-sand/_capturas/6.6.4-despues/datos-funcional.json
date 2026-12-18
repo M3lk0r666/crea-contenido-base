@@ -1,0 +1,215 @@
+{
+ "datos": {
+  "cabecera": [
+   [
+    "BUTTON",
+    null,
+    null,
+    null,
+    null,
+    "Capturas"
+   ],
+   [
+    "DIV",
+    "radiogroup",
+    null,
+    null,
+    "Ancho de la vista previa",
+    "Ver en computadora\nVer en celular"
+   ],
+   [
+    "BUTTON",
+    "radio",
+    "Ver en computadora",
+    "true",
+    null,
+    "Ver en computadora"
+   ],
+   [
+    "BUTTON",
+    "radio",
+    "Ver en celular",
+    "false",
+    null,
+    "Ver en celular"
+   ],
+   [
+    "A",
+    null,
+    "Abrir el documento en otra pestaña",
+    null,
+    null,
+    "Abrir en otra pestaña"
+   ]
+  ],
+  "insignia-variables": 1,
+  "oculta-y-bajar-a-1023": false,
+  "capturas-botones-insertar": 1,
+  "sin-guardar": {
+   "ocultar vista previa": true,
+   "mostrar vista previa": true,
+   "ancho celular": true,
+   "ancho computadora": true,
+   "tema oscuro": true,
+   "tema claro": true,
+   "plegar menú": true,
+   "desplegar menú": true,
+   "Cómo escribir": true,
+   "Capturas (desde la vista previa)": true,
+   "cajón del índice": true,
+   "ventana 390": true,
+   "ventana 1440": true
+  },
+  "focos": [
+   [
+    "BUTTON",
+    "Capturas",
+    true
+   ],
+   [
+    "BUTTON",
+    "Ver en computadora",
+    true
+   ],
+   [
+    "BUTTON",
+    "Ver en celular",
+    true
+   ],
+   [
+    "A",
+    "Abrir el documento en ot",
+    true
+   ]
+  ],
+  "contraste-claro": [
+   [
+    "5.24",
+    "Ver en celular"
+   ],
+   [
+    "6.47",
+    "Capturas"
+   ],
+   [
+    "6.47",
+    "Abrir en otra pestaña"
+   ],
+   [
+    "7.68",
+    "Con variables aplicadas"
+   ]
+  ],
+  "contraste-oscuro": [
+   [
+    "6.46",
+    "Ver en celular"
+   ],
+   [
+    "7.24",
+    "Capturas"
+   ],
+   [
+    "7.24",
+    "Abrir en otra pestaña"
+   ],
+   [
+    "9.44",
+    "Con variables aplicadas"
+   ]
+  ]
+ },
+ "chk": [
+  [
+   "ancho inicial: computadora (aria-checked) y hoja de 768 px",
+   true,
+   "[['true', 'false'], '768px', 768, 702]"
+  ],
+  [
+   "celular: aria-checked y hoja de 390 px",
+   true,
+   "[['false', 'true'], '390px', 390, 324]"
+  ],
+  [
+   "volver a computadora",
+   true,
+   ""
+  ],
+  [
+   "al recargar vuelve a computadora (sin preferencia guardada)",
+   true,
+   ""
+  ],
+  [
+   "sin vista previa: se oculta y el textarea se ensancha",
+   true,
+   "[1097, 2011]"
+  ],
+  [
+   "con vista previa: vuelve igual",
+   true,
+   ""
+  ],
+  [
+   "al recargar vuelve con vista previa",
+   true,
+   ""
+  ],
+  [
+   "1023 px: vista previa debajo del texto y sin botón para ocultarla",
+   true,
+   "[0, 612, 0, 642]"
+  ],
+  [
+   "1024 px: lado a lado y con botón",
+   true,
+   "[260, 751, 677, 119]"
+  ],
+  [
+   "escribir con el teclado actualiza la vista previa",
+   true,
+   ""
+  ],
+  [
+   "insertar una variable: la vista previa muestra su valor",
+   true,
+   "2"
+  ],
+  [
+   "insertar una captura: aparece en la vista previa",
+   true,
+   "[1, 2]"
+  ],
+  [
+   "guardar y recargar: misma vista previa del texto guardado",
+   true,
+   ""
+  ],
+  [
+   "navegar a otra página: la vista previa es la de esa página",
+   true,
+   ""
+  ],
+  [
+   "contenido, «Sin guardar» y selección intactos",
+   true,
+   "{'ocultar vista previa': True, 'mostrar vista previa': True, 'ancho celular': True, 'ancho computadora': True, 'tema oscuro': True, 'tema claro': True, 'plegar menú': True, 'desplegar menú': True, 'Cómo escribir': True, 'Capturas (desde la vista previa)': True, 'cajón del índice': True, 'ventana 390': True, 'ventana 1440': True}"
+  ],
+  [
+   "Ctrl+S guarda",
+   true,
+   ""
+  ],
+  [
+   "desplazamiento: recorrido, inicio y final de la hoja alcanzables",
+   true,
+   "[True, True, True]"
+  ],
+  [
+   "foco visible en la cabecera",
+   true,
+   "[['BUTTON', 'Capturas', True], ['BUTTON', 'Ver en computadora', True], ['BUTTON', 'Ver en celular', True], ['A', 'Abrir el documento en ot', True]]"
+  ]
+ ],
+ "errores": []
+}

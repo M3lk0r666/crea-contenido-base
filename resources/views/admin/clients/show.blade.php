@@ -7,7 +7,7 @@
 --}}
 @php
     $usuario = auth()->user();
-    $logo = app(App\Services\Media\AlmacenDeLogos::class)->url($client->logo_path);
+    $logo = app(App\Services\Media\AlmacenDeLogos::class)->urlSiExiste($client->logo_path);
     $iniciales = collect(preg_split('/\s+/', trim($client->name)))
         ->reject(fn ($p) => mb_strlen($p) < 3 && ! ctype_upper($p))
         ->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
@@ -24,7 +24,7 @@
 
 @endphp
 
-<x-admin-layout :title="$client->name.' | '.config('app.name')" :breadcrumbs="[
+<x-admin-layout :title="$client->name" :breadcrumbs="[
     ['name' => 'Clientes', 'href' => route('admin.clients.index')],
     ['name' => $client->name],
 ]">
@@ -63,9 +63,9 @@
             {{-- Identidad --}}
             <div class="min-w-0 space-y-4 p-4 sm:p-5">
                 <div class="flex items-center gap-4">
-                    <span class="ui-identidad ui-identidad-lg">
+                    <span class="ui-identidad ui-identidad-lg" data-lamina-logo>
                         @if ($logo)
-                            <img src="{{ $logo }}" alt="Logo de {{ $client->name }}">
+                            <img src="{{ $logo }}" alt="Logo de {{ $client->name }}" data-logo>
                         @else
                             <span aria-hidden="true">{{ $iniciales ?: '—' }}</span>
                         @endif

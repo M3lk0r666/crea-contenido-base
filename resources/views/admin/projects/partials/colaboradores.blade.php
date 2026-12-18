@@ -18,13 +18,13 @@
 
 <div class="flex min-w-[13rem] max-w-[16rem] flex-wrap items-start gap-1">
     @forelse ($asignados->take(4) as $persona)
-        <span class="ui-insignia max-w-full" title="Colabora: {{ $persona->name }}"><span class="truncate">{{ $persona->name }}</span></span>
+        <span class="ui-insignia max-w-full" data-tip="Colabora: {{ $persona->name }}"><span class="truncate">{{ $persona->name }}</span></span>
     @empty
         <span class="text-ui-body-sm text-ui-on-surface-muted">Sin colaboradores</span>
     @endforelse
 
     @if ($asignados->count() > 4)
         <span class="ui-insignia tabular-nums"
-            title="También colaboran: {{ $asignados->skip(4)->pluck('name')->implode(', ') }}">+{{ $asignados->count() - 4 }}</span>
+            data-tip="También colaboran: {{ $asignados->skip(4)->pluck('name')->implode(', ') }}">+{{ $asignados->count() - 4 }}</span>
     @endif
 </div>

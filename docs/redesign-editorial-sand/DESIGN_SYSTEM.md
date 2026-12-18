@@ -297,6 +297,8 @@ Base común: `font label-lg`, `rounded-sm` (6 px), `px-16 py-8`.
 - **Con punto:** un punto de 6 px en el color base antes del texto, para los estados en curso.
 - **Numérica:** `mono-sm` + `tabular-nums` sobre `surface-secondary`.
 - **De marca** (filtros activos, «Hoy: …»): `primary-soft` / `on-primary-soft`.
+- **De rol** (6.7.1, R-64): Administrador `ui-insignia-marca` con `ri-shield-user-line`; Creador (`ri-quill-pen-line`) y los roles personalizados (`ri-user-settings-line`) con `ui-insignia` neutra; «Sin rol» con borde discontinuo `border-ui-border-strong`, fondo transparente y `ri-forbid-line`. Nunca con los colores de estado. La cantidad de proyectos de un usuario es una insignia numérica neutra con «proyectos» en `sr-only`; para el administrador, el texto «Todos».
+- **Cuenta protegida** (6.7.1.1, R-65): Super Admin con `ui-insignia-marca` y `ri-shield-star-line`, seguida de un candado `ri-lock-line` en `text-ui-primary` (caja de 24 px, `tabindex=0`, `role=img`, `aria-label` y `data-tip` «Cuenta protegida del sistema»). Nunca colores de error o aviso: protegida no es un problema. En el formulario, la sección B se reemplaza por `ui-aviso-info` con el escudo: «Cuenta protegida del sistema. El rol Super Admin no puede modificarse ni eliminarse desde el portal…».
 
 ### 8.4 Tarjetas
 
@@ -320,6 +322,17 @@ Base común: `font label-lg`, `rounded-sm` (6 px), `px-16 py-8`.
 - **Barra de herramientas:** buscador a la izquierda; a la derecha, el botón «Filtros» y el selector «por página». Los filtros abiertos aparecen en una franja debajo de la barra.
 - **Pestañas sobre la tabla** («Todos 7 · En edición 7…»): pestaña activa con `border-b-2` en `primary` y contador como insignia numérica.
 
+### 8.5.1 Pantalla de autenticación de un solo paso (6.7.1.1)
+
+«Establece tu contraseña» (`auth/establecer-contrasena`), primera pantalla de autenticación con Editorial Sand. **Desde la 6.7.5 usa la composición común de acceso (8.5.5)**; se conservan los textos, el aviso de vencimiento, el mostrar u ocultar y la falta de Livewire. Descripción original (6.7.1.1):
+
+- Fondo `bg-ui-background`, contenido centrado de 28 rem como máximo (columna de lectura, no tope global), «Doc’s Studio» en `font-ui-display` sin logotipo.
+- `ui-tarjeta` con icono de seguridad (`ri-shield-keyhole-line` sobre `primary-soft`), título `headline-md` y explicación `body-md` muted.
+- Vencimiento con `ui-aviso-info`; errores con `ui-aviso-error` enfocable (`role=alert`) y, en cada campo, `ui-error` enlazado por `aria-describedby` y `aria-invalid`.
+- Campos de contraseña `ui-control ui-control-con-icono` con botón `ui-accion` «Mostrar / Ocultar contraseña» (`aria-pressed`, `aria-controls`, `data-tip` y texto `sr-only` que cambian).
+- Acción principal `ui-btn ui-btn-primario` a todo el ancho; «Cerrar sesión» como enlace de texto `text-ui-primary` bajo un separador.
+- Sin Livewire ni Alpine (la página funciona con la restricción de R-67): el mostrar u ocultar es JavaScript propio de la página.
+
 ### 8.6 Modales
 
 - **Velo:** ver la sección 6. **Panel:** fondo `surface`, filete `border`, `rounded-lg` (12 px), `max-height` de 90 vh con cuerpo desplazable.
@@ -329,6 +342,8 @@ Base común: `font label-lg`, `rounded-sm` (6 px), `px-16 py-8`.
 - **Pie:** filete superior. «Cancelar» (secundario) y la acción (primaria) a la derecha. A la izquierda puede ir una nota informativa.
 - **Pestañas dentro del modal** (nuevo cliente, nuevo proyecto): fila de pestañas bajo el encabezado, igual que en las tablas.
 - **Confirmación destructiva:** modal chico con icono en `error-soft`, título en forma de pregunta («¿Eliminar a …?»), consecuencia en `body-sm`, y los botones «Cancelar» y «Sí, eliminar» (destructivo).
+- **Aviso de salida con cambios sin guardar** (6.6.8.1, ampliado en la 6.6.8.2, R-57 y R-59): el mismo diálogo de WireUI con icono de aviso, «Cambios sin guardar», «Si sales de esta página, perderás los cambios que todavía no has guardado.», «Seguir editando» (secundario, recibe el foco al abrir) y «Descartar y salir» (destructivo). Esc solo cierra el diálogo; al cerrarse, el foco vuelve a lo que se pulsó (en cerrar sesión, al botón del formulario). Las salidas del navegador usan la advertencia nativa, sin estilo propio.
+- **Capas (verificado en la 6.6.8.2):** los modales bloquean el desplazamiento del cuerpo; el diálogo de salida queda encima de cajones y modales; el cajón de Capturas no es modal (sin velo, el editor sigue usable). Pendientes anteriores al rediseño: T-13 (foco al abrir por evento), T-26 (foco del panel de Cómo escribir) y T-47 (un Esc que cierra dos capas).
 
 ### 8.7 Paneles laterales
 
@@ -336,14 +351,17 @@ Base común: `font label-lg`, `rounded-sm` (6 px), `px-16 py-8`.
 - **Izquierdo en el editor** (índice del documento): 232–250 px de ancho, a toda la altura, fondo `surface`.
 - **Menú de perfil:** menú desplegable bajo el avatar de la barra superior, con nombre, correo, «Perfil» y «Finalizar sesión».
 
+- **Contenido de Cómo escribir** (6.6.8.3, R-60): el cuerpo de la guía, en el cajón y en la página completa, usa los tokens del portal aunque se dibuje con el motor del documento: barrita de los títulos y círculos de los pasos en `primary` (número en `on-primary`), viñetas en `primary`, enlaces en `primary-text`, código en línea y en bloque sobre `surface-secondary` con filete `border` y fuente mono, cabeceras de tabla en `surface-secondary` con texto `on-surface-muted`, filas alternas en `background`, notas con su rampa de estado (consejo y comprobación `success`, recuerda `info`, advertencia y pendiente `warning`, detalle técnico neutro, para profundizar `primary`, paso importante `error`). En oscuro el cuerpo no es papel blanco. Contraste verificado: texto ≥ 4,5:1 e iconos ≥ 3:1 en los dos modos.
+
 ### 8.8 Navegación
 
-- **Menú lateral** (260 px): logotipo y nombre de la aplicación arriba. Grupos con rótulo `label-sm` en versalitas y `on-surface-muted`: CONTENIDO, ENTREGA, AYUDA y ADMINISTRACIÓN.
+- **Menú lateral** (260 px): arriba, la marca del producto con `<x-marca variante="completa">` (6.7.7, §8.11): símbolo de 28 px y «Doc’s Studio» en `font-ui-display` (Playfair Display) 20 px, peso 500, con el apóstrofo tipográfico en `primary` (antes, en la 6.6.7, solo el nombre). Grupos con rótulo `label-sm` en versalitas y `on-surface-muted`: CONTENIDO, ENTREGA, AYUDA y ADMINISTRACIÓN.
   - **Elemento:** `label-lg`, `px-12 py-8`, `rounded-sm`, icono de 18 px.
-  - **Elemento activo:** fondo `primary-soft`, texto `on-primary-soft`. Hover: `surface-secondary`.
+  - **Elemento activo (6.6.7):** fondo `primary-soft`, texto `on-primary-soft`, peso 600 y línea vertical de 3 px en `primary` pegada a la izquierda (`::before`, con 6 px de aire arriba y abajo); `aria-current="page"`. Hover: `surface-secondary`.
   - **Pie:** tarjeta de usuario (avatar, nombre, insignia de rol y correo) y «Cerrar sesión» en `error`.
-  - **Plegado** (68 px): solo iconos, con tooltip al pasar el cursor.
-- **Barra superior** (52 px): botón para plegar el menú y migas de pan a la izquierda; a la derecha, buscador global (`Ctrl K`), campana, cambio de tema y avatar con menú.
+  - **Plegado** (68 px, 6.6.7; cabecera en la 6.7.7): arriba solo el **símbolo** de 32 px, centrado, enlace al Panel con nombre accesible «Doc’s Studio · Panel» y tooltip; el botón para desplegar pasa a la barra superior (Stitch `02-app-shell`, contraído). Un icono de 40 × 40 por categoría (Remix Icon local): Panel `ri-dashboard-line` (acceso directo), Contenido `ri-stack-line` (capas), Entrega `ri-box-3-line` (paquete), Ayuda `ri-book-read-line` (libro) y Administración `ri-shield-user-line` (administración y seguridad). La categoría con la página actual va en `primary-soft` con la línea de 3 px en el borde del menú.
+  - **Menú flotante** (plegado): `ui-menu` de 240 px con posición fija, 10 px a la derecha del icono y alineado con su borde superior; si no cabe abajo, sube hasta dejar 8 px. Título de la categoría en `label-sm` versalitas y las opciones con icono y nombre completo, con el mismo tratamiento de activa que el menú abierto. Se abre al pasar el ratón (y sigue abierto al pasar del icono al menú), con clic (queda fijo) y con el teclado (Enter, Espacio, flecha abajo o derecha; flechas para recorrer, Esc o flecha izquierda para volver al icono). Se cierra al elegir, con Esc, al salir con el ratón, al llevar el foco a otro lado o con clic fuera. Uno a la vez. Se superpone al área de trabajo sin moverla. Las acciones directas muestran una etiqueta con su nombre al pasar el ratón o con el foco; no hay `title` nativos.
+- **Barra superior** (52 px): con el menú plegado, el botón «Desplegar menú» (`ri-sidebar-unfold-line`, 6.7.7) y las migas de pan a la izquierda; la primera miga es «Doc’s Studio» (antes `APP_NAME`); a la derecha, buscador global (`Ctrl K`), campana, cambio de tema y avatar con menú.
 - **Migas de pan:** `body-sm`. El último elemento en `on-surface` y los anteriores en `on-surface-muted`, separados por `ri-arrow-right-s-line`.
 - **Pestañas:** subrayado de 2 px en `primary` en la activa; las demás en `on-surface-muted`.
 - **Control segmentado** (Edición / Dividido / Vista previa): contenedor en `surface-secondary` con filete; la opción activa en `surface`, con filete y `rounded-xs`.
@@ -355,12 +373,108 @@ Base común: `font label-lg`, `rounded-sm` (6 px), `px-16 py-8`.
 - **Progreso:** barra de 6 px en `surface-secondary` con el relleno en `primary`, y el porcentaje en `mono-sm`.
 - **Estado vacío:** ver la tarjeta vacía en 8.4.
 - **Esqueleto de carga:** barras `rounded-xs` en `surface-secondary`.
+- **Notificaciones de construcciones (concepto aprobado por Alberto el 05/12/2026, T-48, se implementa en la fase 8.2):** la campana tendrá dos grupos.
+  - **Procesos activos:** en cola, construyendo, espera prolongada, ejecución prolongada y posiblemente interrumpido. Se ven mientras no lleguen a un estado final.
+  - **Actividad reciente:** lista, lista con avisos y fallida.
+  - Cada elemento: icono, estado con texto, proyecto, formato, tiempo transcurrido, una descripción breve y acceso al detalle si hay permiso. Sin porcentajes de progreso.
+  - Color por significado, con las rampas de estado y sus pares `*-soft` / `on-*-soft`, en claro y oscuro: `info` para lo normal (en cola, construyendo), `warning` para las demoras y lo posiblemente interrumpido, `success` para lo listo (lista con avisos: `success` con una insignia `warning` de avisos), `error` para lo fallido. El estado nunca depende solo del color (R-30).
+- **Copiar al portapapeles** (6.6.8.3, R-62): el icono `ri-file-copy-line` pasa a `ri-check-line` en `success` con el texto «Copiado» durante 1,5 s; si falla, `ri-error-warning-line` en `error` y una línea «No se pudo copiar…» bajo el elemento. Tooltip «Copiar al portapapeles».
 
 ### 8.10 Tooltip
 
 Fondo invertido (`surface` del modo contrario), `label-md`, `px-12 py-4`, `rounded-xs`.
 
+**Implementación (fase 6.6.8.1).** Ni Alpine ni WireUI traen un tooltip, así que es propio y sin dependencias: `resources/js/tooltip.js` (importado en `app.js`) y la clase `.ui-tip` de `app.css`, fuera de `@layer` porque la pone el JavaScript (R-42).
+
+| Aspecto | Regla |
+|---|---|
+| Uso | `data-tip="Texto"` en el elemento; `x-bind:data-tip` si el texto cambia (tema, plegar, vista previa). `data-tip-lado="top"` (por omisión), `bottom`, `right` o `left`. `data-tip-plegado`: solo con el menú lateral plegado en escritorio. `data-tip-siempre`: también con `aria-expanded="true"` (conmutadores que no abren un menú, como plegar el lateral) |
+| Aspecto | Fondo `on-surface` y texto `surface` (invertido en los dos temas, solo tokens); Inter `label-md` (12 / 16, 500); `4px 8px`; radio de 6 px (decisión de Alberto, frente al `rounded-xs` de Stitch); sombra `--ui-shadow-overlay`; ancho máximo 18 rem. Contraste ≈ 14:1 en claro y en oscuro |
+| Posición | Un solo elemento `role="tooltip"` colgado de `<body>` con posición fija y `z-index: 100`: ningún `overflow` lo recorta y queda encima de modales y cajones. A 6 px del elemento; si no cabe del lado pedido, usa el contrario, y nunca se acerca a menos de 8 px del borde de la ventana. No mueve el contenido |
+| Aparición | Ratón: tras 400 ms. Foco del teclado (`:focus-visible`): tras 150 ms. El foco que deja un clic no lo muestra. Entrada de 120 ms en opacidad (sin animación con `prefers-reduced-motion`) |
+| Desaparición | Al salir el puntero (con 100 ms de gracia para pasar al tooltip), al perder el foco, al hacer clic o pulsar Enter o Espacio, al desplazar, al cambiar el tamaño de la ventana y con Esc. Si lo abrió el foco del teclado, ese Esc solo lo cierra a él (el modal o el cajón se cierran con el siguiente); si lo abrió el ratón, Esc también cierra el modal o el cajón, como siempre. Tras un clic, el elemento no vuelve a sacarlo hasta que el puntero sale (aunque Livewire lo repinte debajo) |
+| Táctil | Solo responde a `pointerType: mouse`: un toque nunca deja un tooltip colgado |
+| Duplicados | Si el elemento conserva un `title`, se retira al pasar por encima. No hay tooltip en un botón con su menú o panel abierto (`aria-expanded="true"`, salvo `data-tip-siempre`) |
+| Accesibilidad | El nombre accesible es el de siempre (texto, `sr-only` o `aria-label`). Mientras se ve, el elemento queda con `aria-describedby="ui-tip"` solo si el tooltip dice algo distinto del nombre |
+
+**Dónde está (6.6.8.1):** shell (plegar y desplegar, notificaciones, tema, «Tu cuenta», y con el menú plegado: Panel, perfil y cerrar sesión), barra del editor y herramientas Markdown, índice, vista previa, variables, plantillas, Capturas, notas de revisión, el modal compartido (Cerrar) y el panel de Cómo escribir. Las categorías del menú plegado conservan su menú flotante (6.6.7) y no llevan tooltip. Pendientes: T-45.
+
 ---
+
+### 8.5.2 Roles y permisos (6.7.2)
+
+- **Tarjetas de rol:** el patrón de tarjeta de opción del formulario de Usuarios (radio `sr-only`, cuadro de icono de 36 px, `primary-soft` con filete `primary` y `ri-checkbox-circle-fill` al elegirla), con `ui-etiqueta` «Del sistema» o «Personalizado», una línea de qué significa el rol y el número de personas con icono. «Nuevo rol» es la misma tarjeta con filete discontinuo `border-strong`.
+- **Cuenta Super Admin:** tarjeta informativa en `surface-secondary`, sin hover ni selección; `ui-icono-caja-md` con `ri-shield-star-line`, nombre en `font-ui-display`, insignia de marca «Cuenta protegida del sistema» con candado, icono enfocable con `data-tip` y la cuenta (nombre · correo) o «Todavía no hay una cuenta Super Admin». Sin colores de éxito, aviso ni error (R-71).
+- **Matriz:** `ui-tarjeta` con encabezado `headline-md`, contador `ui-insignia` en `font-ui-mono` («n de 16 permisos»), cabecera de tabla en `surface-secondary` con `label-sm` en mayúsculas y casillas `ui-check`. Cada módulo es un botón con `data-tip` «Marcar o desmarcar toda la fila» (solo si es editable) y un contador por fila con icono y texto: completo `ui-insignia-marca` + `ri-checkbox-circle-line`, parcial `ri-indeterminate-circle-line`, vacío `ri-checkbox-blank-circle-line`.
+- **Celular (< 640 px):** sin desplazamiento horizontal: cada fila muestra el módulo arriba y debajo sus 4 casillas en rejilla, cada una con su acción rotulada.
+- **Solo lectura (Administrador):** `ui-aviso ui-aviso-info` con candado, casillas deshabilitadas y marcadas, filas deshabilitadas sin tooltip, sin «Valores sugeridos» ni «Eliminar rol».
+- **Acciones:** «Valores sugeridos» terciario, «Eliminar rol» secundario (la confirmación lleva el peso destructivo, R-39) y «Guardar permisos» primario con `cargando`. «Cambios sin guardar» es `ui-insignia-aviso` con icono y texto.
+
+### 8.5.4 Welcome (6.7.4)
+
+- **Excepción tipográfica (R-75):** único H1 en Playfair Display 500, 34/40 → 44/50 (`md`) → 52/58 (`lg`) → 60/66 px (`xl`), tope 60 px; interletrado −0.5 a −1 px. Exclusiva de Welcome; en el resto rige R-36.
+- **Encabezado:** 64 px, `border-ui-border`, contenedor `max-w-6xl` (1152 px). A la izquierda la marca «Doc’s Studio» como en el menú lateral (20/28, apóstrofo `text-ui-primary`); a la derecha el selector de tema (`ui-btn ui-btn-terciario ui-btn-icono`, `aria-pressed`, `data-tip`, luna / sol) y la acción de acceso (`ui-btn-primario`: «Iniciar sesión» o «Ir al panel»). Sin menú lateral, buscador ni campana.
+- **Presentación:** insignia de marca «Espacio de trabajo interno», H1, párrafo en `on-surface-muted` (16/26 → 17/28), dos botones de 40 px (primario y secundario «Qué incluye»), nota de acceso en `body-sm`, y bajo un filete el bloque del emisor. A la derecha (debajo en celular), la ilustración: una `ui-tarjeta` con `shadow-ui-overlay`, barra de estructura, página con barras y una captura geométrica, y la fila «Se entrega como» con `ui-etiqueta`. Todo con tokens; decorativa (`aria-hidden`).
+- **Emisor:** lámina `h-14 rounded-ui-md border-secondary-200 bg-secondary-50 px-3` (rampa fija de WireUI, igual en los dos temas, como la vista previa de Configuración) con el logotipo `h-10 w-auto max-w-[9rem] object-contain`; al lado, «Portal de documentación de» (`label-md`, muted) y el nombre (`title-md`, `[overflow-wrap:anywhere]`). Sin nombre ni logotipo, el bloque no aparece. Un logotipo con elementos blancos se pierde sobre la lámina: limitación de T-14 (7.0).
+- **Secciones:** alternan `background` y `surface` con filete `border-ui-border`; antetítulo `label-md` en mayúsculas `text-ui-primary-text`, H2 `headline-lg`. Funciones en `ui-tarjeta` con `ui-icono-caja-md` (3 columnas en `lg`, 2 en `md`); pasos con filete superior de 2 px `border-ui-primary` y número en Playfair 22 px `primary-text`; formatos en `ui-tarjeta-interior` con `ui-icono-caja`; capas de apariencia en una `dl` de 4 columnas.
+- **Pie:** `surface`, marca en Playfair 15 px, «Uso interno» y «© año empresa».
+- **Movimiento:** solo `motion-safe:scroll-smooth`; sin animaciones de entrada, parallax ni desenfoques.
+
+### 8.5.3 Configuración (6.7.3)
+
+- **Pestañas:** `ui-pestanas` debajo del encabezado (Empresa, Correo SMTP), con icono, `aria-selected`, flechas, Inicio y Fin, y tabindex itinerante; un punto `bg-ui-error` con texto `sr-only` marca la pestaña con errores. `#correo` en la dirección abre la segunda.
+- **Empresa:** una `ui-tarjeta` con secciones `x-studio.seccion` (A «Quién emite» con tarjetas de opción; B y C, una por empresa) separadas por un filete `border-ui-border`, y un pie con la nota y «Guardar cambios». La muestra del color capturado lleva el valor hexadecimal en texto (el color nunca va solo).
+- **Logotipo:** vista previa de 112 px de alto (`object-contain`) sobre `secondary-50` o `secondary-900` según el control `ui-segmentado` «Fondo claro / Fondo oscuro»; insignia «Sin guardar» (`ui-insignia-aviso`) o «Guardado»; capa «Subiendo…» mientras sube; botones «Seleccionar / Cambiar imagen» (secundario), «Descartar selección» (terciario) y «Quitar logotipo» (terciario con texto de error); la ayuda dice los límites reales.
+- **Correo:** una `ui-tarjeta` con el estado guardado en insignia (éxito, aviso o neutra), la casilla «Usar este correo» y tres secciones (Servidor y conexión, Autenticación, Remitente); la contraseña con «Contraseña configurada» (`ui-insignia` con candado) y el botón de mostrar como `ui-accion` con `data-tip` y `aria-pressed`. Debajo, otra tarjeta «Prueba de envío» con el resultado en un `ui-aviso` de estado (éxito, aviso o error) y el detalle técnico plegado, y el aviso informativo «Destinatarios de alertas».
+- **Modos de cifrado (6.7.3.1):** el select dice «STARTTLS obligatorio» y «TLS implícito» (sin puerto en la etiqueta, para que quepa en la columna estrecha) con la ayuda corta «Siempre cifrado y con el certificado verificado.»; debajo de la sección A, una nota a todo el ancho con `ri-shield-check-line` explica los dos modos (con el puerto habitual como referencia) y que sin cifrado no se elige en el portal. STARTTLS nunca se presenta como opcional.
+- **Resultado de la prueba (6.7.3.1):** estados aceptado (con «Conexión: <modalidad>, certificado verificado»), sin configurar, **«Envío cancelado por seguridad»** (`ui-aviso-error` con `ri-shield-cross-line`: sin STARTTLS, TLS fallido o certificado), autenticación, conexión y error. El «Detalle técnico» es un `<details>` con una lista `dl` de pares en `flex flex-wrap gap-x-2` (Categoría, Código SMTP, Etapa, Seguridad y, si no está ya arriba, Qué hacer); nunca el mensaje del transporte. Contraste del detalle medido: 8,7:1 en claro y 8,8:1 en oscuro. En la 6.7.3.1a, «Envío cancelado por seguridad» también cubre «El servidor SMTP no permite establecer la conexión cifrada requerida» (EHLO rechazado sin TLS), con el mismo `ui-aviso-error`; sin cambios visuales.
+- **Celular:** las secciones pasan a una columna; los botones de guardar ocupan el ancho.
+
+### 8.5.5 Pantallas de acceso (6.7.5)
+
+Login, recuperar, restablecer, dos pasos, confirmar contraseña y contraseña provisional comparten `layouts/guest` y `components/authentication-card` (R-76). Referencia: Stitch `12-welcome-y-autenticacion/` (inicio de sesión claro y oscuro, solicitar restablecimiento, establecer nueva contraseña).
+
+- **Composición (≥ 1024 px):** rejilla `45fr / 55fr`. Izquierda, `aside` en `surface-secondary` con `border-r border-ui-border`: marca arriba, ilustración de hojas y frase al centro (máx. 30 rem), emisor y nota «Uso interno» abajo. Derecha, `main` en `surface`: marca (invisible en escritorio, ocupa su lugar) y selector de tema arriba; bloque del formulario `max-w-[420px]` centrado en vertical con `my-auto`; pie con «© año empresa · Doc’s Studio» y «Volver al inicio». Sin alturas fijas ni `overflow-hidden`: con poco alto la página se desplaza.
+- **Celular y tableta (< 1024 px):** solo `main`. Marca y selector arriba, el formulario primero; la frase compacta va **debajo** del formulario, tras un filete. Decisión: el formulario tiene prioridad (en 390 × 844 el campo de correo queda en la primera pantalla y con el teclado virtual el campo enfocado se puede ver).
+- **Marca:** «Doc’s Studio» en `font-ui-display` 500, 22/28 en el panel y 20/28 en celular, apóstrofo `text-ui-primary`, enlace a `/`.
+- **Frase (`components/acceso/frase`):** `figure > blockquote > p` en Playfair 500, 22/32 (26/36 desde `xl`), 17/26 compacta; comillas decorativas `text-ui-primary` con `aria-hidden`; `figcaption` en Inter `label-md` muted con el autor y la obra en `<cite>`, o la firma «Reflexiones de Doc’s Studio». Sin `role` ni `aria-live`.
+- **Ilustración:** hojas superpuestas con `ui-surface`, `ui-background`, `ui-border`, `shadow-ui-card` y el icono `ri-quill-pen-line`; decorativa (`aria-hidden`), sin datos ni elementos enfocables.
+- **Emisor:** lámina `h-12 rounded-ui-md border-secondary-200 bg-secondary-50 px-3` (fija en los dos temas, como Welcome) con el logotipo `h-8 w-auto max-w-[8rem] object-contain`; al lado «Portal de documentación de» (`label-md` muted) y el nombre (`title-sm`, `[overflow-wrap:anywhere]`). Sin nombre ni logotipo no aparece; un archivo inexistente cuenta como «sin logotipo».
+- **Título:** H1 único en Inter `headline-lg`, descripción `body-md` muted; icono opcional en un cuadro de 40 px `rounded-ui bg-ui-primary-soft text-ui-on-primary-soft` (dos pasos, confirmar, provisional).
+- **Campos (`components/acceso/campo`):** `ui-label` (+ `ui-label-requerido`), `ui-control h-11` con icono a la izquierda; contraseña con botón `ui-accion` a la derecha (`type="button"`, `aria-pressed`, `aria-controls`, `data-tip` y texto `sr-only` «Mostrar / Ocultar contraseña», `ri-eye-line` / `ri-eye-off-line`); error `ui-error` con `aria-invalid` y `aria-describedby`; ayuda `ui-ayuda`. Botón principal `ui-btn ui-btn-primario` a todo el ancho, 44 px.
+- **Avisos (`components/acceso/aviso`, `acceso/errores`):** `ui-aviso-exito` / `-info` con `role="status"`; `ui-aviso-error` con `role="alert"`, `tabindex="-1"` y foco al cargar. El resumen de errores lista los mensajes de Fortify tal cual.
+- **Estados de la recuperación (6.7.5.1).** Sin componentes nuevos ni colores nuevos: (1) **respuesta neutra**, `x-acceso.aviso tipo="info"` con `data-respuesta-neutra`, el texto «Si existe una cuenta asociada a este correo, recibirás un enlace…» y la línea «Revisa también tu carpeta de correo no deseado. El enlace caduca y solo sirve una vez.» (informativo, nunca «éxito»: no promete un envío); (2) **validación** del correo, el resumen de errores y el error del campo de siempre; (3) **límite**, `x-acceso.aviso tipo="error" icono="ri-time-line"` con `data-limite` y «Has realizado demasiadas solicitudes. Espera un momento antes de intentarlo nuevamente.» (respuesta 429); con el límite visible no se muestra el aviso neutro ni se enfoca el campo. Restablecer usa el mismo aviso de límite. Verificado en claro, oscuro y 390 px.
+- **Tema:** `partials/tema-inicial` en el `<head>` antes de `@vite` (sin destello) y `components/selector-tema` (`ui-btn-terciario ui-btn-icono`, luna / sol, `aria-pressed`), los mismos que Welcome.
+- **Movimiento:** sin animaciones propias; con «reducir movimiento» no queda ninguna animación activa (comprobado en el navegador).
+
+### 8.5.6 Perfil y avatares (6.7.6)
+
+Referencia: Stitch `13-perfil` (información personal, sesiones) y `12-…/actualizar_contrase_a`, `autenticaci_n_de_dos_factores`.
+
+- **Composición:** encabezado de módulo (H1 `headline-lg` «Perfil», R-36, y una línea `body-md` muted). Debajo, en `lg` y más, dos columnas: navegación interna `ui-tarjeta` de 280 px, fija al desplazarse (`sticky`), y una columna de contenido de **820 px como máximo**, alineada a la izquierda (en 4K no se estira). En celular y tableta, la navegación va arriba y sus enlaces forman una fila que se desliza (sin barra, la sección activa se desplaza a la vista).
+- **Navegación interna:** resumen de la cuenta en `ui-tarjeta-interior` (avatar `md`, nombre `title-sm` truncado, rol en la insignia de marca del menú lateral, correo `body-sm` muted) y un enlace por sección con icono Remix: `ri-user-3-line` Información personal, `ri-lock-password-line` Contraseña, `ri-shield-keyhole-line` Verificación en dos pasos, `ri-macbook-line` Sesiones del navegador. Activo: `primary-soft` / `on-primary-soft` y `aria-current="true"`. Una sección a la vez (Alpine), con ancla en la dirección (`#informacion`, `#contrasena`, `#dos-pasos`, `#sesiones`); al cambiar, el foco pasa a la sección. Solo hay entradas para funciones activas (sin «Eliminar cuenta» ni API).
+- **Tarjeta de sección (`x-perfil.tarjeta`):** `ui-tarjeta` con cabecera (icono en `ui-icono-caja-md`, título `title-md`, descripción `body-sm` muted, borde inferior), cuerpo con 24 px entre bloques y pie opcional en `ui-background` con borde superior: estado a la izquierda (insignias), acciones a la derecha.
+- **Información personal:** foto en avatar `lg` (64 px) con «Seleccionar nueva fotografía» (`ui-btn-secundario`, `ri-upload-2-line`) y «Quitar foto» (terciario en color de error, como «Quitar logotipo»); mientras sube, un spinner sobre el círculo; foto elegida: vista previa en el mismo círculo, insignia «Sin guardar» y el nombre del archivo; ayuda con formatos y tamaño. Nombre y correo en dos columnas desde `md` (`ui-label` con asterisco, `ui-control`, `ui-error` con icono y `aria-invalid`). Pie: «Cambios sin guardar» (insignia de aviso, `wire:dirty`) o «Guardado» (insignia de éxito, al guardar) y «Guardar cambios» (primario, `ri-check-line`, spinner mientras guarda).
+- **Contraseña:** tres `x-acceso.campo` con botón de mostrar u ocultar (6.7.5), columna de 448 px como máximo; ayuda «Mínimo 8 caracteres.» (la regla existente). Pie: «Contraseña actualizada» y «Guardar contraseña».
+- **Verificación en dos pasos:** frase de estado `title-sm` y una insignia con texto e icono (no solo color): «Desactivada» neutra (`ri-shield-line`), «Pendiente de confirmar» de aviso (`ri-time-line`), «Activada» de éxito (`ri-shield-check-line`). Configuración: aviso informativo, **QR sobre lámina clara fija** (`bg-secondary-50`, `border-secondary-200`, 184 px, sin filtros ni inversión, también en oscuro), clave de configuración en `font-ui-mono` dentro de `ui-tarjeta-interior` y campo del código en monoespaciada. Códigos de recuperación: aviso de aviso (`ri-key-2-line`) y lista en dos columnas en `font-ui-mono`. Pie: «Cada acción pide tu contraseña.» y las acciones (Activar primario; Cancelar secundario y Confirmar primario; Mostrar o Regenerar códigos secundario; Desactivar destructivo).
+- **Sesiones:** lista en `ui-tarjeta-interior` con separadores; por sesión, caja de icono de 40 px (`ri-computer-line` o `ri-smartphone-line`), «Sistema · Navegador» `title-sm`, IP en `font-ui-mono text-ui-mono-sm` y, en la actual, insignia de éxito «Este dispositivo» y «Activa ahora»; en las demás, «Última actividad: …». Sin sesiones: `ui-vacio`. Pie: aviso de que se pedirá la contraseña y «Cerrar las demás sesiones» (primario).
+- **Modales de Jetstream (`modal`, `dialog-modal`, `confirms-password`):** el aspecto de `x-studio.modal`: velo `ui-overlay` al 40 %, caja `ui-surface` con borde, radio `lg` y sombra de capa, centrada; cabecera `headline-md` con borde, cuerpo `body-md` muted, pie con los botones a la derecha (secundario y primario). Campo de contraseña con mostrar u ocultar; Escape y el velo cierran; el foco queda dentro (`x-trap`). Solo los usa Perfil (y las pantallas apagadas de API y de eliminar la cuenta).
+
+#### Avatar (`<x-avatar>`, `.ui-avatar`) — T-52
+
+Círculo con borde `ui-border`; con foto, la foto tal cual (`object-fit: cover`, sin filtros); sin foto, hasta dos iniciales (`App\Support\Iniciales`: dos primeras palabras sin partículas cortas en minúscula, acentos admitidos) en `primary-soft` / `on-primary-soft` con peso 600; con el nombre vacío, `ri-user-3-line`. Nunca el correo. Tamaños: `xs` 28 px (barra superior), `sm` 32 px (menú lateral), `md` 40 px (resumen de Perfil, Usuarios), `lg` 64 px (foto de Perfil). Decorativo (`aria-hidden`) porque el nombre va al lado; el botón de cuenta lleva `aria-label`. Un archivo de foto inexistente cuenta como «sin foto». Es el único avatar de persona del portal: los logotipos de clientes siguen con `ui-identidad`.
+
+### 8.11 Marca del producto, favicon, títulos y páginas de error (6.7.7)
+
+Referencias: Stitch `00-identidad-visual` (marca en la cabecera del menú), `02-app-shell` (expandido y «marca compacta» contraída) y la marca aprobada de Welcome (R-75) y acceso (R-76).
+
+- **Marca oficial:** «Doc’s Studio», con apóstrofo tipográfico (’), en `font-ui-display` (Playfair Display) 500 y el apóstrofo en `primary`. No se usan variantes («Docs Studio», «DOCS STUDIO», «Creador-Contenido»…). Es la marca del producto: no es `APP_NAME`, ni la empresa emisora, ni la identidad de un documento (R-79).
+- **Símbolo:** cuadro de esquinas `rounded-sm` (6 px) en `primary` con el libro abierto de Remix Icon (`ri-book-open-line`, dibujo local en SVG) en `on-primary`. Es el de Stitch; no hay otro. Contraste del dibujo: blanco sobre `#82734F` (claro) y `#171614` sobre `#C7B58A` (oscuro), ≥ 4,5 : 1.
+- **Componente `<x-marca>`:** `palabra` (solo el nombre; las clases de tamaño las pone quien lo usa, para conservar Welcome y acceso tal como se aprobaron), `completa` (símbolo de 28 px + nombre 20 px, `gap` 10 px: menú lateral abierto y menú del celular, páginas de error) y `simbolo` (32 px, nombre accesible obligatorio: menú plegado). Con `href` es un enlace con foco visible (`box-shadow` en `primary`). Clases `.ui-marca`, `.ui-marca-simbolo(-md)`, `.ui-marca-nombre`.
+- **Dónde va cada variante:** menú abierto y celular, `completa`; menú plegado, `simbolo`; Welcome y acceso, `palabra` (sin cambios visuales); barra superior: no repite la marca, solo la primera miga en texto. La empresa emisora sigue debajo de la marca en Welcome y acceso, nunca en su lugar.
+- **Favicon:** el símbolo como icono (`public/favicon.svg` con versión para barras oscuras, `favicon.ico` de 16/32/48 px y `apple-touch-icon.png` de 180 px), declarado una sola vez por `partials/favicon` en App Shell, acceso, Welcome y errores. Nunca el logotipo de la empresa.
+- **Títulos del navegador:** «Sección | Doc’s Studio» (`App\Support\Identidad::titulo`): «Panel», «Clientes», «Proyectos», «Construcciones», «Usuarios», «Roles y permisos», «Configuración», «Cómo escribir contenido», «Perfil», «Iniciar sesión», «Recuperar contraseña»…; con contexto: «Nombre del proyecto», «Contenido · Proyecto», «Editar · Página» (la parte variable se recorta a 60 caracteres). Welcome conserva «Doc’s Studio · Documentación con propósito». La vista previa del documento lleva el título del documento (identidad documental).
+- **Páginas de error** (`resources/views/errors`): 403, 404, 419, 429, 500, 503 y genéricas 4xx/5xx. Fondo `background`; marca `completa` enlazada al inicio; tarjeta `surface` con borde y radio `md`: «Error N» en `ui-mono-sm` versalitas muted, título `headline-lg`, mensaje `body-md` muted y acciones «Ir al inicio» (primario) y «Volver» (secundario). Tema con `portal-tema`. Sin base de datos, sesión, Livewire ni configuración institucional; si los estilos compilados faltan, un estilo mínimo en línea con los tokens como respaldo.
 
 ## 9. Estados de interacción
 
@@ -383,7 +497,7 @@ Fondo invertido (`surface` del modo contrario), `label-md`, `px-12 py-4`, `round
 - **Cobertura:** de las 61 pantallas, 28 tienen variante oscura en los HTML (26 en par con la clara y 2 solo en oscuro). Las 33 que solo existen en claro se derivan automáticamente de los tokens.
 - ✔ **D-02 (aplicada en la 6.2):** los tokens son **variables CSS** que la clase `.dark` redefine (`resources/css/app.css`). Cada elemento usa **una** clase semántica (`bg-ui-surface`) en lugar del par `bg-light-surface dark:bg-dark-surface` que usan los HTML.
   - Hoy el portal tiene 1 471 clases `dark:` repartidas en las vistas.
-  - Con variables, la mayoría desaparece y `oscuro-puente.css` se puede retirar al final.
+  - Con variables, la mayoría desaparece y `oscuro-puente.css` se puede retirar al final. **Retirado en la 7.0** (§15.6): de él solo siguen tres reglas, ahora en `app.css`.
   - **Esto contradice la recomendación literal del documento de diseño** («pair every light-* with dark-*»). El resultado visual es idéntico; lo que cambia es cómo se escribe.
 
 ---
@@ -402,6 +516,8 @@ Los HTML son mesas de trabajo fijas de escritorio (`h-[1024px]`) y casi no traen
 **Editor:** sus 3 paneles se reducen a uno con pestañas por debajo de `xl`. Es lo que ya hace hoy.
 
 **Pantallas de referencia de Alberto:** 1080p, 1440p y 4K a 27". En 4K el área de trabajo no debe quedar como una franja angosta.
+
+**7.0 (T-15):** punto de corte `3xl` = 2200 px (4K a 100 % y 2560 a 150 %). Se aplica pantalla por pantalla, nunca como ancho máximo global; ver §15.11.
 
 ---
 
@@ -560,7 +676,7 @@ Todo está en `resources/css/app.css` (`@layer components`) y en los componentes
 | Pieza | Archivo | Cómo quedó |
 |---|---|---|
 | Fondo del portal | `layouts/admin.blade.php` | `bg-ui-background`, texto `on-background`. Velo del cajón móvil `bg-ui-overlay/40`, sin desenfoque |
-| Menú lateral | `layouts/includes/admin/sidebar.blade.php` | 260 / 68 px, `surface` con filete. Marca de 28 px (logo de la empresa o cuadro `primary`) y nombre en `font-ui-display title-md`. Rótulos `label-sm` en versalitas. Elemento de 36 px (40 × 40 plegado), `label-lg`, icono de 18 px. Activo en `primary-soft`; hover en `surface-secondary`. Plegado: el nombre queda `sr-only` y el `title` hace de ayuda. Pie con avatar, nombre, rol en `primary-soft` y «Cerrar sesión» en `error` |
+| Menú lateral | `layouts/includes/admin/sidebar.blade.php` | 260 / 68 px, `surface` con filete. **Desde la 6.6.7:** identidad «Doc’s Studio» en Playfair Display (sin logotipo) y una sola definición de navegación (`$grupos`, R-55) para la forma abierta y la plegada. Rótulos `label-sm` en versalitas. Elemento de 36 px (40 × 40 plegado), `label-lg`, icono de 18 px. Activo en `primary-soft`, peso 600 y línea de 3 px en `primary`; hover en `surface-secondary`. Plegado: un icono por categoría con menú flotante (§8.8); los nombres quedan `sr-only`. Pie con avatar, nombre, rol en `primary-soft` y «Cerrar sesión» en `error` |
 | Barra superior | `navigation.blade.php`, `breadcrumbs.blade.php` | 52 px, `surface` con filete. Botones de icono con `ui-btn ui-btn-terciario ui-btn-icono`. Migas en `label-lg`: la página actual en `on-surface` y las anteriores en `on-surface-muted` |
 | Buscador | `livewire/buscador.blade.php` | `ui-control ui-control-buscador ui-control-con-icono ui-control-con-atajo`; atajo en `font-ui-mono`. Resultados en `ui-menu` con `ui-menu-item` |
 | Campana | `livewire/notificaciones.blade.php` | Botón de icono; contador en `primary`. Panel `ui-menu` sin relleno; no leídas sobre `primary-soft/50` con punto `primary` |
@@ -615,6 +731,7 @@ Proyectos reutiliza los patrones del Panel y de Clientes. Solo se añadió una v
 | Clase | Qué es | Por qué |
 |---|---|---|
 | `ui-identidad-sm` | `ui-identidad` de 28 px (radio 6, iniciales a 11 px) | La columna «Cliente» de la tabla de proyectos es secundaria: el cuadro de 40 px competía con el icono del proyecto en la misma fila. Mismo patrón, menor tamaño; no es una pieza nueva |
+| `ui-identidad-persona` (6.7.1) | Modificador de `ui-identidad`: círculo; la foto llena el círculo tal cual (`object-fit: cover`, sin relleno ni fondo ni filtros); sin foto, las iniciales con los tokens de siempre | Usuarios (columna «Usuario»). Una persona no es un cliente: el círculo evita confundir una foto con un logotipo. La foto solo se pinta si existe (R-63) |
 
 Cómo quedó cada pieza (para Construcciones y Estructura):
 
@@ -684,9 +801,251 @@ Sin patrones nuevos. `ui-control-con-icono` acepta también `select`.
 - **La guía** (`.documento`) conserva el aspecto del entregable en las dos vistas (R-45). En oscuro se ve sobre papel blanco por el puente, como antes.
 - **Barras de desplazamiento** del cuerpo y del menú: `.barra-discreta`.
 
+**Editor (fase 6.6.1: barra de trabajo y superficies)**
+
+Sin patrones nuevos.
+
+| Pieza | Patrón |
+|---|---|
+| Barra de trabajo | `surface`, filete `border`; título `headline-md`, número en `font-ui-mono` atenuado; sección · categoría en `ui-etiqueta`; referencia en `font-ui-mono` `mono-sm` |
+| Estado del guardado | «Guardado»: `ui-insignia` neutra con `ri-checkbox-circle-line` en `success`. «Sin guardar»: `ui-insignia-aviso` con punto |
+| Estado de publicación | «Publicada»: `ui-insignia-exito` con punto. «Borrador»: `ui-insignia-aviso` con punto (como en la estructura) |
+| Acciones | `x-button` secundario (Ver en el documento, Datos de la página) y primario con `cargando="guardar"` (Guardar) |
+| Paneles | Índice y escritura en `surface`; columna de la vista previa en `surface-secondary`; filetes `border` |
+| Cajón del índice (< 1280 px) | `shadow-ui-overlay`; velo `bg-ui-overlay/40` sin desenfoque |
+
+**Editor (fase 6.6.2: árbol de navegación)**
+
+Sin patrones nuevos. Navegación compacta: sin tarjetas ni bordes por fila; la jerarquía sale de la sangría, la guía vertical y la tipografía.
+
+| Nivel | Fila | Texto y señales |
+|---|---|---|
+| Encabezado | — | «Estructura» `label-sm` mayúsculas atenuado; versión `ui-etiqueta` mono; buscador `ui-control-buscador` con icono |
+| Sección | `rounded-ui-sm`, hover `surface-secondary` | `title-sm`: la actual en `on-surface`, las demás `on-surface-secondary` medio; chevron y conteo mono atenuados |
+| Categoría / «Sin categoría» | Sangría con guía `border-ui-border` | `label-lg` `on-surface-secondary`; carpeta abierta o cerrada; «N pág» `label-md` atenuado |
+| Página | `rounded-ui-sm`, hover `surface-secondary` | `body-sm`; número mono atenuado |
+| Página activa | `primary-soft` + barra `primary` a la izquierda | `on-primary-soft` medio, lápiz; `aria-current="page"` |
+| Borrador | — | Punto `warning` con `title` y texto «Borrador» para lectores de pantalla |
+| Foco | Anillo `primary` interior (no se sale de la columna) | — |
+| Pie | Variables sobre `surface-secondary` (popover `ui-menu`); «Ir a la estructura completa» atenuado | — |
+
+**Editor (fase 6.6.3: área de escritura)**
+
+Sin patrones nuevos.
+
+| Pieza | Patrón |
+|---|---|
+| Barra de herramientas | `surface` con filete inferior; botones `ui-btn-terciario ui-btn-compacto` con las medidas de siempre (32 px de alto, 28 px de ancho mínimo, icono 16 px con `[&>i]:text-base`, R-40); separadores `bg-ui-border` de 20 px; nombre accesible en `sr-only` y `title` |
+| «Insertar una nota» | Un botón en la barra, después de «Enlace a otra página»; menú `ui-menu` de 288 px con cabecera `label-sm` y `ui-menu-item` de dos líneas (icono, tipo, ayuda). En celular el menú se alinea con la barra (`sm:relative`) para no salirse |
+| Contador de notas de revisión | `ui-insignia-aviso` compacta dentro del botón |
+| Vista previa (mostrar/ocultar) | Mismo botón, con `aria-pressed` |
+| Plantillas (página vacía) | Franja `surface-secondary`; texto `label-md`; botones `ui-btn-secundario ui-btn-compacto` con su descripción en `title` |
+| Textarea | `bg-transparent` (toma la superficie de la sección y queda fuera de la regla de campos del puente), `font-ui-mono` 13 px / 22 px, texto `on-surface`, placeholder `on-surface-muted`, selección `primary-soft`, sin anillo de foco (es el panel entero), `.barra-discreta` |
+| «Hay que revisar» | `ui-aviso ui-aviso-aviso` como franja del panel (`block`, sin esquinas ni bordes laterales, R-41), icono `warning`, máx. 160 px con desplazamiento |
+| Barra de estado | `surface-secondary` con filete superior; `label-md` normal atenuado (la mono de Stitch es más ancha y partía la barra); «N por revisar» en `on-warning-soft` con punto `warning`, «Sin avisos» con punto `success` |
+
+**Editor (fase 6.6.4: vista previa)**
+
+Sin patrones nuevos. Estructura (R-48):
+
+```
+section[aria-label="Vista previa"]  (surface-secondary, x-show="conVista")
+├─ cabecera                          (surface, filete inferior)
+└─ contenedor desplazable            (overflow-y-auto, p-4 / sm:p-6; sin cambios)
+   └─ marco del portal               (max-w-3xl | max-w-[390px], mx-auto, rounded-ui-lg,
+      │                               border-ui-border, shadow-ui-card, transición del ancho)
+      └─ article.documento           (style del estilo, bg-white, !p-6 / sm:!p-8, rounded-[11px])
+```
+
+| Pieza | Patrón |
+|---|---|
+| Título | Ojo en `primary-text`, «Vista previa del contenido» en `title-sm` (6.6.4.1; antes «Así lo verá el cliente»). La vista previa comprueba la maquetación del contenido, no la apariencia del estilo: para eso está «Ver documento» |
+| «Con variables aplicadas» | `ui-insignia-marca` (≥ 1536 px, solo con variables) |
+| Capturas | `ui-btn-terciario ui-btn-compacto` de 32 px con icono y texto |
+| Ancho de la vista previa | `ui-segmentado` con `p-0.5` (34 px, el alto de siempre), botones `role="radio"` de 28 px con `aria-checked`; la opción elegida va en `surface` con sombra (no solo color) |
+| Abrir en otra pestaña | Botón de herramienta de la barra de escritura |
+| Mensaje de página vacía | Sobre el papel: `var(--doc-tenue)`, el color tenue del propio documento |
+
+#### Editor · cajón de Capturas (6.6.5)
+
+Gaveta fija a la derecha (`max-w-md`, 448 px; ancho completo en celular), z-50, **sin velo ni desenfoque** y sin atrapar el foco: el texto sigue a la mano.
+
+| Pieza | Patrón |
+|---|---|
+| Cajón | `bg-ui-surface`, `border-l border-ui-border`, `shadow-ui-overlay` (la misma del panel de Cómo escribir) |
+| Encabezado | Título `headline-md` (18 px), ayuda `body-sm` en `on-surface-muted`; cerrar con `ui-btn ui-btn-terciario ui-btn-icono` (36 px) |
+| Búsqueda y Subir | `ui-control ui-control-buscador ui-control-con-icono` (36 px) y `ui-btn ui-btn-primario` sobre la `label` del `input type=file` (foco con `has-[:focus-visible]:ring-*`); «Subiendo…» con el giro de siempre, sin porcentajes |
+| Zona de la rejilla | Superficie del cajón, `p-4`, `.barra-discreta`; dos columnas con `gap-3` como antes |
+| Tarjeta | `rounded-ui-lg border border-ui-border bg-ui-background`; al pasar el ratón o con el foco dentro, borde `ui-primary` (sin sombra) |
+| Miniatura | `h-28 object-cover` como antes (sin recortes nuevos ni filtros), fondo `surface-secondary` mientras carga, filete inferior. PDF: icono en un recuadro `surface` de 40 px |
+| Nombre y datos | Nombre en `font-ui-mono mono-sm` con `truncate`; peso y ancho en `body-sm` muted, `tabular-nums` |
+| Insertar | Toda la tarjeta es el botón (`aria-label="Insertar nombre en el texto"`); su pie muestra siempre «+ Insertar» (28 px, borde `ui-border`, `label-md`) |
+| Eliminar | `ui-accion ui-accion-peligro` de 28 px en la esquina inferior derecha, fuera de la miniatura, siempre visible, `aria-label="Eliminar nombre"` (R-50) |
+| Confirmación | Diálogo de WireUI con `icon: error` y aceptar `negative` (R-39) |
+| Vacío | Recuadro discontinuo `border-ui-border-strong` sobre `bg-ui-background`, icono en `surface-secondary`, texto `body-sm` muted |
+| Pie | `bg-ui-background`, filete superior, `body-sm` muted, `tabular-nums` |
+
+#### Editor · barra de la vista previa (6.6.6)
+
+`[container-type:inline-size]` en la barra; las piezas aparecen con variantes `[@container(min-width:…)]`, según el ancho de la barra y no el de la ventana.
+
+| Pieza | Patrón | Desde |
+|---|---|---|
+| Ojo | `primary-text` | 520 px |
+| «Maquetación orientativa» | `body-sm` muted con filete vertical `ui-border` delante | 830 px |
+| Estilo | `ui-insignia` neutra con `ri-palette-line`: «Estilo: Nombre» (`data-estilo`) | 660 px |
+| Información | `ui-accion` de 28 px con `aria-expanded` y `aria-controls`; el panel es `.ui-menu` (`p-3`, `body-sm`, ancho 320 px, dentro de la barra), se cierra con clic fuera o Esc (devuelve el foco) | siempre |
+| «Con variables aplicadas» | `ui-insignia-marca` | 990 px |
+| «Capturas» | Texto visible solo desde 470 px; debajo, solo el icono (nombre en `sr-only` y `title`) | — |
+
+#### Editor · notas de revisión (6.6.6)
+
+| Pieza | Patrón |
+|---|---|
+| Modal | `x-studio.modal` compartido, sin cambios (2xl) |
+| Nueva nota | `ui-tarjeta-interior p-4`: `textarea.ui-control` (con `aria-invalid` y `ui-error` enlazado), `ui-check` «Ver también las resueltas», `ui-btn-primario` «Agregar nota» |
+| Encabezado de la lista | `label-md` («Pendientes» / «Todas las notas») y `ui-insignia-aviso` con punto y el número |
+| Nota | `<article class="ui-tarjeta p-3">` (resuelta: fondo `background`): `ui-identidad-sm` con la inicial, autor `label-md`, fecha `<time>` `body-sm` muted, estado con texto (`ui-insignia-aviso` «Pendiente» o `ui-insignia-exito` «Resuelta por …»), texto `body-md` con `whitespace-pre-line break-words` (resuelta: muted y tachado) |
+| Acciones | `ui-accion` (resolver / volver a abrir) y `ui-accion ui-accion-peligro` (eliminar), siempre visibles, con `aria-label` que nombra la nota («Eliminar la nota de …») |
+| Confirmación | Diálogo de WireUI `icon: error`, aceptar `negative` (R-39, R-52) |
+| Vacío | Recuadro discontinuo `border-ui-border-strong` sobre `background`, icono en `surface-secondary`, texto `body-md` |
+| Pie | `ui-btn ui-btn-secundario` «Cerrar» |
+
+#### Editor · variables del proyecto (6.6.6)
+
+En el menú, nombre y valor llevan `min-w-0 truncate` y el botón un `title` con el nombre completo: un nombre largo ya no desborda el menú.
+
+#### Editor · historial de la página (6.6.7)
+
+| Pieza | Patrón |
+|---|---|
+| Modal | `x-studio.modal` compartido, sin cambios (5xl) |
+| Lista de versiones | `nav` «Versiones anteriores» sobre `background/40` con filete; cada versión es un botón `rounded-ui-sm` con fecha en `font-mono mono-sm` y autor `body-sm` muted. Elegida: `primary-soft`, filete `primary/30`, fecha en `on-primary-soft` 600 y `aria-current`. Restauración: icono `ri-arrow-go-back-line` en `warning` y el texto «· restauración» |
+| Resumen | `ui-insignia-exito` «+N» y `ui-insignia-error` «−N» en `font-mono`, con «agregadas» / «quitadas» en `sr-only` |
+| Diferencias | Bloque `font-mono mono-sm` sobre `background` con filete. Agregada: `success-soft` / `on-success-soft` y signo +. Quitada: `error-soft` / `on-error-soft`, signo − y tachado (`decoration-ui-error/60`). Omitidas: `surface-secondary`. Cada línea lleva «Agregada:», «Quitada:» u «Omitidas:» en `sr-only`. Contraste: 8,33 / 8,69 en claro y 8,28 / 8,76 en oscuro |
+| Leyenda | «Con + y en verde lo que se agregó después; con −, tachado y en rojo lo que se quitó.» (el signo va en `success` / `error`) |
+| Restaurar | `x-button` secundario con icono y carga; abre la confirmación (R-56): sin cambios pendientes, `icon: warning` y «Sí, restaurar»; con cambios sin guardar, `icon: error`, aceptar `negative` «Descartar cambios y restaurar» |
+| Vacío e idéntico | `ui-vacio` con recuadro discontinuo `border-ui-border-strong` |
+| Pie | `x-button` secundario «Cerrar» |
+
+#### Editor · aviso de salida con cambios sin guardar (6.6.8.1)
+
+| Pieza | Patrón |
+|---|---|
+| Diálogo | El de WireUI ya reestilizado (`x-wire-dialog`), abierto desde el navegador con `window.$wireui.confirmDialog` |
+| Contenido | Icono de aviso (`warning`), título «Cambios sin guardar», texto «Si sales de esta página, perderás los cambios que todavía no has guardado.» |
+| Acciones | «Seguir editando» (secundaria) y «Descartar y salir» (`negative`, en `error`, R-39) |
+| Teclado | Esc o la X equivalen a «Seguir editando»; mientras está abierto, Esc no llega a los cajones ni al índice. El foco vuelve al enlace |
+
+#### Mensajes de validación de archivos (6.6.6.1)
+
+Sin patrones nuevos: los motivos de `ContenidoReal` («El archivo no es una imagen PNG, JPG, GIF o WebP válida.», «La imagen está dañada o incompleta.», «El archivo no es un PDF válido.», «El documento de Word es demasiado grande al descomprimirlo.»…) salen por el canal que ya usaba cada pantalla: `ui-error` bajo el campo (logos, foto de perfil), `ui-aviso-error` (Importar desde Word) o la notificación «No se pudo subir» (Capturas).
+
 ### 14.5 Lo que **no** se toca
 
 - Los nombres por omisión de Tailwind: `rounded-*`, el espaciado, `font-mono` y la paleta `slate`/`indigo`.
 - `oscuro-puente.css`.
 - Todo lo que alcanza a `.documento`. Ver la regla R-08 en `REGLAS_IMPLEMENTACION.md`.
 
+---
+
+## 15. Referencia definitiva tras el cierre visual (fase 7.0)
+
+> Resumen operativo para desarrollos futuros. Los valores viven en `resources/css/app.css` y `tailwind.config.js`; las secciones 1–14 explican de dónde salen. Si algo de aquí contradice un informe histórico, manda esta sección.
+
+### 15.1 Identidad
+
+- Producto: **Doc’s Studio** (apóstrofo tipográfico), `<x-marca>` en sus variantes `completa`, `simbolo` y `palabra`; símbolo de Stitch (cuadro `primary`, libro abierto en `on-primary`). Ver §8.11 y R-79.
+- La marca no sale de `APP_NAME`, de la empresa emisora ni de los documentos. Títulos «Sección | Doc’s Studio» (`App\Support\Identidad`).
+- Favicon local (SVG con versión oscura, ICO, apple-touch-icon). Sin manifiesto de aplicación.
+
+### 15.2 Paleta y tokens
+
+- Paleta Editorial Sand de §2 sin cambios: tokens `--ui-*` (tríos RGB) en `:root` y redefinidos en `.dark`. En Tailwind, colores `ui-*` (`bg-ui-surface`, `text-ui-on-surface-muted`…); rampas `primary`, `secondary`, `positive`, `negative`, `warning`, `info` solo para WireUI y para superficies fijas.
+- Tokens de accesibilidad (§12): `border-strong` y `primary-text`.
+- **Nuevos en la 7.0, fijos en los dos temas** (no se redefinen en `.dark`): `--ui-logo-lamina` (#FAF8F4), `--ui-logo-lamina-borde` (#EAE6DE), `--ui-logo-lamina-oscura` (#211F1C) y `--ui-logo-lamina-borde-oscura` (#3B3730). Son tonos de la rampa `secondary` que ya usaban Welcome, el acceso y Configuración; no son una paleta nueva.
+- **Colores sueltos permitidos** (inventario de la 7.0, `herr/sueltos.sh`): el papel blanco de la vista previa del editor (`bg-white` en `.documento`), los valores de color de marca que captura Configuración y las vistas de funciones de Jetstream apagadas (§15.13). Ninguna otra vista activa usa colores de la paleta de Tailwind, blanco/negro fijos ni hexadecimales.
+
+### 15.3 Tipografía, iconografía, espaciado y radios
+
+- Inter (interfaz), Playfair Display 500 (titulares editoriales y marca) y JetBrains Mono 500 (datos), locales con `@fontsource`. Escala `ui-*` de §3; R-36, R-75 y R-76.
+- Remix Icon local (`public/assets/remix-icon`). Ningún otro juego de iconos. Iconos decorativos con `aria-hidden`; botones de solo icono con texto oculto o `aria-label`.
+- Espaciado y radios de §4 y §5 (`rounded-ui-*`). Sombras solo en capas flotantes (§6).
+
+### 15.4 Superficies y jerarquía
+
+`background` (fondo del portal) → `surface` (tarjetas, tablas, modales, menús) → `surface-secondary` (paneles interiores, filas activas) → `primary-soft` (seleccionado). Se separan con filete `border`, no con sombras. Igual en oscuro.
+
+### 15.5 Componentes definitivos
+
+| Necesidad | Componente / clase | Notas |
+|---|---|---|
+| Botón | `<x-button variante="primario\|secundario\|terciario\|destructivo">` | Sin `variante` = primario (7.0; antes índigo de Jetstream). `compacto`, `icono`, `cargando`, `href` |
+| Acción de fila | `.ui-accion`, `.ui-accion-peligro` | Siempre visibles (7.0: sin atenuar al 60 %, por contraste) |
+| Campo | `<x-studio.campo>`, `.ui-control`, `.ui-label`, `.ui-check`, `.ui-ayuda`, `.ui-error` | El `id` del campo y del control coinciden (etiqueta asociada) |
+| Tabla | rappasoft con `EstiloDeTabla` (`.ui-tabla`) | Selector de filas con nombre accesible («Filas por página», 7.0). T-12 sigue: CSS acotado a `.ui-tabla` |
+| Modal | `<x-studio.modal>` sobre `x-wire-modal` | 7.0 (T-13): foco al primer control al abrir, vuelve al que lo abrió al cerrar |
+| Confirmación | `$this->dialog()->confirm()` (servidor) o `$wireui.confirmDialog()` (Alpine, cuando la acción es de Jetstream) | Destructivas: `color: 'negative'`, «Cancelar» |
+| Menú | `.ui-menu`, `.ui-menu-item`, `.ui-menu-separador` | Esc lo cierra; foco visible |
+| Tooltip | `data-tip` (y `data-tip-lado`, `-plegado`, `-siempre`) | 7.0 (T-45): ya ninguna vista activa usa `title` como ayuda |
+| Aviso en línea | `.ui-aviso` + `-info`, `-exito`, `-aviso`, `-error` | Icono y texto, nunca solo color |
+| Aviso de Jetstream | `<x-banner>` | 7.0: tokens semánticos, icono, «Cerrar aviso»; va al principio del contenido |
+| Avatar | `<x-avatar>` (R-78) | Foto o iniciales locales |
+| Identidad de la cuenta | `<livewire:identidad-de-cuenta lugar="lateral\|boton\|menu\|perfil">` | 7.0 (T-63): se redibuja con `refresh-navigation-menu` |
+| Logotipos | `.ui-identidad` + `data-lamina-logo` + `img[data-logo]`; `.ui-lamina-logo` | 7.0 (T-14), §15.8 |
+| Marca | `<x-marca>` | §8.11 |
+
+### 15.6 Temas
+
+- Una sola preferencia: `localStorage('portal-tema')` = `claro` | `oscuro`, aplicada antes de pintar (sin parpadeo). Sin preferencia: claro.
+- `oscuro-puente.css` **retirado en la 7.0**. Una sonda (`herr/sonda70.py`) quitó sus 214 reglas del CSSOM en 46 estados del portal en modo oscuro (pantallas, modales, cajones, menús y pestañas): solo cambiaban `input.sr-only` invisibles. Siguen, en `app.css` y en el mismo lugar de la cascada: `.dark { color-scheme: dark }`, `.dark .documento` (papel blanco) y su relleno.
+
+### 15.7 Capas, foco y Esc
+
+- Un Esc cierra **una** capa (T-47, `resources/js/capas.js`): primero el diálogo de WireUI, luego el modal de WireUI de arriba (los `persistent` no se cierran), luego cajones y menús. Si un tooltip se abrió con el teclado, el primer Esc solo lo oculta (§8.10).
+- Modales: foco dentro al abrir y de vuelta al cerrar (T-13). Cómo escribir (velo y `aria-modal`): foco atrapado con `x-trap` y de vuelta al cerrar (T-26).
+- Lanzador de construcción: el resultado se desplaza a la vista al aparecer (T-24; sin animación con `prefers-reduced-motion`).
+
+### 15.8 Logotipos institucionales y de clientes (T-14)
+
+- Van sobre una **lámina de logotipo** fija (clara en los dos temas). Si el logotipo es claro y tiene transparencia (luminancia media ≥ 0,8 de los píxeles visibles), la lámina pasa a oscura. Lo decide `resources/js/logos.js` en el navegador, sin tocar el archivo, sin filtros ni inversión ni recorte, y sin campos nuevos en la base.
+- Dónde: Clientes (lista y ficha), Proyectos (columna Cliente), Welcome y acceso (empresa emisora). Configuración conserva su selector «Fondo claro / Fondo oscuro» y empieza en la lámina que usará el portal.
+- Logotipo con fondo propio: lámina clara. Sin logotipo o con el archivo perdido: iniciales (`AlmacenDeLogos::urlSiExiste`).
+- **Límite conocido:** un logotipo claro **sin** transparencia (fondo blanco pintado) se queda en la lámina clara: es correcto, ya trae su fondo. Un logotipo de tonos medios con transparencia se ve en la clara.
+- Documentos: sin cambios (T-58 sigue fuera).
+
+### 15.9 Avisos y estados
+
+Semánticos `success`, `warning`, `error`, `info` con su `*-soft` (§2.3). Carga: icono `ri-loader-4-line animate-spin` y texto. Deshabilitado: `disabled` y opacidad del componente. Vacío: icono en caja, título y una línea. El color nunca va solo.
+
+### 15.10 Avatares y cuenta
+
+`<x-avatar>` para todos (R-78). En el marco, el nombre, la foto o las iniciales se actualizan al guardar Perfil sin recargar (T-63). «Quitar foto» pide confirmación (T-64).
+
+### 15.11 Distribuciones responsivas y 4K (T-15)
+
+| Ancho | Regla |
+|---|---|
+| < 1024 | Menú en cajón; una columna |
+| 1024–2199 | Lo de §11 |
+| ≥ 2200 (`3xl`) | **Panel:** Avance y Proyectos recientes lado a lado (5/12 y 7/12). **Configuración:** datos de la empresa en 4 columnas. **Listados:** a todo lo ancho (las tablas aprovechan el espacio). **Perfil:** navegación 280 px + contenido hasta 820 px (aprobado en la 6.7.6). **Welcome y acceso:** composición aprobada, sin estirar. **Editor:** a todo lo ancho, como estaba |
+
+Sin ancho máximo global. Revisado a 320, 375, 390, 768, 1024, 1280, 1440, 1920, 2560 y 3840 px, en claro y oscuro.
+
+### 15.12 Accesibilidad
+
+- Referencia WCAG 2.2 AA. **Comprobación parcial, no una declaración de conformidad:** axe-core 4.14 (reglas A y AA de 2.0, 2.1 y 2.2) en 29 pantallas y estados × 2 temas, sin infracciones; más las pruebas de teclado y foco de la 7.0 (Tab, Mayús+Tab, Esc, foco atrapado y devuelto) y los contrastes de §12.
+- Lo que axe no evalúa (orden de lectura con lector de pantalla real, sentido de los textos, zoom del sistema al 400 %) no se probó.
+
+### 15.13 Excepciones justificadas
+
+| Qué | Por qué se queda |
+|---|---|
+| `bg-white` del papel en la vista previa del editor | Es el papel del documento (6.6.4) |
+| Valores de color en Configuración | Son datos de marca que captura la persona |
+| Vistas de funciones de Jetstream apagadas (`auth/register`, `auth/verify-email`, `terms`, `policy`, `api/*`, `profile/delete-user-form`) y sus componentes (`input`, `label`, `checkbox`, `input-error`, `secondary-button`, `danger-button`, `validation-errors`, `confirmation-modal`, `form-section`, `action-section`, `section-title`, `section-border`, `authentication-card-logo`) | No se muestran (funciones apagadas: registro, verificación, términos, API, eliminar cuenta). Se conservan porque Jetstream las usaría si una función se activara; activarla requiere rediseñarlas antes (T-59) |
+| Miniaturas JPG en Capturas (T-35) | Se guardan como JPG por espacio; cambiarlo toca el almacenamiento (fuera de lo visual). **Decisión de Alberto (17/12/2026): pasa a la 8.0 como mejora de baja prioridad** |
+| Barra de desplazamiento discreta (T-31) | 8 px en el índice y el textarea del editor, aprobada en la 6.6.2/6.6.3; en Windows deja unos 9 px más de ancho útil, sin pérdida medida. **Decisión visual aprobada (Alberto, 17/12/2026)** |
+| CSS de rappasoft acotado a `.ui-tabla` (T-12) | Evita publicar sus vistas; revisar al actualizar el paquete. **Solución técnica justificada (Alberto, 17/12/2026)** |
+| Sin zoom propio en la vista previa (T-32) | El zoom del navegador y la vista computadora/celular bastan. **Mejora opcional futura, no defecto (Alberto, 17/12/2026)** |
+| Metadatos C2PA en `public/favicon.svg` del equipo | Procedencia agregada por la copia; el dibujo es el mismo. **Se conservan (Alberto, 17/12/2026)**; la prueba de identidad se adaptará en la 8.0 (PLAN) |

@@ -11,7 +11,7 @@
                 <span class="whitespace-nowrap text-ui-label-sm uppercase text-ui-on-surface-muted">{{ $titulo }}</span>
             </span>
             <p class="text-ui-headline-lg tabular-nums text-ui-on-surface">{{ number_format($valor) }}</p>
-            <p class="truncate text-ui-body-sm text-ui-on-surface-muted" title="{{ $nota }}">{{ $nota }}</p>
+            <p class="truncate text-ui-body-sm text-ui-on-surface-muted" data-tip="{{ $nota }}">{{ $nota }}</p>
         </article>
     @endforeach
 </section>

@@ -4,8 +4,10 @@ Tú escribes cada procedimiento como una **página**. El sistema arma solo el me
 tarjetas de inicio, el buscador y los botones de anterior y siguiente. Al final, un botón
 genera el archivo que recibe el cliente: un HTML que abre con doble clic, sin instalar nada.
 
-Lo que ves en la vista previa mientras escribes es exactamente lo que recibirá el cliente:
-las dos cosas salen del mismo motor.
+La vista previa del contenido permite revisar de manera orientativa la organización del
+texto, las imágenes, las tablas y otros elementos del documento. La apariencia definitiva
+depende del estilo documental seleccionado en el proyecto. Para consultar el diseño completo,
+utiliza la opción **Ver documento** o construye el entregable correspondiente.
 
 El texto se escribe en **Markdown**, un formato de texto con marcas sencillas. No hace falta
 aprenderlo de memoria: esta guía tiene todo lo que se usa, y el editor trae botones para lo
@@ -98,8 +100,8 @@ Reglas:
 ### Insertarlas
 
 En el editor, el botón de imagen de la barra de herramientas abre **Capturas del proyecto**
-a la derecha. Sube los archivos con el botón «Subir» y luego da clic en la miniatura: se
-inserta donde tengas el cursor.
+a la derecha. Sube los archivos con el botón «Subir» y luego da clic en **Insertar**, en la
+tarjeta de la captura: se inserta donde tengas el cursor.
 
 Si dos archivos se llaman igual, el segundo se guarda como `nombre-2.png` en vez de pisar al
 primero.

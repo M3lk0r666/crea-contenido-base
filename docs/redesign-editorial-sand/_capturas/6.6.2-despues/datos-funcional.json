@@ -1,0 +1,394 @@
+{
+ "datos": {
+  "medidas-largo": {
+   "indice": [
+    260,
+    147,
+    256,
+    753
+   ],
+   "texto": [
+    516,
+    192,
+    503,
+    679
+   ],
+   "vista": [
+    1020,
+    147,
+    420,
+    753
+   ],
+   "barra": [
+    1180,
+    95
+   ],
+   "desbordeX": false
+  },
+  "activa-visible-al-abrir": [
+   true,
+   499,
+   247,
+   797
+  ],
+  "borrador-texto-accesible": [
+   true,
+   true,
+   true
+  ],
+  "nombre-largo": [
+   true,
+   91,
+   null
+  ],
+  "sin-resultados-texto": "1. Sección A\n7\n1.1 A1\n3 pág\nInsertar una nota\n1.2 A2\n2 pág\nInsertar una nota\n1.3 A3\n0 pág\nInsertar una nota\n1.4 A4\n0 pág\nInsertar una nota\n1.5 A5\n0 pág\nInsertar una nota\nSin categoría\n2 pág\nInsertar u",
+  "focos": [
+   [
+    "BUTTON",
+    "1. Sección A 7",
+    true
+   ],
+   [
+    "BUTTON",
+    "2. Sección B 2",
+    true
+   ],
+   [
+    "BUTTON",
+    "3. Sección C 1",
+    true
+   ],
+   [
+    "BUTTON",
+    "4. Sección D 0",
+    true
+   ],
+   [
+    "BUTTON",
+    "5. Configuración avanzada de",
+    true
+   ],
+   [
+    "BUTTON",
+    "5.1 Administración de extens",
+    true
+   ]
+  ],
+  "notas-instancias": 12,
+  "notas-opciones": [
+   "Consejo",
+   "Recuerda",
+   "Advertencia",
+   "Detalle técnico",
+   "Pendiente",
+   "Comprobación",
+   "Para profundizar",
+   "Paso importante"
+  ],
+  "nota-insertada": "\n> **Recuerda:** ",
+  "contraste-claro": [
+   [
+    "5.24",
+    "Sin variables"
+   ],
+   [
+    "6.47",
+    "Estructura"
+   ],
+   [
+    "6.47",
+    "7"
+   ],
+   [
+    "6.47",
+    "2"
+   ]
+  ],
+  "contraste-oscuro": [
+   [
+    "6.46",
+    "Sin variables"
+   ],
+   [
+    "7.24",
+    "Estructura"
+   ],
+   [
+    "7.24",
+    "7"
+   ],
+   [
+    "7.24",
+    "2"
+   ]
+  ]
+ },
+ "chk": [
+  [
+   "orden documental del árbol = orden de la base (37 páginas)",
+   true,
+   "[37, 37]"
+  ],
+  [
+   "5 secciones con número y conteo",
+   true,
+   "['1. Sección A 7', '2. Sección B 2', '3. Sección C 1', '4. Sección D 0', '5. Configuración avanzada del conmutador y políticas de enrutamiento de llamadas 27']"
+  ],
+  [
+   "aria-current=\"page\" solo en la página activa",
+   true,
+   "[['page', 'http://127.0.0.1:8124/admin/paginas/22/editar']]"
+  ],
+  [
+   "indicador de borrador en exactamente las páginas en borrador",
+   true,
+   "[9, 9]"
+  ],
+  [
+   "nombre largo recortado sin desbordar el índice",
+   true,
+   "[True, 91, None]"
+  ],
+  [
+   "desplazamiento: hay recorrido, primer y último elemento alcanzables",
+   true,
+   "[True, True, True, 'auto']"
+  ],
+  [
+   "búsqueda «configuracion» → 3 páginas",
+   true,
+   "3"
+  ],
+  [
+   "búsqueda «Configuración» → 3 páginas",
+   true,
+   "3"
+  ],
+  [
+   "búsqueda «CONFIGURACIÓN» → 3 páginas",
+   true,
+   "3"
+  ],
+  [
+   "búsqueda «anexo» → 3 páginas",
+   true,
+   "3"
+  ],
+  [
+   "búsqueda «sin categoria» → 3 páginas",
+   true,
+   "3"
+  ],
+  [
+   "búsqueda «zzzqqq» → 0 páginas",
+   true,
+   "0"
+  ],
+  [
+   "limpiar la búsqueda vuelve al estado inicial",
+   true,
+   "[8, 8]"
+  ],
+  [
+   "sección no actual empieza cerrada",
+   true,
+   ""
+  ],
+  [
+   "abrir sección: muestra sus categorías (cerradas si hay más de una)",
+   true,
+   "6"
+  ],
+  [
+   "abrir categoría muestra sus páginas",
+   true,
+   "[8, 11]"
+  ],
+  [
+   "cerrar categoría las oculta",
+   true,
+   ""
+  ],
+  [
+   "cerrar sección",
+   true,
+   ""
+  ],
+  [
+   "foco visible en todos los elementos del árbol",
+   true,
+   "[['BUTTON', '1. Sección A 7', True], ['BUTTON', '2. Sección B 2', True], ['BUTTON', '3. Sección C 1', True], ['BUTTON', '4. Sección D 0', True], ['BUTTON', '5. Configuración avanzada de', True], ['BUTTON', '5.1 Administración de extens', True]]"
+  ],
+  [
+   "Enter en una sección enfocada la abre/cierra",
+   true,
+   ""
+  ],
+  [
+   "«Insertar una nota»: 8 opciones e inserta la nota en el cursor",
+   true,
+   "[12, ['Consejo', 'Recuerda', 'Advertencia', 'Detalle técnico', 'Pendiente', 'Comprobación', 'Para profundizar', 'Paso importante'], '\\n> **Recuerda:** ']"
+  ],
+  [
+   "«Insertar una nota»: el menú se cierra tras insertar",
+   true,
+   ""
+  ],
+  [
+   "misma categoría, contenido guardado: navega sin aviso",
+   true,
+   ""
+  ],
+  [
+   "otra categoría: navega",
+   true,
+   ""
+  ],
+  [
+   "otra sección: navega",
+   true,
+   ""
+  ],
+  [
+   "página sin categoría: navega",
+   true,
+   ""
+  ],
+  [
+   "cambios pendientes → misma categoría: pregunta y al cancelar conserva texto, página, «Sin guardar» y selección",
+   true,
+   "[2, 6]"
+  ],
+  [
+   "cambios pendientes → otra categoría: pregunta y al cancelar conserva texto, página, «Sin guardar» y selección",
+   true,
+   "[2, 6]"
+  ],
+  [
+   "cambios pendientes → otra sección: pregunta y al cancelar conserva texto, página, «Sin guardar» y selección",
+   true,
+   "[2, 6]"
+  ],
+  [
+   "cambios pendientes → sin categoría: pregunta y al cancelar conserva texto, página, «Sin guardar» y selección",
+   true,
+   "[2, 6]"
+  ],
+  [
+   "«Ir a la estructura completa» con cambios: pregunta y cancelar se queda",
+   true,
+   ""
+  ],
+  [
+   "confirmar el aviso: navega y el texto pendiente no se guardó",
+   true,
+   ""
+  ],
+  [
+   "la página 22 conserva su texto guardado (sin el pendiente)",
+   true,
+   ""
+  ],
+  [
+   "«Ir a la estructura completa» al confirmar",
+   true,
+   ""
+  ],
+  [
+   "1279 px: índice oculto y botón visible",
+   true,
+   ""
+  ],
+  [
+   "1279 px: cajón abre (velo sin desenfoque, z 40/50, 320 px) y desplaza por dentro",
+   true,
+   "['none', '40', '50', 'fixed', 320]"
+  ],
+  [
+   "1279 px: Esc cierra",
+   true,
+   ""
+  ],
+  [
+   "1279 px: el velo cierra",
+   true,
+   ""
+  ],
+  [
+   "1279 px: botón cerrar del cajón",
+   true,
+   ""
+  ],
+  [
+   "1279 px: navegar desde el cajón",
+   true,
+   ""
+  ],
+  [
+   "1280 px: índice fijo, sin botón de cajón",
+   true,
+   ""
+  ],
+  [
+   "1024 px: índice oculto y botón visible",
+   true,
+   ""
+  ],
+  [
+   "1024 px: cajón abre (velo sin desenfoque, z 40/50, 320 px) y desplaza por dentro",
+   true,
+   "['none', '40', '50', 'fixed', 320]"
+  ],
+  [
+   "1024 px: Esc cierra",
+   true,
+   ""
+  ],
+  [
+   "1024 px: el velo cierra",
+   true,
+   ""
+  ],
+  [
+   "1024 px: botón cerrar del cajón",
+   true,
+   ""
+  ],
+  [
+   "1024 px: navegar desde el cajón",
+   true,
+   ""
+  ],
+  [
+   "390 px: índice oculto y botón visible",
+   true,
+   ""
+  ],
+  [
+   "390 px: cajón abre (velo sin desenfoque, z 40/50, 320 px) y desplaza por dentro",
+   true,
+   "['none', '40', '50', 'fixed', 320]"
+  ],
+  [
+   "390 px: Esc cierra",
+   true,
+   ""
+  ],
+  [
+   "390 px: el velo cierra",
+   true,
+   ""
+  ],
+  [
+   "390 px: botón cerrar del cajón",
+   true,
+   ""
+  ],
+  [
+   "390 px: navegar desde el cajón",
+   true,
+   ""
+  ]
+ ],
+ "errores": []
+}
