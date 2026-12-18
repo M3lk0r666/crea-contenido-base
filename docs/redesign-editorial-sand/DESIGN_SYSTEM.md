@@ -6,7 +6,9 @@
 >
 > **De dónde sale:** de `01-design-system/editorial_sand_design_system.md` y de los 87 HTML de Stitch de esta carpeta, contrastados entre sí y con el código actual. Fase 6.0, 27/11/2026.
 
-**Estado:** las decisiones D-01 a D-12 están autorizadas (27/11/2026) y los fundamentos de la fase 6.2 ya existen en el código. La sección 14 dice cómo se escribe cada token en una vista.
+**Estado (17/12/2026): definitivo.** El rediseño visual está concluido y aprobado por Alberto. **Editorial Sand — Professional Content Studio** es el Design System definitivo del portal y **Doc’s Studio** su identidad oficial. La referencia operativa es la sección 15 y las reglas de protección, la sección 16.
+
+**Estado original:** las decisiones D-01 a D-12 están autorizadas (27/11/2026) y los fundamentos de la fase 6.2 ya existen en el código. La sección 14 dice cómo se escribe cada token en una vista.
 
 Cada sección distingue tres tipos de contenido:
 
@@ -951,6 +953,8 @@ Sin patrones nuevos: los motivos de `ContenidoReal` («El archivo no es una imag
 
 ## 15. Referencia definitiva tras el cierre visual (fase 7.0)
 
+**Aprobada por Alberto el 17/12/2026**, con la validación visual de la 7.0 y el cierre del rediseño.
+
 > Resumen operativo para desarrollos futuros. Los valores viven en `resources/css/app.css` y `tailwind.config.js`; las secciones 1–14 explican de dónde salen. Si algo de aquí contradice un informe histórico, manda esta sección.
 
 ### 15.1 Identidad
@@ -1049,3 +1053,43 @@ Sin ancho máximo global. Revisado a 320, 375, 390, 768, 1024, 1280, 1440, 1920,
 | CSS de rappasoft acotado a `.ui-tabla` (T-12) | Evita publicar sus vistas; revisar al actualizar el paquete. **Solución técnica justificada (Alberto, 17/12/2026)** |
 | Sin zoom propio en la vista previa (T-32) | El zoom del navegador y la vista computadora/celular bastan. **Mejora opcional futura, no defecto (Alberto, 17/12/2026)** |
 | Metadatos C2PA en `public/favicon.svg` del equipo | Procedencia agregada por la copia; el dibujo es el mismo. **Se conservan (Alberto, 17/12/2026)**; la prueba de identidad se adaptará en la 8.0 (PLAN) |
+
+## 16. Estado definitivo y protección del diseño (17/12/2026)
+
+**Cierre.** Alberto validó visualmente la 7.0 en su equipo y dio por concluida y aprobada la etapa completa de rediseño
+visual (fases 6.0 a 7.0). Desde ese momento, este documento es la **referencia visual definitiva** para las fases
+siguientes.
+
+**Se conservan como definitivos:**
+- la identidad visual y la marca Doc’s Studio (§8.11, §15.1, R-79);
+- la paleta Editorial Sand y sus tokens `ui-*` (§2, §15.2);
+- los temas claro y oscuro (§10, §15.6);
+- la tipografía y la iconografía Remix local (§3, §7, §15.3);
+- el App Shell (§8, §15.5);
+- los componentes reutilizables (§15.5);
+- las distribuciones responsivas, de 320 a 3840 px (§11, §15.11);
+- la independencia del motor documental: los estilos de los entregables no forman parte de este sistema;
+- las reglas permanentes de REGLAS_IMPLEMENTACION.
+
+**Excepciones aceptadas:** las de §15.13.
+- T-12: solución técnica aceptada.
+- T-31: decisión visual aceptada.
+- Los metadatos C2PA del favicon se conservan.
+- T-32 es una mejora opcional futura, no un defecto.
+- T-35 es una mejora de baja prioridad para la 8.0.
+
+**Toda funcionalidad nueva** (R-81):
+1. usa los tokens existentes, sin colores ni medidas sueltas;
+2. reutiliza los componentes aprobados antes de crear uno;
+3. respeta la identidad Doc’s Studio y sus capas (R-79);
+4. funciona en claro y en oscuro;
+5. conserva el comportamiento responsivo de 320 a 3840 px;
+6. respeta las reglas permanentes;
+7. mantiene la independencia de los documentos generados.
+
+**No se inician rediseños generales.** Un cambio sustancial de la identidad o del Design System (paleta, tipografía,
+marca, App Shell, componentes base o tokens) necesita la autorización expresa de Alberto. Un token o componente nuevo
+que las funciones futuras necesiten de verdad se propone, se justifica y se documenta aquí antes de usarlo.
+
+**Qué no cubre el cierre:** la validación funcional (inventario consolidado de pendientes en PLAN, 17/12/2026) y la
+preparación para producción (INSTALACION §7).

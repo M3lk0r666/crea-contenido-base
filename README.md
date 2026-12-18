@@ -203,7 +203,10 @@ La marca del portal es **Doc’s Studio** (menú lateral, títulos «Sección | 
 páginas de error). No sale de `APP_NAME` ni de la empresa emisora, y no aparece en los documentos generados. Detalle
 en la sección 5.18.
 
-Desde la 7.0 el rediseño Editorial Sand está cerrado (pendiente de validación): el portal sale solo de `app.css`
+El rediseño visual Editorial Sand está **concluido y aprobado** (fase 7.0, 17/12/2026). Editorial Sand es el Design System
+definitivo y Doc’s Studio la identidad oficial; las funciones nuevas usan sus tokens y componentes (regla R-81). El
+cierre es solo visual: los pendientes funcionales y de producción siguen en `PLAN_IMPLEMENTACION.md` (inventario
+consolidado). El portal sale solo de `app.css`
 (se retiró `oscuro-puente.css`); los logotipos van sobre una lámina que se adapta a logotipos claros; el nombre y la foto
 del marco se actualizan al guardar Perfil; y Esc cierra una capa a la vez. Detalle en la sección 5.19 y en
 `docs/redesign-editorial-sand/DESIGN_SYSTEM.md` §15. Tras actualizar: `npm run build`, `php artisan view:clear` y

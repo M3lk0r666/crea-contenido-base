@@ -13,11 +13,11 @@
 
 | | |
 |---|---|
-| **Fase en curso** | 6.7.5 (Autenticación: identidad editorial y continuidad visual) terminada el 09/12/2026 en el entorno aislado. **Esperando la validación de Alberto.** La 6.7.6 (Perfil, 2FA y sesiones) no está autorizada. La 6.7.4 fue validada en XAMPP |
+| **Fase en curso** | **Ninguna.** Rediseño visual Editorial Sand (6.0 a 7.0) **concluido y aprobado por Alberto el 17/12/2026**; 7.0 validada visualmente y cerrada. La 8.0 (estabilidad funcional) **no está iniciada**: necesita su autorización. Inventario consolidado de pendientes en PLAN (17/12/2026) |
 | **Rama** | `crea-contenido` |
-| **Último commit** | `a2c5d1a` (hecho por Alberto). Lo posterior (6.6.1 a 6.7.5) está **sin commit**; Alberto hace los commits |
-| **Migración pendiente en el equipo** | `2026_12_06_120000_cuenta_protegida_y_contrasena_provisional` (3 columnas en `users`). **No ejecutada** en la instalación de Alberto: necesita su autorización |
-| **Pruebas** | Después de la 6.7.5: **599 pasan, 31 se omiten (2 667 aserciones)** |
+| **Último commit** | `654bdd6` «nuevo diseño etapas finalizado» (hecho por Alberto, 17/12/2026; anterior: `a2c5d1a`). Solo la documentación del cierre del rediseño (7 archivos) quedó sin commit; Alberto hace los commits |
+| **Migración pendiente en el equipo** | `2026_12_06_120000_cuenta_protegida_y_contrasena_provisional` (3 columnas en `users`). Registrada como no ejecutada en la 6.7.5; confirmar su estado al empezar la 8.0 (no se consultó la base) |
+| **Pruebas** | Al cierre de la 7.0 (entorno aislado): **687 pruebas, 656 aprobadas, 31 omitidas, 0 fallos (3 074 aserciones)**. En el equipo de Alberto, `IdentidadVisualTest` falla en la prueba del favicon mientras conserve C2PA (T-67, aceptado) |
 | **Compilación** | `npm run build` ✔ (en la copia aislada) |
 
 ## Decisiones
@@ -2774,6 +2774,70 @@ Estado: **la 7.0 sigue pendiente de la validación visual definitiva de Alberto.
 #### Pendiente
 
 - Validación visual definitiva de Alberto y autorización formal del cierre del rediseño. Después, autorización de la 8.0.
+
+### 17/12/2026: cierre de la fase 7.0 y del rediseño visual
+
+Estado: **7.0 validada visualmente, aprobada y cerrada por Alberto. Rediseño visual concluido y aprobado.** Solo se
+actualizó documentación. Sin cambios de código, bases de datos ni motor documental; sin commits. La 8.0 no se inicia
+sin autorización.
+
+#### Qué queda registrado
+
+- **Editorial Sand — Professional Content Studio**, Design System definitivo del portal (DESIGN_SYSTEM §15 y §16 nueva).
+- **Doc’s Studio**, identidad oficial del producto (R-79).
+- Componentes, tokens y reglas consolidados; las reglas pasan a ser **permanentes**. R-81 nueva protege el diseño
+  aprobado.
+- Excepciones visuales aceptadas:
+  - T-12: solución técnica.
+  - T-31: decisión visual.
+  - Metadatos C2PA del favicon: se conservan.
+  - T-32: mejora opcional futura.
+  - T-35: baja prioridad, 8.0.
+- **Cierre visual ≠ validación funcional.** Siguen pendientes:
+  - las pruebas locales de XAMPP y PowerShell (P-01);
+  - la validación funcional de la autenticación de la 6.7.5.1 (P-02);
+  - los hallazgos funcionales;
+  - la preparación del despliegue.
+
+  El sistema no está autorizado para producción.
+- La 6.7.5 tenía su aspecto visual pendiente de validación: queda aprobado con el cierre del rediseño. Su validación
+  funcional sigue pendiente (P-02).
+
+#### Integridad documental
+
+- 189 páginas: base de la 6.7.3.1a, usada hasta la 6.7.7 y perdida con el contenedor anterior.
+- 357 páginas: base rehecha en la 7.0.
+- Dentro de la 7.0, «antes» y «después» usaron exactamente los mismos datos. Resultado: 21 / 21 HTML idénticos byte a
+  byte y 357 / 357 páginas PDF idénticas.
+- **No se declara equivalencia entre las dos referencias:** no existe una comparación directa entre ellas. Base de
+  referencia permanente propuesta para la 8.0 (P-06).
+
+#### Inventario consolidado
+
+- En PLAN, «Inventario consolidado de pendientes (cierre del rediseño visual, 17/12/2026)». Cubre 8.0, 8.1, 8.2,
+  preparación del despliegue y mejoras opcionales, con diez campos por pendiente.
+- Nuevos identificadores, sin duplicar los existentes:
+  - T-65: límite de inicio de sesión sin prueba automática;
+  - T-66: transición con movimiento reducido;
+  - T-67: `IdentidadVisualTest` y C2PA;
+  - T-68: scripts de navegador anteriores;
+  - P-01 a P-21: pendientes de proceso, configuración y despliegue.
+- Las descripciones originales de los hallazgos no se modificaron.
+
+#### Documentación
+
+- PLAN: estado de las fases, hallazgos T-65 a T-68, cierre e inventario.
+- PROGRESO: estado actual y esta entrada.
+- DESIGN_SYSTEM: estado, §15 y §16 nueva.
+- INVENTARIO_VISTAS: estado y nota de cierre.
+- REGLAS: reglas permanentes y R-81.
+- INSTALACION: estado de §5.19, pendientes conocidos e historial.
+- README.
+- Se conservan todos los informes históricos y las referencias originales de Stitch.
+
+#### Pendiente
+
+- Autorización de Alberto para iniciar la siguiente etapa (8.0).
 
 ## Vistas de rappasoft publicadas
 

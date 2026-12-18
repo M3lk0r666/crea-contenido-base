@@ -1100,8 +1100,8 @@ contraseñas. Si el verificador detiene la ejecución, el informe lo dice y no s
 
 ### 5.17 Perfil: foto, avatares locales, verificación en dos pasos y sesiones (6.7.6)
 
-Estado: **Implementado y verificado** en el entorno aislado (fase 6.7.6), **pendiente de la validación visual de
-Alberto**. Es un cambio de presentación: no hay migraciones, dependencias, rutas ni configuración nuevas.
+Estado: **Implementado y verificado** en el entorno aislado (fase 6.7.6) y **validado y aprobado por Alberto
+(15/12/2026)**; pendiente de verificar en producción. Es un cambio de presentación: no hay migraciones, dependencias, rutas ni configuración nuevas.
 
 **Qué ofrece Perfil (`/user/profile`).** Solo lo que Jetstream y Fortify tienen activo: información personal
 (nombre, correo y foto), contraseña, verificación en dos pasos (con confirmación por código y contraseña en cada
@@ -1133,7 +1133,8 @@ funcionando. El sistema y el navegador se deducen del *user agent* en el propio 
 
 ### 5.18 Identidad del producto, favicon y páginas de error (6.7.7)
 
-Estado: **Implementado y verificado** en el entorno aislado (fase 6.7.7), **pendiente de la validación de Alberto**.
+Estado: **Implementado y verificado** en el entorno aislado (fase 6.7.7) y **validado y aprobado por Alberto (16/12/2026)**;
+pendiente de verificar en producción.
 Solo presentación: sin migraciones, dependencias, rutas ni configuración nuevas.
 
 **Marca pública.** El portal se presenta como **Doc’s Studio** (menú lateral, primera miga, títulos de las pestañas
@@ -1159,7 +1160,8 @@ mostrando el icono anterior, es su caché: recarga forzada o cerrar y abrir la p
 
 ### 5.19 Arquitectura visual definitiva (7.0)
 
-Estado: **Implementado y verificado** en el entorno aislado (fase 7.0), **pendiente de la validación de Alberto**.
+Estado: **Implementado y verificado** en el entorno aislado (fase 7.0) y **validado visualmente por Alberto en su equipo
+(17/12/2026)**. Rediseño visual concluido. **Pendiente de verificar en producción**, como todo lo demás (sección 7).
 Solo presentación: sin migraciones, dependencias, rutas ni configuración nuevas.
 
 **Estilos.** Todo el portal sale de `resources/css/app.css` (tokens `ui-*` de Editorial Sand) compilado con Vite.
@@ -1300,7 +1302,10 @@ estos puntos:
 - [ ] Una invitación de alta y una recuperación de contraseña llegan, con cuentas de prueba propias (1.7).
 10. Solicitar autorización a Alberto antes de ejecutar nada.
 
-**Pendientes conocidos al 09/12/2026 (revisados en la 6.7.5):**
+**Pendientes conocidos al 09/12/2026 (revisados en la 6.7.5).** Desde el 17/12/2026, el inventario vigente con
+identificador, prioridad, dependencias, riesgo y pruebas de cada pendiente es el **inventario consolidado** de
+`PLAN_IMPLEMENTACION.md` (fase 7, cierre del rediseño). Esta tabla se conserva y se corresponde con él (P-01 a P-21,
+T-40, T-58, T-60c, T-62). El cierre visual **no** autoriza producción:
 
 | Pendiente | Sección | Depende de |
 |---|---|---|
@@ -1327,7 +1332,7 @@ estos puntos:
 | Resultados de los procedimientos de XAMPP (SQLite en PHP 8.5.12 y MariaDB 10.4.32) y validación de los scripts de PowerShell | 5.16 | Fase 8.0 (Alberto) |
 | Reproducción histórica exacta de la actualización a Super Admin (árbol completo de `a2c5d1a`) | 2 | Fase 8.0 |
 | Versiones definitivas de producción, compatibilidad de infraestructura, respaldos y restauración | 1.1, 5.8 | Preparación del despliegue |
-| Asunto y texto de los correos con `APP_NAME` (T-43 global) | 5.15 | Fase 6.7.7 |
+| ~~Asunto y texto de los correos con `APP_NAME` (T-43 global)~~ | 5.15 | Decidido en la 6.7.7: se conservan a propósito (fila T-43 de PLAN) |
 | Logotipo vertical pequeño en los entregables (T-58) | 5.12 | Autorización expresa |
 | «Estado del sistema» en Configuración (propuesta de Stitch) | — | Después de las fases 8.1 y 8.2 |
 | `deploy.sh` | 6 | Todo lo anterior |
@@ -1383,6 +1388,7 @@ estos puntos:
 
 | Fecha | Fase | Cambio |
 |---|---|---|
+| 17/12/2026 | Cierre del rediseño | 5.17 y 5.18 con su validación (6.7.6 y 6.7.7) y 5.19 validada visualmente; el cierre visual no cambia la instalación ni autoriza producción; los pendientes de 7 remiten al inventario consolidado de PLAN; T-43 global marcado como decidido. Sin cambios de comandos ni de requisitos |
 | 17/12/2026 | 7.0 | Diagnóstico (8): fallo conocido de `IdentidadVisualTest` con el favicon con metadatos C2PA (decisión de Alberto: se conservan; prueba a adaptar en la 8.0). Sin cambios de instalación |
 | 16/12/2026 | 7.0 | Arquitectura visual definitiva (5.19): `oscuro-puente.css` retirado, `capas.js` y `logos.js`, vistas sin uso retiradas; requisito de despliegue (6) y diagnóstico (8) |
 | 15/12/2026 | 6.7.7 | Identidad del producto (5.18): marca Doc’s Studio independiente de `APP_NAME`, de la empresa y de los documentos; favicon local; páginas de error; requisito de `deploy.sh` (6) y diagnóstico (8) |

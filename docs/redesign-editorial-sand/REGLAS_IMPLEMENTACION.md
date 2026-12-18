@@ -2,6 +2,9 @@
 
 > Restricciones técnicas y funcionales que valen **durante todo** el rediseño, en cualquier sesión.
 >
+> **Desde el cierre del rediseño (17/12/2026) son reglas permanentes:** siguen vigentes en las fases funcionales
+> posteriores (8.0 y siguientes). La R-81 protege el diseño aprobado.
+>
 > **Si una tarea choca con una regla, se detiene y se pregunta. No se resuelve en silencio.**
 
 ## A. Control de versiones
@@ -196,3 +199,13 @@ Es obligatoria en cada entrega.
 - **R-78. Un solo avatar de persona, siempre local** (6.7.6, T-52). Toda foto o iniciales de una persona se pinta con `<x-avatar>` (`.ui-avatar`); no se usa `profile_photo_url` directamente en las vistas ni ningún servicio externo de avatares, y no se muestra el correo como avatar. Sin foto (o con el archivo inexistente), iniciales de `App\Support\Iniciales`; con el nombre vacío, un icono. Los logotipos de clientes y empresas siguen con `ui-identidad`.
 - **R-79. Capas de identidad separadas: producto, empresa, portal, documento y cliente** (6.7.7). (1) **Producto:** la marca pública es «Doc’s Studio» (símbolo y nombre de `<x-marca>`, favicon, títulos «Sección | Doc’s Studio» de `App\Support\Identidad`); no sale de `APP_NAME`, que sigue siendo un dato técnico (correos, configuración) y no se cambia por razones de marca, como tampoco rutas, clases, carpetas, base de datos ni cookies. (2) **Empresa emisora:** su nombre y logotipo acompañan a la marca (debajo, en Welcome y acceso), nunca la sustituyen ni se usan como favicon. (3) **Portal:** Editorial Sand y `portal-tema` deciden la apariencia de la interfaz y no alcanzan a `.documento` ni a los entregables. (4) **Documento:** el estilo documental, sus logotipos, portadas y títulos son independientes del portal; la marca Doc’s Studio no se introduce en documentos que no la llevan. (5) **Cliente:** sus datos y recursos solo aparecen donde ya aparecían. Cambiar una capa no cambia las otras.
 - **R-80. Cierre visual: tokens, capas, foco y logotipos** (7.0, autorizada por Alberto). (1) **Colores:** solo tokens `ui-*`; prohibidos en vistas activas los colores de la paleta de Tailwind, blanco/negro fijos y hexadecimales, salvo las excepciones de DESIGN_SYSTEM §15.13 (se comprueba con `sueltos.sh`). (2) **Capas:** un Esc cierra una sola capa (`resources/js/capas.js`); un modal nuevo usa `<x-studio.modal>` (foco dentro al abrir y de vuelta al cerrar) y un panel con velo y `aria-modal` atrapa el foco (`x-trap`) y lo devuelve. No se cambia el `z-index` de las capas existentes. (3) **Tooltips:** R-58 en todas las vistas activas (`CierreVisualTest` falla si vuelve un `title` como ayuda); un botón de solo icono lleva texto oculto o `aria-label`. (4) **Logotipos:** todo logotipo institucional o de cliente en el portal va en `.ui-identidad` o `.ui-lamina-logo` con `data-lamina-logo` y su `<img data-logo>`; nunca filtros, inversión, recortes ni cambios del archivo; la URL con `AlmacenDeLogos::urlSiExiste` (sin archivo, iniciales). (5) **Pantallas anchas:** punto `3xl` (2200 px) pantalla por pantalla, nunca un ancho máximo global (DESIGN_SYSTEM §15.11). (6) **Identidad de la cuenta en el marco:** solo con `<livewire:identidad-de-cuenta>`, que escucha `refresh-navigation-menu`.
+- **R-81. Protección del diseño aprobado** (17/12/2026, decisión de Alberto al cerrar el rediseño).
+  - (1) **Referencia:** Editorial Sand — Professional Content Studio (DESIGN_SYSTEM §15 y §16) es la referencia visual
+    definitiva. Doc’s Studio es la identidad oficial.
+  - (2) **Funciones nuevas:** usan los tokens existentes, reutilizan los componentes aprobados, respetan la identidad
+    y sus capas (R-79), funcionan en claro y en oscuro, conservan el comportamiento responsivo, cumplen las reglas
+    permanentes y no tocan la independencia de los documentos generados (R-08).
+  - (3) **Sin rediseños generales.** Un cambio sustancial de la identidad o del Design System necesita la autorización
+    expresa de Alberto, se pide antes de hacerlo y se documenta en DESIGN_SYSTEM.
+  - (4) **Cierre visual ≠ validación funcional:** aprobar el aspecto no da por validada ninguna función. Los pendientes
+    funcionales siguen su propio inventario (PLAN).
