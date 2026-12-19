@@ -1093,3 +1093,10 @@ que las funciones futuras necesiten de verdad se propone, se justifica y se docu
 
 **Qué no cubre el cierre:** la validación funcional (inventario consolidado de pendientes en PLAN, 17/12/2026) y la
 preparación para producción (INSTALACION §7).
+
+**Mecanismos de regresión (8.0.1).** Sin cambiar el diseño, las pruebas vigilan lo aprobado: `tests/Navegador/`
+(identidad y marca abierta y plegada, títulos, favicon, temas sin destello, matrices de anchos de 320 a 3840 px sin
+desborde en acceso, Perfil y el marco, capas y foco, lámina de logotipos, axe-core opcional) y, en PHPUnit, la identidad
+del favicon contra el símbolo aprobado (`FaviconSeguroTest`). No hay comparación de capturas píxel a píxel del portal:
+`galeria70` quedó archivada como herramienta de evidencias. Guía: `docs/pruebas/GUIA_DE_PRUEBAS.md`.
+

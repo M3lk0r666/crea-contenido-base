@@ -1,0 +1,728 @@
+{
+ "identificador": "referencia-documental-v1",
+ "complemento": "raster-regiones",
+ "version": 1,
+ "poppler": "24.02.0",
+ "ppp": 60,
+ "margen_px": 1,
+ "politica": {
+  "nivel_maximo_por_canal": 1,
+  "proporcion_maxima_por_region": 0.05,
+  "fuera_de_las_regiones": "idéntico"
+ },
+ "procedencia": {
+  "carpeta": "PDF del entorno de referencia, páginas idénticas a referencia-documental-v1.raster.json",
+  "sha256_raster_esperado": "178d568eea941c65f89c4b56a8895c959f456236c1113edb7ee9ce386248347e",
+  "sha256_complemento_remuestreo": "d9184441c40334aee7ef5870abdbf8137b96d51ff8ca9d869b5c83673970ba3b"
+ },
+ "formato": "px = [x0, y0, x1, y1) en píxeles con origen arriba a la izquierda; rgb = píxeles de la región, zlib y base64",
+ "pdf": {
+  "blueprint-A.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "92e2d524fc0ab3eb17c4e78af7ebfc0ba16d695acce978d2967c785f89768315",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "blueprint-B.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "2068e3741239990a4c3fc312e436cdaa1d49301b980173cba14f5b3b04d29812",
+    "regiones": [
+     {
+      "imagen": "logo-emisora-b",
+      "objeto": 19,
+      "caja_pt": [
+       56.108,
+       673.719,
+       85.108,
+       721.719
+      ],
+      "px": [
+       45,
+       57,
+       72,
+       100
+      ],
+      "rgb": "eNr7/38UYAdPnj358+cPFQ3MWpS79vA6apl249FNo3ozx06X7z++U27ag8cPvPv99WuNgSh1fsa3b98oNDB7ca5+Hcg0EFlnvGTXUkpMO3r+KMQcuIFRM2LJNg0YrUHdoRDPIqPeDf3kGThl4zS4w9AYBy8eJNW0a3evmTZZws3RqTDQqzWCG+jV5/vp8yfiTXv77q3/xCBkbyqmqannayOLTFg/kXgDZ2yfiexB9UIdmThFmXhF7Qp9uJtt2xwev3hMjGkfPn5w7/GGG6hTZSiboAQxUD5FBTkwC5YVEzTt9+/flQur0DwLMg2GNAp1ELJ1xpM2T8Fv4Oxtc5HjVLNIF+gwEAK7EOTIZBW9GkTsmDZaXL5xGZdpz148s2i2QTZQMV0NzUAgQ71QG1lN/fpGXAY2rW5F9qwGJC4wkGy8knaZPlyZaaPlyfOnsBq4+/ieXUd3gdCx3ZO2TUVzGDJDNlFp85EtcMUnL50iGDVR3XF4DASi5ZuXE58O1+/egNWzyMip0u3jp49EGuhS7YHLYciM1pUdxJi2aNsS/ObAGfKJyudunsdv2vmr5/WyjQj6F46cq9zff3iPy7Rv379BPUucCyGMqSun4TJwx9GdxJsDZzhWuOIyEOh+4j2LjJoXtmKa1rG6mySHoTE2H96CbBowRYV3RHvV+3nW+wIRGsMh0tjWX9c2QMcpyRKXmtwZBcSn85rU2FhHCyCa09VKlZYDxMC4QW8gFb189/ata5cvXb108dmTx/8HFNx6cOvQhcNkoC9fv2A1cNnu5cCaEYgKwSTxDFwVNNUN3HRkc/OmNjLQ89fPR3IHBACB4CtE"
+     },
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "blueprint-S.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "ef066da1bfc66eff50d4a0313b4e39544abc9f1853a3bfa8089ef2ad16633db1",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 19,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "handbook-A.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "7662b9c45e216d0498e0a2c35e9a3259d1fb85fbc8bcf8ec632733b6016406c8",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "handbook-B.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "718a20cbfb88d2e8c51bc61bc9f2ba91e871c2a36e3424a740f928038632245c",
+    "regiones": [
+     {
+      "imagen": "logo-emisora-b",
+      "objeto": 19,
+      "caja_pt": [
+       56.108,
+       673.719,
+       85.108,
+       721.719
+      ],
+      "px": [
+       45,
+       57,
+       72,
+       100
+      ],
+      "rgb": "eNr7/38UYAdPnj358+cPFQ3MWpS79vA6apl249FNo3ozx06X7z++U27ag8cPvPv99WuNgSh1fsa3b98oNDB7ca5+Hcg0EFlnvGTXUkpMO3r+KMQcuIFRM2LJNg0YrUHdoRDPIqPeDf3kGThl4zS4w9AYBy8eJNW0a3evmTZZws3RqTDQqzWCG+jV5/vp8yfiTXv77q3/xCBkbyqmqannayOLTFg/kXgDZ2yfiexB9UIdmThFmXhF7Qp9uJtt2xwev3hMjGkfPn5w7/GGG6hTZSiboAQxUD5FBTkwC5YVEzTt9+/flQur0DwLMg2GNAp1ELJ1xpM2T8Fv4Oxtc5HjVLNIF+gwEAK7EOTIZBW9GkTsmDZaXL5xGZdpz148s2i2QTZQMV0NzUAgQ71QG1lN/fpGXAY2rW5F9qwGJC4wkGy8knaZPlyZaaPlyfOnsBq4+/ieXUd3gdCx3ZO2TUVzGDJDNlFp85EtcMUnL50iGDVR3XF4DASi5ZuXE58O1+/egNWzyMip0u3jp49EGuhS7YHLYciM1pUdxJi2aNsS/ObAGfKJyudunsdv2vmr5/WyjQj6F46cq9zff3iPy7Rv379BPUucCyGMqSun4TJwx9GdxJsDZzhWuOIyEOh+4j2LjJoXtmKa1rG6mySHoTE2H96CbBowRYV3RHvV+3nW+wIRGsMh0tjWX9c2QMcpyRKXmtwZBcSn85rU2FhHCyCa09VKlZYDxMC4QW8gFb189/ata5cvXb108dmTx/8HFNx6cOvQhcNkoC9fv2A1cNnu5cCaEYgKwSTxDFwVNNUN3HRkc/OmNjLQ89fPR3IHBACB4CtE"
+     },
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "handbook-S.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "8be8eed9c91f8df96f985b8fe195c647370b5dc398eddf743e604d6ad97fda3f",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 19,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "knowledge-studio-A.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "44d492ef580a391626d0df8f025439fdef5f57ec865ed0d6cc741b8f4ab7d2bb",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "knowledge-studio-B.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "51f8e205e4cac6c1f1e46d19cf01112b7f5aa07b3e5ff6caad06b2fcde1243c3",
+    "regiones": [
+     {
+      "imagen": "logo-emisora-b",
+      "objeto": 19,
+      "caja_pt": [
+       56.108,
+       673.719,
+       85.108,
+       721.719
+      ],
+      "px": [
+       45,
+       57,
+       72,
+       100
+      ],
+      "rgb": "eNr7/38UYAdPnj358+cPFQ3MWpS79vA6apl249FNo3ozx06X7z++U27ag8cPvPv99WuNgSh1fsa3b98oNDB7ca5+Hcg0EFlnvGTXUkpMO3r+KMQcuIFRM2LJNg0YrUHdoRDPIqPeDf3kGThl4zS4w9AYBy8eJNW0a3evmTZZws3RqTDQqzWCG+jV5/vp8yfiTXv77q3/xCBkbyqmqannayOLTFg/kXgDZ2yfiexB9UIdmThFmXhF7Qp9uJtt2xwev3hMjGkfPn5w7/GGG6hTZSiboAQxUD5FBTkwC5YVEzTt9+/flQur0DwLMg2GNAp1ELJ1xpM2T8Fv4Oxtc5HjVLNIF+gwEAK7EOTIZBW9GkTsmDZaXL5xGZdpz148s2i2QTZQMV0NzUAgQ71QG1lN/fpGXAY2rW5F9qwGJC4wkGy8knaZPlyZaaPlyfOnsBq4+/ieXUd3gdCx3ZO2TUVzGDJDNlFp85EtcMUnL50iGDVR3XF4DASi5ZuXE58O1+/egNWzyMip0u3jp49EGuhS7YHLYciM1pUdxJi2aNsS/ObAGfKJyudunsdv2vmr5/WyjQj6F46cq9zff3iPy7Rv379BPUucCyGMqSun4TJwx9GdxJsDZzhWuOIyEOh+4j2LjJoXtmKa1rG6mySHoTE2H96CbBowRYV3RHvV+3nW+wIRGsMh0tjWX9c2QMcpyRKXmtwZBcSn85rU2FhHCyCa09VKlZYDxMC4QW8gFb189/ata5cvXb108dmTx/8HFNx6cOvQhcNkoC9fv2A1cNnu5cCaEYgKwSTxDFwVNNUN3HRkc/OmNjLQ89fPR3IHBACB4CtE"
+     },
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "knowledge-studio-S.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "b071e529941610e98e9ce54aee64db6a755925637451c6866c75e0f375c9aca1",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 19,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "neo-brutalism-A.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "abb4f436044bc5a202ce82d4c6bbcaad4d12868c143f3f8e3ef01cfcd7aa5288",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "neo-brutalism-B.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "e9bbe8e264811cee3f92865663103a66c5fceff910fd883f548cd0f55e833361",
+    "regiones": [
+     {
+      "imagen": "logo-emisora-b",
+      "objeto": 19,
+      "caja_pt": [
+       56.108,
+       673.719,
+       85.108,
+       721.719
+      ],
+      "px": [
+       45,
+       57,
+       72,
+       100
+      ],
+      "rgb": "eNr7/38UYAdPnj358+cPFQ3MWpS79vA6apl249FNo3ozx06X7z++U27ag8cPvPv99WuNgSh1fsa3b98oNDB7ca5+Hcg0EFlnvGTXUkpMO3r+KMQcuIFRM2LJNg0YrUHdoRDPIqPeDf3kGThl4zS4w9AYBy8eJNW0a3evmTZZws3RqTDQqzWCG+jV5/vp8yfiTXv77q3/xCBkbyqmqannayOLTFg/kXgDZ2yfiexB9UIdmThFmXhF7Qp9uJtt2xwev3hMjGkfPn5w7/GGG6hTZSiboAQxUD5FBTkwC5YVEzTt9+/flQur0DwLMg2GNAp1ELJ1xpM2T8Fv4Oxtc5HjVLNIF+gwEAK7EOTIZBW9GkTsmDZaXL5xGZdpz148s2i2QTZQMV0NzUAgQ71QG1lN/fpGXAY2rW5F9qwGJC4wkGy8knaZPlyZaaPlyfOnsBq4+/ieXUd3gdCx3ZO2TUVzGDJDNlFp85EtcMUnL50iGDVR3XF4DASi5ZuXE58O1+/egNWzyMip0u3jp49EGuhS7YHLYciM1pUdxJi2aNsS/ObAGfKJyudunsdv2vmr5/WyjQj6F46cq9zff3iPy7Rv379BPUucCyGMqSun4TJwx9GdxJsDZzhWuOIyEOh+4j2LjJoXtmKa1rG6mySHoTE2H96CbBowRYV3RHvV+3nW+wIRGsMh0tjWX9c2QMcpyRKXmtwZBcSn85rU2FhHCyCa09VKlZYDxMC4QW8gFb189/ata5cvXb108dmTx/8HFNx6cOvQhcNkoC9fv2A1cNnu5cCaEYgKwSTxDFwVNNUN3HRkc/OmNjLQ89fPR3IHBACB4CtE"
+     },
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "neo-brutalism-S.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "b14d9f9f2a9c0ee5bfeb51df3e5754f5a3a73b10a9ec6508bd2d50264cbb4cdc",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 19,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "netjer-corporativo-A.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "10773668471f3d4622efc2b163913fc149eb188f9941188fcf5951e73079eb7d",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "netjer-corporativo-B.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "0bde8cd177d590aebf7c10c9fcf296aa0eaadada72dde8c0a0a82e0d17bd9789",
+    "regiones": [
+     {
+      "imagen": "logo-emisora-b",
+      "objeto": 19,
+      "caja_pt": [
+       56.108,
+       673.719,
+       85.108,
+       721.719
+      ],
+      "px": [
+       45,
+       57,
+       72,
+       100
+      ],
+      "rgb": "eNr7/38UYAdPnj358+cPFQ3MWpS79vA6apl249FNo3ozx06X7z++U27ag8cPvPv99WuNgSh1fsa3b98oNDB7ca5+Hcg0EFlnvGTXUkpMO3r+KMQcuIFRM2LJNg0YrUHdoRDPIqPeDf3kGThl4zS4w9AYBy8eJNW0a3evmTZZws3RqTDQqzWCG+jV5/vp8yfiTXv77q3/xCBkbyqmqannayOLTFg/kXgDZ2yfiexB9UIdmThFmXhF7Qp9uJtt2xwev3hMjGkfPn5w7/GGG6hTZSiboAQxUD5FBTkwC5YVEzTt9+/flQur0DwLMg2GNAp1ELJ1xpM2T8Fv4Oxtc5HjVLNIF+gwEAK7EOTIZBW9GkTsmDZaXL5xGZdpz148s2i2QTZQMV0NzUAgQ71QG1lN/fpGXAY2rW5F9qwGJC4wkGy8knaZPlyZaaPlyfOnsBq4+/ieXUd3gdCx3ZO2TUVzGDJDNlFp85EtcMUnL50iGDVR3XF4DASi5ZuXE58O1+/egNWzyMip0u3jp49EGuhS7YHLYciM1pUdxJi2aNsS/ObAGfKJyudunsdv2vmr5/WyjQj6F46cq9zff3iPy7Rv379BPUucCyGMqSun4TJwx9GdxJsDZzhWuOIyEOh+4j2LjJoXtmKa1rG6mySHoTE2H96CbBowRYV3RHvV+3nW+wIRGsMh0tjWX9c2QMcpyRKXmtwZBcSn85rU2FhHCyCa09VKlZYDxMC4QW8gFb189/ata5cvXb108dmTx/8HFNx6cOvQhcNkoC9fv2A1cNnu5cCaEYgKwSTxDFwVNNUN3HRkc/OmNjLQ89fPR3IHBACB4CtE"
+     },
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "netjer-corporativo-S.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "07e7587f664d6db29e57eb6087dc65280d353b5440a5cebeb2ffaf431b3ba788",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 19,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "opendocs-A.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "9282584ffffa9f3a522ff1cfc0d65663b9dc07f267b38da5e82d3db69dbc1a9a",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "opendocs-B.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "542f11b29c99471e896be1f64e3ee51941dccac2ae498e4a0a246de2ebf777a6",
+    "regiones": [
+     {
+      "imagen": "logo-emisora-b",
+      "objeto": 19,
+      "caja_pt": [
+       56.108,
+       673.719,
+       85.108,
+       721.719
+      ],
+      "px": [
+       45,
+       57,
+       72,
+       100
+      ],
+      "rgb": "eNr7/38UYAdPnj358+cPFQ3MWpS79vA6apl249FNo3ozx06X7z++U27ag8cPvPv99WuNgSh1fsa3b98oNDB7ca5+Hcg0EFlnvGTXUkpMO3r+KMQcuIFRM2LJNg0YrUHdoRDPIqPeDf3kGThl4zS4w9AYBy8eJNW0a3evmTZZws3RqTDQqzWCG+jV5/vp8yfiTXv77q3/xCBkbyqmqannayOLTFg/kXgDZ2yfiexB9UIdmThFmXhF7Qp9uJtt2xwev3hMjGkfPn5w7/GGG6hTZSiboAQxUD5FBTkwC5YVEzTt9+/flQur0DwLMg2GNAp1ELJ1xpM2T8Fv4Oxtc5HjVLNIF+gwEAK7EOTIZBW9GkTsmDZaXL5xGZdpz148s2i2QTZQMV0NzUAgQ71QG1lN/fpGXAY2rW5F9qwGJC4wkGy8knaZPlyZaaPlyfOnsBq4+/ieXUd3gdCx3ZO2TUVzGDJDNlFp85EtcMUnL50iGDVR3XF4DASi5ZuXE58O1+/egNWzyMip0u3jp49EGuhS7YHLYciM1pUdxJi2aNsS/ObAGfKJyudunsdv2vmr5/WyjQj6F46cq9zff3iPy7Rv379BPUucCyGMqSun4TJwx9GdxJsDZzhWuOIyEOh+4j2LjJoXtmKa1rG6mySHoTE2H96CbBowRYV3RHvV+3nW+wIRGsMh0tjWX9c2QMcpyRKXmtwZBcSn85rU2FhHCyCa09VKlZYDxMC4QW8gFb189/ata5cvXb108dmTx/8HFNx6cOvQhcNkoC9fv2A1cNnu5cCaEYgKwSTxDFwVNNUN3HRkc/OmNjLQ89fPR3IHBACB4CtE"
+     },
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "opendocs-S.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "b13fdb80236f59976ab0c4b65ad16208dc2bc4d921eea6c041d76f50d2c9ea12",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 19,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "rexten-corporativo-A.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "76b7d3c8cb1832e5b13c29078ebfc9432e6fb835f9ce63748deff9f8f9f401a4",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "rexten-corporativo-B.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "aea0f7dd0b434994858c79437106d627c16c8bd2ff48edfd99f64380392fd8e1",
+    "regiones": [
+     {
+      "imagen": "logo-emisora-b",
+      "objeto": 19,
+      "caja_pt": [
+       56.108,
+       673.719,
+       85.108,
+       721.719
+      ],
+      "px": [
+       45,
+       57,
+       72,
+       100
+      ],
+      "rgb": "eNr7/38UYAdPnj358+cPFQ3MWpS79vA6apl249FNo3ozx06X7z++U27ag8cPvPv99WuNgSh1fsa3b98oNDB7ca5+Hcg0EFlnvGTXUkpMO3r+KMQcuIFRM2LJNg0YrUHdoRDPIqPeDf3kGThl4zS4w9AYBy8eJNW0a3evmTZZws3RqTDQqzWCG+jV5/vp8yfiTXv77q3/xCBkbyqmqannayOLTFg/kXgDZ2yfiexB9UIdmThFmXhF7Qp9uJtt2xwev3hMjGkfPn5w7/GGG6hTZSiboAQxUD5FBTkwC5YVEzTt9+/flQur0DwLMg2GNAp1ELJ1xpM2T8Fv4Oxtc5HjVLNIF+gwEAK7EOTIZBW9GkTsmDZaXL5xGZdpz148s2i2QTZQMV0NzUAgQ71QG1lN/fpGXAY2rW5F9qwGJC4wkGy8knaZPlyZaaPlyfOnsBq4+/ieXUd3gdCx3ZO2TUVzGDJDNlFp85EtcMUnL50iGDVR3XF4DASi5ZuXE58O1+/egNWzyMip0u3jp49EGuhS7YHLYciM1pUdxJi2aNsS/ObAGfKJyudunsdv2vmr5/WyjQj6F46cq9zff3iPy7Rv379BPUucCyGMqSun4TJwx9GdxJsDZzhWuOIyEOh+4j2LjJoXtmKa1rG6mySHoTE2H96CbBowRYV3RHvV+3nW+wIRGsMh0tjWX9c2QMcpyRKXmtwZBcSn85rU2FhHCyCa09VKlZYDxMC4QW8gFb189/ata5cvXb108dmTx/8HFNx6cOvQhcNkoC9fv2A1cNnu5cCaEYgKwSTxDFwVNNUN3HRkc/OmNjLQ89fPR3IHBACB4CtE"
+     },
+     {
+      "imagen": "logo-cliente",
+      "objeto": 21,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  },
+  "rexten-corporativo-S.pdf": {
+   "1": {
+    "tamano_px": [
+     510,
+     660
+    ],
+    "sha256_fuera_de_regiones": "2aad089e8d13ebc8750d11c05994a816357fee578a49a636283d996293f18376",
+    "regiones": [
+     {
+      "imagen": "logo-cliente",
+      "objeto": 19,
+      "caja_pt": [
+       507.892,
+       673.719,
+       555.892,
+       721.719
+      ],
+      "px": [
+       422,
+       57,
+       465,
+       100
+      ],
+      "rgb": "eNr7/3+wgH///tGZAecOuAP+gcGHV09vn9hKH/T0xhmIpcghABT/NNMbiD7O9KI14/rySswoGEAHQEID6ACgAvogoANGo4CYKPhHBPh15xDtooCYHA10AO2igG4OGI2C0SgYjYLRKBi0UQA0nCD6eXH9t93tBNGXVZk0qo6BhhPTAvxxZgmNqmOqOICSFhHQAcRklh+nl45GwWgUjEbBaBQM1ygA1jJA34HQ6aV4GF83VYz2jkd7xwSjADhuAxSnD7qxZwFmFAz4KNmAgMEwQAoAk8ELKg=="
+     }
+    ]
+   }
+  }
+ }
+}

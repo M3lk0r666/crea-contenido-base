@@ -27,3 +27,5 @@ text_salida.txt
 # phpunit.mariadb.xml.dist sí se versiona (no lleva contraseñas).
 .env.testing
 /phpunit.mariadb.xml
+# Fase 8.0.1: cachés de Python de las pruebas de navegador (tests/Navegador).
+__pycache__/

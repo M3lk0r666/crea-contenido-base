@@ -1095,6 +1095,60 @@ modifica `.env` ni `phpunit.xml`. Ninguno de los dos ejecuta Artisan.
 nombres de pruebas fallidas), `entorno.json` (informe del verificador), `junit.xml` y `salida.txt`. No contienen
 contraseñas. Si el verificador detiene la ejecución, el informe lo dice y no se tocó ninguna base.
 
+**Procedimiento principal en el equipo de Alberto (decisión del 18/12/2026, 8.0.3, T-76).** Mientras rija `AllSigned`,
+el procedimiento local son los comandos directos de abajo; los scripts de `pruebas-locales\` se conservan (su sintaxis
+se revisó en Windows con el analizador de PowerShell, sin ejecutarlos: 0 errores). No se cambian ni se evaden las
+políticas. Son equivalentes: cargan los mismos `phpunit.xml` / `phpunit.mariadb.xml.dist`, con el mismo verificador de
+aislamiento. Lo que agrega el script (limpieza de variables, `resumen.txt`) se hace así: **antes de cada corrida**,
+
+```powershell
+Remove-Item Env:APP_ENV,Env:APP_CONFIG_CACHE,Env:DB_*,Env:CACHE_STORE,Env:SESSION_DRIVER,Env:QUEUE_CONNECTION,Env:MAIL_MAILER,Env:REFERENCIA_DOCUMENTAL_*,Env:LARAVEL_STORAGE_PATH,Env:SMTP_* -ErrorAction SilentlyContinue
+```
+
+y el resultado se lee del `--log-junit`. Cada bloque va **en una sola línea**: en esa consola, varias líneas pegadas
+juntas se ejecutaron en otro orden (el verificador detuvo la corrida sin tocar nada).
+
+**Equipos con la directiva `AllSigned` (8.0.2, T-76).** Si `Get-ExecutionPolicy -List` muestra `MachinePolicy` o
+`UserPolicy` en `AllSigned` (la fija la organización), `-ExecutionPolicy Bypass` no tiene efecto y los scripts de
+`pruebas-locales\` no se ejecutan («no está firmado digitalmente»). No se debe saltar esa directiva. Equivalente con
+PHPUnit directo (mismas configuraciones y el mismo verificador de aislamiento; falta solo el informe `resumen.txt`):
+
+```powershell
+New-Item -ItemType Directory -Force storage\logs\pruebas-locales\manual | Out-Null
+# Procedimiento 1: SQLite en memoria
+php vendor\bin\phpunit -c phpunit.xml --log-junit storage\logs\pruebas-locales\manual\sqlite.xml
+# Procedimiento 2: MariaDB (escribir una línea por vez; la clave no se muestra ni se guarda)
+$env:DB_CONNECTION='mysql'; $env:DB_HOST='127.0.0.1'; $env:DB_PORT='3306'; $env:DB_DATABASE='crea_contenido_pruebas'; $env:DB_USERNAME='crea_pruebas'
+$env:DB_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR((Read-Host 'Contraseña de crea_pruebas' -AsSecureString)))
+php vendor\bin\phpunit -c phpunit.mariadb.xml.dist --testsuite Criticas --log-junit storage\logs\pruebas-locales\manual\mariadb.xml
+Remove-Item Env:DB_*
+```
+
+Con esa directiva `npm` tampoco corre desde PowerShell (`npm.ps1`): usar `npm.cmd`.
+
+**Resultado en el XAMPP de Alberto (18/12/2026, fase 8.0.2).** PHP 8.5.12 (ZTS, VS 2022, x64), MariaDB 10.4.32,
+SQLite 3.53.4 (PDO), Composer 2.9.5, Node 24.22.1, npm 12.2.3. SQLite: 754 pruebas, 721 aprobadas, 31 omitidas,
+2 fallas. MariaDB, `Criticas`: 295 pruebas, 294 aprobadas, 1 falla. Las fallas no son del portal: T-77 (la prueba de
+configuración cacheada usa una ruta temporal de Windows) y T-78 (la referencia documental distingue la compilación de
+GD). El verificador detuvo la suite, sin tocar ninguna base, mientras `crea_contenido_pruebas` no existía.
+
+**Si el script de la base de pruebas falla con `#1034 Clave de archivo errónea para la tabla 'db'` (T-79).** La tabla de
+sistema `mysql.db` está dañada. Con `root`: respaldar
+(`mysqldump -u root -p mysql db user global_priv > respaldo-mysql-permisos.sql`), `CHECK TABLE mysql.db;`,
+`REPAIR TABLE mysql.db;`, volver a comprobar y ejecutar solo las líneas `GRANT` y `FLUSH PRIVILEGES` del script.
+
+**Entorno y referencia documental (8.0.2).** `pruebas-locales\entorno-y-referencia.ps1` anota versiones y extensiones
+(`storage\logs\pruebas-locales\<fecha>-entorno\entorno.txt`) y ejecuta la referencia documental dejando los 44
+entregables en `storage\framework\testing\referencia-documental-windows` (ignorado por Git). Con `AllSigned` se usa el
+equivalente de `docs/pruebas/GUIA_DE_PRUEBAS.md` §14.
+
+**SQLite en archivo con la caché en la base (P-05). Decisión de Alberto (18/12/2026): combinación no admitida;
+`config/database.php` no se cambia; para desarrollo con concurrencia, MariaDB.** Diagnóstico de la 8.0.2: Con peticiones simultáneas puede salir
+«database is locked»: el limitador lee y escribe dentro de una transacción `DEFERRED` y SQLite rechaza la escritura sin
+esperar, así que subir `busy_timeout` no lo evita. Para desarrollo: usar MariaDB, o la caché en archivos
+(`CACHE_STORE=file`). La opción `transaction_mode = IMMEDIATE` lo eliminó en las pruebas, pero cambiar la configuración
+del portal necesita autorización. Producción usa MariaDB y no tiene este problema.
+
 **Git.** `.gitignore` incluye `.env.testing` y `phpunit.mariadb.xml` (por si alguien crea una copia con datos locales);
 `phpunit.mariadb.xml.dist` y `pruebas-locales/` sí van al repositorio porque no llevan secretos.
 
@@ -1185,6 +1239,36 @@ correo, API, eliminar cuenta, términos) siguen en el repositorio: activar una d
 Si el navegador muestra estilos viejos, recarga forzada.
 
 ---
+
+### 5.20 Pruebas automáticas permanentes (8.0.1)
+
+Estado: **Implementado y verificado** en el entorno aislado (fase 8.0.1, aprobada por Alberto el 18/12/2026),
+**ejecutado en XAMPP** en la 8.0.2 y **estabilizado en la 8.0.3** (T-77 y T-78 resueltos en las pruebas; en Windows:
+referencia 6/6, raster 0 diferencias, navegador sin fallidas, matriz SMTP 21/21).
+
+- **Herramientas locales (8.0.3, fuera de producción y del repositorio):** `C:\herramientas\docs-studio-pruebas\`
+  (Python 3.13 con entorno virtual, Playwright 1.63.0 y su Chromium, axe-core 4.14.1, Poppler 24.02). Instalación,
+  actualización, desinstalación y uso en `docs/pruebas/GUIA_DE_PRUEBAS.md` §16. No son dependencias del portal.
+- **Servidor SMTP controlado (8.0.3):** `tests/Herramientas/smtp_controlado.py`, solo 127.0.0.1, credenciales ficticias,
+  certificados temporales; el PHP de las pruebas confía en su CA con `php -d openssl.cafile=…` (no se toca `php.ini`).
+  Guía §17.
+- **Respaldo permanente de la referencia:** `C:\herramientas\docs-studio-pruebas\respaldos\referencia-documental-v1\`
+  (Linux y Windows, con `SHA256SUMS`). No va a Git. Solo pruebas: no cambia la instalación, la configuración ni la base de datos.
+
+Procedimientos completos en `docs/pruebas/GUIA_DE_PRUEBAS.md`. Lo que importa para administrar:
+
+- **Referencia documental permanente** (`referencia-documental-v1`): forma parte de `php artisan test`. Fuera del
+  entorno de referencia (por ejemplo, Windows con el GD incluido en PHP) solo tolera 1 nivel de color en hasta el 5 % de
+  los píxeles de los dos logotipos que el portal reduce, en su sitio; todo lo demás, exacto (T-78). Comprueba que el
+  motor produce exactamente los 42 entregables de referencia (7 estilos × 3 emisiones × HTML y PDF). Si falla después
+  de actualizar dompdf, commonmark, GD o PHP, no se «arregla» regenerando la referencia: se revisa qué cambió y se pide
+  autorización (R-82).
+- **Favicon:** las pruebas aceptan `public/favicon.svg` con sus metadatos de procedencia C2PA y rechazan contenido activo;
+  el archivo no se modifica.
+- **Pruebas de navegador** (opcionales, fuera de producción): `python3 tests/Navegador/ejecutar.py` crea su base y su
+  storage en `storage/framework/testing/navegador` (ignorado por Git) y arranca un servidor de pruebas en el puerto 8124.
+  Necesita Python 3.10+ y Playwright, que no son dependencias del portal. Nunca usa la base ni el storage del portal.
+- En producción no se ejecuta ninguna de estas pruebas (5.16).
 
 ## 6. Requisitos del futuro `deploy.sh`
 
@@ -1329,7 +1413,7 @@ T-40, T-58, T-60c, T-62). El cierre visual **no** autoriza producción:
 | Fallos del correo sin 500 en invitación, correo de prueba y otros flujos administrativos | 5.15 | Fase 8.0 (los de notificaciones, 8.2) |
 | `trustProxies` si producción usa proxy inverso | 5.15, 6 | Preparación del despliegue |
 | Correos con mayúsculas inaccesibles en SQLite/PostgreSQL (T-62) y revisión de la normalización de correos | 5.16 | Fase 8.0 |
-| Resultados de los procedimientos de XAMPP (SQLite en PHP 8.5.12 y MariaDB 10.4.32) y validación de los scripts de PowerShell | 5.16 | Fase 8.0 (Alberto) |
+| Resultados de los procedimientos de XAMPP (SQLite en PHP 8.5.12 y MariaDB 10.4.32): **ejecutados en la 8.0.2** con PHPUnit directo; pendientes T-76 (scripts con `AllSigned`), T-77 y T-78 | 5.16, 5.20 | Fase 8.0.3 (propuesta) |
 | Reproducción histórica exacta de la actualización a Super Admin (árbol completo de `a2c5d1a`) | 2 | Fase 8.0 |
 | Versiones definitivas de producción, compatibilidad de infraestructura, respaldos y restauración | 1.1, 5.8 | Preparación del despliegue |
 | ~~Asunto y texto de los correos con `APP_NAME` (T-43 global)~~ | 5.15 | Decidido en la 6.7.7: se conservan a propósito (fila T-43 de PLAN) |
@@ -1356,11 +1440,20 @@ T-40, T-58, T-60c, T-62). El cierre visual **no** autoriza producción:
 | Tras actualizar, error «Class App\View\Components\AppLayout not found» | Autoload viejo de Composer | `composer dump-autoload` |
 | Un logotipo de cliente se ve como iniciales | El archivo ya no está en `storage/app/public/logos` | Volver a subirlo desde la ficha del cliente |
 | La pestaña sigue con el icono anterior o sin icono | Caché del navegador, o faltan los archivos de 5.18 | Recarga forzada; comprobar `public/favicon.*` y `apple-touch-icon.png` |
-| Falla `IdentidadVisualTest::test_los_recursos_del_icono_existen_y_son_locales` | `public/favicon.svg` tiene metadatos de procedencia C2PA (un `xmlns:c2pa="http://…"` y un bloque `<metadata>`) que agregó la copia; la prueba busca el texto `http://`. El dibujo es el mismo y el navegador no descarga nada | Conocido y aceptado (decisión de Alberto, 17/12/2026): **no quitar los metadatos**. La prueba se adaptará en la 8.0 (PLAN). No es un fallo de la instalación |
+| Falla `IdentidadVisualTest::test_los_recursos_del_icono_existen_y_son_locales` | Antes de la 8.0.1: la prueba buscaba el texto `http://` y los metadatos C2PA de `public/favicon.svg` lo contienen. Desde la 8.0.1 (T-67) la prueba valida la estructura y acepta C2PA; si vuelve a fallar, el SVG tiene algo no permitido o cambió el símbolo | **No quitar los metadatos.** Leer el motivo que da la prueba (`FaviconSeguroTest` lista los casos). Si el archivo se reemplazó, restaurarlo del repositorio |
+| `tests/Navegador/ejecutar.py` dice «Carpeta no permitida» o «configuración en caché» | La carpeta de pruebas no está en `storage/framework/testing` ni en la temporal, o existe `bootstrap/cache/config.php` | Usar la carpeta por omisión; `php artisan config:clear`. Es la protección del aislamiento (R-77), no un error |
 | Los errores salen en inglés o con la página de depuración | `APP_DEBUG=true` (desarrollo) o caché de vistas | En producción `APP_DEBUG=false`; `php artisan view:clear` |
 | La foto de perfil no se ve y salen las iniciales | El archivo de la foto ya no está en `storage/app/public/profile-photos` (restauración parcial) | Restaurar `storage/app/public` (5.8); la persona también puede volver a subirla desde Perfil. (Si la foto sale rota en lugar de las iniciales, falta `storage:link`: ver «`/storage/...` da 404») |
 | Perfil no lista sesiones | `SESSION_DRIVER` distinto de `database` | Es lo esperado con ese controlador (5.17) |
 | Pruebas «DETENIDAS» por el verificador de aislamiento | Configuración cacheada o base que no es de pruebas (5.16) | `php artisan config:clear`; usar los procedimientos de `pruebas-locales/` |
+| «DETENIDAS… no se pudo consultar el motor (QueryException)» con MariaDB | No existe `crea_contenido_pruebas`, el usuario o la clave no coinciden, o MariaDB está apagado | Probar con `mysql.exe -h 127.0.0.1 -u crea_pruebas -p crea_contenido_pruebas -e "select database()"` (5.16) |
+| «… no está firmado digitalmente» al ejecutar `pruebas-locales\*.ps1` | Directiva `AllSigned` de la organización (T-76) | Comandos directos de PHPUnit (5.16); no saltar la directiva |
+| `#1034 Clave de archivo errónea para la tabla 'db'` al crear la base de pruebas | `mysql.db` dañada (T-79) | Respaldar, `REPAIR TABLE mysql.db` (5.16) |
+| Falla `test_detiene_la_suite_si_hay_configuracion_cacheada` solo en Windows | T-77 (antes de la 8.0.3) | Resuelto en la prueba (8.0.3) |
+| Falla `ReferenciaDocumentalTest` en Windows con «cambiaron los píxeles» y «la plantilla cambió» | T-78 (antes de la 8.0.3) | Resuelto: modo multientorno; si vuelve a fallar, es un cambio real o fuera de la tolerancia (GUIA §6) |
+| `LimiteDeInicioDeSesion…::test_la_respuesta_publica_no_distingue_si_la_cuenta_existe` falla con «60» frente a «59» | T-80, prueba intermitente (reloj real) | Repetir; corrección propuesta |
+| `smtp_controlado.py` dice «openssl … falló (código 3221226505)» | El `openssl ca` de XAMPP termina con 0xC0000409 | Desde la 8.0.3 no se usa `openssl ca`; actualizar el script |
+| `SeguridadSmtpLocalTest`: todo «conexion» o «servidor-no-disponible» | El servidor SMTP controlado no está escuchando | Iniciarlo y esperar «listo: 25 puertos» (GUIA §17) |
 | Una cuenta con mayúsculas en el correo no puede entrar (SQLite/PostgreSQL) | T-62 (5.16) | Guardar el correo en minúsculas desde Usuarios |
 | Un cambio de permisos no se refleja | Caché de permisos | `php artisan cache:clear` |
 | Construcciones que no pasan de «En cola» | No hay worker | Ver 5.6 |
@@ -1388,6 +1481,9 @@ T-40, T-58, T-60c, T-62). El cierre visual **no** autoriza producción:
 
 | Fecha | Fase | Cambio |
 |---|---|---|
+| 18/12/2026 | 8.0.3 (A–C) | 5.16: comandos directos como procedimiento principal (T-76) con limpieza de variables, decisión de P-05; 5.20: estabilización (T-77, T-78), herramientas locales, servidor SMTP controlado y respaldo permanente; diagnóstico (8) actualizado. Sin cambios de instalación, configuración ni base |
+| 18/12/2026 | 8.0.2 | 5.16: equipos con `AllSigned` y comandos directos equivalentes, resultado en el XAMPP de Alberto, reparación de `mysql.db`, `entorno-y-referencia.ps1` y diagnóstico de P-05; 5.20 con el resultado en XAMPP; diagnóstico (8) con 5 casos nuevos; pendientes actualizados. Sin cambios de instalación, configuración ni base |
+| 17/12/2026 | 8.0.1 | 5.20 nueva (pruebas permanentes: referencia documental, favicon con C2PA, navegador); diagnóstico del favicon actualizado y del arranque de las pruebas de navegador; pendientes de XAMPP con la 8.0.1. Sin cambios de instalación |
 | 17/12/2026 | Cierre del rediseño | 5.17 y 5.18 con su validación (6.7.6 y 6.7.7) y 5.19 validada visualmente; el cierre visual no cambia la instalación ni autoriza producción; los pendientes de 7 remiten al inventario consolidado de PLAN; T-43 global marcado como decidido. Sin cambios de comandos ni de requisitos |
 | 17/12/2026 | 7.0 | Diagnóstico (8): fallo conocido de `IdentidadVisualTest` con el favicon con metadatos C2PA (decisión de Alberto: se conservan; prueba a adaptar en la 8.0). Sin cambios de instalación |
 | 16/12/2026 | 7.0 | Arquitectura visual definitiva (5.19): `oscuro-puente.css` retirado, `capas.js` y `logos.js`, vistas sin uso retiradas; requisito de despliegue (6) y diagnóstico (8) |

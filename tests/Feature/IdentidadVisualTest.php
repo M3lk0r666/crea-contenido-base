@@ -9,6 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Vite;
+use Tests\Soporte\Identidad\ValidadorDeSvg;
 use Tests\TestCase;
 
 /**
@@ -65,9 +66,12 @@ class IdentidadVisualTest extends TestCase
             $this->assertFileExists(public_path($archivo));
             $this->assertGreaterThan(100, filesize(public_path($archivo)), $archivo);
         }
-        $svg = file_get_contents(public_path('favicon.svg'));
-        $this->assertStringNotContainsString('http://', str_replace('http://www.w3.org/2000/svg', '', $svg));
-        $this->assertStringNotContainsString('https://', $svg);
+        // Fase 8.0.1 (T-67): validación estructural en lugar de buscar «http://» en el
+        // texto. Admite los metadatos de procedencia C2PA del archivo y rechaza
+        // contenido activo aunque no lleve URL. Casos en FaviconSeguroTest.
+        $svg = (string) file_get_contents(public_path('favicon.svg'));
+        $this->assertSame([], ValidadorDeSvg::problemasDeSeguridad($svg));
+        $this->assertSame([], ValidadorDeSvg::problemasDeIdentidad($svg));
     }
 
     public function test_404_con_la_identidad_y_json_intacto(): void

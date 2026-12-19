@@ -11,7 +11,9 @@ function Limpiar-EntornoDePruebas {
     # sobrescribe variables que ya existen en el sistema).
     foreach ($v in 'APP_ENV','APP_CONFIG_CACHE','DB_CONNECTION','DB_HOST','DB_PORT','DB_DATABASE','DB_USERNAME',
                    'DB_PASSWORD','DB_URL','DB_SOCKET','CACHE_STORE','SESSION_DRIVER','QUEUE_CONNECTION','MAIL_MAILER',
-                   'PRUEBAS_INFORME_ENTORNO','PRUEBAS_MOSTRAR_ENTORNO','SMTP_PRUEBAS_LOCAL') {
+                   'PRUEBAS_INFORME_ENTORNO','PRUEBAS_MOSTRAR_ENTORNO','SMTP_PRUEBAS_LOCAL',
+                   # Fase 8.0.1: variables de la referencia documental y del storage de pruebas de navegador.
+                   'REFERENCIA_DOCUMENTAL_SALIDA','REFERENCIA_DOCUMENTAL_CANDIDATA','LARAVEL_STORAGE_PATH') {
         Remove-Item "Env:$v" -ErrorAction SilentlyContinue
     }
 }

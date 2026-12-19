@@ -1,0 +1,1480 @@
+{
+    "identificador": "referencia-documental-v1",
+    "complemento": "remuestreo",
+    "version": 1,
+    "descripcion": "Complemento de referencia-documental-v1 (fase 8.0.3, T-78): píxeles de las imágenes remuestreadas, huellas del PDF sin los flujos de imagen, muestras decodificadas y regiones de esas imágenes. Datos ficticios.",
+    "procedencia": {
+        "generado_en": "entorno de referencia, con un manifiesto idéntico al esperado (sin diferencias)",
+        "sha256_manifiesto_esperado": "d2717ea9e8022969faae61689e23da510cd039a785c122756dfed38afcdf6ab1",
+        "entorno": {
+            "php": "8.3.6",
+            "sistema": "Linux",
+            "laravel": "12.64.0",
+            "dompdf": "v3.1.6",
+            "commonmark": "2.10.7",
+            "gd": "2.3.3",
+            "zlib": "1.3",
+            "libxml": "2.9.14",
+            "motor_bd": "sqlite",
+            "version_bd": "3.45.1",
+            "zona_horaria": "America/Mexico_City",
+            "locale": "es"
+        },
+        "reloj_de_la_prueba": "2026-12-01 10:00:00 America/Mexico_City",
+        "comando": "REFERENCIA_DOCUMENTAL_COMPLEMENTO_CANDIDATO=<archivo> php vendor/bin/phpunit --group referencia-documental"
+    },
+    "politica": {
+        "nivel_maximo_por_canal": 1,
+        "proporcion_maxima_de_pixeles": 0.05,
+        "alcance": "solo las imágenes de «imagenes_remuestreadas», con las mismas dimensiones; posición exacta",
+        "entorno_de_referencia": "comparación exacta, sin tolerancia"
+    },
+    "imagenes_remuestreadas": {
+        "logo-emisora-b": {
+            "origen": "logo-vertical",
+            "operacion": "AlmacenDeLogos::reducir (alto máximo 96 px, imagecopyresampled): 96 × 160 → 58 × 96",
+            "uso": "logotipo de la emisora 2 (emisión B)",
+            "ancho": 58,
+            "alto": 96,
+            "sha256_pixeles": "07df0c2d3b305d1d38eec92cd67e113f752540194f5401415adc8a8683765667",
+            "formato_pixeles": "enteros de GD (alfa de 7 bits, rojo, verde, azul) en «N», fila por fila; gzcompress y base64",
+            "pixeles_argb": "eNrt3OlPE0EYwOGJAURRY2y8kJalpfdFQUVFDYokJBA1AmJMQCyCgqUIBQo95F/3feuuqcaWefec2cyH38c9nu52ZnZDOWOMnalUKpXKd63nmuMh6BDyq7EGtgTEoGUfOyd1I3YZ+uRD6w6YrrU5sQz000dWtEz9YzTa9ZHzdQcjFoDKPrBWwBDs4sRmfOCMnmPEeqBFia1rcO79HE6mX/OGhNYmnHOa02iUldD5lGjELkFbEllLcK43TDixgkTOgEmj0azg1qY+R/RYdOK6aVtga9Wir72UwM6UjU5sVUDrEmGu5G0IqghmvW6z0eilIM5627MzV8njHNM2R1mmVuDd5r0A1k2KMdsosJFvMXZvTWOJSoZ3Ow068dCKYz/pfk1Vcy0jNvwlQrl/Mx46pyjG9EmeBT+H/zix8HaMd/t+j9aEB3DMAYpztJT4y2iUPs3z7mPC5WcaXA/cJY2bjfH/GlvXdCdOuX9fuehcpBgztTE2DONrJycWLad493cL2nPBiu8iL1Kc8YNMVyMWKoZbnwfnPgddcCapc31oI3KuE4vtcV9TfE5YcdCKc2Uf5TtpzJW8JQ+zlM/QifsXx9cr1HmEYsS0r1GWrXOvk8YdcL6g3q84N1KdrWt6lKM8p9o5py5TjdFy0pQRw7VEupqnrB/sMO7rYzlpHgkWw6adWOR7gvd4FyB851a36H1CvpYwbloxGhG+p1jJgrNENSZgvLTD+HudP0qZUzWTzmPYjjRX4uevbUVtc2Lx/TTv8XG+WzBhfUe9lsmjrK3G1pgE33PCOfSacD7Unw94GsS5YGh9xHYnBmuNPNwrvOey5NA6qQnn8sAJX1ubkNfvTQ4dNmIJj50/4Ph3XHBiUx5a510yYgPQgUfWqy46sWmXnTU4Xsxlo9Gii9aiR0YsBFVdskY9dGIrLjgfe2zE+hyeU3G86xfAiRWghkPWZ4IYjfYccL4VzIjdhMo2WnF8GxLQic3a6FwW1Mj08cIO4wbsp1dgJxaBTix467BtXnCj0aoFZ0kSI6aZdO7CdgGJnNiECeuMZEasB9onWnsldGKPOJ04V45IajSa57B+lNyI3YaOzrEGfeDE3nRxFvUxy+4CC3MFtjo92al4YSlh9zHve/AuaayLEStCfvidjnIqp3Iqp3Iqp3IqZ8e/8QTHQpcqPnGqVCpnftNQlqhTk3879Fz/TZUsrSunciqnciqn0M4PsN28RO36+H9xqVQq+fsFDQqVlA=="
+        },
+        "logo-cliente": {
+            "origen": "logo-cuadrado",
+            "operacion": "AlmacenDeLogos::reducir (alto máximo 96 px, imagecopyresampled): 128 × 128 → 96 × 96",
+            "uso": "logotipo del cliente (todas las emisiones)",
+            "ancho": 96,
+            "alto": 96,
+            "sha256_pixeles": "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0",
+            "formato_pixeles": "enteros de GD (alfa de 7 bits, rojo, verde, azul) en «N», fila por fila; gzcompress y base64",
+            "pixeles_argb": "eNrt3TENgDAQQNG6YAY5IKFmUAHBJgaOnASgCSl5wx9ved2aplciokiSJCnKugxlq6MalJZ3/XPuPGY1aK8Tf/78+fPnz58/f/78+fPnz7+B/1f3VPz58+fPnz9//vz58+fPnz9//vz58+fPnz9//vz58+fPnz9//vz58+fPnz9//vz58+ffy/vzHs6dP3/+/Pnz58+fP3/+/Pnz58+fP3/+/Pnz58+fP3/+/Pnz58+fP3/+/Pnz58+fP3/+/P2/Lf78xZ+/+PMXf/7i37d/7szOOb3vyf5xSZKkn3YBN9XfMw=="
+        }
+    },
+    "muestras_remuestreadas": {
+        "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11": {
+            "imagen": "logo-cliente",
+            "ancho": 96,
+            "alto": 96,
+            "componentes": 1,
+            "muestras": "eNrtwQEJAAAAw6D+pcdzHNQCAAAAAAAAAABeDa9Jug4="
+        },
+        "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178": {
+            "imagen": "logo-cliente",
+            "ancho": 96,
+            "alto": 96,
+            "componentes": 3,
+            "muestras": "eNrt3LENgCAQQNExrHUcHYFlnELjmi6ANwKNYrj3cyUNryMhV6skSSO0b9NR5oQTF2/xiZP3tSacsyx8+PDhw4cPHz58+PD53ue91x8fPnz48OHDhw8fPnz48OHDhw8fPnz48OHDhw8fPnz48OHDhw+fvv9bOsrz4cOHDx8+fPjw4cOHDx8+fPjw4cOHDx8+fPjw4cOHDx8+fPjwsb+FDx8+fPjw4cOHD5/BfGLNeJxMOI371SVJ+n8PJ2zfMw=="
+        },
+        "0893509cff62b1a8c687d14a7b5343b1828c6a8e552461ba96de096838908e74": {
+            "imagen": "logo-emisora-b",
+            "ancho": 58,
+            "alto": 96,
+            "componentes": 1,
+            "muestras": "eNrt189Hg3EcB/BJMkkeycwkmemQndIhHWbSqUOSTDokHbI/IJmkQ5JJkiSTpEMmk0k6dEiHTIckSYfpsMMkSR7JPIcOb2k9a8+efX98vpO6PO/rnhfP8/18vp/vdy6Xk/9I6MJTG2xMY7Q2uQ68hGuBXXkAyTp1WBfHVwLqcqoIkfWrQm/mWyKmKk9MCGNMDfbrJYlMgwqsP0A5+ypy2QLx2k2HnQ9WiR26zKIyM9SPjBk2mQ/SpIaqpGgyVS0xQIERnSEvvQSZAytzUudOg50RmezhQJw3i2Ewx5NIimWcC6ELm9D3zJdICDaNdg1RZvlyTAhx18GD4TexxBVPHkogjGFOKd8hDfN9fU9yiG2WnCdA5BlFHQUpehVsu6PJj2W3Ta6Amk7btCNDnFfAlkO6fJ+2ynEopGCVG4mfXHGe3ys/EmEP202O7JFNEw/vHdMS2H7D/by4WEb5C/PsE8pHwZouiO5Ox8JyCM79PnEhLzT5tYKTYR5clTYep6g+Xdp4O+yRu4Qa59AEpdvvGZc57ZK0UWZ+cQ71Foi789R2jrr3yBt74JfmUCCrME0SVhlTmUNGm0UWVCTWyqU8g1qiJTmoCHHbasqMqsSkuZ8TrJRW+4j145ZoIu2ask/5n44jHWlePKe/43U5KZ5jfnqaKuRimp6QI/9IDkXpCTjtT8snqMcMAw=="
+        },
+        "14aa3ccc3628807b9e2f7f0eddaea136988f74f72d116fb460cdb9c1b8e6260b": {
+            "imagen": "logo-emisora-b",
+            "ancho": 58,
+            "alto": 96,
+            "componentes": 3,
+            "muestras": "eNrt2k1PwkAQBuD+DwVKaaHQDywXrx49ePSqURS/A1FBFPW/O9jEA18d2u7ujMyb97z7MGm3bYJlSSQSidrE3720jKjstMTBC1TK4JVUdlqC4A1UdlpS4EwqHTCSyk5rHLwVlZ3WFDiH0yB4d7SawQWpmsFctBhG+y22B244S4yDMwHRV1K/a+6d2/5raHbCmN070xio0Np1g7g2eO9WLp1UC3Xum6bAmH3dJ/+Pmjb46OoHo27zr94CdT7ehxZBbTg7qA3cZS3UG3Z0gjF7tV7ClVRote/AbyGlrV411mmhzZGm8WIu1/SA3dz2OFINxqwPp1YmFWrfetFnYlwLhypGOx/vJFY3XszK3rCNpELhwRFMuyq0GCrc6ZW+g9dCG4++ijc01GBHna2oaTFX71ZazGr+OMpB/X3bcUs8fjFUmI994+XTQlvPQVnjRb1vT6Lc1Pnt1ne0aeEg2r+oF9FC4YGi+viFFEQuVPWXDiNtuVTVYBVadWAuWkVORWDV2nLBjLQaqGWBtVFLATPSaqYWARuh7oLWFDWH2Tj1v2opUPFgOloMmIuWlDMTTFO7DsxIW3zNk+Pk7OhwucmpT/DDbSU1rUUvohWtaEUrWtFy10okFrd/1aqoaEUrWtGKlpRWIpGUmB8Oy9Cw"
+        }
+    },
+    "pdf": {
+        "netjer-corporativo-A.pdf": {
+            "sha256_normalizado": "486385f1db013ef3c472eac089fe6f974af82e9f1a8a3ccc5eb5e46fd93a12e5",
+            "sha256_sin_imagenes": "c3ec24558e33998a3779a36aa6ea2b3fb79aa42e75f6cb00ff8806e12fc93b88",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "f2e177033338031fba870bc5f57985d5ecdc263c88a984edaecea9448ea6dbea",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "556bffdd93354537a06e6530abe89fda1d3b3395832ebdf07586a0ecba947fd3",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "netjer-corporativo-B.pdf": {
+            "sha256_normalizado": "c921172916387fd58dec1f80f472f321977d90ae9c829e8929baabd47a759aa1",
+            "sha256_sin_imagenes": "6ae87df096495be7dffcdd19f93d04bc57bf9d910d76c6da2bd7ef1f7601835f",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0893509cff62b1a8c687d14a7b5343b1828c6a8e552461ba96de096838908e74",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "14aa3ccc3628807b9e2f7f0eddaea136988f74f72d116fb460cdb9c1b8e6260b",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-emisora-b",
+                        "objeto": 19,
+                        "caja_pt": [
+                            56.108,
+                            673.719,
+                            85.108,
+                            721.719
+                        ]
+                    },
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "netjer-corporativo-S.pdf": {
+            "sha256_normalizado": "2ec802b356f37af992ace2816f19cba439e76e2fcb6ce8b8b6b47bcb32710a66",
+            "sha256_sin_imagenes": "d6388cc1e010a89ef4be0b85a7124f170fc3d9f3354362b7515e2c124a664696",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 62,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 63,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 19,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "blueprint-A.pdf": {
+            "sha256_normalizado": "582bbe1ecd8fb0f0e99ce9773378761eb6d24c34149ae37362b66cc2a9bfa4d1",
+            "sha256_sin_imagenes": "57377979c6dbbefe9ead122a5166f33bd6ffcae759fe69c4a6793ae380b6e260",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "f2e177033338031fba870bc5f57985d5ecdc263c88a984edaecea9448ea6dbea",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "556bffdd93354537a06e6530abe89fda1d3b3395832ebdf07586a0ecba947fd3",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "blueprint-B.pdf": {
+            "sha256_normalizado": "0cb0a819ecc70aa5851a88e289d64c1f79c3bd33c2d15e9038a00dfb97b7c7b3",
+            "sha256_sin_imagenes": "ac1e0a936b7e7e2d76037e1e91704b281563e75a70b3384631bade15a7745369",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0893509cff62b1a8c687d14a7b5343b1828c6a8e552461ba96de096838908e74",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "14aa3ccc3628807b9e2f7f0eddaea136988f74f72d116fb460cdb9c1b8e6260b",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-emisora-b",
+                        "objeto": 19,
+                        "caja_pt": [
+                            56.108,
+                            673.719,
+                            85.108,
+                            721.719
+                        ]
+                    },
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "blueprint-S.pdf": {
+            "sha256_normalizado": "4a518c56f857f71ea5b31e9c2fe0f70a1ee7d66b21f5217ef7ee84dd80ace85f",
+            "sha256_sin_imagenes": "0baf3e102d603337176796720cb0e21fccd69a330b8ac174522459099c840ec0",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 62,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 63,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 19,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "handbook-A.pdf": {
+            "sha256_normalizado": "703ac4f5671298f88bcb9ec3dc808883c1d11140b5658983a4ea7aa4456a8f35",
+            "sha256_sin_imagenes": "5a26b21ac6d85e606a64095b429ce3936d58d9bfdd72f4f1b4d0318408a32e2f",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "f2e177033338031fba870bc5f57985d5ecdc263c88a984edaecea9448ea6dbea",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "556bffdd93354537a06e6530abe89fda1d3b3395832ebdf07586a0ecba947fd3",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "handbook-B.pdf": {
+            "sha256_normalizado": "acabd0efbda244bdbfa9fabeae26426b3dcd13c1d8b5f48e238d689ab029416b",
+            "sha256_sin_imagenes": "3b4f70a037cfd1571c710a74e96442df36cb81427911721ddd4a376215f79f1f",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0893509cff62b1a8c687d14a7b5343b1828c6a8e552461ba96de096838908e74",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "14aa3ccc3628807b9e2f7f0eddaea136988f74f72d116fb460cdb9c1b8e6260b",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-emisora-b",
+                        "objeto": 19,
+                        "caja_pt": [
+                            56.108,
+                            673.719,
+                            85.108,
+                            721.719
+                        ]
+                    },
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "handbook-S.pdf": {
+            "sha256_normalizado": "43f5a33826989310bed3e97f71c9c2d4e02d67d2b0ab4962c16c7bb1a88cc76d",
+            "sha256_sin_imagenes": "4b6031c0a6df2803f3ec926c0e359be460d27975ec8d9f80262649d788c91bc7",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 62,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 63,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 19,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "knowledge-studio-A.pdf": {
+            "sha256_normalizado": "aeaf21de88ce6b39811915aad2a1633a10286c89375adbcb59e4596e3aa3765c",
+            "sha256_sin_imagenes": "f326a1c37e107cc7cac56d4e15516daf533d4c0d94a495b87389d88a9e3f0370",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "f2e177033338031fba870bc5f57985d5ecdc263c88a984edaecea9448ea6dbea",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "556bffdd93354537a06e6530abe89fda1d3b3395832ebdf07586a0ecba947fd3",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "knowledge-studio-B.pdf": {
+            "sha256_normalizado": "71e1dca7f1fd3df2a740a5e8624e7be7f187dfe8343829970dad3fe6de5f9682",
+            "sha256_sin_imagenes": "d7a18d33471d700b38e2f2d2b1780a3c4b7071f1022710638f9f2168909d5cb7",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0893509cff62b1a8c687d14a7b5343b1828c6a8e552461ba96de096838908e74",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "14aa3ccc3628807b9e2f7f0eddaea136988f74f72d116fb460cdb9c1b8e6260b",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-emisora-b",
+                        "objeto": 19,
+                        "caja_pt": [
+                            56.108,
+                            673.719,
+                            85.108,
+                            721.719
+                        ]
+                    },
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "knowledge-studio-S.pdf": {
+            "sha256_normalizado": "8c1ed990b0af6412e48cfd0b6f7db5750cf255af6e46909e537f36c449f01890",
+            "sha256_sin_imagenes": "27b45beab24ccf5621394cad4894b723d6ad1f54361b0c860fbcfd340b41ae2d",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 62,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 63,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 19,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "neo-brutalism-A.pdf": {
+            "sha256_normalizado": "ccab00e356151d82d981bc460402cd6c61704b16b7f803f44c68b0a397392d01",
+            "sha256_sin_imagenes": "99c15c7e86e4fc4c3a076210109dc740f96901a4224908de7734145ea9aea356",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "f2e177033338031fba870bc5f57985d5ecdc263c88a984edaecea9448ea6dbea",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "556bffdd93354537a06e6530abe89fda1d3b3395832ebdf07586a0ecba947fd3",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "neo-brutalism-B.pdf": {
+            "sha256_normalizado": "7b69a886b7014009425b096d5f5f4abf6c3da1b9f6c6ca7111b743ba2d94c08d",
+            "sha256_sin_imagenes": "c974eb80334ff46a0bf53887b9d1d44fbb5c0d15c77804e640243d75dd4f6f56",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0893509cff62b1a8c687d14a7b5343b1828c6a8e552461ba96de096838908e74",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "14aa3ccc3628807b9e2f7f0eddaea136988f74f72d116fb460cdb9c1b8e6260b",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-emisora-b",
+                        "objeto": 19,
+                        "caja_pt": [
+                            56.108,
+                            673.719,
+                            85.108,
+                            721.719
+                        ]
+                    },
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "neo-brutalism-S.pdf": {
+            "sha256_normalizado": "d27ecb75aceed2dc8b1936469f7eb2de0046eeda6f16eee65429aea28336be48",
+            "sha256_sin_imagenes": "5887afe4a9451fe9ff8f6dd9dcd59a155893a791f5d9761494d52ccd6d985851",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 62,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 63,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 19,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "opendocs-A.pdf": {
+            "sha256_normalizado": "d0ba1d870702b1520308a2aeb0358fd299d13b561abcbdc737dbc6d28e91c9c0",
+            "sha256_sin_imagenes": "f76d968c25fb8678bb8cf423f872ab0bed22236265b981f0e6ea7538f46eebed",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "f2e177033338031fba870bc5f57985d5ecdc263c88a984edaecea9448ea6dbea",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "556bffdd93354537a06e6530abe89fda1d3b3395832ebdf07586a0ecba947fd3",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "opendocs-B.pdf": {
+            "sha256_normalizado": "6f149bbc3a06d06d6483dcc85460880222de7178e4ae8fa4af24cb7d21c5df27",
+            "sha256_sin_imagenes": "082bfa8c734852f05634a3f6e083e40d6288e95b462f0e3bd912d8e3674c9d09",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0893509cff62b1a8c687d14a7b5343b1828c6a8e552461ba96de096838908e74",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "14aa3ccc3628807b9e2f7f0eddaea136988f74f72d116fb460cdb9c1b8e6260b",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-emisora-b",
+                        "objeto": 19,
+                        "caja_pt": [
+                            56.108,
+                            673.719,
+                            85.108,
+                            721.719
+                        ]
+                    },
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "opendocs-S.pdf": {
+            "sha256_normalizado": "b57da68266ae4e68b77eee8b1a0906bd5b085f036f4c4003ce3a4b3eb557f48a",
+            "sha256_sin_imagenes": "4d5b30c1b19556d95d68da8d1ca0a032b36ae5e2406be61af5d138d7f3b301ca",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 62,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 63,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 19,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "rexten-corporativo-A.pdf": {
+            "sha256_normalizado": "ccf1a15dacc3e1f8a2976c7228bad7e91326f302b4c02d5e69d18e5068cebc2d",
+            "sha256_sin_imagenes": "d1c7634fe7aecddee92b255c5c32f280a7461fbd2636521c01f3ce0a6ff12bb8",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "f2e177033338031fba870bc5f57985d5ecdc263c88a984edaecea9448ea6dbea",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 360,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "556bffdd93354537a06e6530abe89fda1d3b3395832ebdf07586a0ecba947fd3",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "rexten-corporativo-B.pdf": {
+            "sha256_normalizado": "d6cc7ed3373c007d143e0cc9040f6a065b1a51b6201edc0ee0f0574d438853e2",
+            "sha256_sin_imagenes": "4999c99cc939a5eea6eb6619108fe58fcbd923415d6b829626cedf460358fa9a",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0893509cff62b1a8c687d14a7b5343b1828c6a8e552461ba96de096838908e74",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 58,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "14aa3ccc3628807b9e2f7f0eddaea136988f74f72d116fb460cdb9c1b8e6260b",
+                    "remuestreada": "logo-emisora-b"
+                },
+                {
+                    "objeto": 20,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 21,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 64,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 65,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-emisora-b",
+                        "objeto": 19,
+                        "caja_pt": [
+                            56.108,
+                            673.719,
+                            85.108,
+                            721.719
+                        ]
+                    },
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 21,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        },
+        "rexten-corporativo-S.pdf": {
+            "sha256_normalizado": "c8035cf9d2a263ece1958eace086d25fbca502b966e4b49fee3bcae03e0d9be2",
+            "sha256_sin_imagenes": "3409efe6f95f98104e405a4b0daf86a869daf288ddaaf955a5851dc88a5d6cdd",
+            "imagenes": [
+                {
+                    "objeto": 18,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 1,
+                    "sha256_muestras": "0cf9a6ff144157e64bda46c9fe19b24a0294723975ed49b8384c248f50abab11",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 19,
+                    "ancho": 96,
+                    "alto": 96,
+                    "componentes": 3,
+                    "sha256_muestras": "0644906840be056c45f20024640790df33be272d0259541d96f45c19dd61c178",
+                    "remuestreada": "logo-cliente"
+                },
+                {
+                    "objeto": 62,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 1,
+                    "sha256_muestras": "23d4f7cca41b164e6432b373e6ae84692208a62965d712f9aefea52688e6679d",
+                    "remuestreada": null
+                },
+                {
+                    "objeto": 63,
+                    "ancho": 400,
+                    "alto": 260,
+                    "componentes": 3,
+                    "sha256_muestras": "4950cd8db3f7b20bfa61c7eb1482f308cc5d16ba581b09e113ea50595cb95833",
+                    "remuestreada": null
+                }
+            ],
+            "regiones": {
+                "1": [
+                    {
+                        "imagen": "logo-cliente",
+                        "objeto": 19,
+                        "caja_pt": [
+                            507.892,
+                            673.719,
+                            555.892,
+                            721.719
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "zip": {
+        "complementario-carpeta.zip": {
+            "index.html": {
+                "sha256": "f5717403b31862b4b47ab136b37307311d22f0059c02296201be4e448d3fed3f",
+                "sha256_sin_imagenes": "cbc248bd626d21236c07da02ee37f44965a83bafb62e4802e98306ba84a473fc"
+            }
+        }
+    }
+}

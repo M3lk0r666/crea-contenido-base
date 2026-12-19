@@ -209,3 +209,26 @@ Es obligatoria en cada entrega.
     expresa de Alberto, se pide antes de hacerlo y se documenta en DESIGN_SYSTEM.
   - (4) **Cierre visual ≠ validación funcional:** aprobar el aspecto no da por validada ninguna función. Los pendientes
     funcionales siguen su propio inventario (PLAN).
+- **R-82. Pruebas y referencias reproducibles** (8.0.1, 17/12/2026, decisión de Alberto; aprobada por Alberto el
+  18/12/2026). Complementa R-77 (entornos y
+  aislamiento) y R-44 (correcciones con autorización).
+  - (1) **Datos:** las pruebas usan datos ficticios que se crean desde el código (factories, sembradores, `DatosDeReferencia`,
+    `tests/Navegador/preparar.php`). No dependen de bases antiguas, contenedores temporales, cuentas personales ni
+    estados dejados por otra prueba.
+  - (2) **Referencias versionadas:** toda referencia de comparación (como `referencia-documental-v1`) vive en el
+    repositorio con su manifiesto y su identificador de versión.
+  - (3) **Nunca se sobrescriben solas:** una prueba puede escribir una candidata en otro archivo; reemplazar la referencia
+    esperada exige justificación, autorización de Alberto, una versión nueva y su registro en PROGRESO.
+  - (4) **Fallos visibles:** cada fallo se registra y se clasifica (expectativa, selector, datos, arnés, cambio legítimo,
+    defecto real, sin determinar o intermitente). Un hallazgo conocido se informa como «conocido» con su identificador.
+  - (5) **Sin reducir cobertura** para obtener un resultado favorable: no se borran pruebas, no se convierten en omitidas
+    y no se cambian expectativas para que coincidan con el comportamiento; lo que se deja de cubrir se documenta.
+  - (6) **Entornos distinguidos:** cada resultado dice dónde se obtuvo (entorno aislado, XAMPP, producción) y con qué
+    motor y caché; lo validado en uno no se da por validado en otro.
+  - (7) **Aplicación en la 8.0.2:** las diferencias de la referencia en Windows (T-78) se clasificaron como de entorno y
+    la referencia esperada no se regeneró; los resultados de XAMPP se registran aparte de los del entorno aislado.
+  - (8) **Comparación multientorno (8.0.3, T-78):** fuera del entorno de referencia solo se tolera lo que el complemento
+    versionado nombra (imágenes remuestreadas, con su límite y su región); el resto se compara exacto. Los complementos
+    salen solo del entorno de referencia con un manifiesto idéntico al esperado y nunca de resultados candidatos.
+  - Guía: `docs/pruebas/GUIA_DE_PRUEBAS.md`.
+

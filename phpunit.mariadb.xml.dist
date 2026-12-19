@@ -37,6 +37,11 @@
             <file>tests/Feature/ProjectsTest.php</file>
             <file>tests/Feature/ClientsTest.php</file>
             <file>tests/Feature/AutorDelProyectoTest.php</file>
+            <!-- Fase 8.0.1 (T-65, T-67): límite de inicio de sesión (también con la caché
+                 persistente en la base) y validación segura del favicon. -->
+            <file>tests/Feature/LimiteDeInicioDeSesionTest.php</file>
+            <file>tests/Feature/LimiteDeInicioDeSesionConCacheEnBaseDeDatosTest.php</file>
+            <file>tests/Feature/FaviconSeguroTest.php</file>
         </testsuite>
     </testsuites>
     <source>

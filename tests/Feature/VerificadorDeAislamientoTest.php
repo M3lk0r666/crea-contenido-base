@@ -121,7 +121,12 @@ class VerificadorDeAislamientoTest extends TestCase
 
     public function test_detiene_la_suite_si_hay_configuracion_cacheada(): void
     {
-        $cache = sys_get_temp_dir().'/config-cacheada-6751-'.getmypid().'.php';
+        // Fase 8.0.3 (T-77): el archivo vive dentro del proyecto y se pasa con ruta
+        // RELATIVA. Laravel solo toma como absoluta una ruta de APP_CONFIG_CACHE que
+        // empieza con «/» o «\\»; una de Windows («C:\\…») la uniría a la carpeta del
+        // proyecto y la prueba no encontraría el archivo. Así funciona igual en
+        // Windows y en Linux, sin omitirse en ninguno.
+        [$relativa, $cache] = $this->rutaDeConfiguracionCacheada();
         $canario = base_path('storage/app/canario-cache-6751.sqlite');
         file_put_contents($canario, 'CANARIO');
         $md5 = md5_file($canario);
@@ -144,7 +149,8 @@ class VerificadorDeAislamientoTest extends TestCase
             file_put_contents($cache, '<?php return '.var_export($cfg, true).';');
             $this->assertStringNotContainsString((string) config('app.key'), file_get_contents($cache));
 
-            $p = $this->phpunitCon(['APP_CONFIG_CACHE' => $cache]);
+            $this->assertFileExists(base_path($relativa), 'Laravel resuelve la ruta relativa contra la carpeta del proyecto');
+            $p = $this->phpunitCon(['APP_CONFIG_CACHE' => $relativa]);
 
             $this->assertSame(70, $p->getExitCode(), $p->getOutput().$p->getErrorOutput());
             $this->assertStringContainsString('configuración cacheada', $p->getErrorOutput());
@@ -153,6 +159,32 @@ class VerificadorDeAislamientoTest extends TestCase
             @unlink($cache);
             @unlink($canario);
         }
+    }
+
+    /**
+     * Fase 8.0.3 (T-77), prueba negativa: la misma ruta relativa, sin archivo,
+     * no detiene nada. Demuestra que el corte de la prueba anterior se debe a la
+     * configuración cacheada y no a la variable o a la ruta.
+     */
+    public function test_sin_archivo_de_configuracion_cacheada_la_suite_corre(): void
+    {
+        [$relativa, $cache] = $this->rutaDeConfiguracionCacheada();
+        @unlink($cache);
+
+        $p = $this->phpunitCon(['APP_CONFIG_CACHE' => $relativa]);
+
+        $this->assertSame(0, $p->getExitCode(), $p->getOutput().$p->getErrorOutput());
+        $this->assertStringNotContainsString('DETENIDAS', $p->getErrorOutput());
+    }
+
+    /** @return array{0: string, 1: string}  [ruta relativa con «/», ruta completa] */
+    private function rutaDeConfiguracionCacheada(): array
+    {
+        $relativa = 'storage/framework/testing/config-cacheada-6751-'.getmypid().'.php';
+        $completa = base_path($relativa);
+        @mkdir(dirname($completa), 0777, true);
+
+        return [$relativa, $completa];
     }
 
     private function sinSecretos(array $config): array

@@ -427,3 +427,13 @@ powershell -ExecutionPolicy Bypass -File pruebas-locales\criticas-mariadb.ps1   
 
 La base `crea_contenido_pruebas` se crea una vez con `pruebas-locales/crear-base-de-pruebas.sql` (phpMyAdmin). Detalle,
 informes y diferencias entre motores: `docs/INSTALACION_DESPLIEGUE_ADMINISTRACION.md`, sección 5.16.
+Si el equipo tiene la directiva `AllSigned` (los scripts dicen «no está firmado digitalmente»), se usan los comandos
+directos de PHPUnit de esa misma sección.
+
+Desde la fase 8.0.1 la suite incluye la **referencia documental permanente** (`referencia-documental-v1`: 42
+entregables comparados con un manifiesto versionado) y la validación segura del favicon con sus metadatos C2PA. Las
+**pruebas de navegador** son opcionales y aparte (`python3 tests/Navegador/ejecutar.py`, con Python y Playwright; no son
+dependencias del portal). Todo está explicado, con comandos, en `docs/pruebas/GUIA_DE_PRUEBAS.md`.
+Desde la fase 8.0.3 la referencia también se compara en otros entornos (Windows y XAMPP) con una tolerancia acotada a
+los logotipos que el portal reduce, y hay un servidor SMTP de pruebas (`tests/Herramientas/smtp_controlado.py`, solo
+127.0.0.1) para la matriz de seguridad del correo.

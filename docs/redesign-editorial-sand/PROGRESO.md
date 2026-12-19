@@ -13,11 +13,11 @@
 
 | | |
 |---|---|
-| **Fase en curso** | **Ninguna.** Rediseño visual Editorial Sand (6.0 a 7.0) **concluido y aprobado por Alberto el 17/12/2026**; 7.0 validada visualmente y cerrada. La 8.0 (estabilidad funcional) **no está iniciada**: necesita su autorización. Inventario consolidado de pendientes en PLAN (17/12/2026) |
+| **Fase en curso** | **8.0.3 (Autenticación, usuarios y correo)**: A, B y C aprobados; T-80 resuelto y suites confirmadas en Linux y Windows (18/12/2026); **punto de control previo al bloque D, pendiente de la confirmación de Alberto**. Los bloques D a I no se inician sin ella. 8.0.1 y 8.0.2 aprobadas por Alberto (18/12/2026). Rediseño visual cerrado el 17/12/2026 |
 | **Rama** | `crea-contenido` |
-| **Último commit** | `654bdd6` «nuevo diseño etapas finalizado» (hecho por Alberto, 17/12/2026; anterior: `a2c5d1a`). Solo la documentación del cierre del rediseño (7 archivos) quedó sin commit; Alberto hace los commits |
+| **Último commit** | `1ad809c` «docs: formalizar cierre visual de Editorial Sand y consolidar pendientes» (Alberto, 17/12/2026; antes `654bdd6`). Lo de la 8.0.1, la 8.0.2 y la 8.0.3 (A–C) está sin commit; Alberto hace los commits |
 | **Migración pendiente en el equipo** | `2026_12_06_120000_cuenta_protegida_y_contrasena_provisional` (3 columnas en `users`). Registrada como no ejecutada en la 6.7.5; confirmar su estado al empezar la 8.0 (no se consultó la base) |
-| **Pruebas** | Al cierre de la 7.0 (entorno aislado): **687 pruebas, 656 aprobadas, 31 omitidas, 0 fallos (3 074 aserciones)**. En el equipo de Alberto, `IdentidadVisualTest` falla en la prueba del favicon mientras conserve C2PA (T-67, aceptado) |
+| **Pruebas** | **Punto de control de la 8.0.3 (18/12/2026):** Linux SQLite 758 / 727 / 31 omitidas / 0 fallas, MariaDB 10.11.14 Críticas 296 / 0; Windows referencia 6/6, raster 0 diferencias (Poppler 24.02), Críticas 296 / 295 (T-80), navegador 396 + 10 conocidas, SMTP 21/21. **En el XAMPP de Alberto (8.0.2, 18/12/2026):** SQLite 754 / 721 aprobadas / 31 omitidas / 2 fallas (T-77, T-78); MariaDB 10.4.32 `Criticas` 295 / 294 / 1 falla (T-77). Al cierre de la 8.0.1 (entorno aislado): SQLite **754 pruebas, 723 aprobadas, 31 omitidas, 0 fallos (3 632 aserciones)**; MariaDB `Criticas` 295 / 1 918; referencia documental 42 entregables y 294 páginas PDF sin diferencias; navegador 406 comprobaciones por ejecución (398 aprobadas, 8 «conocido»), repetidas y en orden inverso |
 | **Compilación** | `npm run build` ✔ (en la copia aislada) |
 
 ## Decisiones
@@ -2838,6 +2838,221 @@ sin autorización.
 #### Pendiente
 
 - Autorización de Alberto para iniciar la siguiente etapa (8.0).
+
+### 17/12/2026: fase 8.0.1, consolidación de pruebas y referencias permanentes
+
+Estado: **terminada en el entorno aislado; pendiente de la validación de Alberto.** Autorizada por Alberto el
+17/12/2026 (P-06, T-67, T-68 y T-65). No se inicia la 8.0.2 sin su autorización. Sin cambios en el portal, el motor
+documental, la interfaz, las bases de datos del equipo ni las dependencias; sin commits.
+
+#### Auditoría inicial
+
+- Rama `crea-contenido`, commit `1ad809c` (Alberto, documentación del cierre visual; antes `654bdd6`), árbol limpio.
+- La copia aislada coincide con el equipo en `app`, `resources`, `routes`, `config`, `database`, `lang`, `tests`,
+  `pruebas-locales` y `composer.*`/`package*`. Se trajo el `public/favicon.svg` real (con C2PA) para probar ese archivo.
+- Versiones (entorno aislado): PHP 8.3.6, Laravel 12.64.0, SQLite 3.45.1, MariaDB 10.11.14, PHPUnit 11.5.56,
+  dompdf 3.1.6, commonmark 2.10.7, GD 2.3.3, zlib 1.3, libxml 2.9.14, Playwright (Python) 1.63.0 con Chromium,
+  Poppler 24.02, Node 22.23.5, npm 10.9.9, Composer 2.8.12.
+- Los scripts de navegador históricos y las bases `bd-70*` vivían en el entorno de Claude (`/home/claude/herr`, `/tmp`),
+  no en el repositorio.
+
+#### Línea base (antes de modificar nada)
+
+- SQLite: 687 pruebas, 3 073 aserciones, **655 aprobadas, 31 omitidas, 1 fallo** (`IdentidadVisualTest` del favicon con
+  C2PA, conocido T-67). El histórico de la 7.0 (656/31/0) se medía con el SVG limpio.
+- MariaDB: `Criticas` 231 / 1 531 sin fallos; las 70 adicionales: 69 aprobadas y el mismo fallo del favicon.
+- Navegador (scripts históricos): `perfil70` 25/25, `capas70` 33/33, `logos70` 32/32, `lanzador70` 3/3,
+  `identidad677` 39/39 y 26/26; `acceso675` recorridos 62/66 (los 4 de siempre); `acceso675` matriz **incompleta**
+  (esta vez se detuvo en otro paso: `fraseTop` nulo, antes `scrollIntoView` sobre nulo); `perfil676` funcional
+  incompleto (10 aprobadas, 2 fallos), avatares 4/13 (completo; 9 fallos por datos de referencia de una base antigua),
+  matriz incompleta (20 aprobadas y se detiene por tiempo).
+- SMTP: los 21 casos, omitidos: el servidor controlado no existe en este entorno (ver «No ejecutado»).
+
+#### P-06: referencia documental permanente `referencia-documental-v1`
+
+- Datos ficticios desde el código (`tests/Soporte/ReferenciaDocumental/`): 2 empresas emisoras, cliente, proyecto con
+  3 secciones, categorías, páginas con y sin categoría, un borrador, tablas, capturas con pasos, imagen con
+  transparencia, 6 tipos de nota, código, enlaces internos, externos y a un adjunto, variables, acentos y símbolos.
+  Imágenes dibujadas con GD: ningún binario en el repositorio. Se cargan con los servicios del portal.
+- Matriz: 7 estilos × A/B/S × HTML/PDF = **42 entregables (21 HTML, 21 PDF, 294 páginas PDF)**, más 2 ZIP
+  complementarios (HTML con carpeta y Markdown). Las 294 páginas no se comparan con 189 ni con 357: es otra base.
+- Manifiesto `tests/Fixtures/ReferenciaDocumental/referencia-documental-v1.json` (89 KB) y huellas raster opcionales
+  (22 KB, Poppler 24.02). Comparador en PHP sin herramientas externas: HTML byte a byte en el mismo entorno y por páginas,
+  PDF por páginas (tamaño y flujo de dibujo) y huella normalizada (solo ignora `/Info`, `/ID`, `/Length`), ZIP por
+  inventario y contenido.
+- **Reproducibilidad:** dos generaciones en procesos y carpetas independientes → manifiestos idénticos; 21/21 HTML
+  idénticos byte a byte; PDF iguales salvo fecha de creación e `/ID`; raster 294/294 páginas idénticas. En MariaDB, la
+  misma referencia sin diferencias.
+- **Prueba negativa** (copias de resultados reales): detecta una letra cambiada en una página del HTML, el tamaño de una
+  página del PDF, el PDF de otra emisión, una entrada de ZIP cambiada o añadida, un entregable que falta y una página
+  distinta; los metadatos del PDF solos no cuentan. Raster: un PDF cambiado → «páginas distintas 1».
+- Conservación: solo texto en Git (111 KB). Los 44 archivos generados (~6 MB) no se versionan (ver la guía).
+
+#### T-67: favicon con C2PA
+
+- `tests/Soporte/Identidad/ValidadorDeSvg.php` + `FaviconAprobado.php`; `IdentidadVisualTest` lo usa y
+  `FaviconSeguroTest` suma 43 pruebas (4 aceptados, 28 rechazos por seguridad, 8 por identidad y 3 de base). Se comprobó
+  que el analizador no expande entidades ni lee archivos. Tope: 16 KiB (aprobado 610 B; con C2PA 8 384 B).
+- El favicon del equipo (md5 `e4ebaa23…`, con C2PA) pasa; el aprobado de la 6.7.7 (`f5157ac3…`) también. No se tocó.
+
+#### T-68: colección permanente de navegador (`tests/Navegador/`)
+
+- 7 conjuntos por funcionalidad (autenticación, perfil, identidad, capas, logotipos, construcciones, accesibilidad),
+  datos propios (`preparar.php`), servidor `php -S` con base y storage propios (`router.php`), esperas por estado.
+  Trazabilidad completa en la guía (§13).
+- **Resultados:** por ejecución, 406 comprobaciones: **398 aprobadas y 8 «conocido»** (T-66, T-69 y, en accesibilidad,
+  T-72, T-73 y T-74 en claro y oscuro). Dos repeticiones seguidas y una en orden inverso: idénticas. Sin axe, el conjunto
+  de accesibilidad queda «omitido».
+- **Intermitente:** en 1 de unas 12 ejecuciones del conjunto `capas`, el foco cayó en `<body>` dentro del panel de Cómo
+  escribir (T-75); en las otras 11 (incluidas 5 seguidas), 50 saltos sin salir.
+- **Los cuatro fallos de `acceso675`:**
+
+| Fallo | Clasificación | Detalle |
+|---|---|---|
+| Límite de intentos | Expectativa de la prueba incorrecta + comportamiento por decidir (T-69) | El arnés hacía 5 intentos y esperaba el bloqueo; el limitador permite 5 y bloquea el 6.º. Además buscaba «Demasiados intentos», pero se muestra la página 429 «Demasiadas solicitudes» (lo que INSTALACION documentaba no coincide) |
+| Orden de tabulación (claro) | Problema del arnés + cambio legítimo de la interfaz | El arnés quitaba el foco del correo (con enfoque automático) y medía desde la mitad del recorrido. El orden real del documento es: marca (6.7.7), selector de tema, correo, contraseña, mostrar, recordar, «¿Olvidaste…?», «Iniciar sesión», «Volver al inicio»: el aprobado en la 6.7.5 más la marca aprobada en la 6.7.7 |
+| Orden de tabulación (oscuro) | Igual que en claro | — |
+| Movimiento reducido y decoración | La decoración `aria-hidden` está bien; el movimiento es T-66 (sin determinar) | Con movimiento reducido, el correo con enfoque automático hace una transición de 0,12 s. Se informa como «conocido» T-66 |
+
+- **Pruebas que no se completaban:** `acceso675` matriz (arnés: suponía formulario y frase en todas las pantallas y
+  dependía del estado de la base) → matriz nueva de 5 pantallas × 6 anchos × 2 temas, completa. `perfil676` funcional
+  (selector ambiguo «Sin guardar» y expectativa de error del servidor cuando el campo tiene `required`) → la validación
+  nativa y la del servidor, por separado. `perfil676` avatares (cuentas de una base antigua) → cuentas propias, incluidas
+  «Ana» y «Ñandú Öster». `perfil676` matriz (selector que no siempre está visible) → anclas en la dirección.
+
+#### T-65: límite de inicio de sesión
+
+- Política real (sin cambios): limitador `login` de FortifyServiceProvider, 5 por minuto con la clave
+  `transliterar(minúsculas(correo))|IP`, aplicado como `throttle:login` en POST /login (EnsureLoginIsNotThrottled no
+  participa). 6.º intento: 429 con `Retry-After` y la página «Demasiadas solicitudes».
+- `LimiteDeInicioDeSesionTest` (10) y `…ConCacheEnBaseDeDatosTest` (11). SQLite con caché `array` y con caché
+  `database`; **MariaDB con caché `database`: validado** (21 aprobadas en `Criticas`).
+- Hallazgos: T-69 (el éxito no reinicia el contador; mensaje documentado distinto) y T-70 (correo e IP en claro en la
+  tabla `cache`).
+
+#### Hallazgos nuevos (sin corregir)
+
+T-69 y T-70 (8.0.3), T-71 (PDF: enlaces internos vacíos; documental), T-72 (contraste del código en línea del estilo
+«netjer-corporativo»; documental), T-73 (zona desplazable del editor sin foco; 8.0.7), T-74 (paginación de rappasoft
+con `aria-label` prohibido; 8.0.7) y T-75 (foco intermitente en Cómo escribir; 8.0.7). Detalle en PLAN.
+
+#### Regresión final
+
+- SQLite: **754 pruebas, 723 aprobadas, 31 omitidas, 0 fallos, 3 632 aserciones** (52 s). Las 31 omitidas, las mismas:
+  10 de funciones de Jetstream apagadas y 21 de la matriz SMTP.
+- MariaDB 10.11.14: `Criticas` **295 / 1 918** sin fallos (ahora incluye T-65 y T-67); 73 adicionales (identidad,
+  Perfil, historial, clientes, referencia documental) sin fallos. Las 24 advertencias de PHPUnit al correr sin
+  `--testsuite` son las de siempre (archivos repetidos en dos testsuites).
+- Navegador, referencia documental y raster: arriba.
+- **No ejecutado:** la matriz SMTP de 21 casos (el servidor controlado de la 6.7.3.1 no está en el repositorio ni en este
+  entorno). Queda como no ejecutada, no como aprobada.
+
+#### Archivos
+
+- Nuevos: `tests/Soporte/ReferenciaDocumental/` (7), `tests/Soporte/Identidad/` (2), `tests/Feature/` (4:
+  `FaviconSeguroTest`, `LimiteDeInicioDeSesionTest`, `LimiteDeInicioDeSesionConCacheEnBaseDeDatosTest`,
+  `ReferenciaDocumentalTest`), `tests/Fixtures/ReferenciaDocumental/` (2), `tests/Herramientas/referencia_raster.py`,
+  `tests/Navegador/` (11), `docs/pruebas/GUIA_DE_PRUEBAS.md`.
+- Modificados: `tests/Feature/IdentidadVisualTest.php` (validación estructural), `phpunit.mariadb.xml.dist` (3 archivos
+  en `Criticas`), `pruebas-locales/comun.ps1` (limpia 3 variables nuevas), `.gitignore` (`__pycache__/`); documentos
+  maestros, INSTALACION y README.
+- Eliminados: ninguno.
+
+#### Revisión de R-70
+
+INSTALACION: §5.20 nueva (pruebas permanentes), diagnóstico (favicon y navegador), pendientes e historial.
+
+#### Pendiente
+
+- Validación de Alberto. Para la 8.0.2 (P-01): ejecutar en XAMPP la suite (ahora 754) y la crítica MariaDB (295), con el
+  favicon real; probar la referencia documental con PHP 8.5 en Windows (si cambia el entorno de herramientas, el HTML se
+  compara por contenido y la diferencia de bytes se informa como aviso); decidir si se instala Python + Playwright en el
+  equipo para la colección de navegador.
+
+### 18/12/2026: fase 8.0.2, validación multientorno
+
+**Autorizado:** Alberto aprobó la 8.0.1 (trabajo en el entorno aislado; no valida las pruebas en Windows ni resuelve los
+hallazgos) y autorizó solo la 8.0.2: P-01 y P-05, la referencia documental en Windows, la preparación de herramientas de
+navegador (sin instalar sin aprobación), la trazabilidad de la cobertura histórica, la propuesta de regresión visual y
+la del servidor SMTP controlado, y el registro de sus orientaciones sobre T-69 a T-75.
+
+**Estado inicial (verificado):** rama `crea-contenido`, último commit `1ad809c`; en el árbol, exactamente los 11
+modificados y 10 nuevos de la 8.0.1 (huella conjunta `61cbd8213de1ddca2d9985368cf08d63`, igual a la entrega);
+`public/favicon.svg` con C2PA (md5 `e4ebaa23…`); sin configuración cacheada.
+
+**Versiones reales en Windows:** PHP 8.5.12 (ZTS, VS 2022, x64, `C:\xampp\php\php.exe`), MariaDB 10.4.32, SQLite
+3.53.4 (PDO), GD «bundled (2.1.0 compatible)», zlib 1.3.2, libxml 2.11.9, Composer 2.9.5, Node 24.22.1, npm 12.2.3.
+
+**P-01 (en el equipo de Alberto):**
+
+- Los scripts de `pruebas-locales\` no corren: el equipo tiene `MachinePolicy = AllSigned` y gana a
+  `-ExecutionPolicy Bypass` (**T-76**). Se usaron los comandos directos de PHPUnit (mismas configuraciones y verificador).
+- SQLite: **754 pruebas, 721 aprobadas, 31 omitidas, 2 fallas, 3 630 aserciones**. Fallas: **T-77**
+  (`VerificadorDeAislamientoTest`, ruta temporal de Windows) y **T-78** (`ReferenciaDocumentalTest`, compilación de GD).
+- MariaDB: la base `crea_contenido_pruebas` no existía; el verificador detuvo la suite **sin tocar ninguna base** (dos
+  veces). Al crearla, `mysql.db` resultó dañada (**T-79**); Alberto la respaldó y la reparó. Después, `Criticas`:
+  **295 pruebas, 294 aprobadas, 1 falla (T-77), 1 916 aserciones**.
+
+**P-05 (entorno aislado, base SQLite de prueba en archivo temporal):** «database is locked» reproducido con 6 procesos ×
+100 operaciones del limitador. Sin `busy_timeout` 14 a 53 bloqueos; con 5 s, 14; con WAL, 130 a 135; con
+`busy_timeout = 0`, 447 a 511; con transacciones `IMMEDIATE`, 0 en 6 corridas. Causa: `DatabaseStore::increment`
+(transacción `DEFERRED`, lectura y luego escritura). Laravel 12 aplica `transaction_mode` solo con PHP ≥ 8.4 (en el
+entorno aislado, PHP 8.3, se emuló). Sin cambios de configuración.
+
+**Referencia documental en Windows:** los 44 entregables quedaron en
+`storage\framework\testing\referencia-documental-windows` (fuera de Git) con `candidata-windows.json`. Comparados con
+la referencia: texto, estructura, 294 páginas y flujos de contenido iguales; píxeles de las 6 imágenes de entrada
+iguales; el logotipo del cliente reducido a 96 × 96 difiere en 1 nivel de color (328 píxeles) y en la portada de cada
+PDF (70 píxeles, Poppler 24.02). Entorno, no regresión. La referencia esperada no se tocó.
+
+**Archivos:** nuevo `pruebas-locales/entorno-y-referencia.ps1`. Modificados: PLAN, PROGRESO, INSTALACION (5.16, 5.20, 8,
+pendientes, historial) y `docs/pruebas/GUIA_DE_PRUEBAS.md` (§14 a §16). Sin cambios en el portal, el motor documental,
+la interfaz, el favicon, `.env`, XAMPP (salvo la reparación de `mysql.db`, hecha por Alberto) ni las dependencias.
+
+**Hallazgos nuevos:** T-76 a T-79. **Orientaciones de Alberto** sobre T-69 a T-75 registradas en PLAN (8.0) sin
+implementar.
+
+**Pendiente:** revisión de Alberto del INFORME_8.0.2; aprobación de las herramientas de navegador; decisión sobre T-78 y
+P-05. No se inicia la 8.0.3.
+
+### 18/12/2026: fase 8.0.3, bloques A, B y C (prevalidación)
+
+**Autorizado:** Alberto aprobó la 8.0.2 como validación y diagnóstico y autorizó la 8.0.3 por bloques; solo A, B y C
+antes del punto de control.
+
+**Bloque A:** T-76 (comandos directos como procedimiento principal; sintaxis de los scripts revisada en Windows con el
+analizador, 0 errores; PowerShell 7 bloqueado por un control de seguridad, registrado). T-77 resuelto en la prueba. T-78
+resuelto con la tolerancia acotada y dos complementos de referencia generados en el entorno de referencia. Respaldos de
+los 44 + 44 entregables en `C:\herramientas\docs-studio-pruebas\respaldos\referencia-documental-v1\`. P-05: decisión
+registrada, sin cambiar la configuración.
+
+**Bloque B:** en `C:\herramientas\docs-studio-pruebas\`: Python 3.13 (venv), Playwright 1.63.0, Chrome for Testing
+153.0.8010.12, axe-core 4.14.1 (sha256 verificado), Poppler 24.02.0 (y 26.09.0, no usado). Colección en Windows: 406
+comprobaciones, 396 aprobadas, 10 conocidas (T-66, T-69, T-72, T-73, T-74 y T-75), 0 fallidas.
+
+**Bloque C:** `tests/Herramientas/smtp_controlado.py` (2601–2614 y 2701–2711, solo 127.0.0.1, certificados temporales).
+`SeguridadSmtpLocalTest` 21/21 en Linux (4 veces) y en Windows. En Windows, `openssl ca` de XAMPP termina con
+0xC0000409: los certificados del servidor se arman en DER y solo se firman con `openssl dgst`.
+
+**Archivos:** nuevos `ToleranciaDeRemuestreo.php`, `smtp_controlado.py` y los dos complementos JSON; modificados las
+huellas, el manifiesto, `ImagenesDeReferencia.php`, `ReferenciaDocumentalTest.php`, `VerificadorDeAislamientoTest.php`,
+`referencia_raster.py` y los documentos. Portal, motor documental, interfaz, favicon, `.env`, dependencias: sin cambios.
+
+**Hallazgo nuevo:** T-80. **Pendiente:** revisión de Alberto; los bloques D a I no se inician.
+
+### 18/12/2026: fase 8.0.3, bloque previo (T-80 y confirmación de las suites)
+
+Alberto aprobó A, B y C y autorizó los bloques D a I, condicionados a resolver T-80 y confirmar SQLite en Windows.
+
+- **T-80** resuelto solo en la prueba (reloj fijo, `Retry-After` exacto, expiración a 59 y 61 s). 20/20 seguidas en
+  SQLite y MariaDB, con caché array y en base, en Linux y en Windows.
+- **Linux:** SQLite 758 / 727 / 31 omitidas / 0 fallas (3 818 aserciones); MariaDB 10.11.14 Críticas 296 / 0 (1 963);
+  referencia 6/6 (312); SMTP 21/21.
+- **Windows:** SQLite 758 / 727 / 31 / 0 (3 817); MariaDB 10.4.32 Críticas 296 / 0 (1 963); referencia 6/6 (311); SMTP
+  21/21 (dos corridas). La aserción de menos en Windows es la comparación exacta que solo se hace en el entorno de
+  referencia (`test_la_tolerancia_del_html_solo_acepta_lo_autorizado`).
+- Portal, favicon y referencia v1 sin cambios. Punto de control: inventario y propuesta de commit de consolidación en
+  el informe de Claude. **El bloque D no se inicia sin la confirmación de Alberto.**
 
 ## Vistas de rappasoft publicadas
 

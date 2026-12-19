@@ -1,0 +1,1667 @@
+{
+    "identificador": "referencia-documental-v1",
+    "version_de_datos": 1,
+    "descripcion": "Referencia documental permanente de Doc’s Studio (fase 8.0.1, P-06). Datos ficticios.",
+    "reloj_de_la_prueba": "2026-12-01 10:00:00 America/Mexico_City",
+    "matriz": {
+        "estilos": [
+            "netjer-corporativo",
+            "blueprint",
+            "handbook",
+            "knowledge-studio",
+            "neo-brutalism",
+            "opendocs",
+            "rexten-corporativo"
+        ],
+        "emisiones": {
+            "A": "emisora 1, logotipo horizontal",
+            "B": "emisora 2, logotipo vertical",
+            "S": "emisora 1 sin logotipo"
+        },
+        "formatos": {
+            "html": "autocontenido",
+            "pdf": "pdf"
+        },
+        "complementarios": [
+            "carpeta.zip",
+            "markdown.zip"
+        ]
+    },
+    "resumen": {
+        "entregables_principales": 42,
+        "html": 21,
+        "pdf": 21,
+        "paginas_pdf": 294
+    },
+    "entorno": {
+        "php": "8.3.6",
+        "sistema": "Linux",
+        "laravel": "12.64.0",
+        "dompdf": "v3.1.6",
+        "commonmark": "2.10.7",
+        "gd": "2.3.3",
+        "zlib": "1.3",
+        "libxml": "2.9.14",
+        "motor_bd": "sqlite",
+        "version_bd": "3.45.1",
+        "zona_horaria": "America/Mexico_City",
+        "locale": "es"
+    },
+    "recursos": {
+        "logo-horizontal": {
+            "ancho": 360,
+            "alto": 96,
+            "transparente": true,
+            "descripcion": "Logotipo horizontal con fondo transparente (emisora A)",
+            "sha256_png": "f6b2c27fb6fa884f2ff372160b3099515e6737884b800e024576300931375b42",
+            "sha256_pixeles": "07842cb42fbad0c9a85ec6218b367af8e554ea87e6044c9724480383e7cbc9ba"
+        },
+        "logo-vertical": {
+            "ancho": 96,
+            "alto": 160,
+            "transparente": true,
+            "descripcion": "Logotipo vertical con fondo transparente (emisora B, caso de T-58)",
+            "sha256_png": "7dc95261050c225e8143798a37258afc3e939cedace2c1686149f861347772d9",
+            "sha256_pixeles": "0ebda2806106b225599f5076550bd2e03eabe5af234ef32849de67e4500c50d5"
+        },
+        "logo-cuadrado": {
+            "ancho": 128,
+            "alto": 128,
+            "transparente": false,
+            "descripcion": "Logotipo cuadrado opaco (cliente)",
+            "sha256_png": "9d12b86d4593c7c79cfd2364d5a1dfbc281a2f94a974e1abc5b7c421c0268494",
+            "sha256_pixeles": "a2bebfca6d4ffe5f01ae0479c3bb712ee16575dd51f6e191e3c8761ee33880a1"
+        },
+        "logo-claro": {
+            "ancho": 240,
+            "alto": 80,
+            "transparente": true,
+            "descripcion": "Logotipo claro (blanco) con transparencia (cliente)",
+            "sha256_png": "0d5b97840be6f0d2b4e21c399c9f612747225c456e4b122c6d5f2c05e0b513d5",
+            "sha256_pixeles": "21e84a430b5bbba5c91ad804ee342f52ca78b62989dc503c29d2202ea1561887"
+        },
+        "captura-panel": {
+            "ancho": 800,
+            "alto": 500,
+            "transparente": false,
+            "descripcion": "Captura de pantalla opaca (contenido)",
+            "sha256_png": "05b839b1ce1720169721c53291338f682064eace3a92e378102368c73a759234",
+            "sha256_pixeles": "1860436b55a591ab36b813777966c24b21d47b389d65e43a7d71645228b490fb"
+        },
+        "diagrama-transparente": {
+            "ancho": 400,
+            "alto": 260,
+            "transparente": true,
+            "descripcion": "Diagrama con transparencia (contenido)",
+            "sha256_png": "5e4dee11b89276c8d37177328728649e20e435ed2d20a4be6f4b0be9cc0df422",
+            "sha256_pixeles": "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a"
+        }
+    },
+    "entregables": {
+        "netjer-corporativo-A.html": {
+            "estilo": "netjer-corporativo",
+            "emision": "A",
+            "formato": "html",
+            "bytes": 94393,
+            "sha256": "729087c546c94cb254e97806f4eddc2846b474547dd61e2dc910dedb557f22eb",
+            "sha256_plantilla": "def6f0528b5e129032c314ee0b1887a6e59c0027d2e70e17c5fc863c552f6255",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07842cb42fbad0c9a85ec6218b367af8e554ea87e6044c9724480383e7cbc9ba",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "netjer-corporativo-A.pdf": {
+            "estilo": "netjer-corporativo",
+            "emision": "A",
+            "formato": "pdf",
+            "bytes": 66570,
+            "sha256_normalizado": "486385f1db013ef3c472eac089fe6f974af82e9f1a8a3ccc5eb5e46fd93a12e5",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "dcba5d62c3bce0ebd1bd2abb0a6e8e7cf36f1490bb54062dec16c56b843d01e9",
+                "4f86b1b3530aa2eb6135bae486c92538e9ac2426176444d99794812766cbc2ff",
+                "5f53317cb72cd0cc4c37adc66da564616b20483a924e65f8ab525bd26bdd9177",
+                "e45450d4b419579d185b9af2de206534393a6cbc34729d1637d2346b7ff89d81",
+                "d70ed1b61c4f5f31a66e1bcc127097374e74735a57230e288d9507cf78d4d1df",
+                "64238be02fe3097aef02a82b554256b745fc47feab226515e674aa59f4fd51ad",
+                "ef49907773be64b48dae9fc73560550c575af46a21baef833fffd9c92311ad9c",
+                "a42b36c4acfddd447722feb1f9d3f2b3069a5e42bc6c5672d364b6ba381886e4",
+                "bbd87cd8c73c98571485c4f1d24d8323d80e518d1eeaf8f24a88a966d6e17ccf",
+                "028db4054c15dbf96a2986f0cf129112774c882280f31788572177357c44e811",
+                "6077f0c64a80bda474bb45029efcf5800a339108e264a21967bc1c7de15a93df",
+                "3e3aff77e9f834afc150ff296bae1ad8da78b587f86cbf0fae0d37966c73b3a3",
+                "6d6b87198ff396737fa0ddfd7b15599956737f89295dd605b359e99e6652d9e8",
+                "6a4f61803b06377d20c66564298df6e6ea5643b1d4e06d82bfab57aaadf9794e"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "netjer-corporativo-B.html": {
+            "estilo": "netjer-corporativo",
+            "emision": "B",
+            "formato": "html",
+            "bytes": 95137,
+            "sha256": "b7da2d9ee12e978db3564ac85c1b25a53e1c556a8a147d3bffb28d1d39d20975",
+            "sha256_plantilla": "395693cf4eab6ece7cadf9c23980c0de5a02daf29c2aced290b45be074656e92",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07df0c2d3b305d1d38eec92cd67e113f752540194f5401415adc8a8683765667",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "netjer-corporativo-B.pdf": {
+            "estilo": "netjer-corporativo",
+            "emision": "B",
+            "formato": "pdf",
+            "bytes": 66476,
+            "sha256_normalizado": "c921172916387fd58dec1f80f472f321977d90ae9c829e8929baabd47a759aa1",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "0f2524ab8b6559e88f8659c6af25483993d4e397f6ba53419a2d76b9b8cdc7c1",
+                "4f86b1b3530aa2eb6135bae486c92538e9ac2426176444d99794812766cbc2ff",
+                "5f53317cb72cd0cc4c37adc66da564616b20483a924e65f8ab525bd26bdd9177",
+                "e45450d4b419579d185b9af2de206534393a6cbc34729d1637d2346b7ff89d81",
+                "d70ed1b61c4f5f31a66e1bcc127097374e74735a57230e288d9507cf78d4d1df",
+                "64238be02fe3097aef02a82b554256b745fc47feab226515e674aa59f4fd51ad",
+                "ef49907773be64b48dae9fc73560550c575af46a21baef833fffd9c92311ad9c",
+                "a42b36c4acfddd447722feb1f9d3f2b3069a5e42bc6c5672d364b6ba381886e4",
+                "bbd87cd8c73c98571485c4f1d24d8323d80e518d1eeaf8f24a88a966d6e17ccf",
+                "028db4054c15dbf96a2986f0cf129112774c882280f31788572177357c44e811",
+                "6077f0c64a80bda474bb45029efcf5800a339108e264a21967bc1c7de15a93df",
+                "3e3aff77e9f834afc150ff296bae1ad8da78b587f86cbf0fae0d37966c73b3a3",
+                "6d6b87198ff396737fa0ddfd7b15599956737f89295dd605b359e99e6652d9e8",
+                "6a4f61803b06377d20c66564298df6e6ea5643b1d4e06d82bfab57aaadf9794e"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "netjer-corporativo-S.html": {
+            "estilo": "netjer-corporativo",
+            "emision": "S",
+            "formato": "html",
+            "bytes": 93104,
+            "sha256": "a43ec18b1128d125526eedc6f99833674220657722ab966c65efc6395c4a9052",
+            "sha256_plantilla": "0cc34c75bf029e1ea665a8d203944fa7f38496dd18cc132cecb5d9a46830e334",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 5,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "netjer-corporativo-S.pdf": {
+            "estilo": "netjer-corporativo",
+            "emision": "S",
+            "formato": "pdf",
+            "bytes": 64651,
+            "sha256_normalizado": "2ec802b356f37af992ace2816f19cba439e76e2fcb6ce8b8b6b47bcb32710a66",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "0aef93d56a89cfd813c792d433532f44c67c76e84b1bb5da5a9798413c969afd",
+                "4f86b1b3530aa2eb6135bae486c92538e9ac2426176444d99794812766cbc2ff",
+                "5f53317cb72cd0cc4c37adc66da564616b20483a924e65f8ab525bd26bdd9177",
+                "e45450d4b419579d185b9af2de206534393a6cbc34729d1637d2346b7ff89d81",
+                "d70ed1b61c4f5f31a66e1bcc127097374e74735a57230e288d9507cf78d4d1df",
+                "64238be02fe3097aef02a82b554256b745fc47feab226515e674aa59f4fd51ad",
+                "ef49907773be64b48dae9fc73560550c575af46a21baef833fffd9c92311ad9c",
+                "592c57ddb688e84ac0edf369625ac18c0b7d288f15cbd02c376fadf5c1144362",
+                "bbd87cd8c73c98571485c4f1d24d8323d80e518d1eeaf8f24a88a966d6e17ccf",
+                "028db4054c15dbf96a2986f0cf129112774c882280f31788572177357c44e811",
+                "53bfd8a190bf006c94894e90c48f7649b8d332e6c3a9e1a8ce2eee59c5bc3506",
+                "3e3aff77e9f834afc150ff296bae1ad8da78b587f86cbf0fae0d37966c73b3a3",
+                "6d6b87198ff396737fa0ddfd7b15599956737f89295dd605b359e99e6652d9e8",
+                "6a4f61803b06377d20c66564298df6e6ea5643b1d4e06d82bfab57aaadf9794e"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "blueprint-A.html": {
+            "estilo": "blueprint",
+            "emision": "A",
+            "formato": "html",
+            "bytes": 261271,
+            "sha256": "3b2db20ea239feca69a57e12639248a97295997d031b517caee730fbef017869",
+            "sha256_plantilla": "b35e358ca6db74fceef7205fd7361caace33fece1476720ea26675348b77e8ce",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07842cb42fbad0c9a85ec6218b367af8e554ea87e6044c9724480383e7cbc9ba",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "blueprint-A.pdf": {
+            "estilo": "blueprint",
+            "emision": "A",
+            "formato": "pdf",
+            "bytes": 66609,
+            "sha256_normalizado": "582bbe1ecd8fb0f0e99ce9773378761eb6d24c34149ae37362b66cc2a9bfa4d1",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "9f852f38b659540889a4e6919e293dc17b2819d8919799d1479f57340e675723",
+                "5e29c7c2d9d2a0994be66578e7f36aa10b75d7d7133197efee4ab3bd8eebcf3f",
+                "db6f196d9b2b06f10051331ecd6ea2ce4079a4dffc31c99a834ec83c71e2b80d",
+                "8ab8dcde7deb09b1f8eced574736136ad65afe36467bcdf26f5f2be6bdfb179f",
+                "2295995570879f6acae10b4eaae4db4db914cd74509b56c55e1a8668515630b1",
+                "01d83df61f91e9e4d440d75a90c6331dc1478667eac00e5c93774467940e6ff1",
+                "ac62402d2aab5c14b1f8bf97df0682f29687a1a2f17430427904b9e3a6856f9a",
+                "d6236fae6c549c71e3a356fe6be6f6d49698b2376ecd59775e95446a5507b226",
+                "7c45de3c00ab243feda7d1ce0aec084ca25ce9e4ab234cc3f3ace7745a79a72c",
+                "b3f81810188b018f969eb39d850eec6a6424bd6143e1bf706d87ec1f3efbd605",
+                "38603a43e2e792aa07cd348c73cc651abc63665578ad389a15747d431b234feb",
+                "2a8ff0a97e73d5deac402631398fe18d0bbb36169f8fdbd9f2e8778388eafce4",
+                "4a436e20af44e9846becc2a8aad4f079783c68d7f861df564c403f2d4269bb60",
+                "653314eb5dce82b7e04f021d6c49cca90657c5f90e8dec61ee2989629d322bb4"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "blueprint-B.html": {
+            "estilo": "blueprint",
+            "emision": "B",
+            "formato": "html",
+            "bytes": 262015,
+            "sha256": "0594c1636f19a4f51c91c86166c4fc428e235e3b0d7400f7729969059c1ebcb5",
+            "sha256_plantilla": "113efefec72476ff4197e78ab682fd551a2dcbe67fd185a30e191fada2d6c1b0",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07df0c2d3b305d1d38eec92cd67e113f752540194f5401415adc8a8683765667",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "blueprint-B.pdf": {
+            "estilo": "blueprint",
+            "emision": "B",
+            "formato": "pdf",
+            "bytes": 66514,
+            "sha256_normalizado": "0cb0a819ecc70aa5851a88e289d64c1f79c3bd33c2d15e9038a00dfb97b7c7b3",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "29148d2c885311c20a0b30f3a20c15c0e69791e1b1a866e20f141901c5d0ec7b",
+                "5e29c7c2d9d2a0994be66578e7f36aa10b75d7d7133197efee4ab3bd8eebcf3f",
+                "db6f196d9b2b06f10051331ecd6ea2ce4079a4dffc31c99a834ec83c71e2b80d",
+                "8ab8dcde7deb09b1f8eced574736136ad65afe36467bcdf26f5f2be6bdfb179f",
+                "2295995570879f6acae10b4eaae4db4db914cd74509b56c55e1a8668515630b1",
+                "01d83df61f91e9e4d440d75a90c6331dc1478667eac00e5c93774467940e6ff1",
+                "ac62402d2aab5c14b1f8bf97df0682f29687a1a2f17430427904b9e3a6856f9a",
+                "d6236fae6c549c71e3a356fe6be6f6d49698b2376ecd59775e95446a5507b226",
+                "7c45de3c00ab243feda7d1ce0aec084ca25ce9e4ab234cc3f3ace7745a79a72c",
+                "b3f81810188b018f969eb39d850eec6a6424bd6143e1bf706d87ec1f3efbd605",
+                "38603a43e2e792aa07cd348c73cc651abc63665578ad389a15747d431b234feb",
+                "2a8ff0a97e73d5deac402631398fe18d0bbb36169f8fdbd9f2e8778388eafce4",
+                "4a436e20af44e9846becc2a8aad4f079783c68d7f861df564c403f2d4269bb60",
+                "653314eb5dce82b7e04f021d6c49cca90657c5f90e8dec61ee2989629d322bb4"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "blueprint-S.html": {
+            "estilo": "blueprint",
+            "emision": "S",
+            "formato": "html",
+            "bytes": 259982,
+            "sha256": "bb33c52b3cca7de67399ad398d9715ae9f53ab5d72d68bf04c5e13836cf2a14e",
+            "sha256_plantilla": "5f28d9f9f50eb5c097cce2caa47fb4bd5d647585ce6e812bb31be37b781dacc2",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 5,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "blueprint-S.pdf": {
+            "estilo": "blueprint",
+            "emision": "S",
+            "formato": "pdf",
+            "bytes": 64691,
+            "sha256_normalizado": "4a518c56f857f71ea5b31e9c2fe0f70a1ee7d66b21f5217ef7ee84dd80ace85f",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "84bd7bdeb8ec3ed05dded9c61168a048269b9701e29666d679ea841538e36286",
+                "5e29c7c2d9d2a0994be66578e7f36aa10b75d7d7133197efee4ab3bd8eebcf3f",
+                "db6f196d9b2b06f10051331ecd6ea2ce4079a4dffc31c99a834ec83c71e2b80d",
+                "8ab8dcde7deb09b1f8eced574736136ad65afe36467bcdf26f5f2be6bdfb179f",
+                "2295995570879f6acae10b4eaae4db4db914cd74509b56c55e1a8668515630b1",
+                "01d83df61f91e9e4d440d75a90c6331dc1478667eac00e5c93774467940e6ff1",
+                "ac62402d2aab5c14b1f8bf97df0682f29687a1a2f17430427904b9e3a6856f9a",
+                "7ad3fcb9e4780201c9de02867bb8c7c15680d735a50bc2cf34d3e18287c77c60",
+                "7c45de3c00ab243feda7d1ce0aec084ca25ce9e4ab234cc3f3ace7745a79a72c",
+                "b3f81810188b018f969eb39d850eec6a6424bd6143e1bf706d87ec1f3efbd605",
+                "2e9644fb4c5cbba4abe6fba303c47c0dbb44b7d72e2fcbb4b00231e4e587a494",
+                "2a8ff0a97e73d5deac402631398fe18d0bbb36169f8fdbd9f2e8778388eafce4",
+                "4a436e20af44e9846becc2a8aad4f079783c68d7f861df564c403f2d4269bb60",
+                "653314eb5dce82b7e04f021d6c49cca90657c5f90e8dec61ee2989629d322bb4"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "handbook-A.html": {
+            "estilo": "handbook",
+            "emision": "A",
+            "formato": "html",
+            "bytes": 207799,
+            "sha256": "6b1d762c4726b82f03043c659284f15b0fe89640554d7bf870bafab4750c9948",
+            "sha256_plantilla": "f059f0ebe1f3767a9343654a23a540e81ec2ced7f49be91259fec03cd08a4f34",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07842cb42fbad0c9a85ec6218b367af8e554ea87e6044c9724480383e7cbc9ba",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "handbook-A.pdf": {
+            "estilo": "handbook",
+            "emision": "A",
+            "formato": "pdf",
+            "bytes": 66592,
+            "sha256_normalizado": "703ac4f5671298f88bcb9ec3dc808883c1d11140b5658983a4ea7aa4456a8f35",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "10b4568898f30a51378fe3dd797e5cdae73a8b2e1d2bd47055c4e0b368d65e8d",
+                "86a2172c56ffcc709a68938159d92ddd078def6ecb14ff0a5817abdca50e4874",
+                "4aac02878f351bd468061a916c430915efc7926760d6d5632eafcd79390baf7d",
+                "6206eac8fcea62af7e13547e2c0388a5a158e5a63836a7b03fa0827478be0a6c",
+                "03f5e408462cdb535be8de814df92459d082288a151ba2afe2632562d30eefd7",
+                "ea236f9e8e03576e53f2170f57934c130dca081f6b427b9f247e96fcc9377fb5",
+                "91908818a564fb82364468fbbbda0255ec6aed6e5524a29d45dd895d86fea19b",
+                "4e8c175a740f226dbaa7afadcafa90ffe0edc29c679d229f31ca5ef22da6bc53",
+                "d4c3d1eb5deb763860d9f9cc007c368ab58c38c3975444d5a4ca5e62129cbdfb",
+                "a5d3e00f2e935d9490865e78c3c57e2db2896288ef0f9e92aea9b7eb550d097f",
+                "265877b1d6ac4d1177c1168d2345a4c10cffb0735429569335da4b180b6e6be3",
+                "0758af3f93cefa6669830293372adaea1fb6b4d40f6e2edb5c0f3887d55098e7",
+                "b380447f1305a78f5b8fda6915df8735f0db20e92f99055d49787e1623976bb4",
+                "9374f240ffc4b922b9d20bec6e6b7cb2d39031280079b54a20e15d33325dcc3a"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "handbook-B.html": {
+            "estilo": "handbook",
+            "emision": "B",
+            "formato": "html",
+            "bytes": 208543,
+            "sha256": "505f1a2a8a22ffbdadc3cbc4a12b3c3a7cc36a16ef74514f86c498364e5f8579",
+            "sha256_plantilla": "5d431860b47664ef3e9fe8c27c37bd9db4b85b440aaf603bae3cbf35aad12649",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07df0c2d3b305d1d38eec92cd67e113f752540194f5401415adc8a8683765667",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "handbook-B.pdf": {
+            "estilo": "handbook",
+            "emision": "B",
+            "formato": "pdf",
+            "bytes": 66498,
+            "sha256_normalizado": "acabd0efbda244bdbfa9fabeae26426b3dcd13c1d8b5f48e238d689ab029416b",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "9a009e415f4d332be4bf30f5c2b0fbac53d21b21bdd03429cbcfabbf72579e54",
+                "86a2172c56ffcc709a68938159d92ddd078def6ecb14ff0a5817abdca50e4874",
+                "4aac02878f351bd468061a916c430915efc7926760d6d5632eafcd79390baf7d",
+                "6206eac8fcea62af7e13547e2c0388a5a158e5a63836a7b03fa0827478be0a6c",
+                "03f5e408462cdb535be8de814df92459d082288a151ba2afe2632562d30eefd7",
+                "ea236f9e8e03576e53f2170f57934c130dca081f6b427b9f247e96fcc9377fb5",
+                "91908818a564fb82364468fbbbda0255ec6aed6e5524a29d45dd895d86fea19b",
+                "4e8c175a740f226dbaa7afadcafa90ffe0edc29c679d229f31ca5ef22da6bc53",
+                "d4c3d1eb5deb763860d9f9cc007c368ab58c38c3975444d5a4ca5e62129cbdfb",
+                "a5d3e00f2e935d9490865e78c3c57e2db2896288ef0f9e92aea9b7eb550d097f",
+                "265877b1d6ac4d1177c1168d2345a4c10cffb0735429569335da4b180b6e6be3",
+                "0758af3f93cefa6669830293372adaea1fb6b4d40f6e2edb5c0f3887d55098e7",
+                "b380447f1305a78f5b8fda6915df8735f0db20e92f99055d49787e1623976bb4",
+                "9374f240ffc4b922b9d20bec6e6b7cb2d39031280079b54a20e15d33325dcc3a"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "handbook-S.html": {
+            "estilo": "handbook",
+            "emision": "S",
+            "formato": "html",
+            "bytes": 206510,
+            "sha256": "69edd55e404ae9b4cc5cbad5d53d336153a87125d09e13e0543da406ee13bb79",
+            "sha256_plantilla": "0e11d3a7179fcef9204335abe4050a55375c3a523f4e34e4f1bdd7e7ceadaba5",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 5,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "handbook-S.pdf": {
+            "estilo": "handbook",
+            "emision": "S",
+            "formato": "pdf",
+            "bytes": 64674,
+            "sha256_normalizado": "43f5a33826989310bed3e97f71c9c2d4e02d67d2b0ab4962c16c7bb1a88cc76d",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "80e03de650d9f935f14a08f770e7c81de391b4c118a5b799ce10d7c0c6a2fecf",
+                "86a2172c56ffcc709a68938159d92ddd078def6ecb14ff0a5817abdca50e4874",
+                "4aac02878f351bd468061a916c430915efc7926760d6d5632eafcd79390baf7d",
+                "6206eac8fcea62af7e13547e2c0388a5a158e5a63836a7b03fa0827478be0a6c",
+                "03f5e408462cdb535be8de814df92459d082288a151ba2afe2632562d30eefd7",
+                "ea236f9e8e03576e53f2170f57934c130dca081f6b427b9f247e96fcc9377fb5",
+                "91908818a564fb82364468fbbbda0255ec6aed6e5524a29d45dd895d86fea19b",
+                "f9bb08bfce0903b89e335cbbc7ae8bb71211cc9ce23d84ca82618aa4916a4962",
+                "d4c3d1eb5deb763860d9f9cc007c368ab58c38c3975444d5a4ca5e62129cbdfb",
+                "a5d3e00f2e935d9490865e78c3c57e2db2896288ef0f9e92aea9b7eb550d097f",
+                "44a12bc16c746ad82c0f84ec1a7ef858591c78067de9eef619f25ee52ad6915c",
+                "0758af3f93cefa6669830293372adaea1fb6b4d40f6e2edb5c0f3887d55098e7",
+                "b380447f1305a78f5b8fda6915df8735f0db20e92f99055d49787e1623976bb4",
+                "9374f240ffc4b922b9d20bec6e6b7cb2d39031280079b54a20e15d33325dcc3a"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "knowledge-studio-A.html": {
+            "estilo": "knowledge-studio",
+            "emision": "A",
+            "formato": "html",
+            "bytes": 207552,
+            "sha256": "1eb0f7c64d2f85a512bfe7ded90956d60dc6e6f6db40d3c7ff074737a81c0188",
+            "sha256_plantilla": "169fcc9262e053d136f0e2a0940fd6fb6081107b816113a4d44a564091160878",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07842cb42fbad0c9a85ec6218b367af8e554ea87e6044c9724480383e7cbc9ba",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "knowledge-studio-A.pdf": {
+            "estilo": "knowledge-studio",
+            "emision": "A",
+            "formato": "pdf",
+            "bytes": 66593,
+            "sha256_normalizado": "aeaf21de88ce6b39811915aad2a1633a10286c89375adbcb59e4596e3aa3765c",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "c9b745deebe033cc266c313f125e42795043ae8752c708505151c2dcd6d19b06",
+                "96b9be2e22a02b1092336a1e1facd5e997da8b41021ab674e571abfe8d1fab09",
+                "560b2e963fee1337e1dd938955eca0c922c86f5198293308e3b66be5eca605dc",
+                "d0c051e1df68610d9dd870ca48c8cac38825d2c476e5890ad11dc62e2c2d893a",
+                "04651ad4459b0530b510cf43c983844a02650e10b0a6938cb11fab75f9c8e6f8",
+                "9c3326c3920a36463617492c64e39f45664b0ff73d4d6dd95010ed5895f04238",
+                "7bfcf3d63f5988bffe91136e68d47b56b124f17f60be25bf085a07278137ad2a",
+                "effbb43c40cc3ecba2f6e0a841896a449788deb47df80d44ab79c17e82bd3e4a",
+                "29a74161dddcd0d27cc448a699983e77ffa0e49823951ceb78fba978cc22a5f6",
+                "276dedfbe51119d0ac14a994e0ee27d4bc297b17033880d0355d5edb852b0ff5",
+                "5f4c2b374f8b50c0d0c3b515c5c7491ae29232536f3dead4d5bda43dfb7fdeb1",
+                "fd088b4f872cd9c53a50b6a58c050ec36e0799c9e375977065ca1403d8fefd38",
+                "c581286192024f634d4871e4f7737c1cef28b3fb04ad43cd8dfbcae7c761ed65",
+                "bd73c6b132b36f40f07a935c788501a03e85dea2f3218201a29111a72560b3dd"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "knowledge-studio-B.html": {
+            "estilo": "knowledge-studio",
+            "emision": "B",
+            "formato": "html",
+            "bytes": 208296,
+            "sha256": "ec9fc64297386475dbea86520ab232d2b26c9b58ff86ea708318ded88e06a9b4",
+            "sha256_plantilla": "71c58d185e0ca7abbc6142852c1122af8d1dca0d8c03c919967b20df1f802105",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07df0c2d3b305d1d38eec92cd67e113f752540194f5401415adc8a8683765667",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "knowledge-studio-B.pdf": {
+            "estilo": "knowledge-studio",
+            "emision": "B",
+            "formato": "pdf",
+            "bytes": 66498,
+            "sha256_normalizado": "71e1dca7f1fd3df2a740a5e8624e7be7f187dfe8343829970dad3fe6de5f9682",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "74cd25a069977ab210cda47b2ff85695d0d1a0ea142c9cb89b71d7d258322f68",
+                "96b9be2e22a02b1092336a1e1facd5e997da8b41021ab674e571abfe8d1fab09",
+                "560b2e963fee1337e1dd938955eca0c922c86f5198293308e3b66be5eca605dc",
+                "d0c051e1df68610d9dd870ca48c8cac38825d2c476e5890ad11dc62e2c2d893a",
+                "04651ad4459b0530b510cf43c983844a02650e10b0a6938cb11fab75f9c8e6f8",
+                "9c3326c3920a36463617492c64e39f45664b0ff73d4d6dd95010ed5895f04238",
+                "7bfcf3d63f5988bffe91136e68d47b56b124f17f60be25bf085a07278137ad2a",
+                "effbb43c40cc3ecba2f6e0a841896a449788deb47df80d44ab79c17e82bd3e4a",
+                "29a74161dddcd0d27cc448a699983e77ffa0e49823951ceb78fba978cc22a5f6",
+                "276dedfbe51119d0ac14a994e0ee27d4bc297b17033880d0355d5edb852b0ff5",
+                "5f4c2b374f8b50c0d0c3b515c5c7491ae29232536f3dead4d5bda43dfb7fdeb1",
+                "fd088b4f872cd9c53a50b6a58c050ec36e0799c9e375977065ca1403d8fefd38",
+                "c581286192024f634d4871e4f7737c1cef28b3fb04ad43cd8dfbcae7c761ed65",
+                "bd73c6b132b36f40f07a935c788501a03e85dea2f3218201a29111a72560b3dd"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "knowledge-studio-S.html": {
+            "estilo": "knowledge-studio",
+            "emision": "S",
+            "formato": "html",
+            "bytes": 206263,
+            "sha256": "d1e2ee7ada6f79ae6cec35292a6800685e5c1bbefa4a0ef3311cbee77d1d93e0",
+            "sha256_plantilla": "e8db3ef596d67f9d9866fee91ec0711a67b4f75d33ffe88b7f1f0e2769bbb6b0",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 5,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "knowledge-studio-S.pdf": {
+            "estilo": "knowledge-studio",
+            "emision": "S",
+            "formato": "pdf",
+            "bytes": 64674,
+            "sha256_normalizado": "8c1ed990b0af6412e48cfd0b6f7db5750cf255af6e46909e537f36c449f01890",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "83f9f197fe59a068103bab1182f0719d541d1e1d9e3e2c9cf4ae79e7eea59ee4",
+                "96b9be2e22a02b1092336a1e1facd5e997da8b41021ab674e571abfe8d1fab09",
+                "560b2e963fee1337e1dd938955eca0c922c86f5198293308e3b66be5eca605dc",
+                "d0c051e1df68610d9dd870ca48c8cac38825d2c476e5890ad11dc62e2c2d893a",
+                "04651ad4459b0530b510cf43c983844a02650e10b0a6938cb11fab75f9c8e6f8",
+                "9c3326c3920a36463617492c64e39f45664b0ff73d4d6dd95010ed5895f04238",
+                "7bfcf3d63f5988bffe91136e68d47b56b124f17f60be25bf085a07278137ad2a",
+                "d4e1936067abe93a6308dcb9c9da049fc96ce2ea4ef14cdad56b76c5b0b5119b",
+                "29a74161dddcd0d27cc448a699983e77ffa0e49823951ceb78fba978cc22a5f6",
+                "276dedfbe51119d0ac14a994e0ee27d4bc297b17033880d0355d5edb852b0ff5",
+                "a071af97ca7ee3ac82c81610fb4f5e92628a6d112f81bb09143d5fd8dd01a479",
+                "fd088b4f872cd9c53a50b6a58c050ec36e0799c9e375977065ca1403d8fefd38",
+                "c581286192024f634d4871e4f7737c1cef28b3fb04ad43cd8dfbcae7c761ed65",
+                "bd73c6b132b36f40f07a935c788501a03e85dea2f3218201a29111a72560b3dd"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "neo-brutalism-A.html": {
+            "estilo": "neo-brutalism",
+            "emision": "A",
+            "formato": "html",
+            "bytes": 253610,
+            "sha256": "5eb972952025f200bcdba78644bea64369519c77de9a26c8b20bff4affeb8428",
+            "sha256_plantilla": "6509146d9e20460dac31e3a38bef22ce9c88a07dd83939dfd292588fa8509723",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07842cb42fbad0c9a85ec6218b367af8e554ea87e6044c9724480383e7cbc9ba",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "neo-brutalism-A.pdf": {
+            "estilo": "neo-brutalism",
+            "emision": "A",
+            "formato": "pdf",
+            "bytes": 66620,
+            "sha256_normalizado": "ccab00e356151d82d981bc460402cd6c61704b16b7f803f44c68b0a397392d01",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "97b45d5c35256722038bd85783e846b4f66ec5f68b823172e240129fd567a60a",
+                "0eced2f40be31176992faca114c9231542ad09b4dca949d72d972f72e42e0a3c",
+                "3cc3cc2cb703bbbbd263034c519fa27c49c9ec0a66d71bc500feb6539e0ffeb4",
+                "0cb14c790ccf44058248acc5b176fa9a412672e5bf30fea21ceaeb9fe1abf242",
+                "a9c2da4c686db5a04bb08252f6ad617bf9552856caeab817d8b995aed78f6d69",
+                "1be897561008cdc5b9776ce5a889a049059f011f905e6d11d53797d8a7506e12",
+                "3bba6d29ff12d6b140dc0d0c6dde6460acd190d9c3cf7e63403840bc01dc991e",
+                "2985b634ef6fc0b023d1b9beae1e5d7aef60ff5bfbac1315755f17d1d82d003e",
+                "719baf0a47b38c3928f12e685cdb563de08bfd10956fdd409b7724ddefbc7d06",
+                "69deb48820266728e8a2d32aa461ba053e35eb8dfb83b9f9805af4e1ba8e82b9",
+                "33e84bd72badfd39d2cdd40fb1a086334f1fbc2f76f4ee8e41780e4d46dbf690",
+                "afd98d0abd95160d486d881342959ec16ea45c8e712ea2b83043024c32e010cc",
+                "d20f566e2eae58630a5d086bb4ec25785d088536079cdbc2e2ca3a31ddfdbb75",
+                "51bdf353519200a992077ec02de05cc0f3fb451627c8ac89ade81bf41383f905"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "neo-brutalism-B.html": {
+            "estilo": "neo-brutalism",
+            "emision": "B",
+            "formato": "html",
+            "bytes": 254354,
+            "sha256": "1afd857dd1233cfe657955d41ac448c40f21639852271737d3129098ea270a95",
+            "sha256_plantilla": "566ff14a1956bb988c8d29e15949e19a6e2959db1aac6e7466ac90146cc1ee34",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07df0c2d3b305d1d38eec92cd67e113f752540194f5401415adc8a8683765667",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "neo-brutalism-B.pdf": {
+            "estilo": "neo-brutalism",
+            "emision": "B",
+            "formato": "pdf",
+            "bytes": 66527,
+            "sha256_normalizado": "7b69a886b7014009425b096d5f5f4abf6c3da1b9f6c6ca7111b743ba2d94c08d",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "2d0930ce7cf0e5dfd18320d36f0fb6366a8f7e9db64eb7ec560b715b7b2413f0",
+                "0eced2f40be31176992faca114c9231542ad09b4dca949d72d972f72e42e0a3c",
+                "3cc3cc2cb703bbbbd263034c519fa27c49c9ec0a66d71bc500feb6539e0ffeb4",
+                "0cb14c790ccf44058248acc5b176fa9a412672e5bf30fea21ceaeb9fe1abf242",
+                "a9c2da4c686db5a04bb08252f6ad617bf9552856caeab817d8b995aed78f6d69",
+                "1be897561008cdc5b9776ce5a889a049059f011f905e6d11d53797d8a7506e12",
+                "3bba6d29ff12d6b140dc0d0c6dde6460acd190d9c3cf7e63403840bc01dc991e",
+                "2985b634ef6fc0b023d1b9beae1e5d7aef60ff5bfbac1315755f17d1d82d003e",
+                "719baf0a47b38c3928f12e685cdb563de08bfd10956fdd409b7724ddefbc7d06",
+                "69deb48820266728e8a2d32aa461ba053e35eb8dfb83b9f9805af4e1ba8e82b9",
+                "33e84bd72badfd39d2cdd40fb1a086334f1fbc2f76f4ee8e41780e4d46dbf690",
+                "afd98d0abd95160d486d881342959ec16ea45c8e712ea2b83043024c32e010cc",
+                "d20f566e2eae58630a5d086bb4ec25785d088536079cdbc2e2ca3a31ddfdbb75",
+                "51bdf353519200a992077ec02de05cc0f3fb451627c8ac89ade81bf41383f905"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "neo-brutalism-S.html": {
+            "estilo": "neo-brutalism",
+            "emision": "S",
+            "formato": "html",
+            "bytes": 252321,
+            "sha256": "6aad0241e952a736d219d42e87ef309f7819a923dbce7c909ce9dd0387b3e674",
+            "sha256_plantilla": "0cd6b6652747d793463c936505fd619a5b185264f4c4f9fc63feab0f6d7f737f",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 5,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "neo-brutalism-S.pdf": {
+            "estilo": "neo-brutalism",
+            "emision": "S",
+            "formato": "pdf",
+            "bytes": 64702,
+            "sha256_normalizado": "d27ecb75aceed2dc8b1936469f7eb2de0046eeda6f16eee65429aea28336be48",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "199afc7da6c19a1fe79fd369cc7ef95cc68b739bc2b961d943b81d0b62115d66",
+                "0eced2f40be31176992faca114c9231542ad09b4dca949d72d972f72e42e0a3c",
+                "3cc3cc2cb703bbbbd263034c519fa27c49c9ec0a66d71bc500feb6539e0ffeb4",
+                "0cb14c790ccf44058248acc5b176fa9a412672e5bf30fea21ceaeb9fe1abf242",
+                "a9c2da4c686db5a04bb08252f6ad617bf9552856caeab817d8b995aed78f6d69",
+                "1be897561008cdc5b9776ce5a889a049059f011f905e6d11d53797d8a7506e12",
+                "3bba6d29ff12d6b140dc0d0c6dde6460acd190d9c3cf7e63403840bc01dc991e",
+                "2f0dfc796a523c2f9f54b77fe883fb4af9e2b0e63c66539f0d76961e5b223720",
+                "719baf0a47b38c3928f12e685cdb563de08bfd10956fdd409b7724ddefbc7d06",
+                "69deb48820266728e8a2d32aa461ba053e35eb8dfb83b9f9805af4e1ba8e82b9",
+                "201017beed9b6c32a9a3d3a5e5e74de6a96e825d29a44023fa54f18a87984445",
+                "afd98d0abd95160d486d881342959ec16ea45c8e712ea2b83043024c32e010cc",
+                "d20f566e2eae58630a5d086bb4ec25785d088536079cdbc2e2ca3a31ddfdbb75",
+                "51bdf353519200a992077ec02de05cc0f3fb451627c8ac89ade81bf41383f905"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "opendocs-A.html": {
+            "estilo": "opendocs",
+            "emision": "A",
+            "formato": "html",
+            "bytes": 224476,
+            "sha256": "67be68effd9aff0a78a319c815fd768c3ef16854b7d2e92d7b271c70d94e33ac",
+            "sha256_plantilla": "b855efc2e838aa3d40d7f4a2fd92cdcb9c9280ddf829e260592ca74a39565ddf",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07842cb42fbad0c9a85ec6218b367af8e554ea87e6044c9724480383e7cbc9ba",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "opendocs-A.pdf": {
+            "estilo": "opendocs",
+            "emision": "A",
+            "formato": "pdf",
+            "bytes": 66609,
+            "sha256_normalizado": "d0ba1d870702b1520308a2aeb0358fd299d13b561abcbdc737dbc6d28e91c9c0",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "64d2215edba6d0889c8a753f411d3bf0a810e94d1bb1e835e2bd8f65d5a017d8",
+                "4944f83a3f36ab7793f28ec6b6b36c372ab0d512a5f2cd6e566faf4d70108395",
+                "22aa2680d0313b8906bb3f6ff9f3386c9d8be723376d84aa782db8c4c2845236",
+                "48560ae3833d4940bf55a784dcbe50e2476e00ae73e050dfa24b4236e44ee6b5",
+                "eb1c0cb88bcdf057a43f6f71a643685dc5c16f2cf822a90ad965274f0216f6b7",
+                "cd07886d975bdb47ee2ae8e773e64c4804c18cf1b14ec3741ad952e30e7bdd96",
+                "98e44598ad7198fb9f0d05c134498968aafdff612bd0738512a81b06544c3d1e",
+                "e5f05a475d4ae9888c6947592ff92b0b968a0e3552db431b3d2727052c9044bc",
+                "bfae32bb82c95c6c0ee82d3c37bdfb69559ed9dce3d381a9a8d4edb3e418764e",
+                "a8386535ec279917b8bf03aef8576fd4ad5d61c3bba67ec6499601d1fb15167d",
+                "4bcaab72a430daf08a64cb2e6f6f698990a02afc690e483e7173d3b32ec12829",
+                "1474c9557f7e2a8942ea7ddc0811a81e5eeeccc973007828cb364941eabb213a",
+                "d18d75de6deee13eef2cf65d686adce3b45cb746dca80ab4a2808b63049ab915",
+                "97c9ca6ba069cf680ce292374deb5d6c111aef24f7e448f0df5bad053a207eff"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "opendocs-B.html": {
+            "estilo": "opendocs",
+            "emision": "B",
+            "formato": "html",
+            "bytes": 225220,
+            "sha256": "a5508f9c98bbc65b4897b0e0df4330019931b6ffcfbe3a1d5883a465a118030d",
+            "sha256_plantilla": "1a1d5f3843f7701b234d514a5098e03e6237d561ad080e35bdf8c793a2f51093",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07df0c2d3b305d1d38eec92cd67e113f752540194f5401415adc8a8683765667",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "opendocs-B.pdf": {
+            "estilo": "opendocs",
+            "emision": "B",
+            "formato": "pdf",
+            "bytes": 66513,
+            "sha256_normalizado": "6f149bbc3a06d06d6483dcc85460880222de7178e4ae8fa4af24cb7d21c5df27",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "f24585c43ab66e6b092b18259f1d792debc33177c467279bf49406a4e2bc608a",
+                "4944f83a3f36ab7793f28ec6b6b36c372ab0d512a5f2cd6e566faf4d70108395",
+                "22aa2680d0313b8906bb3f6ff9f3386c9d8be723376d84aa782db8c4c2845236",
+                "48560ae3833d4940bf55a784dcbe50e2476e00ae73e050dfa24b4236e44ee6b5",
+                "eb1c0cb88bcdf057a43f6f71a643685dc5c16f2cf822a90ad965274f0216f6b7",
+                "cd07886d975bdb47ee2ae8e773e64c4804c18cf1b14ec3741ad952e30e7bdd96",
+                "98e44598ad7198fb9f0d05c134498968aafdff612bd0738512a81b06544c3d1e",
+                "e5f05a475d4ae9888c6947592ff92b0b968a0e3552db431b3d2727052c9044bc",
+                "bfae32bb82c95c6c0ee82d3c37bdfb69559ed9dce3d381a9a8d4edb3e418764e",
+                "a8386535ec279917b8bf03aef8576fd4ad5d61c3bba67ec6499601d1fb15167d",
+                "4bcaab72a430daf08a64cb2e6f6f698990a02afc690e483e7173d3b32ec12829",
+                "1474c9557f7e2a8942ea7ddc0811a81e5eeeccc973007828cb364941eabb213a",
+                "d18d75de6deee13eef2cf65d686adce3b45cb746dca80ab4a2808b63049ab915",
+                "97c9ca6ba069cf680ce292374deb5d6c111aef24f7e448f0df5bad053a207eff"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "opendocs-S.html": {
+            "estilo": "opendocs",
+            "emision": "S",
+            "formato": "html",
+            "bytes": 223187,
+            "sha256": "b77687d55e2d67f4faca231f5d00b69096bf4796384a055c669c5f97655b211d",
+            "sha256_plantilla": "94b884d93af027bb7222b2b9fbc2f0262971bb314f654103ad444a328b8619ad",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 5,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "opendocs-S.pdf": {
+            "estilo": "opendocs",
+            "emision": "S",
+            "formato": "pdf",
+            "bytes": 64689,
+            "sha256_normalizado": "b57da68266ae4e68b77eee8b1a0906bd5b085f036f4c4003ce3a4b3eb557f48a",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "09ed1b460d81fcbef22453cbfbd54bb4ed8dd415da3a258a2576b2742f802c62",
+                "4944f83a3f36ab7793f28ec6b6b36c372ab0d512a5f2cd6e566faf4d70108395",
+                "22aa2680d0313b8906bb3f6ff9f3386c9d8be723376d84aa782db8c4c2845236",
+                "48560ae3833d4940bf55a784dcbe50e2476e00ae73e050dfa24b4236e44ee6b5",
+                "eb1c0cb88bcdf057a43f6f71a643685dc5c16f2cf822a90ad965274f0216f6b7",
+                "cd07886d975bdb47ee2ae8e773e64c4804c18cf1b14ec3741ad952e30e7bdd96",
+                "98e44598ad7198fb9f0d05c134498968aafdff612bd0738512a81b06544c3d1e",
+                "ff723de6dbef885cde65d4f5d2ff124cd4a2d85e7afbcfffeb7a4fc204fb6fd8",
+                "bfae32bb82c95c6c0ee82d3c37bdfb69559ed9dce3d381a9a8d4edb3e418764e",
+                "a8386535ec279917b8bf03aef8576fd4ad5d61c3bba67ec6499601d1fb15167d",
+                "9b736dfe4cea32014b43e28ebb7aaab4e593ef79cf87d48969a7ce7737508559",
+                "1474c9557f7e2a8942ea7ddc0811a81e5eeeccc973007828cb364941eabb213a",
+                "d18d75de6deee13eef2cf65d686adce3b45cb746dca80ab4a2808b63049ab915",
+                "97c9ca6ba069cf680ce292374deb5d6c111aef24f7e448f0df5bad053a207eff"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "rexten-corporativo-A.html": {
+            "estilo": "rexten-corporativo",
+            "emision": "A",
+            "formato": "html",
+            "bytes": 227737,
+            "sha256": "0944f60bcf6ec8e674cb68e433b302bb4f04cc54357819fb54273b7a36c4060c",
+            "sha256_plantilla": "ebb5ce23993892e8ffdb8cc906734884cd006bd858cdcdf1d7c120f5261c8a21",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07842cb42fbad0c9a85ec6218b367af8e554ea87e6044c9724480383e7cbc9ba",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "rexten-corporativo-A.pdf": {
+            "estilo": "rexten-corporativo",
+            "emision": "A",
+            "formato": "pdf",
+            "bytes": 66619,
+            "sha256_normalizado": "ccf1a15dacc3e1f8a2976c7228bad7e91326f302b4c02d5e69d18e5068cebc2d",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "00a7809eaa3e719500de77d068c7560467d7c42dadec71f04ef88e826e06f694",
+                "e76d596c1e8574690c27e161767fc6b1732b3151b38fd39dbc9ae19d67e3b606",
+                "3292e85845c577f861a6ecb525e06e12eca8dfec747b35ebcdadbc50b61f7cf7",
+                "efc2e397329478331a695a63ea3f2bc430b25eb4d0ab9f7e164fab7c8c534c4d",
+                "5f550cf1795ae7a64db3dc2187ba1288de02893745ffe21fa866a38ad7a64f2d",
+                "482fa64f9bc84f6d6fa0a2d893e0d7dffb8e99dbd8d7f46e8d8d2501361e8c95",
+                "0e2301b151027cf553e826b5037aa3edd935b8281fcbb6bb82052d41785d861d",
+                "4bb28f31782f74b3a590a1bcb17a44006e78bf8e72d7500f3952e701157196e3",
+                "895d71ad7cdad4832e76cfcb43d137d5101df43ab5c11c6b6a36698de9893116",
+                "35dd5db0392dc73686f1669027af739c30d5d7a2ce595e98598b3d2d6c2f0e6b",
+                "b2e1019520bac86a9ad84f5add4549529e95706c089e9cf46f69fae2f2f48ce6",
+                "e751f04c363c66c71d64d3cf46010a08e7782f708e36ee6fa4e15990590eb990",
+                "f88a4ccf7b2137902d7cd71a98d0dd38836913868c044753f8a14c71b52ca5bd",
+                "0674447aff8a1786a3bd593e04c6a79da6e604858d67051700b2a8508e55d370"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "rexten-corporativo-B.html": {
+            "estilo": "rexten-corporativo",
+            "emision": "B",
+            "formato": "html",
+            "bytes": 228481,
+            "sha256": "7c518814e1cd909f49e82aad0b5b21a89986865bf2910d471250a5cf9b447d41",
+            "sha256_plantilla": "4a4aed26abdc72c337470fae291c2603402aa3558bf40f2338d99674c4a9d52b",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 6,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "07df0c2d3b305d1d38eec92cd67e113f752540194f5401415adc8a8683765667",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "rexten-corporativo-B.pdf": {
+            "estilo": "rexten-corporativo",
+            "emision": "B",
+            "formato": "pdf",
+            "bytes": 66525,
+            "sha256_normalizado": "d6cc7ed3373c007d143e0cc9040f6a065b1a51b6201edc0ee0f0574d438853e2",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "aac67ce2c8a2e2ead13f6253af2fbc544767000d2520c2377868711a663c1242",
+                "e76d596c1e8574690c27e161767fc6b1732b3151b38fd39dbc9ae19d67e3b606",
+                "3292e85845c577f861a6ecb525e06e12eca8dfec747b35ebcdadbc50b61f7cf7",
+                "efc2e397329478331a695a63ea3f2bc430b25eb4d0ab9f7e164fab7c8c534c4d",
+                "5f550cf1795ae7a64db3dc2187ba1288de02893745ffe21fa866a38ad7a64f2d",
+                "482fa64f9bc84f6d6fa0a2d893e0d7dffb8e99dbd8d7f46e8d8d2501361e8c95",
+                "0e2301b151027cf553e826b5037aa3edd935b8281fcbb6bb82052d41785d861d",
+                "4bb28f31782f74b3a590a1bcb17a44006e78bf8e72d7500f3952e701157196e3",
+                "895d71ad7cdad4832e76cfcb43d137d5101df43ab5c11c6b6a36698de9893116",
+                "35dd5db0392dc73686f1669027af739c30d5d7a2ce595e98598b3d2d6c2f0e6b",
+                "b2e1019520bac86a9ad84f5add4549529e95706c089e9cf46f69fae2f2f48ce6",
+                "e751f04c363c66c71d64d3cf46010a08e7782f708e36ee6fa4e15990590eb990",
+                "f88a4ccf7b2137902d7cd71a98d0dd38836913868c044753f8a14c71b52ca5bd",
+                "0674447aff8a1786a3bd593e04c6a79da6e604858d67051700b2a8508e55d370"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "rexten-corporativo-S.html": {
+            "estilo": "rexten-corporativo",
+            "emision": "S",
+            "formato": "html",
+            "bytes": 226448,
+            "sha256": "3a57cefa48f45aec9f900a08d155a935bd47474f4b2a34f68be6869f1ce0b21a",
+            "sha256_plantilla": "2df9c85056b2fccf38f7c16e9ecbf55be32407d9eb7d5cc5106de1df476717fa",
+            "sha256_datos": "87230696d46d1f706ff97bcd05ec0eeedcc35d7d5d74b6e1aa07aa7fff975278",
+            "titulo": "Guía de Operación de Referencia — Sede Norte",
+            "generado": "01/12/2026",
+            "secciones": [
+                "primeros-pasos",
+                "operacion",
+                "solucion-de-problemas"
+            ],
+            "paginas": {
+                "primeros-pasos/bienvenida": "93b8932f1f770be56854bc51ce8c8a3fda0fa90deb867691ac8f47c54bf19336",
+                "primeros-pasos/conceptos-basicos": "fb6036110af6165e202157d1eec6a18e8aa90c10746f4a610dbb681d34df9948",
+                "primeros-pasos/como-entrar": "465c2945230a2448ca9497b87c0cd3f718ecf5d923c8585537f1700dffc75cdc",
+                "operacion/revision-mensual": "b6108b3c3494dd5fbd73191e9f766612c66a10184fc3a56d43d85608ac5eae5d",
+                "operacion/flujo-de-aprobacion": "2b315b588422d88d82466c3050408495df9499a6d461a7c389ea235ecddec356",
+                "solucion-de-problemas/errores-frecuentes": "ae794122b19e8c0f851e2f5dc4f3cf2b56026d343678e9705f77200f21fe5282"
+            },
+            "imagenes_incrustadas": 5,
+            "huellas_de_imagenes": [
+                "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a",
+                "74eae86b145694ab0c61983dff5a187d0532e92f4a1dbceb0e9c8f39569ee5d0"
+            ],
+            "recursos_externos": [],
+            "recursos_sin_incrustar": []
+        },
+        "rexten-corporativo-S.pdf": {
+            "estilo": "rexten-corporativo",
+            "emision": "S",
+            "formato": "pdf",
+            "bytes": 64701,
+            "sha256_normalizado": "c8035cf9d2a263ece1958eace086d25fbca502b966e4b49fee3bcae03e0d9be2",
+            "paginas": 14,
+            "tamanos": [
+                "612x792"
+            ],
+            "sha256_paginas": [
+                "2d97eb9c15934b72d05213c85a0652d4ba2681e83e111c6a02cb5c979b20b457",
+                "e76d596c1e8574690c27e161767fc6b1732b3151b38fd39dbc9ae19d67e3b606",
+                "3292e85845c577f861a6ecb525e06e12eca8dfec747b35ebcdadbc50b61f7cf7",
+                "efc2e397329478331a695a63ea3f2bc430b25eb4d0ab9f7e164fab7c8c534c4d",
+                "5f550cf1795ae7a64db3dc2187ba1288de02893745ffe21fa866a38ad7a64f2d",
+                "482fa64f9bc84f6d6fa0a2d893e0d7dffb8e99dbd8d7f46e8d8d2501361e8c95",
+                "0e2301b151027cf553e826b5037aa3edd935b8281fcbb6bb82052d41785d861d",
+                "e988444f6a55dd7576d46a5ffdb87ce91c9f59ebf70f42ec6c1ff7690a7fb20c",
+                "895d71ad7cdad4832e76cfcb43d137d5101df43ab5c11c6b6a36698de9893116",
+                "35dd5db0392dc73686f1669027af739c30d5d7a2ce595e98598b3d2d6c2f0e6b",
+                "3133a0167bd0d4d0d3d713e5560f14e8452be1dcac43e9f5ead281f397c784ac",
+                "e751f04c363c66c71d64d3cf46010a08e7782f708e36ee6fa4e15990590eb990",
+                "f88a4ccf7b2137902d7cd71a98d0dd38836913868c044753f8a14c71b52ca5bd",
+                "0674447aff8a1786a3bd593e04c6a79da6e604858d67051700b2a8508e55d370"
+            ],
+            "fuentes": [
+                "SUBAAB+DejaVuSans",
+                "SUBAAC+DejaVuSans-Bold",
+                "SUBAAD+DejaVuSans-Oblique",
+                "SUBAAE+DejaVuSansMono"
+            ],
+            "productor": "dompdf 3.1.6 + CPDF",
+            "metadatos_variables": [
+                "/Info (CreationDate, ModDate)",
+                "/ID del trailer"
+            ]
+        },
+        "complementario-carpeta.zip": {
+            "complementario": true,
+            "formato": "zip",
+            "bytes": 24336,
+            "entradas": {
+                "LEEME.txt": {
+                    "bytes": 349,
+                    "sha256": "3a1dda25cca4c7a80a4c230321b6ddeb2857f7e415ae3ee18518e7a8c350f93d"
+                },
+                "documentos/tarifas-ficticias.pdf": {
+                    "bytes": 193,
+                    "sha256": "d009639f2187c44b0fa8838f659b03ac0d0a54cbfcda6b36ae9c54c2e564d06f"
+                },
+                "imagenes/captura-panel.png": {
+                    "bytes": 1063,
+                    "sha256": "5e4dee11b89276c8d37177328728649e20e435ed2d20a4be6f4b0be9cc0df422",
+                    "sha256_pixeles": "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a"
+                },
+                "imagenes/diagrama-transparente.png": {
+                    "bytes": 1063,
+                    "sha256": "5e4dee11b89276c8d37177328728649e20e435ed2d20a4be6f4b0be9cc0df422",
+                    "sha256_pixeles": "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a"
+                },
+                "index.html": {
+                    "bytes": 91313,
+                    "sha256": "f5717403b31862b4b47ab136b37307311d22f0059c02296201be4e448d3fed3f"
+                }
+            },
+            "rutas_invalidas": [],
+            "recursos_faltantes": []
+        },
+        "complementario-markdown.zip": {
+            "complementario": true,
+            "formato": "zip",
+            "bytes": 7165,
+            "entradas": {
+                "LEEME.txt": {
+                    "bytes": 680,
+                    "sha256": "6858393fdeaa1aedcbc3fece64d5ebd94044f5a05a7564229932f87623c7d636"
+                },
+                "contenido/operacion/010-revision-mensual.md": {
+                    "bytes": 491,
+                    "sha256": "90b7e8c839f403a3562f5c7aa0be67a9dbd08faf26db5dc21a16af5bcdf09cb7"
+                },
+                "contenido/operacion/020-flujo-de-aprobacion.md": {
+                    "bytes": 522,
+                    "sha256": "6170a8ebb69a6899f44ee1afbecaa02c97cf6ac888c55b9cf800a70c85a7a927"
+                },
+                "contenido/operacion/030-borrador-interno.md": {
+                    "bytes": 252,
+                    "sha256": "9d71e93d4db2b331f7a70cb393247ae9cfae432e5114fffb9154d3ac9ea6d827"
+                },
+                "contenido/operacion/_plataforma.txt": {
+                    "bytes": 94,
+                    "sha256": "b6b426e33bbf8cff1700e5aa4cf4557a80412616dd80461f92db89a69315394b"
+                },
+                "contenido/primeros-pasos/010-bienvenida.md": {
+                    "bytes": 2195,
+                    "sha256": "321806537b5dc834974ebe9de106ec13b6e001eb871218d0c227e936d4f27632"
+                },
+                "contenido/primeros-pasos/020-conceptos-basicos.md": {
+                    "bytes": 553,
+                    "sha256": "c2672358264e1b9a366ecef6dcd75fb411548b3c4c3e2feb961a217edc2f2444"
+                },
+                "contenido/primeros-pasos/030-como-entrar.md": {
+                    "bytes": 465,
+                    "sha256": "f0bff46cb437c389983025f655fa84566bec07c3743a78387ad991b23778eed3"
+                },
+                "contenido/primeros-pasos/_plataforma.txt": {
+                    "bytes": 121,
+                    "sha256": "dc59e860427a27f58f3a12c85f7e2b5f796793adc358b549d33ad042a49bc2a3"
+                },
+                "contenido/solucion-de-problemas/010-errores-frecuentes.md": {
+                    "bytes": 2194,
+                    "sha256": "da590c15a9b835dc01a59ffbaecd3a5a0bf7c97d045f47b298fe84af48bfa2a5"
+                },
+                "contenido/solucion-de-problemas/_plataforma.txt": {
+                    "bytes": 89,
+                    "sha256": "e1f658d2c92128e140ec11066e07d55aab03e7d63c833c61a246cc44fdad434b"
+                },
+                "documentos/tarifas-ficticias.pdf": {
+                    "bytes": 193,
+                    "sha256": "d009639f2187c44b0fa8838f659b03ac0d0a54cbfcda6b36ae9c54c2e564d06f"
+                },
+                "guia.txt": {
+                    "bytes": 284,
+                    "sha256": "0b6fdd64e60150c65647e5e25314e888de8789968271b32b07b3bc848a0e3a2a"
+                },
+                "imagenes/captura-panel.png": {
+                    "bytes": 1063,
+                    "sha256": "5e4dee11b89276c8d37177328728649e20e435ed2d20a4be6f4b0be9cc0df422",
+                    "sha256_pixeles": "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a"
+                },
+                "imagenes/diagrama-transparente.png": {
+                    "bytes": 1063,
+                    "sha256": "5e4dee11b89276c8d37177328728649e20e435ed2d20a4be6f4b0be9cc0df422",
+                    "sha256_pixeles": "0ec7db3dba1ac323c5d72e63484ed2056e8a72f0e32adf062e5a2485defac78a"
+                }
+            },
+            "rutas_invalidas": [],
+            "recursos_faltantes": []
+        }
+    }
+}
