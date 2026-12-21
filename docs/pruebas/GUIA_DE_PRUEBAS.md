@@ -307,6 +307,20 @@ PHPUnit sin las variables de la base (el verificador lo detiene sin tocar nada).
 | **8.0.3:** referencia documental (`--group referencia-documental`) | 6 | 6 | 0 | 0 | — |
 | **8.0.3:** MariaDB 10.4.32 (`Criticas`) | 296 | 295 | 0 | 1 | T-80 (intermitente) |
 | **8.0.3:** `SeguridadSmtpLocalTest` con el servidor controlado | 21 | 21 | 0 | 0 | — |
+| **8.0.3 D–I (Linux):** SQLite completo | 864 | 790 | 73 | 0 | 1 incompleta (H-8.0.3-03); 42 omitidas nuevas = P-04 sin servidor |
+| **8.0.3 D–I (Linux):** MariaDB 10.11.14 `Criticas` | 360 | 359 | 0 | 0 | 1 incompleta (H-8.0.3-03) |
+| **8.0.3 D–I (Linux):** SMTP controlado (`SeguridadSmtpLocalTest` + `FallosDeCorreoAdministrativoTest`) | 63 | 63 | 0 | 0 | — |
+| **8.0.3 cierre (Linux):** SQLite completo | 873 | 800 | 73 | 0 | 0 incompletas; +9 = 8 `RestablecimientoNeutroTest` + 1 rollback |
+| **8.0.3 cierre (Linux):** MariaDB 10.11.14 `Criticas` | 369 | 369 | 0 | 0 | 0 incompletas |
+| **8.0.3 cierre (Linux):** SMTP controlado | 63 | 63 | 0 | 0 | — |
+| **8.0.3 estabilización (Linux):** SQLite completo | 910 | 837 | 73 | 0 | 0 incompletas; +37 = 19 atomicidad (2 clases) + 15 restablecer normalizado + 3 de `down()` |
+| **8.0.3 estabilización (Linux):** MariaDB 10.11.14 `Criticas` | 406 | 406 | 0 | 0 | +37, las mismas |
+| **8.0.3 estabilización (Linux):** SMTP controlado | 63 | 63 | 0 | 0 | — |
+| **8.0.3 final (Windows, 20/12/2026):** SQLite completo | 910 | 837 | 73 | 0 | 4 940 aserciones |
+| **8.0.3 final (Windows):** MariaDB 10.4.32 `Criticas` | 406 | 406 | 0 | 0 | 2.ª corrida, tras fijar el reloj de `LimiteDeInicioDeSesionTest` |
+| **8.0.3 final (Windows):** SMTP histórico + administrativo | 63 | 63 | 0 | 0 | — |
+| **8.0.3 final (Windows):** referencia multientorno · raster | 6 · 21 PDF | 6 · 294 págs. | 0 | 0 | 0 diferencias |
+| **8.0.3 final (Windows):** navegador | 420 | 411 | — | 0 | 9 conocidas (T-66, T-72 ×2, T-73 ×2, T-74 ×2, T-75 ×2) |
 
 **Comparar la referencia entre entornos.** La candidata (`candidata-windows.json`) se compara con el manifiesto esperado
 campo por campo; nunca lo sustituye (R-82). En la 8.0.2, Windows frente a Linux:
@@ -436,3 +450,105 @@ dan «conexion», el servidor no está escuchando. **Apagar:** Ctrl+C en la cons
 `storage/framework/testing/smtp-controlado/detener`.
 
 **Resultado (18/12/2026):** 21/21 en Linux (cuatro corridas) y en Windows; registro sin usuario, contraseña ni sus base64.
+
+## 18. Pruebas de la 8.0.3, bloques D a H
+
+| Prueba | Qué cubre | Cómo |
+|---|---|---|
+| `PoliticaDeInicioDeSesionTest` (+ `…ConCacheEnBaseDeDatos`, `…ConCacheEnArchivos`) | T-69/T-70: 5+1, independencia de límites, reinicio solo al autenticar, 2FA (contraseña sola, código erróneo, correcto, de recuperación, abandono), variantes de mayúsculas, IP distintas e IPv6, JSON, claves HMAC, sin correo ni IP en la caché | En la suite normal; reloj fijo (`travelTo`) |
+| `NormalizacionDeCorreosTest` | T-62: altas, edición, perfil, unicidad, login, recuperación, migración con y sin conflictos, sin cambios parciales, reversión e integridad de roles, permisos y proyectos | En la suite normal; en MariaDB el duplicado por mayúsculas lo rechaza el índice |
+| `FlujoDeAccesoTest` | P-02: sesión regenerada, 2FA, códigos de recuperación de un solo uso, restablecer no salta 2FA, neutralidad del restablecimiento | En la suite (la incompleta de H-8.0.3-03 quedó resuelta en el cierre) |
+| `AtomicidadDeInicioDeSesionTest` (+ `…ConCacheEnBaseDeDatos`) | H-8.0.3-05: bloqueo no disponible (429 sin validar; «ocupado» distinto de «límite»), bloqueos por clave (otra cuenta u otra IP no esperan), liberación ante excepciones, reentrada con 2FA, segundo paso sin bloqueo disponible, expiración, choques transitorios reintentados y errores reales propagados, `cache_locks` sin correo ni IP | En la suite; reloj fijo |
+| `RestablecimientoConCorreoNormalizadoTest` | H-8.0.3-06: minúsculas, mayúsculas, mixta, espacios; token válido, inválido, caducado, usado, de otra cuenta; cuenta inexistente; 2FA; HTML y JSON; puntos y «+» conservados; prueba negativa sin la normalización | En la suite (SQLite y `Criticas`) |
+| `RestablecimientoNeutroTest` | H-8.0.3-03: cuenta inexistente, token inventado, caducado, usado y de otra cuenta comparados por texto, código, redirección, claves, JSON y cabeceras; pantalla; contraseña y token intactos ante fallo; éxito distinguible; 2FA; límite por IP | En la suite; reloj fijo, una IP por caso |
+| `FallosDeCorreoAdministrativoTest` | P-04: 14 escenarios × invitación, correo de prueba y recuperación | Solo con el servidor de §17: `$env:SMTP_PRUEBAS_LOCAL='1'; $env:SMTP_TRANSCRIPT="$PWD\storage\framework\testing\smtp-controlado\transcript.jsonl"; php -d openssl.cafile="$PWD\storage\framework\testing\smtp-controlado\certs\ca.pem" vendor\bin\phpunit -c phpunit.xml tests\Feature\FallosDeCorreoAdministrativoTest.php; Remove-Item Env:SMTP_*` |
+| `tests/Herramientas/concurrencia_limitador.php` | T-69 en MariaDB: **incrementos** concurrentes (N procesos sumando fallos a la misma clave, con `BloqueoDeLimitador`; `--sin-bloqueo` para comparar); no prueba la admisión HTTP | Solo con `DB_CONNECTION=mysql`, `DB_DATABASE=crea_contenido_pruebas` y la tabla `cache` (si no, sale con 2): `php tests\Herramientas\concurrencia_limitador.php 8 5`. Estabilización: 50/50 exactas (sin bloqueo: 19/20) |
+| `tests/Herramientas/concurrencia_http.py` | T-69/H-8.0.3-05: **admisión** de solicitudes HTTP simultáneas reales a `POST /login`: A contador vacío (≤ 5), B un intento disponible (≤ 1), C solo el contador de fallos en 4 (≤ 1 validada), D 20 cuentas, E 20 IP (sin esperas ajenas), F accesos correctos (1–5, no se rechaza todo), G 2FA pendiente y completado; Q y R informativos (H-8.0.3-07). Distingue «ocupado» (registro) de «límite» | Solo Linux (el servidor de PHP de Windows no atiende en paralelo) y solo `crea_contenido_pruebas`; rehace el esquema con `migrate:fresh`. `python3 tests/Herramientas/concurrencia_http.py 50 20 AB`. Estabilización: A y B 100/100, C–G 50/50 |
+| P-03 (fuera del repositorio) | Actualización a Super Admin desde el árbol de `a2c5d1a` | Ver abajo |
+
+**P-03, procedimiento.** (1) En la máquina, sin tocar el árbol habitual: `git --no-optional-locks archive --format=tar.gz
+-o C:\herramientas\docs-studio-pruebas\historico\a2c5d1a.tgz a2c5d1a4218021935f9f12dd1b71f3d4b51def66` (el comentario
+del archivo guarda el id del commit). (2) En el entorno aislado: extraer en una carpeta propia, `composer install` con
+su `composer.lock` (idéntico al actual, md5 `10407179…`), `.env` ficticio (APP_KEY de prueba, base SQLite o MariaDB
+`crea_historico_p03` con usuario `p03`). (3) `migrate`, `RolesSeeder` y datos ficticios (dos administradores, un
+creador con permiso directo y proyecto, sesión y token de recuperación, correos con mayúsculas); estado inicial a JSON.
+(4) Respaldo; código actual en otra carpeta con la misma base y una copia del storage; INSTALACION §2 pasos 2 a 10.
+(5) Estado final a JSON y comparación. (6) Limpieza: carpetas borradas, base y usuario `p03` eliminados; quedan solo
+los JSON de evidencia.
+
+**Limitación:** el arnés de navegador corre en Windows (en el entorno aislado no hay navegador instalado).
+
+## 19. Evidencias de cada ejecución (8.0.3, R-86)
+
+`tests/Herramientas/con_evidencias.py <nombre> <comando…>` ejecuta el comando y deja en
+`storage/framework/testing/evidencias/<fecha-hora>-<nombre>/` (ignorada por Git): `salida.txt` (completa), `codigo.txt`,
+`junit.xml` (agrega `--log-junit` si el comando es PHPUnit), `fallas.txt` (pruebas fallidas o con error, con su traza),
+`entorno.json` (fecha y hora de inicio y fin, sistema, PHP, commit, comando y solo los **nombres** de las variables
+`DB_`, `MAIL_`, `SMTP_`, `CACHE_`). Los valores de `DB_PASSWORD`, `MAIL_PASSWORD` y `SMTP_*CLAVE*` presentes se
+reemplazan por «(oculto)». Sale con el mismo código que el comando. Probado con una falla y un error deliberados.
+
+### 19.1 Validación final en Windows (cierre de la 8.0.3)
+
+Desde la carpeta del proyecto, en PowerShell, **una línea cada vez**. `AllSigned` no se toca. Primero, en cada consola:
+
+```powershell
+$py='C:\herramientas\docs-studio-pruebas\venv\Scripts\python.exe'; $env:PYTHONUTF8='1'
+```
+
+1. SQLite completa (esperado: 910 pruebas, 73 omitidas, 0 fallas, 0 incompletas; 1 aserción menos que Linux):
+   `& $py tests\Herramientas\con_evidencias.py sqlite php vendor\bin\phpunit -c phpunit.xml`
+2. MariaDB críticas. La línea confirma que la base es la de pruebas, pide la contraseña sin mostrarla ni guardarla y
+   limpia las variables al final (esperado: 406, 0 fallas). El verificador de aislamiento detiene la suite si la base no
+   es la de pruebas:
+   `$env:DB_DATABASE='crea_contenido_pruebas'; if ((Read-Host "Base de pruebas: $env:DB_DATABASE. Escribe SI para continuar") -eq 'SI') { $env:DB_PASSWORD=[Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR((Read-Host -AsSecureString 'Clave de crea_pruebas'))); & $py tests\Herramientas\con_evidencias.py mariadb-criticas php vendor\bin\phpunit -c phpunit.mariadb.xml.dist --testsuite Criticas }; Remove-Item Env:DB_* -ErrorAction SilentlyContinue`
+3. Concurrencia de incrementos, justo después de la 2 (necesita la tabla `cache` que deja la suite). 50 corridas de 8
+   procesos × 5; la salida queda en `storage\framework\testing\evidencias\incrementos-50.txt`:
+   `$env:DB_CONNECTION='mysql'; $env:DB_HOST='127.0.0.1'; $env:DB_DATABASE='crea_contenido_pruebas'; $env:DB_USERNAME='crea_pruebas'; if ((Read-Host "Base de pruebas: $env:DB_DATABASE. Escribe SI para continuar") -eq 'SI') { $env:DB_PASSWORD=[Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR((Read-Host -AsSecureString 'Clave de crea_pruebas'))); New-Item -ItemType Directory -Force storage\framework\testing\evidencias | Out-Null; 1..50 | ForEach-Object { php tests\Herramientas\concurrencia_limitador.php 8 5; "rc=$LASTEXITCODE" } | Tee-Object storage\framework\testing\evidencias\incrementos-50.txt; Select-String -Path storage\framework\testing\evidencias\incrementos-50.txt -Pattern 'contados=40 ' | Measure-Object | Select-Object Count }; Remove-Item Env:DB_* -ErrorAction SilentlyContinue`
+   (esperado: `Count` 50, todas con `modo=con-bloqueo … contados=40 bloqueado=sí` y `rc=0`). La admisión HTTP
+   concurrente solo se prueba en Linux: el servidor de PHP de Windows atiende de a una solicitud y no hay en el equipo
+   un servidor de pruebas paralelo apropiado; queda validada con `concurrencia_http.py` (A y B 100/100, C–G 50/50).
+4. SMTP histórico y 5. SMTP administrativo: iniciar el servidor (§17, consola 1) y en la consola 2:
+   `$env:SMTP_PRUEBAS_LOCAL='1'; $env:SMTP_TRANSCRIPT="$PWD\storage\framework\testing\smtp-controlado\transcript.jsonl"; & $py tests\Herramientas\con_evidencias.py smtp-historico php -d openssl.cafile="$PWD\storage\framework\testing\smtp-controlado\certs\ca.pem" vendor\bin\phpunit -c phpunit.xml tests\Feature\SeguridadSmtpLocalTest.php; & $py tests\Herramientas\con_evidencias.py smtp-administrativo php -d openssl.cafile="$PWD\storage\framework\testing\smtp-controlado\certs\ca.pem" vendor\bin\phpunit -c phpunit.xml tests\Feature\FallosDeCorreoAdministrativoTest.php; Remove-Item Env:SMTP_*`
+   (esperado: 21/21 y 42/42).
+6. Referencia multientorno (esperado: 6/6):
+   `$s="$PWD\storage\framework\testing\referencia-documental-windows-cierre"; New-Item -ItemType Directory -Force $s | Out-Null; $env:REFERENCIA_DOCUMENTAL_SALIDA=$s; & $py tests\Herramientas\con_evidencias.py referencia php vendor\bin\phpunit -c phpunit.xml --group referencia-documental; Remove-Item Env:REFERENCIA_DOCUMENTAL_SALIDA`
+7. Raster con Poppler 24.02 sobre esa salida (esperado: 21 PDF, 294 páginas, 0 diferencias fuera de las regiones autorizadas):
+   `$pb=(Get-ChildItem C:\herramientas\docs-studio-pruebas\poppler-24.02 -Recurse -Filter pdftoppm.exe | Select-Object -First 1).DirectoryName; $env:PATH="$pb;$env:PATH"; & $py tests\Herramientas\con_evidencias.py raster $py tests\Herramientas\referencia_raster.py verificar-multientorno "$PWD\storage\framework\testing\referencia-documental-windows-cierre" tests\Fixtures\ReferenciaDocumental\referencia-documental-v1.raster.json tests\Fixtures\ReferenciaDocumental\referencia-documental-v1.raster-regiones.json`
+8. Colección de navegador (esperado: 420 comprobaciones, 411 aprobadas, 9 conocidas; ver §19.2; el restablecimiento
+   correcto se hace con el correo en mayúsculas y espacios, H-8.0.3-06, sin cambiar el número de comprobaciones):
+   `$env:PLAYWRIGHT_BROWSERS_PATH='C:\herramientas\docs-studio-pruebas\navegadores'; $env:NAVEGADOR_AXE='C:\herramientas\docs-studio-pruebas\axe\node_modules\axe-core\axe.min.js'; & $py tests\Herramientas\con_evidencias.py navegador $py tests\Navegador\ejecutar.py; Remove-Item Env:NAVEGADOR_AXE, Env:PLAYWRIGHT_BROWSERS_PATH`
+
+Las evidencias quedan en `storage\framework\testing\evidencias\`. Ninguna corrida de Windows se da por aprobada sin
+sus resultados reales.
+
+### 19.2 Variación esperada en el navegador
+
+Frente a la corrida del 18/12/2026 (406 = 396 + 10 conocidas): el límite de Login pasa de 3 aprobadas + 1 conocida
+(T-69) a 11 aprobadas (5 fallos y 5 comprobaciones en claro y 5 en oscuro, más la inicial); el restablecimiento pasa de
+10 a 17 (mensaje neutro con y sin cuenta, y aviso neutro en oscuro, en celular claro y en celular oscuro, con su
+desbordamiento). Total esperado: 420; aprobadas 411; conocidas 9 (T-66, T-72 ×2, T-73 ×2, T-74 ×2 y T-75 ×2, que es
+intermitente y puede variar).
+
+## 20. Criterio de reloj controlado (R-87)
+
+Las pruebas de ventanas, expiraciones y `Retry-After` fijan el reloj en `setUp` (`travelTo`) y lo liberan en
+`tearDown` (`travelBack`); avanzan con `travel()`. Origen: la 1.ª corrida de MariaDB en Windows del 20/12/2026 falló en
+`test_al_vencer_la_ventana_se_puede_volver_a_intentar` porque los «59 s» se medían desde el 6.º intento. Ya siguen
+esta regla `LimiteDeInicioDeSesionTest` (y su subclase), `PoliticaDeInicioDeSesionTest`, `AtomicidadDeInicioDeSesionTest`,
+`RestablecimientoNeutroTest` y `RestablecimientoConCorreoNormalizadoTest`.
+
+## 21. Resultados finales de la 8.0.3 (20/12/2026)
+
+| Prueba | Linux | Windows |
+|---|---|---|
+| SQLite completa | 910 · 0 fallas · 0 incompletas · 73 omitidas · 4 941 aserciones | 910 · 0 · 0 · 73 · 4 940 |
+| MariaDB `Criticas` | 406 · 0 fallas · 3 081 | 406 · 0 fallas (corrida final) · 3 081 |
+| Incrementos concurrentes | 50/50 | 50/50 |
+| Concurrencia HTTP | A y B 100/100, C–G 50/50 | Solo Linux |
+| SMTP | 21/21 y 42/42 | 21/21 y 42/42 |
+| Referencia | 6/6, comparación exacta | 6/6, multientorno con tolerancias autorizadas |
+| Raster Poppler 24.02 | 21 PDF · 294 páginas · 0 diferencias | igual |
+| Navegador | — | 420 = 411 + 9 conocidas |
+
+Las 73 omitidas son 31 de siempre y 42 de `FallosDeCorreoAdministrativoTest`, que necesitan el servidor SMTP
+controlado. Las evidencias quedan en `storage/framework/testing/evidencias/` (ignorada por Git).

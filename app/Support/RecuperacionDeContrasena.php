@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Throwable;
 
@@ -63,9 +62,9 @@ final class RecuperacionDeContrasena
     {
         // Un valor que no es texto (p. ej. un arreglo) no debe romper el
         // limitador: cuenta como vacío y la validación lo rechaza después.
-        $normal = is_string($correo) ? Str::transliterate(Str::lower(trim($correo))) : '';
-
-        return hash_hmac('sha256', $normal, (string) config('app.key'));
+        // Fase 8.0.3 (T-70): con el secreto propio del propósito («recuperar-correo»,
+        // derivado de APP_KEY con HKDF), ya no con APP_KEY directamente.
+        return ClavesDeLimitador::clave('recuperar-correo', ClavesDeLimitador::correo($correo));
     }
 
     /**

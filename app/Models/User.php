@@ -5,9 +5,11 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Notifications\InvitacionDeAcceso;
 use App\Notifications\RestablecerContrasena;
+use App\Support\CorreoDeUsuario;
 use App\Support\CuentaProtegida;
 use App\Support\Iniciales;
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -201,6 +203,16 @@ class User extends Authenticatable
             'debe_cambiar_password' => false,
             'password_provisional_vence' => null,
         ]);
+    }
+
+    /**
+     * Fase 8.0.3 (T-62): el correo con el que se inicia sesión se guarda siempre
+     * normalizado (sin espacios alrededor y en minúsculas), venga de donde venga
+     * (formulario de usuarios, perfil, comandos, invitaciones).
+     */
+    protected function email(): Attribute
+    {
+        return Attribute::make(set: fn ($valor) => CorreoDeUsuario::normalizar($valor));
     }
 
     protected function casts(): array

@@ -1,7 +1,15 @@
-{{-- Iniciar sesión (Fortify). Fase 6.7.5: Editorial Sand; campos, ruta y CSRF sin cambios. --}}
+{{-- Iniciar sesión (Fortify). Fase 6.7.5: Editorial Sand; campos, ruta y CSRF sin cambios. Fase 8.0.3: aviso de bloqueo (T-69). --}}
 <x-guest-layout titulo="Iniciar sesión">
     <x-authentication-card titulo="Iniciar sesión"
         descripcion="Entra con la cuenta que te asignó quien administra el portal.">
+
+        {{-- Fase 8.0.3 (T-69): bloqueo por solicitudes o por fallos, el mismo aviso para los dos
+             y para cualquier cuenta (exista o no). Mismo componente que en la recuperación. --}}
+        @if ($bloqueado ?? false)
+            <x-acceso.aviso tipo="error" icono="ri-time-line" class="mb-5" data-bloqueo>
+                <p>{{ \App\Support\InicioDeSesion::MENSAJE_BLOQUEO }}</p>
+            </x-acceso.aviso>
+        @endif
 
         @session('status')
             <x-acceso.aviso tipo="exito" class="mb-5">{{ $value }}</x-acceso.aviso>
@@ -14,7 +22,7 @@
 
             <x-acceso.campo nombre="email" tipo="email" etiqueta="Correo electrónico" icono="ri-mail-line"
                 :valor="old('email')" autocomplete="username" placeholder="nombre@empresa.com"
-                :autofocus="! $errors->any()" />
+                :autofocus="! $errors->any() && ! ($bloqueado ?? false)" />
 
             <x-acceso.campo nombre="password" etiqueta="Contraseña" icono="ri-lock-line" contrasena
                 autocomplete="current-password" />

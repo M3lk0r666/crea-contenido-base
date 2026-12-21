@@ -41,6 +41,17 @@
                  persistente en la base) y validación segura del favicon. -->
             <file>tests/Feature/LimiteDeInicioDeSesionTest.php</file>
             <file>tests/Feature/LimiteDeInicioDeSesionConCacheEnBaseDeDatosTest.php</file>
+            <!-- Fase 8.0.3 (bloque D): política de inicio de sesión (T-69, T-70) -->
+            <file>tests/Feature/PoliticaDeInicioDeSesionTest.php</file>
+            <file>tests/Feature/PoliticaDeInicioDeSesionConCacheEnBaseDeDatosTest.php</file>
+            <file>tests/Feature/PoliticaDeInicioDeSesionConCacheEnArchivosTest.php</file>
+            <!-- Fase 8.0.3 (bloque E): normalización de correos y su migración (T-62) -->
+            <file>tests/Feature/NormalizacionDeCorreosTest.php</file>
+            <file>tests/Feature/FlujoDeAccesoTest.php</file>
+            <file>tests/Feature/RestablecimientoNeutroTest.php</file>
+            <file>tests/Feature/RestablecimientoConCorreoNormalizadoTest.php</file>
+            <file>tests/Feature/AtomicidadDeInicioDeSesionTest.php</file>
+            <file>tests/Feature/AtomicidadDeInicioDeSesionConCacheEnBaseDeDatosTest.php</file>
             <file>tests/Feature/FaviconSeguroTest.php</file>
         </testsuite>
     </testsuites>

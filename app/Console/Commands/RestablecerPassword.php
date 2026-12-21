@@ -38,7 +38,7 @@ class RestablecerPassword extends Command
             return self::FAILURE;
         }
 
-        $usuario = User::where('email', (string) $this->argument('correo'))->first();
+        $usuario = User::where('email', \App\Support\CorreoDeUsuario::normalizar((string) $this->argument('correo')))->first(); // T-62
 
         if (! $usuario) {
             $this->components->error('No existe ninguna cuenta con ese correo. No se creó ninguna.');

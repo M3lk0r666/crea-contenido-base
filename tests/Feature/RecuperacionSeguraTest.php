@@ -525,7 +525,8 @@ class RecuperacionSeguraTest extends TestCase
 
         $this->assertSame($base, RecuperacionDeContrasena::claveDeCorreo(' NADIE@Empresa-Ficticia.TEST '));
         $this->assertNotSame($base, RecuperacionDeContrasena::claveDeCorreo('nadie2@empresa-ficticia.test'));
-        $this->assertSame(64, strlen($base));
+        // Fase 8.0.3 (T-70): «propósito:HMAC», con el secreto propio de la recuperación.
+        $this->assertMatchesRegularExpression('/^recuperar-correo:[0-9a-f]{64}$/', $base);
         $this->assertStringNotContainsString('nadie', $base);
     }
 }

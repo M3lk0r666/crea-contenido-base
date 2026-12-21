@@ -45,12 +45,19 @@ class LimiteDeInicioDeSesionConCacheEnBaseDeDatosTest extends LimiteDeInicioDeSe
                 ->post('/login', ['email' => 'persona.unica@empresa-ficticia.test', 'password' => 'x']);
         }
 
-        // El contador de la ruta (throttle:login) se guarda con la clave en md5.
+        // Fase 8.0.3 (T-70): los dos contadores viven en la tabla, con claves HMAC.
         $claves = DB::table('cache')->pluck('key')->all();
-        $this->assertContains(config('cache.prefix').md5('login'.'persona.unica@empresa-ficticia.test|10.20.9.9'), $claves);
+        $solicitudes = \App\Support\ClavesDeLimitador::correoEIp('login-solicitudes', 'persona.unica@empresa-ficticia.test', '10.20.9.9');
+        $fallos = \App\Support\ClavesDeLimitador::correoEIp('login-fallos', 'persona.unica@empresa-ficticia.test', '10.20.9.9');
+        $this->assertContains(config('cache.prefix').md5('login'.$solicitudes), $claves, 'límite de solicitudes (throttle:login)');
+        $this->assertContains(config('cache.prefix').$fallos, $claves, 'contador de fallos');
 
-        // Hallazgo T-70 (8.0.1, sin corregir): Fortify, además, guarda su propio
-        // contador con el correo y la IP en claro dentro de la clave. Se registra
-        // como hallazgo; esta prueba no fija ese comportamiento como correcto.
+        // Y ninguna clave ni valor guarda el correo o la IP en claro.
+        foreach (DB::table('cache')->get() as $fila) {
+            foreach (['persona.unica', 'empresa-ficticia', '10.20.9.9'] as $dato) {
+                $this->assertStringNotContainsString($dato, $fila->key);
+                $this->assertStringNotContainsString($dato, (string) $fila->value);
+            }
+        }
     }
 }

@@ -139,7 +139,7 @@ class CrearSuperAdmin extends Command
 
     private function promover(string $correo): int
     {
-        $usuario = User::where('email', $correo)->first();
+        $usuario = User::where('email', \App\Support\CorreoDeUsuario::normalizar($correo))->first();
 
         if (! $usuario) {
             $this->components->error("No existe ninguna cuenta con el correo {$correo}. No se creó ninguna.");
@@ -191,6 +191,9 @@ class CrearSuperAdmin extends Command
     {
         for ($intento = 1; $intento <= 3; $intento++) {
             $valor = trim((string) $this->ask($pregunta));
+            if (in_array('email', $reglas, true)) {
+                $valor = (string) \App\Support\CorreoDeUsuario::normalizar($valor); // Fase 8.0.3 (T-62)
+            }
             $validador = Validator::make(['valor' => $valor], ['valor' => $reglas], [
                 'valor.required' => 'Es obligatorio.',
                 'valor.email' => 'No es un correo válido.',

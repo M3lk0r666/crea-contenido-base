@@ -19,6 +19,9 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
+        // Fase 8.0.3 (T-62): el correo se valida y se guarda normalizado.
+        $input['email'] = \App\Support\CorreoDeUsuario::normalizar($input['email'] ?? null);
+
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],

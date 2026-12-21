@@ -5,6 +5,7 @@ namespace App\Livewire\Users;
 use App\Models\Project;
 use App\Models\User;
 use App\Services\Correo\DiagnosticoDeCorreo;
+use App\Support\CorreoDeUsuario;
 use App\Support\CuentaProtegida;
 use App\Support\PermisosDelSistema;
 use Illuminate\Support\Facades\DB;
@@ -120,6 +121,7 @@ class Form extends Component
      */
     private function guardarCuentaProtegida(User $usuario): void
     {
+        $this->email = CorreoDeUsuario::normalizar($this->email); // Fase 8.0.3 (T-62)
         $datos = $this->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($usuario->id)],
@@ -144,6 +146,8 @@ class Form extends Component
             return;
         }
 
+        // Fase 8.0.3 (T-62): se valida (unicidad incluida) y se guarda normalizado.
+        $this->email = CorreoDeUsuario::normalizar($this->email);
         $datos = $this->validate();
 
         $atributos = [

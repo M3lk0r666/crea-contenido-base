@@ -119,7 +119,7 @@ def ejecutar(ctx):
             "(() => { const s = getComputedStyle(document.activeElement); return s.boxShadow !== 'none' || s.outlineStyle !== 'none' })()"))
         c.close()
 
-    # --- Límite de intentos (T-65): 5 permitidos, el 6.º bloqueado con la página 429
+    # --- Límite de intentos (T-65; 8.0.3, T-69): 5 fallos permitidos, el 6.º bloqueado con el aviso en Login
     c, pg = ctx.pagina()
     pg.goto(u + '/login')
     rechazos = 0
@@ -129,17 +129,26 @@ def ejecutar(ctx):
         enviar(pg)
         rechazos += 'no coinciden' in pg.inner_text('main')
     ctx.ok('Límite: los 5 primeros intentos son rechazos normales', rechazos == 5, rechazos)
-    pg.locator('#campo-email').fill(CUENTAS['limite'])
-    pg.locator('#campo-password').fill(CLAVE)
-    with pg.expect_response(lambda r: r.url.endswith('/login') and r.request.method == 'POST') as resp:
-        pg.locator('main form button[type=submit]').click()
-    pg.wait_for_load_state('networkidle')
-    ctx.ok('Límite: el 6.º intento responde 429, aunque la clave sea correcta', resp.value.status == 429, resp.value.status)
-    ctx.ok('Límite: página «Demasiadas solicitudes» de Doc’s Studio, sin entrar',
-           'Demasiadas solicitudes' in pg.inner_text('body') and '/admin' not in pg.url)
-    ctx.conocido('Límite: el mensaje documentado («Demasiados intentos») no es el que se muestra',
-                 'Demasiados intentos' not in pg.inner_text('body'), 'T-69',
-                 'se muestra la página 429 «Demasiadas solicitudes»; INSTALACION y el arnés de la 6.7.5 esperaban «Demasiados intentos»')
+    mensaje = 'Demasiados intentos de inicio de sesión. Espera unos instantes antes de volver a intentarlo.'
+    for tema in ('claro', 'oscuro'):
+        # El 6.º intento (claro) y el 7.º (oscuro) siguen bloqueados aunque la clave sea correcta.
+        pg.evaluate(f"localStorage.setItem('portal-tema','{tema}')")
+        pg.locator('#campo-email').fill(CUENTAS['limite'])
+        pg.locator('#campo-password').fill(CLAVE)
+        with pg.expect_response(lambda r: r.url.endswith('/login') and r.request.method == 'POST') as resp:
+            pg.locator('main form button[type=submit]').click()
+        pg.wait_for_load_state('networkidle')
+        aviso = pg.locator('[data-bloqueo]')
+        ctx.ok(f'Límite ({tema}): responde 429 con Retry-After, sin entrar',
+               resp.value.status == 429 and resp.value.header_value('retry-after') is not None and '/admin' not in pg.url,
+               resp.value.status)
+        ctx.ok(f'Límite ({tema}): el aviso de Login dice el mensaje aprobado (T-69)',
+               aviso.count() == 1 and aviso.is_visible() and aviso.inner_text().strip() == mensaje, aviso.inner_text() if aviso.count() else '')
+        ctx.ok(f'Límite ({tema}): sin «no coinciden» y con el formulario disponible',
+               'no coinciden' not in pg.inner_text('main') and pg.locator('#campo-email').is_visible())
+        ctx.ok(f'Límite ({tema}): tema aplicado', pg.evaluate("document.documentElement.classList.contains('dark')") == (tema == 'oscuro'))
+        ctx.ok(f'Límite ({tema}): el aviso usa los tokens de error (fondo y texto distintos)', pg.evaluate(
+            "(() => { const s = getComputedStyle(document.querySelector('[data-bloqueo]')); return s.backgroundColor !== s.color && s.backgroundColor !== 'rgba(0, 0, 0, 0)' })()"))
     c.close()
 
     # --- Recuperación y restablecimiento (correo en «array»: no sale nada)
@@ -175,19 +184,42 @@ def ejecutar(ctx):
     pg.locator('#campo-password').fill('Nueva-Clave-2026')
     pg.locator('#campo-password-confirmation').fill('Nueva-Clave-2026')
     enviar(pg)
-    ctx.ok('Restablecer: token inválido', 'inválido' in pg.inner_text('main'))
-    pg.goto(restablecer)
+    neutro = 'El enlace de restablecimiento no es válido o ha expirado. Solicita uno nuevo para continuar.'
+    con_cuenta = pg.inner_text('main')
+    ctx.ok('Restablecer: token inválido → mensaje neutro (H-8.0.3-03)', neutro in con_cuenta and 'inválido.' not in con_cuenta)
+    pg.goto(f'{u}/reset-password/token-inventado?email=nadie@ejemplo.test')
     pg.locator('#campo-password').fill('Nueva-Clave-2026')
     pg.locator('#campo-password-confirmation').fill('Nueva-Clave-2026')
     enviar(pg)
-    ctx.ok('Restablecer correcto → Login con aviso', '/login' in pg.url and 'restablecida' in pg.inner_text('main'))
+    ctx.ok('Restablecer: sin cuenta, el mismo texto que con cuenta (H-8.0.3-03)', pg.inner_text('main') == con_cuenta)
+    pg.goto(restablecer)
+    # H-8.0.3-06: el correo escrito con mayúsculas y espacios también encuentra la cuenta (base SQLite del arnés).
+    pg.locator('#campo-email').fill('  ' + CUENTAS['creador'].upper() + ' ')
+    pg.locator('#campo-password').fill('Nueva-Clave-2026')
+    pg.locator('#campo-password-confirmation').fill('Nueva-Clave-2026')
+    enviar(pg)
+    ctx.ok('Restablecer correcto (correo en mayúsculas, H-8.0.3-06) → Login con aviso', '/login' in pg.url and 'restablecida' in pg.inner_text('main'))
     pg.goto(restablecer)
     pg.locator('#campo-password').fill('Otra-Clave-2026')
     pg.locator('#campo-password-confirmation').fill('Otra-Clave-2026')
     enviar(pg)
-    ctx.ok('Restablecer: un token usado no sirve otra vez', 'inválido' in pg.inner_text('main'))
+    ctx.ok('Restablecer: un token usado no sirve otra vez (mensaje neutro)', neutro in pg.inner_text('main'))
     ctx.entrar(pg, 'creador', 'Nueva-Clave-2026')
     ctx.ok('Entrar con la contraseña restablecida', '/admin' in pg.url)
+
+    for tema, ancho in (('oscuro', 1440), ('claro', 390), ('oscuro', 390)):
+        c2, p2 = ctx.pagina(ancho=ancho, alto=844 if ancho < 600 else 900, tema=tema)
+        p2.goto(f'{u}/reset-password/token-inventado?email=nadie@ejemplo.test')
+        p2.locator('#campo-password').fill('Nueva-Clave-2026')
+        p2.locator('#campo-password-confirmation').fill('Nueva-Clave-2026')
+        enviar(p2)
+        aviso = p2.locator('[data-aviso-error]')
+        ctx.ok(f'Restablecer ({tema}, {ancho} px): aviso neutro con el componente de error',
+               aviso.count() == 1 and neutro in aviso.inner_text()
+               and p2.evaluate("document.documentElement.classList.contains('dark')") == (tema == 'oscuro'))
+        ctx.ok(f'Restablecer ({tema}, {ancho} px): sin desbordamiento horizontal',
+               p2.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'))
+        c2.close()
 
     # Confirmación de contraseña
     pg.goto(u + '/user/confirm-password')

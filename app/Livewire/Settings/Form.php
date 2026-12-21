@@ -358,6 +358,11 @@ class Form extends Component
             $this->resultadoPrueba = ['tipo' => 'aceptado', 'para' => $this->correoDePrueba,
                 'diagnostico' => ['modalidad' => SeguridadDelTransporte::modalidad((array) config('mail.mailers.smtp'))]];
         } catch (\Throwable $error) {
+            // Fase 8.0.3 (P-04): solo los fallos del transporte de correo se diagnostican
+            // aquí; cualquier otro error (programación, base de datos) sigue su curso.
+            if (! DiagnosticoDeCorreo::esDeCorreo($error)) {
+                throw $error;
+            }
             /*
              * Fase 6.7.3.1 (T-55): ni report() ni el mensaje de la excepción.
              * El mensaje de Symfony lleva el usuario y, si el servidor repite

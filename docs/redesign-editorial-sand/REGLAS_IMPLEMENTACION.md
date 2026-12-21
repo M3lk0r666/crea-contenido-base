@@ -232,3 +232,42 @@ Es obligatoria en cada entrega.
     salen solo del entorno de referencia con un manifiesto idéntico al esperado y nunca de resultados candidatos.
   - Guía: `docs/pruebas/GUIA_DE_PRUEBAS.md`.
 
+- **R-83 · Política de inicio de sesión (8.0.3, T-69/T-70).** Dos limitadores independientes que no se mezclan:
+  (1) solicitudes: 5 por minuto por correo+IP en la ruta (`throttle:login`), cuentan también los accesos correctos y
+  nunca se reinician al entrar; (2) fallos de autenticación (`ContadorDeFallosDeInicio`): 5 permitidos, el 6.º
+  bloqueado, ventana de 60 s, y se reinicia **solo** al completar la autenticación (sin 2FA, al establecer la sesión;
+  con 2FA, tras un código o un código de recuperación válidos; nunca con la contraseña sola, con 2FA pendiente, con un
+  código erróneo ni al abandonar). El bloqueo responde 429 con `Retry-After` y la misma pantalla con y sin cuenta.
+  Restablecer con un enlace que no sirve (cuenta inexistente, token inventado, caducado, usado o de otra cuenta)
+  responde siempre `RestablecimientoFallido::MENSAJE` (H-8.0.3-03); solo el restablecimiento correcto se distingue.
+  El correo se normaliza en servidor antes de buscar la cuenta (`RestablecerContrasena`, H-8.0.3-06).
+  Toda clave de limitador se deriva con `ClavesDeLimitador` (HMAC-SHA256, un secreto por propósito derivado de
+  `APP_KEY`); nunca correo ni IP en claro, ni secretos o claves derivadas en el registro. Un propósito nuevo se agrega a
+  `ClavesDeLimitador::PROPOSITOS`; cambiar la normalización o la versión cambia todas las claves. T-70 protege los
+  limitadores activos de ese catálogo; `two-factor` usa el id interno del desafío y `passkeys` está desactivado
+  (H-8.0.3-02). **Atomicidad (H-8.0.3-05):** toda lectura-decisión-escritura de
+  `login-solicitudes` y `login-fallos` pasa por `BloqueoDeLimitador` (bloqueo de caché de esa clave HMAC, sin bloqueo
+  global, espera máxima 5 s, vida 15 s, liberado siempre); sin bloqueo no se continúa: 429 con `Retry-After: 1` y
+  «Limitador ocupado…» en el registro (solo el propósito). Los demás limitadores con nombre no son atómicos
+  (H-8.0.3-07, pospuesto a la 8.1) y no se presentan como exactos bajo concurrencia.
+- **R-84 · Correo de usuario (8.0.3, T-62).** El correo de una **cuenta** se guarda con `CorreoDeUsuario::normalizar`
+  (recorte y minúsculas; sin quitar puntos ni etiquetas `+`, sin transliterar) en el modelo y antes de validar en
+  formularios, acciones y comandos. Los correos de contacto (clientes, remitentes) no se normalizan. Migrar datos de
+  correos exige detectar conflictos antes de cambiar nada, no fusionar ni borrar cuentas y una reversión verificable;
+  un `down()` vacío no se presenta como reversión. **Reversión de T-62 (decisión del 19/12/2026):** el único mecanismo
+  es el respaldo completo previo, verificado antes de actualizar y restaurado en una ventana de mantenimiento; no se
+  guardan correos originales en otro lugar. Una migración de datos irreversible lanza una excepción en `down()`
+  (nunca un `down()` vacío): así Laravel no la da por revertida.
+- **R-85 · Envíos de correo (8.0.3, P-04).** Todo envío captura solo los fallos del transporte
+  (`DiagnosticoDeCorreo::esDeCorreo`); cualquier otra excepción sigue su curso (se informa o se relanza). Nunca se
+  informa éxito si el envío falló, la operación de datos se resuelve igual (la cuenta queda creada; la recuperación
+  responde neutro) y el registro lleva el diagnóstico saneado, sin usuario, contraseña ni base64 de ellos. El SMTP del
+  portal tiene tiempo de espera propio (`ConfiguradorDeCorreo::TIEMPO_DE_ESPERA`, 10 s).
+- **R-86 · Evidencias de cada ejecución (8.0.3, H-8.0.3-01).** Las suites y herramientas de validación se ejecutan con
+  `tests/Herramientas/con_evidencias.py`, que guarda salida completa, código de salida, JUnit, pruebas fallidas con
+  traza, entorno, fecha y hora en `storage/framework/testing/evidencias/` (ignorada por Git), sin valores de variables
+  ni contraseñas. Una falla no capturada se informa como tal y por motor, sin suponer un origen común.
+- **R-87 · Reloj controlado en las pruebas (8.0.3, cierre).** Toda prueba que verifique una ventana temporal, una
+  expiración o un `Retry-After` fija el reloj (`travelTo` en `setUp` y `travelBack` en `tearDown`) y avanza con
+  `travel()`, en lugar de depender del tiempo real que tarden las solicitudes. Así el resultado no cambia con la
+  velocidad del equipo, la base o los bloqueos. Fijar el reloj nunca sirve para relajar una aserción.

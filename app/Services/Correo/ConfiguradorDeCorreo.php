@@ -33,6 +33,9 @@ use Illuminate\Support\Facades\Mail;
  */
 class ConfiguradorDeCorreo
 {
+    /** Fase 8.0.3 (P-04): segundos de espera del servidor SMTP del portal. */
+    public const TIEMPO_DE_ESPERA = 10;
+
     public function __construct(private readonly AjustesDelSistema $ajustes) {}
 
     /** ¿Hay configuración propia y está encendida? */
@@ -88,6 +91,14 @@ class ConfiguradorDeCorreo
              * el mismo punto por el que pasa la configuración del .env.
              */
             'mail.mailers.smtp.url' => null,
+            /*
+             * Fase 8.0.3 (P-04). Un servidor que acepta la conexión y no responde
+             * dejaba la petición esperando default_socket_timeout (60 s): más que el
+             * tiempo máximo de ejecución de PHP en Apache, y la persona veía un
+             * error 500. Con un límite propio, el envío falla a tiempo como
+             * «tiempo agotado» y el flujo lo trata como cualquier fallo del correo.
+             */
+            'mail.mailers.smtp.timeout' => self::TIEMPO_DE_ESPERA,
             'mail.origen_smtp' => SeguridadDelTransporte::ORIGEN_PORTAL,
             'mail.from.address' => $remitente,
             'mail.from.name' => $nombre,

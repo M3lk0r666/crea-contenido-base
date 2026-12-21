@@ -36,7 +36,7 @@ class ImportarCarpeta extends Command
         }
 
         $usuario = $this->option('usuario')
-            ? User::firstWhere('email', $this->option('usuario'))
+            ? User::firstWhere('email', \App\Support\CorreoDeUsuario::normalizar($this->option('usuario'))) // T-62
             : User::whereHas('roles', fn ($q) => $q->where('name', 'admin'))->first();
 
         $creadores = $this->resolverCreadores();
@@ -97,7 +97,7 @@ class ImportarCarpeta extends Command
     private function resolverCreadores(): array|false
     {
         $correos = collect(explode(',', (string) $this->option('creadores')))
-            ->map(fn (string $c) => trim($c))
+            ->map(fn (string $c) => (string) \App\Support\CorreoDeUsuario::normalizar($c)) // T-62: trim y minúsculas
             ->filter()
             ->values();
 

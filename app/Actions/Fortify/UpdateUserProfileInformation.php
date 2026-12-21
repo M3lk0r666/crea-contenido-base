@@ -17,6 +17,9 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
      */
     public function update(User $user, array $input): void
     {
+        // Fase 8.0.3 (T-62): el correo se valida y se guarda normalizado.
+        $input['email'] = \App\Support\CorreoDeUsuario::normalizar($input['email'] ?? null);
+
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],

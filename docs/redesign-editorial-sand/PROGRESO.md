@@ -13,11 +13,11 @@
 
 | | |
 |---|---|
-| **Fase en curso** | **8.0.3 (Autenticación, usuarios y correo)**: A, B y C aprobados; T-80 resuelto y suites confirmadas en Linux y Windows (18/12/2026); **punto de control previo al bloque D, pendiente de la confirmación de Alberto**. Los bloques D a I no se inician sin ella. 8.0.1 y 8.0.2 aprobadas por Alberto (18/12/2026). Rediseño visual cerrado el 17/12/2026 |
+| **Fase en curso** | **8.0.3 aprobada técnicamente** (20/12/2026), pendiente solo el commit de Alberto (ACTA_CIERRE_8.0.3). Siguiente: 8.0.4 (T-17, T-23, T-22), **sin iniciar**: necesita autorización |
 | **Rama** | `crea-contenido` |
-| **Último commit** | `1ad809c` «docs: formalizar cierre visual de Editorial Sand y consolidar pendientes» (Alberto, 17/12/2026; antes `654bdd6`). Lo de la 8.0.1, la 8.0.2 y la 8.0.3 (A–C) está sin commit; Alberto hace los commits |
+| **Último commit** | `6497acd` «test: consolidar infraestructura de validacion multientorno (8.0.1-8.0.3)» (Alberto, 19/12/2026; 45 archivos): punto de recuperación previo a los cambios funcionales de la 8.0.3. Los bloques D a I están sin commit; Alberto hace los commits |
 | **Migración pendiente en el equipo** | `2026_12_06_120000_cuenta_protegida_y_contrasena_provisional` (3 columnas en `users`). Registrada como no ejecutada en la 6.7.5; confirmar su estado al empezar la 8.0 (no se consultó la base) |
-| **Pruebas** | **Punto de control de la 8.0.3 (18/12/2026):** Linux SQLite 758 / 727 / 31 omitidas / 0 fallas, MariaDB 10.11.14 Críticas 296 / 0; Windows referencia 6/6, raster 0 diferencias (Poppler 24.02), Críticas 296 / 295 (T-80), navegador 396 + 10 conocidas, SMTP 21/21. **En el XAMPP de Alberto (8.0.2, 18/12/2026):** SQLite 754 / 721 aprobadas / 31 omitidas / 2 fallas (T-77, T-78); MariaDB 10.4.32 `Criticas` 295 / 294 / 1 falla (T-77). Al cierre de la 8.0.1 (entorno aislado): SQLite **754 pruebas, 723 aprobadas, 31 omitidas, 0 fallos (3 632 aserciones)**; MariaDB `Criticas` 295 / 1 918; referencia documental 42 entregables y 294 páginas PDF sin diferencias; navegador 406 comprobaciones por ejecución (398 aprobadas, 8 «conocido»), repetidas y en orden inverso |
+| **Pruebas** | **Windows (Alberto, 20/12/2026, XAMPP: PHP 8.5.12, MariaDB 10.4.32):** SQLite 910 / 0 (4 940); MariaDB Críticas 406 / 0 (3 081) en la 2.ª corrida (la 1.ª: 1 falla de reloj en `LimiteDeInicioDeSesionTest`, corregida con reloj fijo); incrementos 50/50 con 40/40; SMTP 21/21 y 42/42; referencia multientorno 6/6; raster Poppler 24.02 21 PDF, 294 páginas, 0 diferencias; navegador 420 = 411 + 9 conocidas. **Estabilización de la 8.0.3 (Linux, 19/12/2026):** SQLite 910 / 837 / 73 omitidas / 0 incompletas / 0 fallas (4 941); MariaDB Críticas 406 / 0 (3 081); incrementos concurrentes 50/50 exactos; HTTP A+B 100/100, C–G 50/50; SMTP 21 + 42; referencia exacta 6/6 y raster 0 diferencias; P-03 51/51, 51/51 y 39/39. **Cierre de la 8.0.3 (Linux, 19/12/2026):** SQLite 873 / 800 / 73 omitidas / 0 incompletas / 0 fallas (4 708 aserciones); MariaDB Críticas 369 / 0 (2 849); SMTP 63/63; referencia exacta 6/6, 42 + 2, 294 páginas, raster 0 diferencias (Poppler 24.02); P-03 43/43, 43/43 y 39/39. **8.0.3, bloques D–I (Linux, 19/12/2026):** SQLite 864 / 790 / 73 omitidas / 1 incompleta (H-8.0.3-03) / 0 fallas (4 619 aserciones); MariaDB 10.11.14 Críticas 360 / 359 / 1 incompleta / 0 (2 760); SMTP controlado 63/63 (21 + 42); P-03 34/34, 34/34 y 37/37. **Punto de control de la 8.0.3 (18/12/2026):** Linux SQLite 758 / 727 / 31 omitidas / 0 fallas, MariaDB 10.11.14 Críticas 296 / 0; Windows referencia 6/6, raster 0 diferencias (Poppler 24.02), Críticas 296 / 295 (T-80), navegador 396 + 10 conocidas, SMTP 21/21. **En el XAMPP de Alberto (8.0.2, 18/12/2026):** SQLite 754 / 721 aprobadas / 31 omitidas / 2 fallas (T-77, T-78); MariaDB 10.4.32 `Criticas` 295 / 294 / 1 falla (T-77). Al cierre de la 8.0.1 (entorno aislado): SQLite **754 pruebas, 723 aprobadas, 31 omitidas, 0 fallos (3 632 aserciones)**; MariaDB `Criticas` 295 / 1 918; referencia documental 42 entregables y 294 páginas PDF sin diferencias; navegador 406 comprobaciones por ejecución (398 aprobadas, 8 «conocido»), repetidas y en orden inverso |
 | **Compilación** | `npm run build` ✔ (en la copia aislada) |
 
 ## Decisiones
@@ -3053,6 +3053,68 @@ Alberto aprobó A, B y C y autorizó los bloques D a I, condicionados a resolver
   referencia (`test_la_tolerancia_del_html_solo_acepta_lo_autorizado`).
 - Portal, favicon y referencia v1 sin cambios. Punto de control: inventario y propuesta de commit de consolidación en
   el informe de Claude. **El bloque D no se inicia sin la confirmación de Alberto.**
+
+### 19/12/2026: fase 8.0.3, bloques D a I
+
+Alberto hizo el commit de consolidación `6497acd` (45 archivos, árbol limpio; punto de recuperación) y autorizó D a I.
+
+- **D (T-69, T-70):** limitador de solicitudes (5/min por correo+IP, no se reinicia al entrar) y contador de fallos
+  (5 permitidos, 6.º bloqueado, se reinicia solo al completar la autenticación, también con 2FA). 429 + `Retry-After` con
+  el aviso «Demasiados intentos…» en Login. Claves HMAC-SHA256 por propósito (`ClavesDeLimitador`); sin correo ni IP en
+  claro en array, base ni archivos. Concurrencia en MariaDB: 8 procesos × 5 fallos = 40/40 contados.
+- **E (T-62):** correos de usuario en minúsculas al guardar; migración que se detiene sin cambios ante conflictos;
+  reversión con respaldo externo. Almacenamiento persistente de originales: propuesta, sin implementar.
+- **F (P-04):** tiempo de espera SMTP de 10 s; el correo de prueba ya no trata como SMTP un error de programación.
+  42/42 escenarios con el servidor controlado (invitación, prueba y recuperación).
+- **G (P-02):** `FlujoDeAccesoTest` 8 pruebas; hallazgo H-8.0.3-03 registrado (incompleta, sin corregir).
+- **H (P-03):** árbol completo de `a2c5d1a` (md5 del archivo `a59542d3…`), SQLite 34/34, MariaDB 34/34, conflicto 37/37.
+- **I (Linux):** SQLite 864 / 0 fallas, Críticas 360 / 0, SMTP 63/63. Windows: pendiente de Alberto.
+
+### 19/12/2026: fase 8.0.3, correcciones de cierre
+
+Alberto aceptó provisionalmente D–I en Linux, decidió la reversión de T-62 y autorizó corregir H-8.0.3-03.
+
+- **H-8.0.3-03:** respuesta neutra «El enlace de restablecimiento no es válido o ha expirado…» para cuenta inexistente
+  y token inventado, caducado, usado o de otra cuenta (texto, código, redirección, claves, JSON y cabeceras iguales).
+- **T-62:** respaldo completo = recuperación oficial. Probado con datos ficticios: restaurar devuelve el estado inicial
+  exacto y pierde los cambios posteriores. `migrate:rollback` da la migración por revertida sin devolver los correos.
+- **H-8.0.3-04:** comprobación previa de solo lectura (detector existente vía `tinker`), probada en P-03.
+- **H-8.0.3-01:** una falla en SQLite y otra en MariaDB, no capturadas; nueva herramienta `con_evidencias.py`.
+- **Concurrencia:** hallazgo H-8.0.3-05 (admisión y conteo no atómicos). **Normalización:** hallazgo H-8.0.3-06.
+- **Linux:** SQLite 873 / 0 fallas / 0 incompletas, Críticas 369 / 0, SMTP 63/63, referencia exacta y raster sin
+  diferencias, P-03 43/43, 43/43 y 39/39. Windows: pendiente de Alberto.
+
+### 19/12/2026: fase 8.0.3, estabilización
+
+Alberto aceptó el cierre en Linux y autorizó tres correcciones.
+
+- **H-8.0.3-05:** bloqueos por clave (`Cache::lock`, sin bloqueo global ni Redis) en el límite de solicitudes y en el
+  contador de fallos de Login. Incrementos 50/50 exactos; ráfagas HTTP de 20: A (contador vacío) máx. 5 y B (un
+  intento disponible) máx. 1 en 100/100; C–G (otras cuentas e IP, accesos correctos, 2FA) 50/50.
+- **H-8.0.3-08 (nuevo, corregido):** un deadlock de `cache_locks` en MariaDB dio un 500 en 1 de 100 ráfagas; ahora se
+  reintenta dentro de la espera.
+- **H-8.0.3-06:** el correo de `POST /reset-password` se normaliza antes de buscar la cuenta.
+- **T-62:** `down()` lanza una excepción; rollback, reset y refresh conservan el registro.
+- **H-8.0.3-07 (nuevo, sin corregir):** los demás limitadores con nombre no tienen admisión atómica.
+- **Linux:** SQLite 910 / 0, Críticas 406 / 0, SMTP 63/63, referencia exacta y raster sin diferencias, P-03 51/51,
+  51/51 y 39/39. Windows: pendiente de Alberto.
+
+### 20/12/2026: fase 8.0.3, validación final en Windows
+
+Alberto ejecutó GUIA §19.1 completa. La primera corrida de MariaDB tuvo 1 falla en
+`LimiteDeInicioDeSesionTest::test_al_vencer_la_ventana_se_puede_volver_a_intentar`: la prueba medía los «59 s» desde
+el 6.º intento y no desde el 1.º; en Windows los seis intentos tardan más de 1 s y la ventana ya había vencido. Se
+reprodujo en Linux con un retraso artificial y se corrigió fijando el reloj en la prueba (el límite no cambió). Repetida:
+406 / 0. Resto: SQLite 910 / 0, incrementos 50/50, SMTP 21 + 42, referencia multientorno 6/6, raster 0 diferencias,
+navegador 411 + 9 conocidas (todas las comprobaciones nuevas de T-69, H-8.0.3-03 y H-8.0.3-06 aprobadas).
+
+### 20/12/2026: cierre definitivo de la fase 8.0.3
+
+Alberto aprobó los resultados finales de Linux y Windows y dio por cumplido el alcance de la 8.0.3. Registrada la
+incidencia del reloj en `LimiteDeInicioDeSesionTest` (corregida sin cambiar la política; R-87). H-8.0.3-07 se pospone
+a la 8.1 con prioridad media. Limpieza: el servidor SMTP controlado seguía en marcha y se detuvo con el archivo
+`detener`, que borró sus certificados y claves de prueba; se conservan las evidencias (ignoradas por Git). Inventario
+para el commit: 24 modificados y 26 nuevos sobre `6497acd`. El sistema no está autorizado para producción.
 
 ## Vistas de rappasoft publicadas
 

@@ -259,6 +259,12 @@ en la 6.7.5.1 desde bases previas a Super Admin generadas con el código de `a2c
     contraseña: `php artisan user:super-admin --promover=correo@ejemplo.com` (interactivo, 4.3).
 11. Comprobaciones de 1.5.
 
+**Reproducción histórica (8.0.3, P-03).** Desde el árbol completo de `a2c5d1a` (git archive en una carpeta aislada,
+base y storage ficticios) hasta el código de la 8.0.3: SQLite 34/34, MariaDB 10.11.14 34/34 y SQLite con correos en
+conflicto 37/37 (`--pretend` lista `cuenta_protegida…` y `normalizar_correos…`; ids, contraseñas, `remember_token`,
+roles, permisos directos, proyectos y sesiones sin cambios; correos normalizados; promoción con el correo en otra
+capitalización; el promovido entra por `/login`). Procedimiento en GUIA §18.
+
 **Qué se comprobó en la actualización (6.7.5.1).** `migrate --pretend` muestra solo
 `2026_12_06_120000_cuenta_protegida_y_contrasena_provisional` y no toca la base; `migrate` agrega `cuenta_protegida`
 (nula, índice único), `debe_cambiar_password` (falso) y `password_provisional_vence` (nula) sin cambiar ningún dato,
@@ -902,7 +908,7 @@ políticas de contraseña, middleware y contraseña provisional. Solo cambió la
 
 | Pantalla | Ruta | Vista | Notas |
 |---|---|---|---|
-| Iniciar sesión | `/login` | `auth/login` | Correo, contraseña (con botón para mostrarla), «Recordarme», «¿Olvidaste tu contraseña?». 5 intentos por minuto por correo e IP; el sexto responde «Demasiados intentos» (HTTP 429) |
+| Iniciar sesión | `/login` | `auth/login` | Correo, contraseña (con botón para mostrarla), «Recordarme», «¿Olvidaste tu contraseña?». Dos límites (8.0.3, 5.15.1): 5 solicitudes por minuto por correo e IP y 5 fallos de autenticación; al pasarlos responde HTTP 429 con `Retry-After` y el aviso «Demasiados intentos de inicio de sesión. Espera unos instantes antes de volver a intentarlo.» en el mismo formulario |
 | Recuperar contraseña | `/forgot-password` | `auth/forgot-password` | Pide el correo y envía el enlace (1.7). Ver 5.15 |
 | Restablecer | `/reset-password/{token}` | `auth/reset-password` | El token va oculto en el formulario; no se muestra ni se registra |
 | Verificación en dos pasos | `/two-factor-challenge` | `auth/two-factor-challenge` | Un solo campo: código de la aplicación o, con «Usar un código de recuperación», uno de los códigos de recuperación |
@@ -1014,6 +1020,106 @@ resuelto completo** mientras siga este canal.
 
 **Seguridad del correo.** Los correos de restablecimiento siguen las reglas de 5.10 (TLS obligatorio y certificado
 verificado); asunto y texto no cambiaron. **No usar `MAIL_MAILER=log` en producción**: escribiría el enlace completo.
+
+### 5.15.1 Inicio de sesión, límites, claves y correos de usuario (8.0.3)
+
+Estado: **Implementado y verificado en el entorno aislado** (SQLite y MariaDB 10.11.14, 19/12/2026); **pendiente de
+verificar** en el XAMPP de Alberto y en producción.
+
+**Límites independientes (T-69).**
+
+| Límite | Clave | Cuenta | Se reinicia |
+|---|---|---|---|
+| Solicitudes (`throttle:login`) | correo+IP | toda solicitud POST `/login`, también las correctas: 5 por minuto | nunca; expira a los 60 s |
+| Fallos (`ContadorDeFallosDeInicio`) | correo+IP | credenciales incorrectas: 5 permitidos, el 6.º se bloquea | al completar la autenticación |
+| Segundo paso (`two-factor`) | desafío en curso | 5 por minuto | expira |
+
+Con dos pasos, la contraseña sola **no** reinicia el contador de fallos, tampoco un código erróneo ni abandonar el
+desafío: solo un código válido o un código de recuperación. El bloqueo es igual con y sin cuenta (sin enumeración por
+contenido; la diferencia de tiempos, T-60c, sigue pendiente para la 8.1).
+
+**Claves y secretos (T-70).** Las claves de todos los limitadores (inicio de sesión, recuperación y restablecimiento)
+son `propósito:HMAC-SHA256`, con un secreto por propósito derivado de `APP_KEY` (HKDF). Alcance: los limitadores activos
+`login-solicitudes`, `login-fallos`, `recuperar-ip`, `recuperar-correo` y `restablecer-ip`; `two-factor` usa el id
+interno del desafío (sin correo ni IP) y `passkeys` está desactivado (H-8.0.3-02). En la tabla `cache` o en
+`storage/framework/cache` no quedan correos ni IP en claro. **Rotar `APP_KEY`** (no se hace en esta fase) cambia todas
+las claves: los contadores en curso se pierden (a lo sumo 1 minuto en el inicio de sesión y 15 en la recuperación) y
+las entradas viejas expiran solas. No hay secretos nuevos que configurar.
+
+**Correos de usuario (T-62).** El correo de cada cuenta se guarda en minúsculas y sin espacios en los extremos (no se
+quitan puntos ni etiquetas `+`). La actualización incluye la migración `2026_12_19_120000_normalizar_correos_de_usuarios`.
+
+*Recuperación (decisión de Alberto, 19/12/2026).* El **respaldo completo previo de la base** es el único mecanismo oficial:
+
+- La conversión a minúsculas **no se puede deshacer por sí misma**: la escritura original solo queda en el respaldo.
+- Restaurar el respaldo **no revierte solo los correos**: devuelve toda la base al momento del respaldo.
+- Si se restaura **después de reanudar** el servicio, se pierden los cambios legítimos posteriores (cuentas, contraseñas,
+  proyectos, sesiones…). Probado con datos ficticios en P-03: el estado vuelve exacto y el alta posterior desaparece.
+- La actualización y una eventual restauración se hacen **en una ventana de mantenimiento** (`php artisan down`), sin
+  usuarios trabajando.
+- El respaldo se **verifica antes de actualizar**: SQLite, copia del archivo y `PRAGMA integrity_check` = `ok`;
+  MariaDB, `mysqldump` restaurado en una base temporal y comparado el número de usuarios.
+- `migrate:rollback`, `migrate:reset` y `migrate:refresh` **se niegan** en esta migración (estabilización de la 8.0.3):
+  su `down()` lanza «La normalización de correos (T-62) no se revierte con migrate:rollback. Restaura el respaldo
+  completo…», el registro de la migración se conserva, los correos no cambian y `migrate:status` la sigue mostrando como
+  aplicada (probado en SQLite, MariaDB y P-03). `migrate:fresh` no llama a `down()` y solo se usa en bases desechables.
+- **Migraciones futuras:** si después de T-62 se agregan otras migraciones, un `migrate:rollback` revertiría primero
+  esas (las más nuevas) y se detendría al llegar a T-62. La excepción no hace atómico el rollback completo: por eso la
+  recuperación sigue siendo el respaldo, en mantenimiento y con la comprobación previa de conflictos.
+
+*Comprobación previa de conflictos (H-8.0.3-04), de solo lectura.* Con el código nuevo ya copiado (§2 paso 3) y **antes**
+de `migrate`, usa el mismo detector que la migración, sin comando nuevo:
+
+```bash
+php artisan tinker --execute "echo json_encode(['usuarios' => App\Support\NormalizacionDeCorreos::conflictos(), 'tokens' => App\Support\NormalizacionDeCorreos::conflictosDeTokens()]);"
+```
+
+`{"usuarios":[],"tokens":[]}` significa que la migración no se detendrá. Si lista grupos de ids, un administrador decide
+qué correo cambiar **antes** de migrar (no se fusionan ni borran cuentas). Solo muestra ids. **No se ejecuta sobre la base
+habitual sin la autorización de Alberto.** Probado en P-03 (SQLite y MariaDB, con y sin conflicto).
+
+*Actualización parcial.* Laravel aplica las migraciones **una por una**: si la de T-62 se detiene por un conflicto, la
+anterior (`cuenta_protegida…`) ya quedó aplicada y registrada; la de T-62 no cambió nada. Para seguir:
+
+1. Mantener el portal en mantenimiento.
+2. Opción A (recomendada): resolver los conflictos que lista el error (o la comprobación previa) y volver a ejecutar
+   `php artisan migrate --force`; continúa desde la migración pendiente.
+3. Opción B: restaurar el respaldo y el código anterior, y repetir la actualización más tarde.
+4. No usar `migrate:rollback` para volver atrás la migración ya aplicada.
+
+**Restablecimiento neutro (H-8.0.3-03).** Un enlace de restablecimiento que no sirve (cuenta inexistente, token inventado,
+caducado, ya usado o de otra cuenta) responde siempre «El enlace de restablecimiento no es válido o ha expirado. Solicita
+uno nuevo para continuar.», igual en HTML y JSON. El token, su caducidad, su consumo, las reglas de contraseña, el 2FA y
+los límites no cambian. Los tiempos de respuesta siguen sin tratarse (T-60c, 8.1).
+
+**Correo al restablecer (H-8.0.3-06).** `POST /reset-password` normaliza el correo (recorte y minúsculas) antes de buscar
+la cuenta, igual que al guardarla: con SQLite, un correo tecleado con mayúsculas o espacios ya encuentra su cuenta.
+
+**Límites atómicos del inicio de sesión (H-8.0.3-05).** El límite de solicitudes y el contador de fallos se comprueban y
+se suman bajo un bloqueo de caché **de su propia clave** (`Cache::lock`, nombre `bloqueo:<clave HMAC>`), así que
+solicitudes simultáneas no pasan del límite. Requisitos y límites:
+
+- Usa el almacén de los limitadores (`CACHE_STORE`; `database` necesita la tabla `cache_locks`, que ya crea la migración
+  original de caché; `file` usa la carpeta de la caché). **No requiere Redis.** Con `array` solo protege dentro de un
+  proceso (pruebas). En producción la caché debe ser compartida por todos los procesos, como ya exigía 5.15.
+- Solo se serializan las solicitudes de la **misma cuenta e IP**; no hay bloqueo global.
+- Espera máxima 5 s y vida máxima 15 s; se libera siempre, también ante errores. Si no se obtiene a tiempo, la solicitud
+  recibe el mismo 429 (con `Retry-After: 1`) sin validar la contraseña, y el registro anota «Limitador ocupado» con solo
+  el propósito.
+- Con MariaDB, un choque transitorio al tomar el bloqueo (deadlock 1213, espera 1205) se reintenta dentro de esa espera
+  (H-8.0.3-08); cualquier otro error de la base se muestra como error.
+- `two-factor`, la recuperación y el restablecimiento conservan el limitador de Laravel, sin admisión atómica
+  (H-8.0.3-07, pospuesto a la 8.1 con prioridad media; **se resuelve antes de autorizar producción**): bajo
+  ráfagas pueden admitir algunas solicitudes de más.
+- **Pendiente de validar (8.1):** los bloqueos bajo Apache (los ensayos de concurrencia usaron el servidor de PHP),
+  con la caché compartida de producción, sus tiempos de espera y expiración, y la recuperación ante interrupciones
+  (un proceso que muere con el bloqueo tomado libera la clave al vencer los 15 s).
+
+**Estado (20/12/2026):** la fase 8.0.3 está aprobada técnicamente. **El sistema no está autorizado para producción.**
+
+**Fallos del correo (P-04).** El servidor SMTP del portal tiene un tiempo de espera de 10 s. La invitación, el correo de
+prueba y la recuperación tratan los fallos del transporte (inaccesible, AUTH, rechazo, certificado, STARTTLS, TLS
+implícito, cortes, tiempo agotado) sin error 500 y sin informar éxito; cualquier otro error no se oculta.
 
 ### 5.16 Entornos, compatibilidad de motores y pruebas locales (R-77)
 
@@ -1357,7 +1463,7 @@ estos puntos:
 - [ ] Pantallas de acceso (5.14, O.6): en una ventana privada, elegir oscuro en `/` y pasar a «Iniciar sesión» sin
       destello claro; marca Doc’s Studio, frase y logotipo de la empresa emisora entero; sin solicitudes a otros dominios;
       `/register` da 404; «¿Olvidaste tu contraseña?» con una cuenta de prueba propia envía el enlace y el restablecimiento
-      funciona; el sexto intento fallido en un minuto muestra «Demasiados intentos»; una cuenta con dos pasos pide el
+      funciona; el sexto intento fallido en un minuto muestra «Demasiados intentos de inicio de sesión…» (5.15.1); una cuenta con dos pasos pide el
       código; una contraseña provisional lleva a «Establece tu contraseña» y, tras el cambio, a entrar de nuevo; en un
       teléfono, sin desplazamiento horizontal y el formulario visible primero.
 - [ ] `storage/logs` sin enlaces ni tokens de restablecimiento tras la prueba de recuperación (5.15).
@@ -1410,7 +1516,7 @@ T-40, T-58, T-60c, T-62). El cierre visual **no** autoriza producción:
 | Comprobar las pantallas de acceso tras el primer despliegue | 5.14, 7 | Servidor |
 | ~~La recuperación revela si un correo tiene cuenta (T-60a); sin límites (T-60b); error 500 con correo rechazado (T-61)~~ | 5.15 | Resuelto en 6.7.5.1 (pendiente de validación de Alberto) |
 | Canal de tiempos de la recuperación (T-60c): enviar el correo fuera de la respuesta | 5.15 | Fase 8.1 (construcciones, colas y workers) |
-| Fallos del correo sin 500 en invitación, correo de prueba y otros flujos administrativos | 5.15 | Fase 8.0 (los de notificaciones, 8.2) |
+| ~~Fallos del correo sin 500 en invitación, correo de prueba y otros flujos administrativos~~ | 5.15.1 | Resuelto en la 8.0.3 en el entorno aislado (notificaciones: 8.2) |
 | `trustProxies` si producción usa proxy inverso | 5.15, 6 | Preparación del despliegue |
 | Correos con mayúsculas inaccesibles en SQLite/PostgreSQL (T-62) y revisión de la normalización de correos | 5.16 | Fase 8.0 |
 | Resultados de los procedimientos de XAMPP (SQLite en PHP 8.5.12 y MariaDB 10.4.32): **ejecutados en la 8.0.2** con PHPUnit directo; pendientes T-76 (scripts con `AllSigned`), T-77 y T-78 | 5.16, 5.20 | Fase 8.0.3 (propuesta) |

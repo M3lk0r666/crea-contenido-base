@@ -32,7 +32,20 @@ class LimiteDeInicioDeSesionTest extends TestCase
     {
         parent::setUp();
 
+        /*
+         * Fase 8.0.3 (validación de Windows, 20/12/2026): reloj fijo. Sin él, travel(59)
+         * cuenta desde el momento en que termina el 6.º intento y no desde el 1.º: si los
+         * intentos tardan más de 1 s en total (equipo más lento, bloqueos en la base),
+         * la ventana ya venció a los «59 s» y la prueba falla sin que falle el límite.
+         */
+        $this->travelTo('2026-12-01 10:00:00');
         User::factory()->create(['email' => self::CORREO, 'password' => bcrypt(self::CLAVE)]);
+    }
+
+    protected function tearDown(): void
+    {
+        $this->travelBack();
+        parent::tearDown();
     }
 
     private function intento(string $correo = self::CORREO, string $clave = 'equivocada', string $ip = '10.20.0.1'): TestResponse
@@ -184,13 +197,26 @@ class LimiteDeInicioDeSesionTest extends TestCase
 
     private function contenidoBloqueado(TestResponse $conCuenta, TestResponse $sinCuenta): void
     {
-        // Lo que ve la persona hoy (6.7.7): la página 429 del portal, no el formulario.
+        // Fase 8.0.3 (T-69): el formulario de inicio de sesión con el aviso de bloqueo,
+        // el mismo texto para la cuenta que existe y para la que no.
+        // (El campo puede conservar el último correo escrito en la sesión: en esta prueba las dos
+        // «personas» comparten la sesión del cliente de pruebas, así que se iguala abajo.)
         foreach ([$conCuenta, $sinCuenta] as $r) {
-            $r->assertSee('Demasiadas solicitudes')
-                ->assertSee('Has realizado demasiadas solicitudes. Espera un momento antes de intentarlo nuevamente.')
-                ->assertDontSee(self::CORREO)
-                ->assertDontSee('nadie@ejemplo.test');
+            $r->assertSee(\App\Support\InicioDeSesion::MENSAJE_BLOQUEO)
+                ->assertSee('data-bloqueo', false)
+                ->assertSee('name="email"', false)
+                ->assertDontSee('Estas credenciales no coinciden');
         }
+        // Desde el aviso hasta el final del formulario, la respuesta es idéntica (sin el token CSRF
+        // ni el correo escrito; la frase del panel lateral es aleatoria y no forma parte de la respuesta).
+        $normal = function (string $html): string {
+            $html = substr($html, (int) strpos($html, 'data-bloqueo'));
+            $html = substr($html, 0, (int) strpos($html, '</form>'));
+
+            return (string) preg_replace(['/name="_token" value="[^"]+"/', '/value="[^"]*@[^"]*"/', '/\s+/'], ['', '', ' '], $html);
+        };
+        $this->assertNotSame('', $normal($conCuenta->getContent()));
+        $this->assertSame($normal($conCuenta->getContent()), $normal($sinCuenta->getContent()), 'la misma página para las dos');
     }
 
     public function test_el_inicio_de_sesion_correcto_sigue_funcionando_dentro_del_limite(): void

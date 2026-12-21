@@ -242,6 +242,24 @@ Conserva el orden de secciones y páginas, el estado de borrador, las tareas fre
 y las rutas de las imágenes tal como están escritas en el Markdown. No modifica la
 carpeta de origen y se puede ejecutar varias veces sin duplicar nada.
 
+## Acceso y seguridad (8.0.3)
+
+Fase 8.0.3 aprobada técnicamente (20/12/2026). El sistema **no está autorizado para producción**: quedan pendientes de
+seguridad registrados en `PLAN_IMPLEMENTACION.md` (por ejemplo H-8.0.3-07, en la 8.1).
+
+- **Inicio de sesión:** dos límites independientes, 5 solicitudes por minuto por correo e IP y 5 fallos de
+  autenticación; el contador de fallos se reinicia solo al completar la autenticación (con dos pasos, tras el código).
+  Al pasarlos: HTTP 429 con el aviso «Demasiados intentos de inicio de sesión…» en el formulario. Los dos se comprueban
+  bajo un bloqueo por cuenta e IP, así que tampoco se superan con solicitudes simultáneas (sin Redis).
+- **Claves de los límites:** HMAC-SHA256 derivadas de `APP_KEY`; la caché no guarda correos ni IP en claro.
+- **Correos de las cuentas:** se guardan en minúsculas; la actualización los normaliza y se detiene si dos cuentas solo
+  difieren en mayúsculas (INSTALACION 5.15.1). La única vuelta atrás es el respaldo completo previo de la base.
+- **Restablecer contraseña:** un enlace que no sirve responde siempre el mismo mensaje, exista o no la cuenta; el
+  correo se acepta con mayúsculas o espacios.
+- **Actualización:** la normalización de correos no se revierte con `migrate:rollback` (se niega); se recupera con el
+  respaldo completo.
+- **Correo saliente:** los fallos del servidor SMTP no dan error 500 ni se informan como envíos correctos.
+
 ## Roles y permisos
 
 El catálogo vive en `app/Support/PermisosDelSistema.php` y se administra en
